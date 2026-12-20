@@ -1,0 +1,86 @@
+{
+ "retell": "In March 2025 Atlanta got buried in so much pine pollen it beat the old record by half, because winter ended early so every tree bloomed in the same week, and the carbon dioxide from our own car exhaust is feeding the trees to make more pollen.",
+ "twist": "Line 5: our own car exhaust is part of the cause, because its carbon dioxide feeds the trees and makes them grow more pollen.",
+ "payoff": "Yes. The title promises 'why' the city turned yellow, and lines 4 and 5 give two causes: an early end to winter made every tree bloom at once, and exhaust CO2 makes each tree grow more pollen. The closing question comes after that and doesn't take away from it.",
+ "chain": "Line 2 says what the yellow from line 1 was and when it happened. Line 3 makes it bigger (a record, pollen pouring off the pines). Line 4 turns against it ('It wasn't a fluke') and gives the first cause. Line 5 follows BECAUSE of line 4 and adds the human cause. Line 3 comes closest to 'here is another fact', but it raises the stakes rather than standing alone.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "An Atlanta street at dawn: cars, rooftops and sidewalks all coated in yellow-green dust, the skyline hazy yellow behind them.",
+  "A porch and a parked car thick with yellow pollen, and a finger writing a name in the dust on the windshield.",
+  "The same car twice: one with the old record's pollen layer, and beside it today's layer half again as thick, while a pine behind them sheds a smoke-like yellow cloud.",
+  "A whole city block of trees bursting into bloom together, with frost melting off the lawns as the trees open.",
+  "Car tailpipes puffing exhaust that drifts up into a pine whose pollen cones swell bigger than a smaller 'then' cone beside them, then release a bigger yellow cloud."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "The people of Atlanta, and the allergy doctors who keep the pollen record",
+  "what": "Pollen covered the whole city and beat the old record by half",
+  "when": "March 2025",
+  "where": "Atlanta",
+  "why": "Winter ended early, so every tree bloomed in the same week, and the CO2 from car exhaust makes each tree grow more pollen than it used to"
+ },
+ "learned": "An early spring makes trees bloom all at once, and the CO2 in our exhaust feeds them to make more pollen. Together they pushed Atlanta's 2025 pollen count to half again its old record.",
+ "loop": "Why did the whole city of Atlanta turn yellow?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "Line 2 partly says line 1 again with a date added. It earns its place by naming the yellow as pollen, but it gives away part of the mystery early.",
+  "Line 3's 'smashed the allergy doctors' old record by half' sounds a little written. The record-by-half has to be drawn as a pile next to one half again as big, or it ends up as a number.",
+  "Line 5 says no size for 'more pollen than it used to', so the picture has to make the bigger cone obvious."
+ ],
+ "scores": [
+  74,
+  80,
+  80
+ ],
+ "panel": [
+  {
+   "score": 74,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    5
+   ],
+   "unshowable": [
+    3
+   ],
+   "stiff": [
+    3
+   ],
+   "loop": "Why did the whole city of Atlanta turn yellow overnight?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why did the whole city of Atlanta turn yellow?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why did the whole city of Atlanta wake up yellow?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "c192ededfa98662e"
+}

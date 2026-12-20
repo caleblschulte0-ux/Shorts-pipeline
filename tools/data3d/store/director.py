@@ -663,6 +663,58 @@ class Shot:
         self._settle = T1
         return o
 
+    def lean(self, o, t0, t1, grip=(0.82, 0.2, -0.1), step=0.05, hold=None, r=0.0, place=True):
+        """HE SHOVES A THING THAT STANDS FAST: both hands go onto it and at share t0 he steps `step` into it (the tree
+        he shakes, the wall, the stuck door, the boulder that will not move). It does not travel; key what his shove
+        does to it (the sway, the cloud, the fruit falling) from t1. place=True stands its ORIGIN `r` (its radius: a
+        trunk's, a post's) plus a palm's gap beyond where his hands END, so a tree is placed by its trunk and not by
+        its crown. He has to face it (hero yaw). Call BEFORE s.act()."""
+        d = self.data; T0, T1 = self.T(t0), self.T(t1)
+        p0 = d._obj_loc(T0)[0].copy(); f = Vector(d.forward()); f = Vector((f[0], f[1], 0)).normalized()
+        if place:
+            hm = self._hands_mid(grip, max(0.0, t0 - 0.01)); q = hm + f * (step + 0.045 + r)
+            o.location = Vector((q.x, q.y, o.location.z)); bpy.context.view_layer.update()
+        d.walk_to((p0.x + f.x * step, p0.y + f.y * step), T0, T1, pushing=True)
+        tg = max(0.0, t0 - 0.03); te = 1.0 if hold is None else hold; n = max(8, int((te - tg) * 60))
+        for sd in ("R", "L"):
+            e = bpy.data.objects.new(f"{o.name} grip {sd}", None); bpy.context.collection.objects.link(e)
+            self.handle(e, [(tg + (te - tg) * i / n, grip) for i in range(n + 1)], side=sd, back=None if hold is None else 0.5, both=False, under=0.0, lead=0.5)
+        self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(self.parts(o) or []))
+        self._caused = getattr(self, "_caused", set()) | {o.name}
+        self._settle = T1
+        return o
+
+    def _extent(self, o):
+        """the world corners of every mesh of a thing, whatever scale its scan was imported at (compose.corners skips a
+        tiny-scaled mesh as keyed off, which left a scanned sack with no width and both hands on one point)"""
+        bpy.context.view_layer.update()
+        return [x.matrix_world @ Vector(c) for x in (self.parts(o) or [o]) if x.type == 'MESH' for c in x.bound_box] or [o.matrix_world.translation.copy()]
+
+    def _fit_carry(self, o, grip, t, inset=0.03):
+        """a carried thing is put where BOTH hands really reach it: he holds it by the NEAR end of its two sides (the
+        way a person carries a crate: the load is out in front, past his elbows, not hugged into his chest), its
+        middle lifted to palm height whatever height the story built it at, and brought in from `grip` until neither
+        arm has to lock out straight. A load of any depth then fits by itself; one too wide for him is said so here.
+        Returns how far behind its middle (along the way he faces) his hands sit."""
+        d = self.data; fw = grip[0]; last = None; back = 0.0
+        for _ in range(12):
+            g = (fw, grip[1], grip[2]); hm = self._hands_mid(g, t)
+            f = Vector(d.forward()); f = Vector((f[0], f[1], 0)).normalized(); side = Vector((-f.y, f.x, 0))
+            cs = self._extent(o); ac = [c.dot(side) for c in cs]; al = [c.dot(f) for c in cs]; zs = [c.z for c in cs]
+            sh = f * (hm.dot(f) - (min(al) + inset)) + side * (hm.dot(side) - (min(ac) + max(ac)) / 2)
+            o.location = Vector(o.location) + Vector((sh.x, sh.y, hm.z - (max(zs) + min(zs)) / 2)); bpy.context.view_layer.update()
+            hw = min((max(ac) - min(ac)) / 2, 0.2)
+            back = max(0.0, (max(al) - min(al)) / 2 - inset); M = d.arm.matrix_world; worst = 0.0
+            for sd, sg in (("L", 1), ("R", -1)):
+                sh = M @ d.pb[f"arm.{sd}"].head
+                L = (d.pb[f"arm.{sd}"].bone.length + d.pb[f"fore.{sd}"].bone.length) * M.to_scale().z
+                worst = max(worst, ((hm + side * (sg * hw)) - sh).length / L)
+            last = (fw, hw, worst)
+            if worst <= 1.12 or fw <= 0.45: break
+            fw -= 0.05
+        print("CARRY %s: held %.2f of an arm out, hands %.2f m apart, reach %.0f%% of his arm%s" % (o.name, last[0], 2 * last[1], 100 * last[2], "" if last[2] <= 1.3 else " -> TOO WIDE for him to carry; make it narrower"), flush=True)
+        return back
+
     def haul(self, o, by, t0, t1, grip=(0.62, 0.0, -0.3), place=True):
         """HE CARRIES IT ACROSS: the thing sits between his two hands in front of his chest and he walks `by` (right,
         away) with it between shares t0 and t1 (the sandbag to the wall, the crate to the truck, the block onto the
@@ -671,11 +723,12 @@ class Shot:
         him already holding it (or s.appear it). Keep it lighter-looking than he is tall. Call BEFORE s.act()."""
         d = self.data; T0, T1 = self.T(t0), self.T(t1)
         p0 = d._obj_loc(T0)[0].copy(); v = self._lens_xy(by)
-        if place: self.bring(o, grip, max(0.0, t0 - 0.01), centre=True)
-        cs = self._corners(o); f = Vector(d.forward()); f = Vector((f[0], f[1], 0)).normalized(); side = Vector((-f.y, f.x, 0))
+        back = self._fit_carry(o, grip, max(0.0, t0 - 0.01)) if place else 0.0
+        cs = self._extent(o); f = Vector(d.forward()); f = Vector((f[0], f[1], 0)).normalized(); side = Vector((-f.y, f.x, 0))
         ac = [c.dot(side) for c in cs]; zs = [c.z for c in cs]
         hw = min((max(ac) - min(ac)) / 2, 0.2); mid = Vector(o.matrix_world.translation)
-        off = Vector((0, 0, (max(zs) + min(zs)) / 2 - mid.z))
+        al = [c.dot(f) for c in cs]
+        off = Vector((0, 0, (max(zs) + min(zs)) / 2 - mid.z)) + f * ((max(al) + min(al)) / 2 - mid.dot(f) - back) + side * ((max(ac) + min(ac)) / 2 - mid.dot(side))
         d.walk_to((p0.x + v.x, p0.y + v.y), T0, T1, pushing=True)
         self._ride(o, T0, p0)
         for sd, sg in (("L", 1), ("R", -1)):

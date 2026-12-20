@@ -295,26 +295,42 @@ def ph_model(aid, loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, name=None, res="1k", 
 _OV = {}
 
 
-def _snowed(m):
+POLLEN = (0.83, 0.74, 0.12)          # the yellow-green of pine pollen lying on a car
+
+
+def _snowed(m, col=None, lo=0.8, lie=None):
     """a copy of material m with snow lying on whatever faces up (needles, roofs, bonnets): white mixed in by the
-    surface normal, broken up by noise so it sits in clumps, not a paint line"""
-    key = m.name + " snowed"
+    surface normal, broken up by noise so it sits in clumps, not a paint line. col: what lies there instead of snow
+    (POLLEN, ash, dust), an (r, g, b); lo: how steep a face still holds it (lower coats more of the thing)"""
+    key = m.name + (" snowed" if col is None else " coated %02x%02x%02x %d" % (*[int(255 * c) for c in col], int(lo * 100))) + (" lie%d" % int(lie * 10) if lie else "")
     if key in bpy.data.materials: return bpy.data.materials[key]
     c = m.copy(); c.name = key
     nt = c.node_tree; bs = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
     if bs is None: return c
     geo = nt.nodes.new("ShaderNodeNewGeometry"); sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 9.0
+    if lie:                                     # a big flat ground: blotches `lie` to a world unit, drifted like blown dust, not one sheet
+        tc = nt.nodes.new("ShaderNodeTexCoord"); nz.inputs["Scale"].default_value = lie
+        nz.inputs["Detail"].default_value = 7.0; nz.inputs["Roughness"].default_value = 0.62; nz.inputs["Distortion"].default_value = 0.5
+        nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
     add = nt.nodes.new("ShaderNodeMath"); add.operation = 'ADD'
-    ramp = nt.nodes.new("ShaderNodeMapRange"); ramp.inputs["From Min"].default_value = 0.8; ramp.inputs["From Max"].default_value = 1.05
+    ramp = nt.nodes.new("ShaderNodeMapRange"); ramp.inputs["From Min"].default_value = lo; ramp.inputs["From Max"].default_value = lo + (0.45 if lie else 0.25)
     nt.links.new(geo.outputs["Normal"], sep.inputs[0]); nt.links.new(sep.outputs["Z"], add.inputs[0])
     nt.links.new(nz.outputs["Fac"], add.inputs[1]); nt.links.new(add.outputs[0], ramp.inputs["Value"])
     mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = 'RGBA'
-    mix.inputs[7].default_value = (0.92, 0.94, 0.97, 1.0)
+    mix.inputs[7].default_value = (0.92, 0.94, 0.97, 1.0) if col is None else (*[c ** 2.2 for c in col], 1.0)
+    if col is not None and bs.inputs["Roughness"].links: nt.links.remove(bs.inputs["Roughness"].links[0])
+    if col is not None: bs.inputs["Roughness"].default_value = 0.85          # a dusted bonnet does not shine
     src = bs.inputs["Base Color"]
     if src.links: nt.links.new(src.links[0].from_socket, mix.inputs[6])
     else: mix.inputs[6].default_value = src.default_value
     nt.links.new(ramp.outputs[0], mix.inputs[0]); nt.links.new(mix.outputs[2], src)
+    if col is not None:                         # the coat has a grain of its own: a second, finer yellow so it is never one flat value
+        n2 = nt.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 60.0 if lie else 40.0; n2.inputs["Detail"].default_value = 4.0
+        if lie: nt.links.new(tc.outputs["Object"], n2.inputs["Vector"])
+        m2 = nt.nodes.new("ShaderNodeMix"); m2.data_type = 'RGBA'
+        m2.inputs[6].default_value = (*[(c * 0.78) ** 2.2 for c in col], 1.0); m2.inputs[7].default_value = (*[min(1.0, c * 1.08) ** 2.2 for c in col], 1.0)
+        nt.links.new(n2.outputs["Fac"], m2.inputs[0]); nt.links.new(m2.outputs[2], mix.inputs[7])
     return c
 
 
@@ -346,7 +362,7 @@ def ov_model(uid, loc=(0, 0, 0), yaw=0.0, height=1.0, name=None, drop=(), parent
         if snow and c.type == 'MESH':
             for sl in c.material_slots:
                 m0 = sl.material
-                if m0: sl.link = 'OBJECT'; sl.material = _snowed(m0)
+                if m0: sl.link = 'OBJECT'; sl.material = _snowed(m0) if snow is True else _snowed(m0, col=tuple(snow[:3]), lo=(snow[3] if len(snow) > 3 else 0.45))
     for o, c in copies.items():
         c.parent = copies.get(o.parent, foot)
         if o.parent not in copies: c.matrix_parent_inverse = Matrix.Identity(4)

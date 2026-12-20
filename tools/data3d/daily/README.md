@@ -214,11 +214,26 @@ Six videos in a row were held for the same reason (`decorative_mascot`): Data be
    | walk in | he arrives at the thing from elsewhere in the frame | `s.enter((right, away), t1)` |
    | cross | he goes to a second place | `s.go((right, away), t0, t1)` |
    | push | both hands on it, it travels as far as he walks | `s.shove(o, (right, away), t0, t1)` |
-   | carry | it rides between his hands as he walks | `s.haul(o, (right, away), t0, t1)` |
+   | carry | it rides between his hands as he walks; the move sizes its own grip (he holds the near end of its sides, its middle at palm height), so build the load at any height, about 0.2 wide | `s.haul(o, (right, away), t0, t1)` |
+   | shove a thing that stands fast | both hands on it, he steps into it and it does not travel (the tree he shakes); key what the shove does from t1 | `s.lean(o, t0, t1, r=trunk radius)` |
    | throw the handle | the handle on the machine's OWN flank goes down in his hand | `s.lever(handle, t0)` |
    | wind | his hand rides the rim of a wheel that is joined to what it drives | `s.crank(wheel, t0, t1)` |
    | lift, set down, hold up | the thing rides his palm(s) | `s.handle(o, keys)` |
    | press | a seated button dips under his hand | `s.press(o, [t])` |
+
+   A hand that leaves a MARK (a wiped stripe, a drawn line): take the path from the hand itself, never from
+   `s.hand_point` guesses. `s.handle` an empty through the sweep, read its world position on every frame of the
+   shot (`range(D._F(s.T(0)), D._F(s.T(1)) + 1)`: a shot's frames are NOT 1..NF, the story runs on one timeline),
+   and key the mark to grow along it (stories/yellowcity shot 2).
+
+   A walk-in should END the moment the hand job starts reaching (enter `t1` about 0.1 before the job's `t0` in a
+   long shot): an arm that hangs for a second and then lifts passes through his coat for a frame.
+
+   **A coat of something on the whole world** (pollen, ash, dust, snow): `FX._snowed(material, col=FX.POLLEN,
+   lo=..., lie=2.2)` on every material in the scene (stories/yellowcity `coat()`). `lie` is for big flat grounds:
+   it lays the coat in blown drifts in world space with a grain of its own, so a street is never one flat sheet.
+   What pours off a thing like smoke is `FX.smoke_column` in that colour with keys that hold (yellowcity `haze()`),
+   not a `dust_puff`, which is gone in three seconds.
 
    Each verb places the thing at his hands itself (`s.bring`), so there is no hunt for the spot.
    `stories/handson` is the proving ground: one verb a shot, all five pass the physical checks. Run it after any
