@@ -103,6 +103,10 @@
   "n": 2,
   "why": "download failed"
  },
+ "https://www.reddit.com/r/CollegeBasketball/comments/1ym1jh0/dan_hurley_on_todays_kentucky_ruling_these": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: blocked before vision review: duplicate_ratio 0.453 > 0.45 (phase-1 ceiling) \u2014 too many held frames"
+ },
  "https://www.reddit.com/r/MMA/comments/1xtm5wg/uncrowned_uncrownedcombat_merab_dvalishvili": {
   "n": 1,
   "why": "download failed"
@@ -712,8 +716,8 @@
   "why": "author: no setup or no payoff in the clip"
  },
  "https://www.reddit.com/r/nba/comments/1ykev0y/michael_porter_jr_speaks_after_his_28_point_debut": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: A whole repost of another creator's edit, with their caption, letterbox and blur band. It is a postgame talking head with no"
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: The footage is real and on topic, but this is one 17-second talking head inside an inherited letterbox with a cropped scoreb"
  },
  "https://www.reddit.com/r/nba/comments/1ykrclq/current_76er_kentavious_caldwellpope_says_the": {
   "n": 2,
@@ -750,6 +754,10 @@
  "https://www.reddit.com/r/nba/comments/1ylkkib/watch_giannis_antetokounmpo_practicing_free": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
+ },
+ "https://www.reddit.com/r/nba/comments/1yltk3v/john_ukomadu_went_from_paying_250_for_an_open_g": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: This is a re-uploaded edit with its own caption box doubling our line. It opens on the back of a head and never shows a debu"
  },
  "https://www.reddit.com/r/nba/comments/1ylx6kd/highlight_bears_qb_caleb_williams_names_steph": {
   "n": 2,
@@ -964,8 +972,8 @@
   "why": "showrunner_block: showrunner BLOCK: The emotion is real and well framed early, but our line is stamped over the source's own caption box in the hook, and the cu"
  },
  "https://www.reddit.com/r/nfl/comments/1ykf3u0/highlight_matt_lafleur_on_the_59yard_field_goal": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: The sports interview footage is cropped too small inside a blurred vertical container, reducing visual impact."
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: The crop cuts LaFleur to half a face for 38 seconds of blurry low-res footage, so a stranger never even sees who is talking."
  },
  "https://www.reddit.com/r/nfl/comments/1ykfh94/highlight_trent_williams_on_if_the_49ers_are": {
   "n": 2,
@@ -1234,5 +1242,9 @@
  "https://www.reddit.com/r/sports/comments/1yh5bgr/mbappe_absolutely_breaking_konsas_ankles_un_his": {
   "n": 2,
   "why": "not English (English p=0.01, 51% English words)"
+ },
+ "https://www.reddit.com/r/sports/comments/1ymvkx6/cristiano_ronaldo_shakes_hands_with_a_young": {
+  "n": 1,
+  "why": "download failed"
  }
 }
