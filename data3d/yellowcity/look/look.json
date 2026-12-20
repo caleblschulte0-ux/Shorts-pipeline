@@ -1,0 +1,269 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "A sunny suburban street with sand-coloured cars and ground. A small teal character at the far left edge holds a blue board on a tan stick, then stands on a dark square of cleared pavement beside two big lumpy yellow mounds.",
+   "props": [
+    {
+     "name": "yellow city (pollen coating everything)",
+     "visible": true,
+     "reads_as": "sandy desert lot with dusty beige cars",
+     "size_reads": false
+    },
+    {
+     "name": "pollen piles",
+     "visible": true,
+     "reads_as": "two stacked tan bread-loaf / sponge lumps",
+     "size_reads": false
+    },
+    {
+     "name": "shovel/scraper",
+     "visible": true,
+     "reads_as": "blue board on a tan stick",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds a blue board upright, then stands on a dark cleared patch next to the mounds; the scraping or shovelling itself is never in a still.",
+   "problems": [
+    "The yellow coat reads as desert sand or sepia filter, not pollen; nothing shows it is powder dusting a normal-coloured city.",
+    "'Woke up yellow' is a change, but the stills never show the city before it turned yellow.",
+    "The top half of the frame is empty sky and clouds.",
+    "Data is small and cut off by the left frame edge in stills 1\u20132.",
+    "The two stacked rounded mounds could read as a butt or as bread loaves, not pollen.",
+    "The blue board is a tool that is never seen touching the pollen; the cleared patch just appears.",
+    "Would not stop a scrolling thumb: it is a quiet beige street with nothing happening.",
+    "yellow city (pollen coating everything): its size does not read",
+    "pollen piles: its size does not read"
+   ],
+   "fix": "Tight low angle on a red car and a green lawn, with Data filling the lower-middle third (face below 30%). He wipes a gloved hand across the car hood and a thick yellow dust sheet slides off, showing bright red paint under it. A yellow gust then sweeps across the frame, turning the street yellow behind him in 3 seconds. Drop the mounds, or make them a flat drift with a visible powder edge.",
+   "line": "One morning, the whole city of Atlanta woke up yellow."
+  },
+  {
+   "shot": 2,
+   "sees": "Data's giant head peers over a flat yellow wooden table or deck, then he drags a finger across it, leaving a small brown streak.",
+   "props": [
+    {
+     "name": "pollen layer",
+     "visible": true,
+     "reads_as": "yellow-painted wooden planks",
+     "size_reads": false
+    },
+    {
+     "name": "car",
+     "visible": false,
+     "reads_as": "a sliver of beige car at the frame edges",
+     "size_reads": null
+    },
+    {
+     "name": "porch",
+     "visible": true,
+     "reads_as": "picnic table / deck",
+     "size_reads": null
+    },
+    {
+     "name": "written name",
+     "visible": false,
+     "reads_as": "short dark smear",
+     "size_reads": false
+    }
+   ],
+   "he_does": "Drags one finger across the table, leaving a short dark streak.",
+   "problems": [
+    "The pollen has no thickness or powder texture; the planks just look painted yellow.",
+    "No name is written; the mark is a tiny smear that is hard to see at the bottom of his hand.",
+    "'Thick enough to write your name in' is a thickness claim with nothing to compare it to.",
+    "No car is in frame even though the line names cars first.",
+    "Data's head is bigger than the table and his body is sunk behind it, which reads oddly.",
+    "Low drama: one finger smear.",
+    "pollen layer: its size does not read",
+    "car: not visible",
+    "written name: not visible",
+    "written name: its size does not read"
+   ],
+   "fix": "Close-up of a dark car windshield under a visibly fluffy yellow powder layer as thick as a finger. Data writes 'DATA' in big letters across the middle with his fingertip, puffs of powder lift off, and the dark glass shows through in high contrast. His finger stays in frame as a size reference.",
+   "line": "It was March 2025, and pollen lay on every car and porch, thick enough to write your name in."
+  },
+  {
+   "shot": 3,
+   "sees": "A tall thin pine fills the frame with Data small in the bottom-left corner; a yellow haze spreads behind the branches in stills 3\u20134.",
+   "props": [
+    {
+     "name": "pines",
+     "visible": true,
+     "reads_as": "a scraggly pine tree",
+     "size_reads": null
+    },
+    {
+     "name": "pollen smoke",
+     "visible": true,
+     "reads_as": "yellow fog / smoke",
+     "size_reads": false
+    },
+    {
+     "name": "old record vs new (by half)",
+     "visible": false,
+     "reads_as": "nothing",
+     "size_reads": false
+    },
+    {
+     "name": "allergy doctors' count",
+     "visible": false,
+     "reads_as": "nothing",
+     "size_reads": false
+    }
+   ],
+   "he_does": "Stands in the corner and lifts a hand; he does nothing with the tree or the cloud.",
+   "problems": [
+    "The comparison 'smashed the old record by half' is nowhere in the frame: no two bars, no numbers, no counter.",
+    "No allergy doctors and no measuring device appear.",
+    "The yellow haze mostly sits behind the tree as a background glow; it is not seen pouring off the branches.",
+    "Data is tiny, half cut off at the bottom-left, and only stands beside the event.",
+    "The thin bare trunk splits the frame down the middle, with little else of interest.",
+    "pollen smoke: its size does not read",
+    "old record vs new (by half): not visible",
+    "old record vs new (by half): its size does not read",
+    "allergy doctors' count: not visible",
+    "allergy doctors' count: its size does not read"
+   ],
+   "fix": "Data stands next to two labelled pollen-count columns. A grey bar labelled 'OLD RECORD' stops at his shoulder; a yellow bar labelled 'MARCH 2025' shoots up past his head to 1.5\u00d7 the height, and he is shoved back as it rises. Behind them, a pine is shaken by a gust and a thick yellow plume visibly streams off its branches.",
+   "line": "It smashed the allergy doctors' old record by half, and you could watch it pour off the pines like smoke."
+  },
+  {
+   "shot": 4,
+   "sees": "In a yard of bare grey dead-looking trees, Data holds a white box while one tree at left turns yellow-green and puffs a yellow cloud; by the end all the trees are leafy.",
+   "props": [
+    {
+     "name": "winter letting go",
+     "visible": false,
+     "reads_as": "bare trees and a white snow-covered slab at right",
+     "size_reads": null
+    },
+    {
+     "name": "every tree bursting open",
+     "visible": true,
+     "reads_as": "bare trees swapping to leafy trees, one with a yellow puff",
+     "size_reads": false
+    },
+    {
+     "name": "same week (timing)",
+     "visible": false,
+     "reads_as": "nothing",
+     "size_reads": false
+    },
+    {
+     "name": "white box",
+     "visible": true,
+     "reads_as": "white cardboard box",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Stands holding a white box that does nothing while the trees change behind him.",
+   "problems": [
+    "Data holds a white box that does nothing and has no link to the story.",
+    "Only one tree visibly puffs pollen; 'every tree burst open at once' is not shown as a simultaneous burst.",
+    "'Winter let go early' is not shown: no snow melting, no calendar, no thermometer.",
+    "'Same week' has no visible clock or calendar.",
+    "The yellow pollen puff is the same reveal as shots 3 and 5.",
+    "The trees swap rather than visibly bloom, so it reads as a cut.",
+    "winter letting go: not visible",
+    "every tree bursting open: its size does not read",
+    "same week (timing): not visible",
+    "same week (timing): its size does not read"
+   ],
+   "fix": "Data holds a big wall calendar showing March. Snow on the bare branches melts and drips in still 1, he flips the calendar back a page in still 2, and in still 3 all five trees pop into flower at the same moment with petals and buds visibly opening. A wall of yellow fills the frame and blows his calendar pages back in still 4.",
+   "line": "It wasn't a fluke. Winter let go early that year, and every tree in the city burst open in the same week."
+  },
+  {
+   "shot": 5,
+   "sees": "Data stands beside a red cabinet and a glass greenhouse in a yard with a parked grey car; a young tree sprouts out of the greenhouse and a faint yellow cloud appears top right.",
+   "props": [
+    {
+     "name": "car exhaust",
+     "visible": false,
+     "reads_as": "a parked grey car with nothing coming out",
+     "size_reads": null
+    },
+    {
+     "name": "carbon dioxide",
+     "visible": false,
+     "reads_as": "red metal locker / fridge",
+     "size_reads": null
+    },
+    {
+     "name": "plant food effect",
+     "visible": true,
+     "reads_as": "greenhouse with a sapling growing up through it",
+     "size_reads": false
+    },
+    {
+     "name": "more pollen than before",
+     "visible": false,
+     "reads_as": "faint yellow smudge in the sky",
+     "size_reads": false
+    }
+   ],
+   "he_does": "Points at or stands beside a red box; he never touches the car, the gas or the tree.",
+   "problems": [
+    "No exhaust is shown; the car sits parked and idle.",
+    "Carbon dioxide is not visible. The red box reads as a fridge or locker, with no label or gauge.",
+    "'Each tree grows more pollen than it used to' is a then-versus-now comparison with no then and no now side by side.",
+    "The yellow cloud is a small faint smudge at the top right, far from the tree it should come from, and repeats shots 3 and 4.",
+    "The last shot does not show the answer clearly: car to CO2 to bigger pollen is never connected in one picture.",
+    "Most of the frame is lawn and sky.",
+    "car exhaust: not visible",
+    "carbon dioxide: not visible",
+    "plant food effect: its size does not read",
+    "more pollen than before: not visible",
+    "more pollen than before: its size does not read"
+   ],
+   "fix": "Data stands beside a running car whose tailpipe puffs grey smoke labelled 'CO2'. The smoke drifts into two side-by-side trees: a small one labelled '1990' with a little pollen puff, and a big one labelled 'TODAY' whose cones swell and pour out a pollen cloud three times larger. Data waves the smoke off and holds up car keys toward the camera for the closing question.",
+   "line": "Our own exhaust did the rest. Its carbon dioxide is plant food, so each tree grows more pollen than it used to. Would you give up your car for a spring without it?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 5,
+ "repeats": [
+  {
+   "what": "A yellow cloud of pollen puffs or spreads off a tree behind Data",
+   "shots": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "what": "Data stands small at the left edge while something happens behind him on a yellow or grass backdrop",
+   "shots": [
+    1,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 2,
+   "why": "One finger drags a tiny smear across a flat yellow table; no name, no thick powder, nothing alarming."
+  },
+  {
+   "shot": 4,
+   "why": "Bare trees quietly swap to leafy trees while Data holds a box that does nothing."
+  },
+  {
+   "shot": 5,
+   "why": "A parked car, a red cabinet and a greenhouse sit still; the pollen puff is faint and far off, and Data only points."
+  },
+  {
+   "shot": 1,
+   "why": "Opens on a quiet beige street that reads as sand; nothing moves in the first second."
+  }
+ ],
+ "repeat_fix": "Shot 3: replace the tree glow with two labelled record bars, the new one shooting past the old one and knocking Data back. Shot 4: show winter ending: snow melts on branches, a calendar flips back, and every tree's blossoms open at once. Shot 5: replace the third pollen puff with tailpipe smoke feeding a small '1990' tree next to a huge 'TODAY' tree whose cones swell side by side. Keep only one big pollen plume in the video, in shot 3.",
+ "one_line": "Beige sand-like city, a hidden name smear, the same pollen-cloud puff three times, no record comparison, no exhaust and no then-versus-now, so the story's key claims are never seen.",
+ "shots_hash": "3587dd0757637d78",
+ "round": 1,
+ "rev": "1",
+ "sha": "0647b74519933b30371519386fd3f796cc92ff81"
+}
