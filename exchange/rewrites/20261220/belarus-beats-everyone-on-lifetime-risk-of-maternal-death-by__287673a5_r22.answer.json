@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r22",
+  "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
+  "by": "chatgpt",
+  "written_at": "2026-12-20T12:50:00Z",
+  "title": "Belarus Leads Maternal Death Risk While Other Health Threats Fall",
+  "hook": "Belarus posts the lowest listed maternal death risk as other health threats retreat.",
+  "closing": "Health progress is widespread, but each measure reveals a different risk still needing attention.",
+  "question": "Which health measure surprised you?",
+  "segments": [
+    {
+      "topic": "Health Tuberculosis",
+      "say": "Tuberculosis incidence fell to 131 per hundred-thousand people, showing a major infectious threat is retreating."
+    },
+    {
+      "topic": "Health Infant Mortality",
+      "say": "Infant mortality fell to 27.7 per thousand births, meaning far more babies now survive."
+    },
+    {
+      "topic": "Maternal Death Risk",
+      "say": "Belarus’s maternal death risk is one in 96,213, the lowest listed result."
+    },
+    {
+      "topic": "Health Tobacco Use",
+      "say": "Tobacco use fell to 20.3 percent of adults, reducing another major health risk."
+    }
+  ]
+}
