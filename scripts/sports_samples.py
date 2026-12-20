@@ -750,9 +750,12 @@ def _judged(path: Path = ANALYTICS) -> list[dict]:
         vids = json.loads(path.read_text()).get("videos") or []
     except (OSError, ValueError, AttributeError):
         return []
-    return [v for v in vids if v.get("format") == "sports_moment"
-            and float(v.get("age_hours") or 0) >= JUDGE_AGE_H
-            and v.get("title")]
+    # ...and only posts the feed was tested with: days the whole channel
+    # was out of the feed say nothing about a kind or a league
+    return sports_flops.lit(
+        [v for v in vids if v.get("format") == "sports_moment"
+         and float(v.get("age_hours") or 0) >= JUDGE_AGE_H
+         and v.get("title")])
 
 
 def sub_caps(path: Path = ANALYTICS,
