@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r35",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-20T12:20:00Z",
+  "title": "Education Grew Upward And Downward, While India Packed The Middle",
+  "hook": "School stretched from preschool to college, with India crowding the middle.",
+  "closing": "A longer education ladder now shapes when young people learn and which skills they carry into work.",
+  "question": "Which education rung changed your life most?",
+  "segments": [
+    {
+      "topic": "Primary Education",
+      "say": "Primary education now serves 780 million pupils, turning the global school ladder into a massive base."
+    },
+    {
+      "topic": "Secondary Education",
+      "say": "Secondary education in India alone reaches 133 million pupils, making one country the ladder’s biggest middle."
+    },
+    {
+      "topic": "Tertiary Education",
+      "say": "Tertiary education now enrolls 43.6 percent, extending the school ladder far beyond childhood."
+    },
+    {
+      "topic": "Literacy Education",
+      "say": "Youth literacy reached 93.1 percent, showing that longer education now leaves most young people able to read."
+    },
+    {
+      "topic": "Preprimary Education",
+      "say": "Preprimary education reached 60.9 percent, pulling the school ladder downward before first grade."
+    }
+  ]
+}
