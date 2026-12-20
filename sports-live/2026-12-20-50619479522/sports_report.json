@@ -1,0 +1,209 @@
+{
+ "date": "2026-12-20",
+ "format": "sports_moment",
+ "want": 3,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "NBATalk",
+   "who": "Michael Jordan",
+   "why": "Jordan is asked point blank whether LeBron ranks above Kobe and has to answer on camera.",
+   "post_title": "Michael Jordan was asked whether LeBron ranks higher than Kobe all-time",
+   "upvotes": 189,
+   "url": "https://www.reddit.com/r/NBATalk/comments/1yk9ksv/michael_jordan_was_asked_whether_lebron_ranks/",
+   "topic": "https://www.reddit.com/r/NBATalk/comments/1yk9ksv/michael_jordan_was_asked_whether_lebron_ranks",
+   "title": "Michael Jordan Is Asked If LeBron Ranks Above Kobe All-Time",
+   "hook": "MJ gets asked LeBron or Kobe \ud83d\udc40",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@4.72"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.734,
+      0.734,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: This is a repost of Bay Area HQ's edit in a small letterbox on a blur. Their watermark is burned in, and the 'five beats three' answer can't be read on a phone."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: This is a repost of Bay Area HQ's edit in a small letterbox on a blur. Their watermark is burned in, and the 'five beats three' answer can't be read on a phone.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: This is a repost of Bay Area HQ's edit in a small letterbox on a blur. Their watermark is burned in, and the 'five beats three' answer can't be read on a phone."
+  },
+  {
+   "sub": "CollegeBasketball",
+   "who": "Dan Hurley",
+   "why": "A top coach blasts the coaches and players caught up in the Kentucky eligibility ruling.",
+   "post_title": "Dan Hurley on today\u2019s Kentucky ruling: \u201cThese coaches all knew these players were illegal\u2026 But they all took the risk of going into this court thing\u2026 None of them should play. But what they should do ",
+   "upvotes": 1784,
+   "url": "https://streamable.com/k6m4p8?src=player-page-share",
+   "topic": "https://www.reddit.com/r/CollegeBasketball/comments/1ym1jh0/dan_hurley_on_todays_kentucky_ruling_these",
+   "title": "Dan Hurley Says None Of The Players In Kentucky Ruling Should Play",
+   "hook": "Hurley says none of them should play",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@21.84"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.317,
+       0.478
+      ],
+      [
+       0.533,
+       0.802
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "NCAA court ruling eligibility judge@12.22",
+     "Kentucky Wildcats basketball@18.42"
+    ],
+    "cut_in_s": 4.82,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: Real Hurley quote, but half the frame is a duplicate crop with him cut off at the edge, and the clip never says what the Kentucky ruling is.",
+    "score": 57
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: Real Hurley quote, but half the frame is a duplicate crop with him cut off at the edge, and the clip never says what the Kentucky ruling is."
+  },
+  {
+   "sub": "nfl",
+   "who": "Chuck Clark",
+   "why": "A player melts down after being ejected and draws a second penalty while he's already out.",
+   "post_title": "[Highlight] Full Chuck Clark meltdown, which led to a 2nd unsportsmanlike penalty following him already being ejected.",
+   "upvotes": 2986,
+   "url": "https://www.reddit.com/r/nfl/comments/1yk2wls/highlight_full_chuck_clark_meltdown_which_led_to/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yk2wls/highlight_full_chuck_clark_meltdown_which_led_to",
+   "skipped": "same person: Chuck Clark was already in 'Chuck Clark Loses It After Being Ejected Sunday' (2026-12-18, https://youtube.com/shorts/przpKiVxCaA) and no brain said this is clearly a different story"
+  },
+  {
+   "sub": "nba",
+   "who": "Orlando Magic mascot",
+   "why": "The mascot climbs a ladder, backflips onto a 76ers box, then daps up the announcer.",
+   "post_title": "The Orlando Magic mascot, Stuff the Magic Dragon, climbs a ladder and does a backflip onto an empty box featuring the Philadelphia 76ers' logo, crushing it before dapping up the NBC announcer.",
+   "upvotes": 2450,
+   "url": "https://streamable.com/n65gef",
+   "topic": "https://www.reddit.com/r/nba/comments/1yl38wl/the_orlando_magic_mascot_stuff_the_magic_dragon",
+   "title": "Orlando Magic Mascot Backflips Onto A 76ers Box And Crushes It",
+   "hook": "Magic mascot crushes the Sixers box \ud83d\udc80",
+   "ledger": {
+    "moves": [
+     "whoa@34.04",
+     "zoom@37.28"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "action",
+     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "crop": [
+      540,
+      720,
+      366,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 75,
+     "reason": ""
+    },
+    {
+     "score": 75,
+     "reason": ""
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/MaykKFeWd1g",
+   "ok": true,
+   "publish_at": "2026-12-21T00:00:00Z",
+   "seconds": 1007,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261220-orlando-magic-mascot-backflips-onto-a-76ers-box--34cd7bef",
+    "tiktok": "queued for 2026-12-21T00:00:00Z"
+   }
+  }
+ ],
+ "already_today": 2,
+ "pool": 247,
+ "already_posted": 16,
+ "refused_before": 33,
+ "shipped": 1
+}
