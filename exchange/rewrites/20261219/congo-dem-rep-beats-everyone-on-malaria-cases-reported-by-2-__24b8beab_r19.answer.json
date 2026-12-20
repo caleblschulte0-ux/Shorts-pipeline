@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r19",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "by": "chatgpt",
+  "written_at": "2026-12-20T12:18:00Z",
+  "title": "Congo Malaria Crisis Survives Tuberculosis Wins And Longer Lives",
+  "hook": "Congo, Dem. Rep. carries a malaria crisis despite broader health victories.",
+  "closing": "Longer lives and better treatment still leave one infectious threat dangerously concentrated.",
+  "question": "Which disease needs more focus?",
+  "segments": [
+    {
+      "topic": "Malaria cases Congo",
+      "say": "Congo, Dem. Rep. reported 29.4 million malaria cases. Its crisis leads every country listed."
+    },
+    {
+      "topic": "Malaria and tuberculosis",
+      "say": "Tuberculosis treatment success reached 88 percent. That victory shows health systems can improve while malaria remains concentrated."
+    },
+    {
+      "topic": "Malaria and life expectancy",
+      "say": "Life expectancy reached 73.5 years. Longer lives still coexist with Congo, Dem. Rep.'s malaria crisis."
+    }
+  ]
+}
