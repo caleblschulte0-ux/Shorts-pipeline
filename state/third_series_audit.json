@@ -2,11 +2,11 @@
   "mature_hours": 72.0,
   "content_series": {
     "chaos": {
-      "n": 80,
+      "n": 82,
       "median_vph": 0.005
     },
     "fail": {
-      "n": 26,
+      "n": 25,
       "median_vph": 0.0
     },
     "extended": {
@@ -17,15 +17,15 @@
       "n": 7,
       "median_vph": 0.0
     },
-    "argument": {
-      "n": 7,
-      "median_vph": 0.01
+    "wholesome": {
+      "n": 6,
+      "median_vph": 0.015
     },
     "rage": {
       "n": 6,
       "median_vph": 0.02
     },
-    "wholesome": {
+    "argument": {
       "n": 6,
       "median_vph": 0.015
     },
