@@ -28703,13 +28703,41 @@
       "director_cut": true
     },
     "clip-20261220-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/zoreee/clip/SpeedyDirtyHorseradishBudBlast-HIO8vESmdaAI1LOL",
-      "story_key": null,
-      "streamer": "zoreee",
+      "url": "https://youtube.com/shorts/iHtL1S4inL8",
       "title": "ZoReee Rents A Scooter To Do Tricks And Jump Off It",
       "kind": "twitch_clip",
-      "ts": "2026-12-20T11:38:34.939082+00:00",
+      "ts": "2026-12-20T11:38:45.432767+00:00",
+      "uploaded_at": "2026-12-20T11:38:45.432782+00:00",
+      "publish_at": "2026-12-20T17:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261220-zoreee-rents-a-scooter-to-do-tricks-and-jump-off-d50491e9",
+        "tiktok": "queued for 2026-12-20T17:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/zoreee/clip/SpeedyDirtyHorseradishBudBlast-HIO8vESmdaAI1LOL",
+      "streamer": "zoreee",
+      "series": "fail",
+      "hook": "ZoReee thought scooter tricks would be easy",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2572,
+      "banger": 0.62,
+      "cut": {
+        "start": 0.0,
+        "end": 23.96
+      },
+      "director_cut": true
+    },
+    "clip-20261220-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/tvgnobrega/clip/RelatedLongEelKAPOW-M93HjXrWA8-8c89M",
+      "story_key": null,
+      "streamer": "tvgnobrega",
+      "title": "TvgNobrega Teaches The Wrong Way To Land In Flight Sim, Ends Up In The Water",
+      "kind": "twitch_clip",
+      "ts": "2026-12-20T11:43:55.309258+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
