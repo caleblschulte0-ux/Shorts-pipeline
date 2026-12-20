@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "back-to-sleep-campaign-cut-sids__a3b793a5_r2",
+  "slug": "back-to-sleep-campaign-cut-sids",
+  "by": "chatgpt",
+  "written_at": "2026-12-20T12:35:00Z",
+  "title": "Back Sleeping Cut SIDS In Half, Yet Thousands Of Sleep Deaths Remain",
+  "hook": "One sleep position changed infant survival, but the danger never vanished.",
+  "closing": "Back sleeping remains a simple protection parents can use every night.",
+  "question": "Do new parents know this rule?",
+  "segments": [
+    {
+      "topic": "SIDS Rate Drop",
+      "say": "The SIDS rate fell to 0.64 per thousand births, showing a dramatic change after the campaign."
+    },
+    {
+      "topic": "SIDS Sleep Position",
+      "say": "Before the campaign, 85.4 percent of SIDS cases involved stomach-down placement, explaining why back sleeping became the prevention target."
+    },
+    {
+      "topic": "SIDS Deaths Remain",
+      "say": "Yet 3,400 sleep-related infant deaths still occur yearly, so the campaign’s success never made safe sleep optional."
+    }
+  ]
+}
