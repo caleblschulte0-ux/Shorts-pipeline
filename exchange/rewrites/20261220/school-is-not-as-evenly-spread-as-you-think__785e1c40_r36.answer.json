@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r36",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-20T12:33:00Z",
+  "title": "The School Ladder Grew At Both Ends While India Packed Its Middle",
+  "hook": "India’s secondary student count beats several other giants combined.",
+  "closing": "School now reaches earlier and higher, but its biggest middle still sits in one country.",
+  "question": "Which school rung matters most?",
+  "segments": [
+    {
+      "topic": "Primary School",
+      "say": "Primary school now serves 780 million pupils, building a massive global base for the education ladder."
+    },
+    {
+      "topic": "Secondary School",
+      "say": "India has 133 million secondary students, more than several other listed giants combined."
+    },
+    {
+      "topic": "Tertiary School",
+      "say": "Tertiary school enrollment reached 43.6 percent, extending the education ladder far beyond childhood."
+    },
+    {
+      "topic": "School Literacy",
+      "say": "Youth literacy reached 93.1 percent, showing the longer education ladder now leaves most young people able to read."
+    },
+    {
+      "topic": "Preprimary School",
+      "say": "Preprimary school enrollment reached 60.9 percent, pulling the education ladder downward before first grade."
+    }
+  ]
+}
