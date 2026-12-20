@@ -159,6 +159,44 @@ class SomebodyLooksBeforeItIsCut(unittest.TestCase):
         self.assertLess(src.index("look("), src.index("render("))
 
 
+class TwoStreamsOfOneCameraAreOneSeat(unittest.TestCase):
+    """Sample 12-20: two streamers on the same trip carried the SAME
+    camera feed, so a "third streamer" was the second one again."""
+
+    def _frames(self, seed, n=20):
+        import numpy as np
+        a = np.random.default_rng(seed).random((n, 32 * 18)).astype("float32")
+        a -= a.mean(1, keepdims=True)
+        a /= a.std(1, keepdims=True) + 1e-6
+        return a
+
+    def test_the_same_picture_is_measured(self):
+        a = self._frames(1)
+        self.assertGreater(ru.shared(a[4:14], a), 0.9)
+        self.assertEqual(ru.shared(a, self._frames(2)), 0.0)
+        self.assertEqual(ru.shared(None, a), 0.0)
+
+    def test_the_more_watched_copy_is_kept_and_order_is_not_changed(self):
+        t = {"a": self._frames(1), "b": self._frames(1)[3:],
+             "c": self._frames(3), "d": self._frames(4)}
+        clips = [{"path": k, "streamer": k, "views": v}
+                 for k, v in (("a", 5), ("b", 90), ("c", 7), ("d", 1))]
+        kept = ru.one_seat_each(clips, thumbs=lambda p: t[p])
+        self.assertEqual([c["path"] for c in kept], ["b", "c", "d"])
+
+    def test_a_clip_that_cannot_be_read_is_kept(self):
+        clips = [{"path": k, "streamer": k, "views": 1} for k in "abc"]
+        self.assertEqual(len(ru.one_seat_each(clips, thumbs=lambda p: None)), 3)
+
+    def test_the_maker_asks_before_it_counts_streamers(self):
+        src = ast.get_source_segment(
+            Path(ru.__file__).read_text(),
+            next(n for n in ast.parse(Path(ru.__file__).read_text()).body
+                 if isinstance(n, ast.FunctionDef) and n.name == "make"))
+        self.assertLess(src.index("one_seat_each("),
+                        src.index("event_problems("))
+
+
 class ThePictureKeepsItsSubject(unittest.TestCase):
     def test_a_wide_shot_is_cropped_to_where_it_moves(self):
         energy = [0.0] * 1920

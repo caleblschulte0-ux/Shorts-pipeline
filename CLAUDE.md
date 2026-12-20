@@ -1128,7 +1128,9 @@ Compilation dedupe rides `story_key` (member-set hash), never member
   dry run 50633638410: a streamer at his desk in a ski trip, a fall too
   far away to see): a viewer reads a row of frames per part and a part
   that is not the event or cannot be seen at phone size is left out and
-  the rest planned again once; nobody to look is no roundup. The registry's `roundup.state` is
+  the rest planned again once; nobody to look is no roundup. Two streamers carrying
+  ONE camera are one seat (`roundup.one_seat_each`, measured on the
+  frames), so a "third streamer" is never the second one again. The registry's `roundup.state` is
   `sample`: a dry run makes one beside its previews
   (`run_third._roundup_sample`) and uploads nothing. There is no "on"
   until the operator has said yes to a sample and the upload path is

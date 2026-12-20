@@ -464,6 +464,60 @@ def _framed(plan: dict, clips: list[dict]) -> None:
         p["crop"], p["own_captions"] = seen[src]
 
 
+SAME_AT = 0.9                    # two frames this alike are one picture
+SAME_SHARE = 0.3                # of the shorter clip, and it is one feed
+_TW, _TH = 32, 18
+
+
+def _thumbs(path, fps: int = 2):
+    """A clip as small normalised grey frames, or None."""
+    import numpy as np
+    try:
+        raw = subprocess.run(
+            ["ffmpeg", "-v", "error", "-i", str(path), "-vf",
+             f"fps={fps},scale={_TW}:{_TH},format=gray", "-f", "rawvideo",
+             "-"], capture_output=True, timeout=180).stdout
+    except Exception:  # noqa: BLE001
+        return None
+    n = len(raw) // (_TW * _TH)
+    if n < 2:
+        return None
+    a = np.frombuffer(raw[:n * _TW * _TH], np.uint8) \
+        .reshape(n, _TW * _TH).astype(np.float32)
+    a -= a.mean(1, keepdims=True)
+    a /= a.std(1, keepdims=True) + 1e-6
+    return a
+
+
+def shared(a, b) -> float:
+    """How much of the shorter clip's picture is also in the other, 0..1.
+    Two streamers carrying ONE camera are one seat, not two. Pure."""
+    if a is None or b is None:
+        return 0.0
+    if len(a) > len(b):
+        a, b = b, a
+    best = (a @ b.T / (_TW * _TH)).max(1)
+    return float((best > SAME_AT).mean())
+
+
+def one_seat_each(clips: list[dict], thumbs=_thumbs) -> list[dict]:
+    """The clips with every second copy of one camera feed left out: of
+    two that show the same picture the more watched is kept."""
+    kept: list = []
+    for c in sorted(clips, key=lambda c: -int(c.get("views") or 0)):
+        t = thumbs(c["path"])
+        twin = next((k for k, kt in kept if shared(t, kt) >= SAME_SHARE),
+                    None)
+        if twin is not None:
+            print(f"[roundup] {_shown(c.get('streamer', '?'))}'s clip is "
+                  f"the same camera as {_shown(twin.get('streamer', '?'))}"
+                  "'s; one is kept", flush=True)
+            continue
+        kept.append((c, t))
+    keep = {id(k) for k, _ in kept}
+    return [c for c in clips if id(c) in keep]
+
+
 LOOKS = 2                       # a plan, and one more without what failed
 
 
@@ -483,6 +537,7 @@ def make(event: dict, out: Path, work: Path, *, fetch, transcribe) -> dict | Non
             words = transcribe(Path(path)) or []
             dur = shot_plan._probe_wh_dur(Path(path))[2]
             clips.append(dict(c, path=str(path), words=words, dur=dur))
+        clips = one_seat_each(clips)
         why = event_problems(clips)
         if why:
             print("[roundup] not enough of the event could be fetched: "
