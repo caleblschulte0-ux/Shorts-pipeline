@@ -163,7 +163,10 @@ ROUNDUP: one thing that happened, seen from several streamers' clips. \
 You get what happened and, for each clip, the streamer and every word \
 said with its time. Pick from each clip you use the few seconds that ARE \
 the moment (the fall, the scream, the reaction), starting just before it \
-and ending when the reaction is over, never mid-word. Order them so the \
+and ending when the reaction is over, never mid-word. You cannot see the \
+picture: a clip's loudest seconds are given, and a shout, a crash or a \
+burst of laughing is usually where the moment is. People standing around \
+talking are not a moment, and the line has to be true of every part. Order them so the \
 video builds: the best part LAST. Leave a clip out when it has no moment \
 or shows the same seconds as another clip from a worse seat.
 
@@ -244,7 +247,11 @@ def author_plan(what: str, clips: list[dict], tries: int = 2) -> dict | None:
                         for k, w in enumerate(c.get("words") or []))
         blocks.append(f"CLIP {i}: {_shown(c.get('streamer', '?'))}, "
                       f"{float(c.get('dur') or 0):.0f}s, titled "
-                      f"{str(c.get('title') or '')[:80]!r}\n{said or '(no words)'}")
+                      f"{str(c.get('title') or '')[:80]!r}"
+                      + (", loudest at " + ", ".join(
+                          f"{t:.0f}s" for t in c["loud"])
+                         if c.get("loud") else "")
+                      + f"\n{said or '(no words)'}")
     user = f"What happened: {what}\n\n" + "\n\n".join(blocks)
     said = ""
     for _ in range(max(1, tries)):
@@ -369,18 +376,22 @@ def render(plan: dict, out: Path, work: Path) -> dict:
 # ---- somebody LOOKS before it is cut ---------------------------------------
 LOOK_SYSTEM = """You check a ROUNDUP before it is cut: one thing that \
 happened, seen from several streamers' clips. You get what happened and a \
-contact sheet image: one ROW per part, three frames across each part, \
-exactly as a phone will show it. For each row answer two things from the \
-picture alone:
+contact sheet image: one ROW per part, a few frames across each part, \
+exactly as a phone will show it. For each row answer three things from \
+the picture alone:
   about: is this part plainly that event (the same place, trip, show or \
 thing)? A streamer at a desk playing a game is not part of a ski trip.
   seen: can a viewer SEE what happens in it at phone size? People as \
 specks far away on a hill, a black frame, a wall of chat: no.
+  moment: does something HAPPEN across these frames (a fall, a crash, a \
+jump, a chase, a big reaction on a face)? People only standing, sitting \
+or walking while they talk: no.
 
 Return JSON: {"parts": [{"row": 1, "about": true, "seen": true, \
-"why": "<five words>"}, ...]} with one entry per row, in order."""
+"moment": true, "why": "<five words>"}, ...]} with one entry per row, in \
+order."""
 
-LOOK_FRAMES = 3
+LOOK_FRAMES = 4
 
 
 def sheet(plan: dict, out: Path) -> Path | None:
@@ -454,6 +465,12 @@ def look(plan: dict, what: str, work: Path) -> list[str] | None:
             out.append(f"not about the event ({why})")
         elif r.get("seen") is not True:
             out.append(f"what happens cannot be seen ({why})")
+        elif r.get("moment") is not True:
+            # dry run 50664799353: the first roundup the pipeline cut
+            # whole was on the event and half of it was people standing
+            # outside a lodge and sitting in a shop, under a line about
+            # wiping out
+            out.append(f"nothing happens in it ({why})")
         else:
             out.append("")
     return out
@@ -516,6 +533,45 @@ def _framed(plan: dict, clips: list[dict]) -> None:
                     own = False
                 seen[src] = (window(an), own)
         p["crop"], p["own_captions"] = seen[src]
+
+
+LOUD_N = 3                      # loudest seconds the planner is told
+LOUD_APART_S = 5.0
+LOUD_OVER = 1.5                 # times the clip's usual level, or it is not
+
+
+def loudest(levels: list[float]) -> list[float]:
+    """The seconds (one level a second) that stand out of a clip's own
+    sound, loudest first, LOUD_APART_S apart. Pure."""
+    if len(levels) < 4:
+        return []
+    usual = sorted(levels)[len(levels) // 2] or 1e-6
+    out: list[float] = []
+    for t in sorted(range(len(levels)), key=lambda t: -levels[t]):
+        if levels[t] < LOUD_OVER * usual or len(out) >= LOUD_N:
+            break
+        if all(abs(t - o) >= LOUD_APART_S for o in out):
+            out.append(float(t))
+    return out
+
+
+def loud(path) -> list[float]:
+    """`loudest` of a clip's own sound; [] when it cannot be read."""
+    import numpy as np
+    try:
+        raw = subprocess.run(
+            ["ffmpeg", "-v", "error", "-i", str(path), "-vn", "-ac", "1",
+             "-ar", "8000", "-f", "s16le", "-"], capture_output=True,
+            timeout=120).stdout
+        a = np.frombuffer(raw[:len(raw) // 2 * 2], np.int16) \
+            .astype(np.float32)
+        n = len(a) // 8000
+        if n < 4:
+            return []
+        rms = np.sqrt((a[:n * 8000].reshape(n, 8000) ** 2).mean(1))
+        return loudest([float(x) for x in rms])
+    except Exception:  # noqa: BLE001
+        return []
 
 
 SAME_AT = 0.9                    # two frames this alike are one picture
@@ -604,8 +660,8 @@ def make(event: dict, out: Path, work: Path, *, fetch, transcribe) -> dict | Non
                 return None
         # only what the viewer kept is worth listening to
         if not event_problems(clips):
-            clips = [dict(c, words=transcribe(Path(c["path"])) or [])
-                     for c in clips]
+            clips = [dict(c, words=transcribe(Path(c["path"])) or [],
+                          loud=loud(c["path"])) for c in clips]
         why = event_problems(clips)
         if why:
             print("[roundup] not enough of the event could be fetched: "

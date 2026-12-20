@@ -128,8 +128,17 @@ class SomebodyLooksBeforeItIsCut(unittest.TestCase):
             author._call_claude, author._call_gemini_vision, ru.sheet = old
 
     def _rows(self, *flags):
-        return {"parts": [{"row": i + 1, "about": a, "seen": s, "why": "w"}
-                          for i, (a, s) in enumerate(flags)]}
+        return {"parts": [{"row": i + 1, "about": f[0], "seen": f[1],
+                           "moment": (f[2] if len(f) > 2 else True),
+                           "why": "w"} for i, f in enumerate(flags)]}
+
+    def test_a_part_where_nothing_happens_is_named(self):
+        """Dry run 50664799353: on the event, and half of it was people
+        standing outside a lodge under a line about wiping out."""
+        got = self._look(self._rows((True, True, True), (True, True, False),
+                                    (True, True, True)))
+        self.assertEqual(got[0], "")
+        self.assertIn("nothing happens", got[1])
 
     def test_a_part_that_is_not_the_event_or_cannot_be_seen_is_named(self):
         got = self._look(self._rows((True, True), (False, True),
@@ -274,6 +283,33 @@ class TheEventIsSortedOutOnThePictures(unittest.TestCase):
         self.assertLess(src.index("screen("), src.index("transcribe(Path"))
         self.assertLess(src.index("transcribe(Path"),
                         src.index("author_plan("))
+
+
+class ThePlannerIsToldWhereItGetsLoud(unittest.TestCase):
+    """The planner reads words and cannot see: it cut the talk before
+    and after the falls (dry run 50664799353)."""
+
+    def test_the_seconds_that_stand_out_are_found(self):
+        lv = [1.0] * 30
+        lv[7], lv[8], lv[20] = 9.0, 8.0, 5.0
+        self.assertEqual(ru.loudest(lv), [7.0, 20.0])
+
+    def test_an_even_clip_has_none(self):
+        self.assertEqual(ru.loudest([1.0, 1.1, 0.9, 1.2] * 5), [])
+        self.assertEqual(ru.loudest([1.0, 9.0]), [])
+
+    def test_the_planner_reads_them(self):
+        from third_capture import author
+        seen = []
+        old = (author._call_claude, author._call_text_fallback)
+        author._call_claude = lambda u, s, **k: seen.append(u)
+        author._call_text_fallback = lambda *a, **k: None
+        try:
+            ru.author_plan("w", [{"streamer": "a", "dur": 30, "title": "t",
+                                  "words": [], "loud": [7.0, 20.0]}])
+        finally:
+            author._call_claude, author._call_text_fallback = old
+        self.assertIn("loudest at 7s, 20s", seen[0])
 
 
 class TwoStreamsOfOneCameraAreOneSeat(unittest.TestCase):
