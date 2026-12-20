@@ -126,6 +126,37 @@ def dropped_kinds(judged: list[dict], kinds: dict[str, str]
     return out
 
 
+#: A post the feed never tested says nothing about its kind (2026-12-20:
+#: from 12-09 YouTube stopped showing the whole channel in the Shorts
+#: feed for days at a time; every post in those days got 2-50 views
+#: whatever it was, eleven of them were big plays, and `dropped_kinds`
+#: refused every big play the picker offered, "median 53 views against
+#: 587", so the channel filled with press conferences). A post counts
+#: only if the feed was carrying the channel around it: the median of the
+#: `DARK_SPAN` posts either side of it in time, itself included, reaches
+#: `DARK_SHARE` of what a tested post here gets (the upper quartile), or
+#: the post itself does.
+DARK_SPAN = 4
+DARK_SHARE = 0.1
+DARK_MIN_N = 12
+
+
+def lit(judged: list[dict]) -> list[dict]:
+    """`judged` without the posts made while the feed was not carrying
+    the channel; all of it when there is too little to tell."""
+    rows = sorted(judged, key=lambda v: str(v.get("published_at") or ""))
+    if len(rows) < DARK_MIN_N:
+        return list(judged)
+    views = [int(v.get("views") or 0) for v in rows]
+    floor = DARK_SHARE * statistics.quantiles(views, n=4)[2]
+    out = []
+    for i, v in enumerate(rows):
+        near = views[max(0, i - DARK_SPAN):i + DARK_SPAN + 1]
+        if views[i] >= floor or statistics.median(near) >= floor:
+            out.append(v)
+    return out
+
+
 def dropped_subs(rows: list[tuple[float, int, str]]) -> dict[str, str]:
     """{subreddit: why} from (median, posts, sub) rows, best first."""
     if len(rows) < 2:
