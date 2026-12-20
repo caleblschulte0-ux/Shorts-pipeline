@@ -1,0 +1,80 @@
+{
+  "schema": "chatgpt-exchange-blocker/v1",
+  "date": "20261220",
+  "bundle_id": "00a17c165903280e3fcf2aba3328bcfbf441a68b3658975ee4caf75513d30d7f",
+  "source_commit": "17b1f8563f7c3bfbaa35bba91a1f351e0c3c89d0",
+  "recorded_at": "2026-12-20T12:55:00Z",
+  "status": "blocked",
+  "failed_step": "Explainer editorial acceptance did not settle after repeated supported rewrite-answer rounds; Phase B accepted 4 of 7 authored Explainer rewrites and the latest claim workflow was still in progress while a newer passenger revision was filed after the final 10-item rewrite cap.",
+  "attempts": {
+    "phase_b": {
+      "run_id": 50623937012,
+      "conclusion": "success",
+      "applied": 4,
+      "rejected": 3,
+      "report_commit": "dec2aeb83a929ff2c9667773f5877d61e8059065"
+    },
+    "rewrite_rounds": [
+      {
+        "round": 1,
+        "selected": 10,
+        "answered": 10,
+        "result": "one applied and nine later refiled or remained open"
+      },
+      {
+        "round": 2,
+        "selected": 10,
+        "answered": 10,
+        "result": "answers committed and read back; claim workers filed follow-up revisions"
+      },
+      {
+        "round": 3,
+        "selected": 10,
+        "answered": 9,
+        "reused": 1,
+        "result": "all selected paths had answers; later claim activity filed passenger revision r33 after the cap"
+      }
+    ],
+    "latest_claim_workflow": {
+      "run_id": 50625304031,
+      "status": "in_progress",
+      "head_commit": "0babb1dcbd7a3428c1b1951876de6537332254a0"
+    },
+    "response_commit": "69feef1e634a6ba0c1eb3f317f87a2b6dedbd440",
+    "done_commit": "b79224457c2157e3f66151223b81802fae3c8cce"
+  },
+  "pending_mailboxes": {
+    "reviews_open": 0,
+    "ask_keys_open_index": 56,
+    "ask_keys_selected_and_answered_or_reused": 20,
+    "ask_keys_skipped_due_round_cap": 36,
+    "rewrites_open_index": 82,
+    "current_top10_with_answer_paths_present": 8,
+    "current_top10_unanswered_after_cap": [
+      "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r33",
+      "pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c"
+    ]
+  },
+  "channel_status": {
+    "trending_sports_moment": {
+      "required": 3,
+      "verified_posted_or_scheduled": 3,
+      "pending": 0,
+      "shortfall": 0
+    },
+    "third_clip": {
+      "required": 6,
+      "verified_posted_or_scheduled": 8,
+      "pending": 0,
+      "shortfall": 0
+    },
+    "explainer_editorial": {
+      "required": 7,
+      "phase_b_applied": 4,
+      "phase_b_rejected": 3,
+      "shortfall": 3
+    }
+  },
+  "blocker_reason": "The upload channels are satisfied, but the day cannot be closed while three required Explainer editorial items remain rejected by Phase B and the current rewrite claim/apply cycle has not settled.",
+  "transient_failures_left_enabled": true
+}
