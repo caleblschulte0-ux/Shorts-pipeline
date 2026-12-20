@@ -355,9 +355,10 @@ def shot1():
     s.sc.frame_set(1); b0 = blade.matrix_world.translation.copy(); pm = pollm()
     heap = _E("pollen drift"); heap.location = (b0.x + rt.x * 0.2, b0.y + rt.y * 0.2, 0.0); heap.rotation_euler.z = yc
     rnd = random.Random(11)
-    for k in range(16):
-        lump = K.sph(f"pollen drift lump {k}", (rnd.uniform(0.27, 0.6), rnd.uniform(-0.42, 0.42), 0.0), rnd.uniform(0.1, 0.24), pm,
-                     scale=(rnd.uniform(1.0, 1.5), rnd.uniform(1.0, 1.6), rnd.uniform(0.25, 0.5)), seg=24, ring=12)
+    for k in range(46):
+        x = rnd.uniform(0.12, 0.62); r_ = rnd.uniform(0.1, 0.17) * (1.25 - x)
+        lump = K.sph(f"pollen drift lump {k}", (x + r_, rnd.uniform(-0.42, 0.42), rnd.uniform(0.0, 0.5 * r_)), r_, pm,
+                     scale=(rnd.uniform(0.9, 1.3), rnd.uniform(0.9, 1.4), rnd.uniform(0.7, 1.0)), seg=16, ring=10)
         lump.rotation_euler.z = rnd.uniform(-0.5, 0.5); lump.parent = heap
     strip = slab("swept strip", rt, fh, yc, -0.5, 0.5, -0.42, 0.42, 0.002, 0.009, asphalt("swept asphalt", tint="#3A3C40"))
     r_start = Vector((b0.x, b0.y, 0)).dot(rt); f_mid = Vector((b0.x, b0.y, 0)).dot(fh)
@@ -369,7 +370,7 @@ def shot1():
         c = W(rt, fh, r_start - 0.03 + k / 2, f_mid, 0.0055); strip.location = c; strip.scale = (max(0.02, k), 1, 1)
         strip.keyframe_insert("location", frame=f); strip.keyframe_insert("scale", frame=f)
     caused(s, blade, heap, strip)
-    s.follow(0.6, t0, t1)
+    s.follow(0.62, t0, t1)
     s.act([(0.05, "face", "surprised"), (0.3, "face", "determined"), (t1 + 0.08, "look", "lens", 0.8), (t1 + 0.1, "face", "worried", 1.0)])
     nm = ["street", "pavement", "lawn", "house", "street tree", "parked car", "yard pusher", "pollen drift", "swept strip", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
@@ -383,9 +384,9 @@ def shot2():
     """FEELING: unease. TECHNIQUE: CLOSE (0.42), a slow push to his hand. Blocking: his front garden, a picnic table
     coated yellow at his right hand, a yellow car and the porch behind. Performance: he drags his hand across the
     table top, leaving one clean dark stripe, and a yellow puff comes up into his face."""
-    s = D.Shot(globals(), "yellow_table_hand_stripe")
+    s = D.Shot(globals(), "yellow_table_written_name")
     s.sky("day", sun_az=-140, strength=1.0)
-    s.hero(u=0.32, height=0.42, face_v=0.56, cam_h=0.6, yaw=30)
+    s.hero(u=0.32, height=0.4, face_v=0.62, cam_h=1.0, yaw=30)
     rt, fh, yc = basis(s)
     s.enter((-0.3, 0.12), t1=0.12)
     suburb(s, rt, fh, yc, seed=3)
@@ -401,26 +402,28 @@ def shot2():
     coat(s, ground=1.2)
     e = _E("wipe grip")
     s.handle(e, rel([(0.2, A), (t0, A), (t1, B), (1.0, B)], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
-    wood = _mat("wiped wood", "#5A3E28", rough=0.6)
+    wood = _mat("wiped wood", "#2E1F14", rough=0.6)
     fs = list(frames(s)); path = []
     for f in fs:
         s.sc.frame_set(f); path.append(e.matrix_world.translation.copy())
     fa, fb = D._F(s.T(t0)), D._F(s.T(t1)); ha, hb = path[fa - fs[0]], path[fb - fs[0]]
     d = hb - ha; L = max(0.02, Vector((d.x, d.y, 0)).length); ang = math.atan2(d.y, d.x); dirn = Vector((d.x, d.y, 0)).normalized()
-    st = K.box("wiped stripe", (ha.x, ha.y, top + 0.003), (L + 0.06, 0.1, 0.005), wood, bev=0.0); st.rotation_euler.z = ang
-    for f in fs:
-        u = min(1.0, max(0.0, (f - fa) / max(1, fb - fa)))
-        st.scale = (max(0.01, u), 1, 1); st.location = Vector((ha.x, ha.y, top + 0.003)) + dirn * ((L + 0.06) * u / 2 - 0.03)
-        st.keyframe_insert("scale", frame=f); st.keyframe_insert("location", frame=f)
-    s.appear(st, 0.0, show=False); s.appear(st, t0)
+    st = _E("written name"); cx = (ha + hb) / 2; word = "DATA"; cw = 0.125
+    for k, ch in enumerate(word):
+        cu = bpy.data.curves.new(f"name letter {k}", 'FONT'); cu.body = ch; cu.size = 0.15; cu.extrude = 0.0015; cu.align_x = 'CENTER'
+        lt = bpy.data.objects.new(f"written name letter {k}", cu); bpy.context.collection.objects.link(lt); cu.materials.append(wood)
+        q = W(rt, fh, Vector((cx.x, cx.y, 0)).dot(rt) + (k - 1.5) * cw, Vector((cx.x, cx.y, 0)).dot(fh) - 0.24, top + 0.002)
+        lt.location = q; lt.rotation_euler.z = yc; lt.parent = st
+        tk = t0 + (t1 - t0) * (k + 0.6) / len(word)
+        s.appear(lt, 0.0, show=False); s.appear(lt, tk)
     puff(s, (pb.x, pb.y, top), t1 - 0.04, w=0.5, h=0.7, dur=2.2, dens=4.0, seed=3.0, name="table pollen dust")
     caused(s, st)
     s.act([(0.05, "face", "worried"), (0.25, "look", pa, 0.6), (t1 + 0.02, "face", "surprised", 0.8), (t1 + 0.12, "look", "lens", 0.8)])
-    nm = ["street", "pavement", "lawn", "house", "street tree", "parked car", "picnic table", "wiped stripe", "wipe grip", "table pollen dust", "debris"]
+    nm = ["street", "pavement", "lawn", "house", "street tree", "parked car", "picnic table", "written name", "wipe grip", "table pollen dust", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("in a front garden where the car, the lawn and a picnic table are coated thick yellow, Data drags his hand across the table top and leaves one clean dark stripe in the yellow; a yellow puff comes up off the table into his face",
-              [st], 0.1, 0.95, moves=[st])
-    s.push(0.0, 1.0, to=Vector((mid.x, mid.y, top)), k=0.2)
+    s.happens("in a front garden where the car, the lawn and a picnic table are coated thick yellow, Data drags his hand across the table top and the letters D A T A appear, written dark in the yellow, one after another; a yellow puff comes up off the table into his face",
+              [st], 0.1, 0.95, moves=[])
+    s.push(0.0, 1.0, to=Vector((mid.x, mid.y, top)), k=0.12)
     return s.done()
 
 
@@ -447,14 +450,15 @@ def shot3():
     p = Vector(pine.location); H = 6.5 * D.U
     _keyrot(s, pine, [(0.0, (0, 0, YAW3)), (t1 - 0.02, (0, 0, YAW3)), (t1 + 0.04, (0, 2.2, YAW3)), (t1 + 0.1, (0, -1.2, YAW3)), (t1 + 0.18, (0, 0.5, YAW3)), (t1 + 0.26, (0, 0, YAW3)), (1.0, (0, 0, YAW3))])
     haze(s, (p.x + rt.x * 0.3, p.y + rt.y * 0.3 - fh.y * 0.0, H * 0.22), t1, w=3.2, h=3.2, lean=(2.0, -0.3), dens=7.5, seed=4.0, name="pine pollen smoke")
-    for k, (dr, z, dt) in enumerate(((0.0, 0.62, 0.0), (0.8, 0.45, 0.02), (-0.5, 0.52, 0.04))):
-        puff(s, (p.x + rt.x * dr, p.y + rt.y * dr, H * z), t1 + dt, w=2.0, h=1.8, dur=3.0, dens=1.8, seed=5.0 + k, lean=(0.8, 0.0), name=f"pine pollen dust {k}")
+    for k in range(10):
+        dr = 0.2 + 0.32 * k; z = 0.3 - 0.012 * k
+        puff(s, (p.x + rt.x * dr, p.y + rt.y * dr, H * z), t1 + 0.035 * k, w=0.8, h=0.9, dur=2.4, dens=4.0, seed=5.0 + k, lean=(0.9, 0.0), name=f"pine pollen dust {k}")
     s.act([(0.05, "face", "determined"), (t1 + 0.03, "look", Vector((p.x, p.y, H * 0.5)), 0.5), (t1 + 0.08, "face", "alarmed", 1.0)])
     nm = ["street", "pavement", "lawn", "house", "street tree", "parked car", "kerb pine", "pine pollen smoke", "pine pollen dust", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("on the yellow street Data walks up to a tall pine at the kerb and shoves its trunk with both hands; the tree shakes and a huge yellow cloud bursts out of its branches and rolls away down the street over the parked cars like smoke",
               [pine], 0.1, 0.95, moves=[pine])
-    s.crane(0.0, 1.0, 0.5, to=Vector((p.x + rt.x * 0.8, p.y + rt.y * 0.8, H * 0.3)), k=0.03)
+    s.crane(0.0, 1.0, 0.25, to=Vector((p.x + rt.x * 0.8, p.y + rt.y * 0.8, H * 0.2)), k=0.02)
     return s.done()
 
 
@@ -480,8 +484,11 @@ def shot4():
     sm = snowm(); man = _E("snowman")
     for k, (z, r) in enumerate(((0.2, 0.2), (0.5, 0.15), (0.72, 0.1))):
         b = K.sph(f"snowman ball {k}", (0.0, 0.0, z), r, sm, seg=32, ring=16); b.parent = man
-    for k, dy in enumerate((-0.04, 0.04)):
-        e_ = K.sph(f"snowman coal {k}", (-0.02 + rt.x * 0.085, dy + rt.y * 0.085, 0.75), 0.016, _mat("coal", "#101010", rough=0.6)); e_.parent = man
+    hat = K.cyl("snowman hat", (0.0, 0.0, 0.86), 0.075, 0.12, _mat("hat black", "#141414", rough=0.7)); hat.parent = man
+    brim = K.cyl("snowman hat brim", (0.0, 0.0, 0.8), 0.12, 0.015, _mat("hat black", "#141414", rough=0.7)); brim.parent = man
+    nose = K.cyl("snowman carrot", (-fh.x * 0.13, -fh.y * 0.13, 0.72), 0.018, 0.1, _mat("carrot", "#E8731A", rough=0.6), rot=(math.pi / 2, 0, yc)); nose.parent = man
+    for k, dr in enumerate((-0.04, 0.04)):
+        e_ = K.sph(f"snowman eye {k}", (rt.x * dr - fh.x * 0.085, rt.y * dr - fh.y * 0.085, 0.76), 0.016, _mat("coal", "#101010", rough=0.6)); e_.parent = man
     t0, t1 = 0.34, 0.74
     s.shove(man, (1.3, 0.0), t0, t1)
     ice = man
@@ -526,12 +533,12 @@ def shot5():
     back = max(Vector((shd.x, shd.y, 0)).dot(fh), Vector((hp.x, hp.y, 0)).dot(fh)) + 0.14
     wheel = s.real("valve_wheel", at=(hp.x + fh.x * 0.03, hp.y + fh.y * 0.03, hp.z - 0.09), yaw=math.degrees(yc), height=0.18, name="exhaust valve wheel")
     hr, hf = Vector((hp.x, hp.y, 0)).dot(rt), Vector((hp.x, hp.y, 0)).dot(fh)
-    red = _mat("valve red", "#C8281C", rough=0.4, metal=0.3); st_ = steel("pipe steel")
-    slab("exhaust valve body", rt, fh, yc, hr - 0.11, hr + 0.11, back, back + 0.22, 0.0, hp.z + 0.12, red, bev=0.01)
+    st_ = steel("pipe steel")
+    slab("exhaust valve body", rt, fh, yc, hr - 0.05, hr + 0.05, back, back + 0.1, 0.0, hp.z + 0.07, st_, bev=0.01)
     slab("exhaust valve axle", rt, fh, yc, hr - 0.012, hr + 0.012, hf + 0.04, back, hp.z - 0.012, hp.z + 0.012, st_)
     fm = back + 0.11
-    slab("exhaust pipe run", rt, fh, yc, hr + 0.11, hr + 0.6, fm - 0.035, fm + 0.035, 0.1, 0.17, st_)
-    slab("exhaust pipe back", rt, fh, yc, hr - 0.035, hr + 0.035, back + 0.22, fm + 1.5, 0.1, 0.17, st_)
+    slab("exhaust pipe run", rt, fh, yc, hr + 0.05, hr + 0.5, back + 0.01, back + 0.09, 0.1, 0.19, st_)
+    slab("exhaust pipe back", rt, fh, yc, hr - 0.045, hr + 0.045, back + 0.1, fm + 1.5, 0.1, 0.19, st_)
     car = s.real("car", at=tuple(W(rt, fh, hr - 0.1, fm + 2.7)), yaw=math.degrees(yc) + 90, pick=0, name="idling car")
     gq = W(rt, fh, hr + 0.72, fm + 0.2)
     gh = s.real("greenhouse", at=tuple(gq), yaw=math.degrees(yc), height=2.2, name="glass greenhouse")
@@ -544,7 +551,7 @@ def shot5():
     haze(s, (gq.x, gq.y, 2.3 * D.U), 0.62, w=1.5, h=1.6, lean=(0.5, 0.0), dens=7.0, seed=9.0, name="greenhouse pollen dust")
     cq = W(rt, fh, hr - 0.1, fm + 1.6)
     FX.smoke_column(base=(cq.x, cq.y, 0.12), w=0.5, h=1.1, lean=(-0.4, 0.0), col=(0.3, 0.3, 0.32), dens=5.0, seed=5.0, name="tailpipe smoke",
-                    keys=[(s.T(0.0), 0.8), (s.T(0.3), 0.8), (s.T(0.5), 0.0), (s.T(1.0), 0.0)])
+                    keys=[(s.T(0.0), 0.9), (s.T(1.0), 0.9)])
     caused(s, wheel, small)
     s.act([(0.05, "face", "determined"), (0.78, "face", "alarmed", 1.0)])
     nm = ["garden lawn", "garden", "garden tree", "house", "exhaust valve", "exhaust pipe", "idling car", "glass greenhouse", "greenhouse pine", "exhaust smoke", "tailpipe smoke", "greenhouse pollen dust", "debris"]
