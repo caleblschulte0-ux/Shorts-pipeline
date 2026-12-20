@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r34",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-20T12:18:00Z",
+  "title": "India Has 133 Million Secondary Pupils Inside A Widening Education Ladder",
+  "hook": "The education ladder widened at both ends while literacy nearly reached everyone.",
+  "closing": "Education now begins earlier, runs longer, and reaches more learners at every rung.",
+  "question": "Which education rung grew most?",
+  "segments": [
+    {
+      "topic": "Primary education",
+      "say": "Primary education reached 780.9 million pupils. The education ladder built a much wider base."
+    },
+    {
+      "topic": "Secondary education",
+      "say": "India has 133.2 million secondary pupils. The education ladder's middle is concentrated in one country."
+    },
+    {
+      "topic": "Tertiary education",
+      "say": "Tertiary education reached 43.6 percent. The ladder now climbs much farther beyond secondary school."
+    },
+    {
+      "topic": "Youth education literacy",
+      "say": "Youth literacy reached 93.1 percent. Wider education now translates into near-universal reading."
+    },
+    {
+      "topic": "Preprimary education",
+      "say": "Preprimary education reached 60.9 percent. The ladder also expanded downward before first grade."
+    }
+  ]
+}
