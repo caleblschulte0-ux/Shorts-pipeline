@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r37",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-20T12:42:00Z",
+  "title": "India’s Secondary Schools Hold More Students Than Three Other Giants Combined",
+  "hook": "India beats the United States, Brazil, and Indonesia combined on secondary students.",
+  "closing": "School expanded at every level, but its largest middle now sits in one country.",
+  "question": "Which school level changed most?",
+  "segments": [
+    {
+      "topic": "Primary School",
+      "say": "Primary school now serves 780 million pupils, building a massive base for the education ladder."
+    },
+    {
+      "topic": "Secondary School",
+      "say": "India has 133 million secondary students, exceeding the United States, Brazil, and Indonesia combined."
+    },
+    {
+      "topic": "Tertiary School",
+      "say": "Tertiary school enrollment reached 43.6 percent, extending education far beyond childhood."
+    },
+    {
+      "topic": "School Literacy",
+      "say": "Youth literacy reached 93.1 percent, showing expanded education now leaves most young people able to read."
+    },
+    {
+      "topic": "Preprimary School",
+      "say": "Preprimary school enrollment reached 60.9 percent, pulling education downward before first grade."
+    }
+  ]
+}
