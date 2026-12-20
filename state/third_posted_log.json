@@ -28796,13 +28796,68 @@
       "ts": "2026-12-20T19:34:46.661352+00:00"
     },
     "clip-20261220-4": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/dragonboba_vt/clip/CuriousHealthyAyeayeJKanStyle-uD14lhpVUL9KO0zk",
-      "story_key": null,
-      "streamer": "dragonboba_vt",
+      "url": "https://youtube.com/shorts/feFwZGHmEsQ",
       "title": "Dragonboba Vt Rages At Game Making Him Watch Every Moment Of His Bike Fight",
       "kind": "twitch_clip",
-      "ts": "2026-12-20T19:38:16.762640+00:00",
+      "ts": "2026-12-20T19:38:24.594252+00:00",
+      "uploaded_at": "2026-12-20T19:38:24.594267+00:00",
+      "publish_at": "2026-12-20T21:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261220-dragonboba-vt-rages-at-game-making-him-watch-eve-036cb272",
+        "tiktok": "queued for 2026-12-20T21:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/dragonboba_vt/clip/CuriousHealthyAyeayeJKanStyle-uD14lhpVUL9KO0zk",
+      "streamer": "dragonboba_vt",
+      "series": "rage",
+      "hook": "Boba cannot believe the game did this \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 34170,
+      "banger": 0.4,
+      "cut": {
+        "start": 0.0,
+        "end": 30.0
+      },
+      "director_cut": true
+    },
+    "rejected-solidpluckycheetahdxcat-wgolqmxg90xec657": {
+      "source_url": "https://www.twitch.tv/xqc/clip/SolidPluckyCheetahDxCat-WGOlqmXG90xEC657",
+      "streamer": "xqc",
+      "title": "ANALYZE",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (xQc browsing Tetris guides, no event)",
+      "ts": "2026-12-20T20:27:05.068893+00:00"
+    },
+    "rejected-tangentialsarcasticgrouserickroll-adaofb-7mbft0jpx": {
+      "source_url": "https://www.twitch.tv/xqc/clip/TangentialSarcasticGrouseRickroll-AdAofb-7MbFT0jPx",
+      "streamer": "xqc",
+      "title": "xQc Gets Banned And Blames A Robot On Stream",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "render_qa: freeze: 3.3s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: The sharp picture is a thin strip, roughly a sixth of the canvas height, in the middle of a mostly blurred or black fram; vision: xQc is a small webcam inset in the bottom-left corner. His face is barely visibl",
+      "ts": "2026-12-20T20:28:35.668371+00:00"
+    },
+    "rejected-diligentantediluviancobrajebaited-cblhgof_4q6sigen": {
+      "source_url": "https://www.twitch.tv/vedal987/clip/DiligentAntediluvianCobraJebaited-cblHGof_4q6sIgEn",
+      "streamer": "vedal987",
+      "title": "Filian on the right",
+      "qa_rejected": true,
+      "rejected_by": "preflight",
+      "rejected_why": "source only 5.0s \u2014 too short to edit; source too dark (avg luma 12/255) \u2014 unwatchable IRL/night footage",
+      "ts": "2026-12-20T20:29:11.888812+00:00"
+    },
+    "clip-20261220-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/jerma985/clip/SucculentFrigidCheesecakeVoteNay-AxdwbrG-oWz3XSTA",
+      "story_key": null,
+      "streamer": "jerma985",
+      "title": "Jerma985 Gets Jumpscared On Stream",
+      "kind": "twitch_clip",
+      "ts": "2026-12-20T20:30:55.913002+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
