@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r20",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "by": "chatgpt",
+  "written_at": "2026-12-20T12:26:00Z",
+  "title": "Congo Leads Malaria Cases Even As Global Treatment And Lifespans Improve",
+  "hook": "Congo tops malaria reports while treatment success and lifespans move forward.",
+  "closing": "Health progress is real, but Congo’s malaria load shows why averages can hide where suffering concentrates.",
+  "question": "Which health gap needs attention first?",
+  "segments": [
+    {
+      "topic": "Malaria Cases",
+      "say": "Congo reported 29.4 million malaria cases, the largest listed total and a warning that progress is uneven."
+    },
+    {
+      "topic": "Tuberculosis Treatment",
+      "say": "Tuberculosis treatment success reached 88 percent, proving another infectious disease can move in the opposite direction."
+    },
+    {
+      "topic": "Global Lifespan",
+      "say": "Global life expectancy reached 73.5 years, showing health can improve overall while a major malaria burden remains."
+    }
+  ]
+}
