@@ -103,6 +103,33 @@ def event_problems(clips: list[dict]) -> list[str]:
     return out
 
 
+CANDIDATES = 14                 # clips of one event that are fetched
+WIDEN_H = 2.0
+
+
+def widen(clips: list[dict], pool: list[dict]) -> list[dict]:
+    """The event's clips plus what the SAME streamers clipped in the same
+    hours, most watched first, up to CANDIDATES. Titles are junk ("a",
+    "LMAO"), so the finder misses most of an event's clips and names
+    some that are not it; the viewer sorts them out on the pictures
+    (`screen`). Dry runs 50644249889 and 50654647069 each lost a ski
+    trip that was in the pool to four proposed clips that were not it.
+    Pure."""
+    when = [float(c["created"]) for c in clips if c.get("created")]
+    who = {str(c.get("streamer") or "").lower() for c in clips} - {""}
+    if not when or not who:
+        return list(clips)
+    lo, hi = min(when) - WIDEN_H * 3600, max(when) + WIDEN_H * 3600
+    have = {c.get("url") for c in clips}
+    more = [c for c in pool
+            if c.get("url") not in have and c.get("created")
+            and str(c.get("streamer") or "").lower() in who
+            and lo <= float(c["created"]) <= hi]
+    more.sort(key=lambda c: -int(c.get("views") or 0))
+    out = list(clips) + more[:max(0, CANDIDATES - len(clips))]
+    return out if not event_problems(out) else list(clips)
+
+
 def find(pool: list[dict], now: float) -> list[dict]:
     """[{"what", "clips": [clip, ...]}] the brain proposed and the code
     kept, best first. [] with no brain or nothing that holds."""
@@ -119,7 +146,7 @@ def find(pool: list[dict], now: float) -> list[dict]:
                           if 0 <= int(i) < len(pool)})
         except (TypeError, ValueError):
             continue
-        clips = [pool[i] for i in idx][:MAX_PARTS + 2]
+        clips = widen([pool[i] for i in idx][:MAX_PARTS + 2], pool)
         why = event_problems(clips)
         what = str(ev.get("what") or "").strip()
         if why or not what:
@@ -432,6 +459,33 @@ def look(plan: dict, what: str, work: Path) -> list[str] | None:
     return out
 
 
+SCREEN_ROWS = 6                 # clips on one sheet the viewer reads
+
+
+def screen(clips: list[dict], what: str, work: Path) -> list[dict] | None:
+    """The fetched clips a viewer says ARE the event, read whole before
+    anything is listened to or planned. None when nobody could look."""
+    kept: list = []
+    for at in range(0, len(clips), SCREEN_ROWS):
+        some = clips[at:at + SCREEN_ROWS]
+        whole = {"parts": [{"src": c["path"], "streamer": c["streamer"],
+                            "start": 0.0, "end": max(1.0, float(c["dur"]))}
+                           for c in some]}
+        _framed(whole, [dict(c, words=[]) for c in some])
+        said = look(whole, what, work / f"screen{at}")
+        if said is None:
+            return None
+        for c, why in zip(some, said):
+            # three frames of a whole clip say whether it is the event;
+            # whether the MOMENT can be seen is asked of the cut seconds
+            if why.startswith("not about"):
+                print(f"[roundup] {_shown(c['streamer'])}'s clip is left "
+                      f"out: {why}", flush=True)
+            else:
+                kept.append(c)
+    return kept
+
+
 def _rows(ans, n: int) -> list | None:
     """The viewer's answer, one dict per part in order, or None when it
     is not a whole answer (half an answer is no answer)."""
@@ -541,10 +595,17 @@ def make(event: dict, out: Path, work: Path, *, fetch, transcribe) -> dict | Non
             path = fetch(c, work / f"src{i}.mp4")
             if not path:
                 continue
-            words = transcribe(Path(path)) or []
             dur = shot_plan._probe_wh_dur(Path(path))[2]
-            clips.append(dict(c, path=str(path), words=words, dur=dur))
+            clips.append(dict(c, path=str(path), dur=dur))
         clips = one_seat_each(clips)
+        if not event_problems(clips):
+            clips = screen(clips, event["what"], work)
+            if clips is None:
+                return None
+        # only what the viewer kept is worth listening to
+        if not event_problems(clips):
+            clips = [dict(c, words=transcribe(Path(c["path"])) or [])
+                     for c in clips]
         why = event_problems(clips)
         if why:
             print("[roundup] not enough of the event could be fetched: "
