@@ -159,6 +159,69 @@ class SomebodyLooksBeforeItIsCut(unittest.TestCase):
         self.assertLess(src.index("look("), src.index("render("))
 
 
+class WhatTheViewerPassedIsKept(unittest.TestCase):
+    """Dry run 50644249889: the viewer left two parts out of each of two
+    plans, and the roundup was thrown away with good parts in hand."""
+
+    def _parts(self, *who, secs=6.0):
+        return [{"src": f"/{w}{i}", "streamer": w, "start": 0.0,
+                 "end": secs} for i, w in enumerate(who)]
+
+    def test_enough_passed_parts_are_a_roundup(self):
+        self.assertTrue(ru.still_a_roundup(self._parts("a", "b", "c")))
+        self.assertFalse(ru.still_a_roundup(self._parts("a", "b", "b")))
+        self.assertFalse(ru.still_a_roundup(self._parts("a", "b")))
+        self.assertFalse(ru.still_a_roundup(
+            self._parts("a", "b", "c", secs=3.0)))
+
+    def _make(self, verdicts, who):
+        import tempfile
+        from third_capture import shot_plan
+        plans, drawn = [], []
+        old = (ru.author_plan, ru._framed, ru.look, ru.render,
+               ru.one_seat_each, shot_plan._probe_wh_dur)
+
+        def plan(what, clips, tries=2):
+            plans.append(len(clips))
+            return {"line": "x", "parts": [
+                {"src": c["path"], "streamer": c["streamer"], "start": 0.0,
+                 "end": 6.0, "url": c["url"]} for c in clips]}
+
+        def render(plan, out, work):
+            drawn.extend(p["streamer"] for p in plan["parts"])
+            return {"secs": 6.0 * len(plan["parts"]),
+                    "parts": len(plan["parts"])}
+        ru.author_plan, ru._framed = plan, lambda plan, clips: None
+        ru.look = lambda plan, what, work: verdicts.pop(0)[:len(plan["parts"])]
+        ru.render, ru.one_seat_each = render, lambda clips: clips
+        shot_plan._probe_wh_dur = lambda p: (1920, 1080, 30.0)
+        try:
+            ev = {"what": "w", "clips": [
+                {"streamer": w, "url": f"u{i}", "created": 0.0}
+                for i, w in enumerate(who)]}
+            led = ru.make(ev, Path(tempfile.mkdtemp()) / "o.mp4",
+                          Path(tempfile.mkdtemp()),
+                          fetch=lambda c, path: str(path),
+                          transcribe=lambda p: [])
+            return led, plans, drawn
+        finally:
+            (ru.author_plan, ru._framed, ru.look, ru.render,
+             ru.one_seat_each, shot_plan._probe_wh_dur) = old
+
+    def test_the_passed_parts_are_cut_without_a_second_plan(self):
+        led, plans, drawn = self._make(
+            [["", "no", "", "", "no"]], "abcde")
+        self.assertEqual(plans, [5])
+        self.assertEqual(drawn, ["a", "c", "d"])
+        self.assertEqual(led["streamers"], ["a", "c", "d"])
+
+    def test_too_few_passed_parts_are_not_cut(self):
+        led, plans, drawn = self._make(
+            [["", "no", "no", "no", ""], ["", "", ""]], "abcbd")
+        self.assertIsNone(led)          # a, d: two streamers are no event
+        self.assertEqual(drawn, [])
+
+
 class TwoStreamsOfOneCameraAreOneSeat(unittest.TestCase):
     """Sample 12-20: two streamers on the same trip carried the SAME
     camera feed, so a "third streamer" was the second one again."""
