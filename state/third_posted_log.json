@@ -28851,14 +28851,32 @@
       "ts": "2026-12-20T20:29:11.888812+00:00"
     },
     "clip-20261220-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/jerma985/clip/SucculentFrigidCheesecakeVoteNay-AxdwbrG-oWz3XSTA",
-      "story_key": null,
-      "streamer": "jerma985",
+      "url": "https://youtube.com/shorts/BL_avQfsisw",
       "title": "Jerma985 Gets Jumpscared On Stream",
       "kind": "twitch_clip",
-      "ts": "2026-12-20T20:30:55.913002+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-20T20:31:01.990991+00:00",
+      "uploaded_at": "2026-12-20T20:31:01.991006+00:00",
+      "publish_at": "2026-12-21T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261220-jerma985-gets-jumpscared-on-stream-26908cbe",
+        "tiktok": "queued for 2026-12-21T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/jerma985/clip/SucculentFrigidCheesecakeVoteNay-AxdwbrG-oWz3XSTA",
+      "streamer": "jerma985",
+      "series": "jumpscare",
+      "hook": "Jerma was not ready for this \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1475,
+      "banger": 0.65,
+      "cut": {
+        "start": 0.0,
+        "end": 9.8
+      },
+      "director_cut": true
     }
   }
 }
