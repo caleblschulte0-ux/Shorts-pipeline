@@ -2,88 +2,80 @@
  "n_verdicts": 20,
  "classes": {
   "junk_imagery": {
-   "count": 11,
+   "count": 7,
    "stories": {
-    "sports_peyton_manning_d_an_alltime": 3,
-    "sports_ja_morant__get_tangled": 2,
-    "sports_matvei_michkov_comment_brad": 1,
-    "sports_israel_adesanya_rs_backstage": 3,
-    "sports_cedric_coward_the_warriors": 1,
-    "sports_michael_porter_jr___point_debut": 1
+    "sports_michkov_and_marchand_kov_chirping": 1,
+    "sports_john_ukomadu_or_an_open_g": 1,
+    "sports_shedeur_sanders__sundaythats": 2,
+    "sports_matt_lafleur_d_field_goal": 1,
+    "sports_michael_jordan_lebron_ranks": 1,
+    "sports_dan_hurley_ruling_these": 1
    },
    "timestamps": [
-    "2026-12-18T11:49:28+00:00",
-    "2026-12-18T12:01:14+00:00",
-    "2026-12-18T12:14:50+00:00",
-    "2026-12-18T12:23:40+00:00",
-    "2026-12-18T12:27:27+00:00",
-    "2026-12-18T12:32:56+00:00",
-    "2026-12-18T12:35:57+00:00",
-    "2026-12-18T12:38:09+00:00",
-    "2026-12-18T12:47:02+00:00",
-    "2026-12-19T02:50:22+00:00",
-    "2026-12-19T02:53:12+00:00"
+    "2026-12-20T02:10:56+00:00",
+    "2026-12-20T02:21:55+00:00",
+    "2026-12-20T02:37:17+00:00",
+    "2026-12-20T02:41:14+00:00",
+    "2026-12-20T02:46:26+00:00",
+    "2026-12-20T11:41:14+00:00",
+    "2026-12-20T11:54:07+00:00"
    ],
    "examples": [
-    "junk_imagery: mid3 (21.98s): the punch-in leaves Peyton at the right edge with his back turned and his face partly cut off. In every frame (hook@0.3, mid1, mid5) the top-right panel shows only his jac",
-    "junk_imagery: hook@0.3: Peyton is cut off by the right and top edges, and the call sheet he is pointing at is cut off too. Only 'ON BALLS)' shows, so the key prop is never readable. The source's 'BRB'",
-    "junk_imagery: mid4 cuts from the ManningCast to a pencil-sketch filtered still of Eli diving, and mid3 shows a bordered 'Eli Manning' photo card over blurred game footage. Both are decoration that sta"
-   ],
-   "recurred_after_fix": false
-  },
-  "other": {
-   "count": 5,
-   "stories": {
-    "sports_peyton_manning_d_an_alltime": 1,
-    "sports_ja_morant__get_tangled": 1,
-    "sports_israel_adesanya_rs_backstage": 3
-   },
-   "timestamps": [
-    "2026-12-18T11:49:28+00:00",
-    "2026-12-18T12:23:40+00:00",
-    "2026-12-18T12:35:57+00:00",
-    "2026-12-18T12:38:09+00:00",
-    "2026-12-19T02:53:12+00:00"
-   ],
-   "examples": [
-    "unreadable: hook@0.3 and mid2 (15.49s): our line 'Peyton's secret snap count code' sits on top of the call-sheet graphic's own text rows ('STEER GORD', 'G FAR FLEX'), so it competes with on-screen tex",
-    "unreadable: mid1 through mid5: our line 'Ja Morant and Jokic get separated' is printed on top of the TV scorebug (DEN 115 / POR), covering the score. In mid3 and mid4 the yellow word captions are stac",
-    "unreadable: payoff@-0.4 (t=25.94s): our line 'Adesanya fights back' sits over a burned-in duplicate of the source's own caption, so the letters double and garble ('Adesanya)fights back')."
+    "junk_imagery: mid3 (t=9.56s): the player the title says 'yaps back', with a nameplate ending '...AND' (Marchand), is a cropped helmet cut off at the bottom-left edge while the frame stays on the Flori",
+    "junk_imagery: hook@0.3 and hook@1.5 are cropped onto the back of a player's head and shoulder plus a referee. The player the line is about is not shown in the opening seconds. Every frame also carries",
+    "junk_imagery: From mid3 to the end the crop leaves the speaker behind. mid4 shows the back of his head and an empty stadium. mid5, payoff@-1.8 and payoff@-0.4 show only his ear and cheek at the left e"
    ],
    "recurred_after_fix": false
   },
   "empty_void": {
    "count": 4,
    "stories": {
-    "sports_peyton_manning_d_an_alltime": 1,
-    "sports_israel_adesanya_rs_backstage": 3
+    "sports_matt_lafleur_d_field_goal": 1,
+    "sports_curt_cignetti_would_be_the": 1,
+    "sports_michael_jordan_lebron_ranks": 1,
+    "sports_dan_hurley_ruling_these": 1
    },
    "timestamps": [
-    "2026-12-18T12:01:14+00:00",
-    "2026-12-18T12:35:57+00:00",
-    "2026-12-18T12:38:09+00:00",
-    "2026-12-19T02:53:12+00:00"
+    "2026-12-20T02:46:26+00:00",
+    "2026-12-20T03:33:08+00:00",
+    "2026-12-20T11:41:14+00:00",
+    "2026-12-20T11:54:07+00:00"
    ],
    "examples": [
-    "empty_void: mid0-mid5: the broadcast strip fills only about 38% of the frame height. The rest is a blurred copy of the same footage, and inside the strip a quarter of the picture is a static 'BRB' sti",
-    "empty_void: Measured dark_fraction is 0.861. In mid2 and mid4 (t=11.24s, 19.97s) most of the frame is near-black, and the letterbox bands add more dead space.",
-    "empty_void: Dark fraction is 0.52. payoff@-1.8 is almost all black, and mid4 is a silhouette against darkness."
+    "empty_void: In mid0 through mid5 the top and bottom thirds are blurred, enlarged copies of the same low-res footage. Roughly 45% of the frame is reddish smear that carries nothing.",
+    "empty_void: In hook@0.3, mid0 and mid2 the 16:9 broadcast sits as a small band in the middle with about 55-60% of the 9:16 frame given to a blurred copy of itself; in the split-screen frames mid4/mid5",
+    "empty_void: mid0, mid2, mid4: the real footage is a 16:9 strip about 27% of the frame tall. The rest of the frame is a heavily blurred copy of the same shot, so about 70% of the screen is wasted fille"
    ],
    "recurred_after_fix": false
   },
-  "dead_air": {
-   "count": 2,
+  "temporal_gate": {
+   "count": 3,
    "stories": {
-    "sports_matvei_michkov_comment_brad": 1,
-    "sports_israel_adesanya_rs_backstage": 1
+    "sports_dan_hurley_ruling_these": 1,
+    "longform:foreign-aid-never-broke-0-32-of-health-spending": 2
    },
    "timestamps": [
-    "2026-12-18T12:32:56+00:00",
-    "2026-12-18T12:38:09+00:00"
+    "2026-12-20T02:53:10+00:00",
+    "2026-12-20T17:25:13+00:00",
+    "2026-12-20T20:36:47+00:00"
    ],
    "examples": [
-    "dead_air: mid1 to payoff@-0.4: about 10s of the same wide bench shot. Nobody is heard speaking and no event happens. Only the camera wobbles and the bench shifts slightly.",
-    "dead_air: mid4 through payoff@-0.4 is a dark van interior and then near-black frames of a coach. There is no visible reaction, and the promise the line makes is never seen being delivered."
+    "temporal_gate: duplicate_ratio 0.453 > 0.45 (phase-1 ceiling) \u2014 too many held frames",
+    "temporal_gate: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master",
+    "temporal_gate: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
+   ],
+   "recurred_after_fix": false
+  },
+  "other": {
+   "count": 1,
+   "stories": {
+    "sports_michael_jordan_lebron_ranks": 1
+   },
+   "timestamps": [
+    "2026-12-20T11:41:14+00:00"
+   ],
+   "examples": [
+    "unreadable: mid2/mid4: the answer ('Would I rank LeBron over Kobe... No... There's something about five that beats three') appears only as the source's tiny quote card, which can't be read on a phone "
    ],
    "recurred_after_fix": false
   }
@@ -91,7 +83,7 @@
  "weak_dims": {
   "hook": {
    "median": 2,
-   "min": 1,
+   "min": 0,
    "max": 3
   },
   "data_demo": {
@@ -101,17 +93,17 @@
   },
   "mascot": {
    "median": 4,
-   "min": 4,
+   "min": 0,
    "max": 4
   },
   "craft": {
    "median": 1,
-   "min": 1,
+   "min": 0,
    "max": 2
   },
   "pace": {
-   "median": 2,
-   "min": 1,
+   "median": 1,
+   "min": 0,
    "max": 2
   },
   "payoff": {
@@ -126,25 +118,25 @@
   }
  },
  "scores": [
-  66,
-  62,
   70,
-  83,
-  61,
+  70,
+  66,
+  57,
+  87,
+  74,
+  75,
+  62,
   53,
-  78,
-  44,
+  9,
+  70,
   62,
-  44,
   66,
-  70,
-  87,
-  83,
-  70,
-  66,
-  87,
   62,
   57,
-  87
+  75,
+  75,
+  83,
+  14,
+  14
  ]
 }
