@@ -161,9 +161,20 @@ class TheGuardIsNotAnOffSwitch(unittest.TestCase):
                     d = json.load(fh)
             except Exception:
                 continue
-            for pkg in (d if isinstance(d, list) else [d]):
-                if isinstance(pkg, dict) and pkg.get("script") and pkg.get("title"):
+            # the daily state job folds old days into archive/<month>.json
+            # as {date: {file: package}}; a package that shipped is still
+            # a real package, and the channel authors no new ones (it is
+            # captured), so the corpus is mostly archive now
+            stack = list(d) if isinstance(d, list) else [d]
+            while stack:
+                pkg = stack.pop()
+                if not isinstance(pkg, dict):
+                    continue
+                if pkg.get("script") and pkg.get("title"):
                     cls.pkgs.append(pkg)
+                else:
+                    stack.extend(v for v in pkg.values()
+                                 if isinstance(v, dict))
 
     def test_there_are_real_packages_to_measure(self):
         self.assertGreaterEqual(len(self.pkgs), 50,
