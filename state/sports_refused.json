@@ -104,8 +104,8 @@
   "why": "download failed"
  },
  "https://www.reddit.com/r/CollegeBasketball/comments/1ym1jh0/dan_hurley_on_todays_kentucky_ruling_these": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: blocked before vision review: duplicate_ratio 0.453 > 0.45 (phase-1 ceiling) \u2014 too many held frames"
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: Real Hurley quote, but half the frame is a duplicate crop with him cut off at the edge, and the clip never says what the Ken"
  },
  "https://www.reddit.com/r/MMA/comments/1xtm5wg/uncrowned_uncrownedcombat_merab_dvalishvili": {
   "n": 1,
@@ -258,6 +258,10 @@
  "https://www.reddit.com/r/NBATalk/comments/1yk8v9u/lebron_gets_his_first_hole_in_one": {
   "n": 1,
   "why": "showrunner_block: showrunner BLOCK: The celebration and the pin reaction are real and fit the line, but about 17 of the 26 seconds are the back of a man jogging"
+ },
+ "https://www.reddit.com/r/NBATalk/comments/1yk9ksv/michael_jordan_was_asked_whether_lebron_ranks": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: This is a repost of Bay Area HQ's edit in a small letterbox on a blur. Their watermark is burned in, and the 'five beats thr"
  },
  "https://www.reddit.com/r/NBATalk/comments/1ylykxy/kobe_bryant_calling_out_lebron_james_for_ducking": {
   "n": 2,
