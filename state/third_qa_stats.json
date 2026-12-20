@@ -3,58 +3,6 @@
     {
       "date": "20261215",
       "dry_run": false,
-      "ts": "2026-12-15T12:25:56+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 12,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 164,
-        "with_retention": 100,
-        "with_curve": 12,
-        "fetched_at": "2026-12-15T12:02:46.623523+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261215-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261215-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261215-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261215-4",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261215-5",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261215-6",
-          "ok": false,
-          "skipped": "next wave"
-        }
-      ]
-    },
-    {
-      "date": "20261215",
-      "dry_run": false,
       "ts": "2026-12-15T20:18:33+00:00",
       "feedback": {
         "snapshot": true,
@@ -4975,6 +4923,256 @@
           "slug": "clip-20261219-6",
           "ok": true,
           "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261220",
+      "dry_run": false,
+      "ts": "2026-12-20T11:49:10+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 12,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 171,
+        "with_retention": 101,
+        "with_curve": 7,
+        "fetched_at": "2026-12-20T08:46:29.247479+00:00"
+      },
+      "brain": {
+        "ok": 24,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:tpain": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:brucedropemoff": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:connoreatspants": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:tenz": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:pokimane": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:fuslie": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:valkyrae": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261220-1",
+          "ok": true,
+          "render_level": "full",
+          "layout": "action",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.62,
+              "why": "visible stunt landing or failing",
+              "blind": false
+            },
+            "content": {
+              "score": 0.68,
+              "why": "GTA6 scooter crash into car, visible fai",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "ZoReee Rents A Scooter To Do Tricks And Jump Off It"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.8,
+              "problems": [
+                "The hook card sits over the source game's HUD icons at the top of the sharp area, but it doesn't cover the character or ",
+                "The sharp region is a little short of three quarters of the canvas, but the subject stays clear and readable."
+              ]
+            }
+          },
+          "took_s": 171.6
+        },
+        {
+          "slug": "clip-20261220-2",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.6,
+              "why": "visible fail, funny bad landing",
+              "blind": false
+            },
+            "content": {
+              "score": 0.45,
+              "why": "GTA6 plane crash, dark, unknown Portugue",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "TvgNobrega Teaches The Wrong Way To Land In Flight Sim, Ends Up In The Water"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.7,
+              "problems": [
+                "Gameplay is very dark, so the action is hard to read in places (a flight sim night scene, so this comes from the source ",
+                "The hook caption sits mid-frame over the gameplay half and the word captions stack close above it. This is slightly clut"
+              ]
+            }
+          },
+          "took_s": 234.4
+        },
+        {
+          "slug": "clip-20261220-3",
+          "ok": true,
+          "render_level": "full",
+          "layout": "action",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, possible emotional moment",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "GTA 6, wholesome snake reunion, mild",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "ZoReee Finds Her Missing Snake And It Might Have Eggs"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.72,
+              "problems": [
+                "Frame at 18.4s is almost black, with no clear subject, for a moment",
+                "The game's own subtitles are clipped at the frame edges (11.1s, 20.9s, 23.4s)",
+                "Our captions and the game's subtitles sit close together at 8.6s",
+                "The hook text sits over the game HUD, which is minor"
+              ]
+            }
+          },
+          "took_s": 215.5
+        },
+        {
+          "slug": "clip-20261220-4",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261220-5",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261220-6",
+          "ok": false,
+          "skipped": "next wave"
         }
       ]
     }

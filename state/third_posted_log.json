@@ -28759,14 +28759,32 @@
       "director_cut": true
     },
     "clip-20261220-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/zoreee/clip/VainSeductiveKangarooFreakinStinkin-sAmyQ_IaQBNDJItn",
-      "story_key": null,
-      "streamer": "zoreee",
+      "url": "https://youtube.com/shorts/uclyfbqJbd4",
       "title": "ZoReee Finds Her Missing Snake And It Might Have Eggs",
       "kind": "twitch_clip",
-      "ts": "2026-12-20T11:49:00.330676+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-20T11:49:10.187409+00:00",
+      "uploaded_at": "2026-12-20T11:49:10.187422+00:00",
+      "publish_at": "2026-12-20T20:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261220-zoreee-finds-her-missing-snake-and-it-might-have-65007823",
+        "tiktok": "queued for 2026-12-20T20:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/zoreee/clip/VainSeductiveKangarooFreakinStinkin-sAmyQ_IaQBNDJItn",
+      "streamer": "zoreee",
+      "series": "wholesome",
+      "hook": "ZoReee finds her missing snake \ud83d\udc0d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1859,
+      "banger": 0.5,
+      "cut": {
+        "start": 0.0,
+        "end": 29.5
+      },
+      "director_cut": true
     }
   }
 }
