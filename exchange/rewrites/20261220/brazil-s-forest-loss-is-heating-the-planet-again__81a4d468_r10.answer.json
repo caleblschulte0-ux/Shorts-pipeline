@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "brazil-s-forest-loss-is-heating-the-planet-again__81a4d468_r10",
+  "slug": "brazil-s-forest-loss-is-heating-the-planet-again",
+  "by": "chatgpt",
+  "written_at": "2026-12-20T12:45:00Z",
+  "title": "Worldwide Deforestation Carbon Barely Fell While Brazil Rebounded To The Top",
+  "hook": "The world barely cut forest carbon, and Brazil reversed much of its progress.",
+  "closing": "Brazil’s rebound shows why worldwide forest-carbon gains remain fragile.",
+  "question": "Can Brazil reverse the rebound again?",
+  "segments": [
+    {
+      "topic": "Worldwide Deforestation Carbon",
+      "say": "Worldwide deforestation released 3,878 megatonnes of carbon emissions, keeping the burden close to its earlier scale."
+    },
+    {
+      "topic": "Brazil Deforestation Carbon",
+      "say": "Brazil released 1,025 megatonnes, the largest listed national total and a major share of the worldwide burden."
+    },
+    {
+      "topic": "Brazil Carbon Rebound",
+      "say": "Brazil’s deforestation emissions climbed back to 1,025 megatonnes, erasing much of the earlier decline."
+    }
+  ]
+}
