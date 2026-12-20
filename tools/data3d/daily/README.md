@@ -197,6 +197,38 @@ docstring, in this order:
 The places are built from real scanned models (Poly Haven, fetched through `.github/triggers/data3d_assets`), not
 spheres and boxes; a tree is a tree model, a jungle is many of them close-packed with plants at their feet.
 
+## His hands do the event (operator, 2026-12-19: *"[Data] just stands there while things happen around him ... he's always standing in the same spot ... he feels like he's not part of the thing"*)
+
+Six videos in a row were held for the same reason (`decorative_mascot`): Data beside the event holding something that
+"does nothing". Restaging late never fixed it. It is decided at the SCRIPT stage, in this order:
+
+1. **The hero object is at least Data-sized.** A story whose cause fits in a pocket (a vape, a battery, a tick, a
+   pill) is a speck at phone size; seven outside looks of the vape-truck story read it as a marker, a bottle, a stick.
+   Pick the story whose thing he can put two hands on: a blade, a gate, a wall, a boulder, a wreck.
+2. **Each of the five beats is a DIFFERENT visible event.** One payoff picture is used once (three shots that end in
+   "trash on fire" is one shot told three times). Write the five events before the five lines.
+3. **Each beat names its verb.** The event cannot happen unless his hands do it:
+
+   | verb | what he does | call |
+   |---|---|---|
+   | walk in | he arrives at the thing from elsewhere in the frame | `s.enter((right, away), t1)` |
+   | cross | he goes to a second place | `s.go((right, away), t0, t1)` |
+   | push | both hands on it, it travels as far as he walks | `s.shove(o, (right, away), t0, t1)` |
+   | carry | it rides between his hands as he walks | `s.haul(o, (right, away), t0, t1)` |
+   | throw the handle | the handle on the machine's OWN flank goes down in his hand | `s.lever(handle, t0)` |
+   | wind | his hand rides the rim of a wheel that is joined to what it drives | `s.crank(wheel, t0, t1)` |
+   | lift, set down, hold up | the thing rides his palm(s) | `s.handle(o, keys)` |
+   | press | a seated button dips under his hand | `s.press(o, [t])` |
+
+   Each verb places the thing at his hands itself (`s.bring`), so there is no hunt for the spot.
+   `stories/handson` is the proving ground: one verb a shot, all five pass the physical checks. Run it after any
+   change to the hand code in `director.py` or `character.py`
+   (`STORY=handson SHOT=n PHYS=1 python -I shots.py OUT 6 30`).
+4. **A control beside the action is a pole that does nothing.** A lever on a post, a button box, a valve on a stand:
+   every look read them that way. The handle is ON the thing that changes, and the change happens right beside it.
+5. **The lens lets the move show.** `s.follow(k)` at 1.0 cancels his walk on screen; use 0.5 to 0.75 so he and the
+   thing visibly cross the frame. He starts and ends a shot in different places.
+
 ## The first second (operator, 2026-12-02: "everyone swipes away")
 
 Measured on the channel's own analytics (`python tools/data3d/daily/opening.py report <analytics_explainer/latest.json>

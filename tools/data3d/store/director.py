@@ -607,20 +607,54 @@ class Shot:
         d.walk_to((p.x, p.y), self.T(t0), self.T(t1))
         if yaw is not None: d.turn_to(yaw, self.T(t1), self.T(t1) + 0.4)
 
-    def shove(self, o, by, t0, t1, grip=(0.72, 0.12, 0.0), hold=None):
-        """HE PUSHES IT THERE HIMSELF: both hands on the thing in front of him, he walks `by` (right, away) between
-        shares t0 and t1 leaning into it, and the thing travels exactly as far as he does (the blade, the cart, the
-        boulder, the door). Stand it within his reach first (s.hand_point("R", grip, t0) is where his right palm will
-        be); he has to face the way he pushes (hero yaw, or enter(yaw=)). His hands stay on it until `hold` (a share;
-        default: the end of the shot). Call BEFORE s.act()."""
-        d = self.data; T0, T1 = self.T(t0), self.T(t1)
-        p0 = d._obj_loc(T0)[0].copy(); v = self._lens_xy(by)
-        home = Vector(o.location)
-        d.walk_to((p0.x + v.x, p0.y + v.y), T0, T1, pushing=True)
-        self._caused = getattr(self, "_caused", set()) | {o.name}
+    # HIS HANDS DO THE EVENT (caaleb 2026-12-19: "[Data] just stands there while things happen around him ... he feels
+    # like he's not part of the thing"). Seven outside looks of one story read a lever post, a valve wheel and a button
+    # box beside the action as "a pole that does nothing". These verbs put both hands ON the thing that changes and
+    # place the thing where his hands will be, so a shot written with one passes the physical checks without a hunt
+    # for the spot (stories/handson proves each of them). Pick the verb at the SCRIPT stage: the beat is the verb.
+    def _corners(self, o):
+        import compose as _c
+        bpy.context.view_layer.update()
+        return [Vector(c) for c in _c.corners(self.parts(o) or [o])] or [o.matrix_world.translation.copy()]
+
+    def _hands_mid(self, grip, t):
+        return (self.hand_point("R", grip, t) + self.hand_point("L", grip, t)) / 2
+
+    def bring(self, o, grip, t, toward=None, gap=0.045, centre=False):
+        """stand the thing where his two hands will be at share t: its near face `gap` past his palms along `toward`
+        (right, away; default: the way he faces), centred on him across that line. centre=True puts its MIDDLE at his
+        palms instead (a thing he carries). Its height is left alone. Returns the ground shift applied."""
+        hm = self._hands_mid(grip, t)
+        if toward is None:
+            f = Vector(self.data.forward()); dirn = Vector((f[0], f[1], 0)).normalized()
+        else: dirn = self._lens_xy(toward).normalized()
+        side = Vector((-dirn.y, dirn.x, 0)); cs = self._corners(o)
+        along = [c.dot(dirn) for c in cs]; across = [c.dot(side) for c in cs]
+        a0 = (min(along) + max(along)) / 2 if centre else min(along) - gap
+        sh = dirn * (hm.dot(dirn) - a0) + side * (hm.dot(side) - (min(across) + max(across)) / 2)
+        o.location = Vector(o.location) + Vector((sh.x, sh.y, 0)); bpy.context.view_layer.update()
+        return sh
+
+    def _ride(self, o, T0, p0):
+        """the thing travels exactly as far over the ground as he does from second T0 on"""
+        home = Vector(o.location); d = self.data
         for f in range(1, self.NF + 1):
             self.sc.frame_set(max(f, _F(T0))); q = d.pos() - p0
             o.location = home + Vector((q.x, q.y, 0.0)); o.keyframe_insert("location", frame=f)
+        self._caused = getattr(self, "_caused", set()) | {o.name}
+
+    def shove(self, o, by, t0, t1, grip=(0.82, 0.2, -0.1), hold=None, place=True):
+        """HE PUSHES IT THERE HIMSELF: both hands on the thing in front of him, he walks `by` (right, away) between
+        shares t0 and t1 leaning into it, and the thing travels exactly as far as he does (the blade, the cart, the
+        boulder, the door). place=True stands it at his palms first (s.bring); he has to face the way he pushes (hero
+        yaw, or enter(yaw=)), and enter() has to end about 0.18 of the shot before t0 so his arms have time. His hands
+        stay on it until `hold` (a share; default: the end of the shot). A lens that follows him fully cancels the push
+        on screen: s.follow(0.5..0.75, t0, t1). Call BEFORE s.act()."""
+        d = self.data; T0, T1 = self.T(t0), self.T(t1)
+        p0 = d._obj_loc(T0)[0].copy(); v = self._lens_xy(by)
+        if place: self.bring(o, grip, max(0.0, t0 - 0.01), toward=by)
+        d.walk_to((p0.x + v.x, p0.y + v.y), T0, T1, pushing=True)
+        self._ride(o, T0, p0)
         tg = max(0.0, t0 - 0.03); te = 1.0 if hold is None else hold; n = max(8, int((te - tg) * 60))
         for sd in ("R", "L"):
             e = bpy.data.objects.new(f"{o.name} grip {sd}", None); bpy.context.collection.objects.link(e)
@@ -628,6 +662,80 @@ class Shot:
         self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(self.parts(o) or []))
         self._settle = T1
         return o
+
+    def haul(self, o, by, t0, t1, grip=(0.62, 0.0, -0.3), place=True):
+        """HE CARRIES IT ACROSS: the thing sits between his two hands in front of his chest and he walks `by` (right,
+        away) with it between shares t0 and t1 (the sandbag to the wall, the crate to the truck, the block onto the
+        pile). It moves rigidly with his body, so his arms do not stutter the way a palm-carried prop does through a
+        walk. place=True centres it on his palms first; it is in his hands from the first frame, so open the shot on
+        him already holding it (or s.appear it). Keep it lighter-looking than he is tall. Call BEFORE s.act()."""
+        d = self.data; T0, T1 = self.T(t0), self.T(t1)
+        p0 = d._obj_loc(T0)[0].copy(); v = self._lens_xy(by)
+        if place: self.bring(o, grip, max(0.0, t0 - 0.01), centre=True)
+        cs = self._corners(o); f = Vector(d.forward()); f = Vector((f[0], f[1], 0)).normalized(); side = Vector((-f.y, f.x, 0))
+        ac = [c.dot(side) for c in cs]; zs = [c.z for c in cs]
+        hw = min((max(ac) - min(ac)) / 2, 0.2); mid = Vector(o.matrix_world.translation)
+        off = Vector((0, 0, (max(zs) + min(zs)) / 2 - mid.z))
+        d.walk_to((p0.x + v.x, p0.y + v.y), T0, T1, pushing=True)
+        self._ride(o, T0, p0)
+        for sd, sg in (("L", 1), ("R", -1)):
+            def fn(t, o=o, sg=sg):
+                self.sc.frame_set(_F(t)); bpy.context.view_layer.update()
+                return o.matrix_world.translation + off + side * (sg * hw)
+            d.reach(sd, fn, 0.0, self.DUR, back=None)
+            self._held = getattr(self, "_held", []) + [(sd, -0.5, self.DUR + 1.0)]
+        self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(self.parts(o) or []))
+        self._settle = T1
+        return o
+
+    def lever(self, o, t0, throw=0.14, dur=0.05, side="R", where=(0.32, 0.5, -0.05), place=True, first=None):
+        """HE THROWS THE HANDLE THAT IS ON THE THING ITSELF: `o` is the handle (build it on the machine's own flank,
+        never on a post beside it). His `side` hand takes it as he arrives and at share t0 pulls it down `throw`; it
+        stays down in his hand. place=True moves the handle to his palm (s.hand_point(side, where)); move the machine
+        by the same shift it returns so the handle stays on it. Returns that shift. Call BEFORE s.act()."""
+        hp = self.hand_point(side, where, max(0.0, t0 - 0.02)); sh = Vector((0, 0, 0))
+        if place:
+            cs = self._corners(o); c = sum(cs, Vector()) / len(cs)
+            rz = (max(x.z for x in cs) - min(x.z for x in cs)) / 2                 # his palm rests ON the handle, not in it
+            sh = Vector((hp.x - c.x, hp.y - c.y, hp.z - (rz + 0.045) - c.z)); o.location = Vector(o.location) + sh
+            bpy.context.view_layer.update()
+        p = Vector(o.location); dn = p - Vector((0, 0, throw))
+        g = bpy.data.objects.new(f"{o.name} grip", None); bpy.context.collection.objects.link(g)
+        down = (where[0], where[1], where[2] - throw / max(1e-6, (hp - self.hand_point(side, (where[0], where[1], where[2] - 1.0), max(0.0, t0 - 0.02))).length))
+        ts = first if first is not None else max(0.02, min(t0 - 0.06, (getattr(self, "_settle", 0.0) / self.DUR) + 0.08))
+        n = 40; keys = []
+        for k in range(n + 1):
+            t = ts + (1.0 - ts) * k / n; u = min(1.0, max(0.0, (t - t0) / dur)); u = u * u * (3 - 2 * u)
+            keys.append((t, tuple(where[i] + (down[i] - where[i]) * u for i in range(3))))
+        self.handle(g, keys, side=side, back=None, both=False, under=0.0, lead=0.9)
+        self.move(o, [(0.0, p, None), (t0, p, None), (t0 + dur, dn, None), (1.0, dn, None)], by="hand")
+        return sh
+
+    def crank(self, o, t0, t1, turns=1.25, r=None, side="R", start=90.0):
+        """HE WINDS IT: `o` is a wheel or crank that faces the lens, built within his `side` hand's reach (hero yaw
+        about 40; centre it on s.hand_point(side, (0.5, 0.55, -0.1)), r about 0.06, one turn in 0.45 of the shot) and
+        joined by an axle to the machine it drives, whose body starts 0.14 beyond his shoulder (stories/handson shot 4). His hand rides its
+        rim round `turns` times between shares t0 and t1 and the wheel turns with it. Returns [(share, degrees)] so
+        the thing it drives can be keyed from the same turn. Call BEFORE s.act()."""
+        cs = self._corners(o); c = sum(cs, Vector()) / len(cs)
+        rt = Vector((self.rt.x, self.rt.y, 0)).normalized(); fw = Vector((self.fw.x, self.fw.y, 0)).normalized()
+        if r is None: r = 0.8 * (max(x.dot(rt) for x in cs) - min(x.dot(rt) for x in cs)) / 2
+        from mathutils import Quaternion
+        o.rotation_mode = 'QUATERNION'; q0 = o.rotation_quaternion.copy()
+        g = bpy.data.objects.new(f"{o.name} grip", None); bpy.context.collection.objects.link(g)
+        n = max(24, int(48 * turns)); out = []; pts = []
+        for k in range(n + 1):
+            u = k / n; e = u * u * u * (u * (6 * u - 15) + 10); deg = 360.0 * turns * e; a = math.radians(start - deg)
+            t = t0 + (t1 - t0) * u
+            pts.append((t, c + (rt * math.cos(a) + Vector((0, 0, 1)) * math.sin(a)) * r - fw * 0.015)); out.append((t, deg))
+            o.rotation_quaternion = Quaternion(fw, math.radians(deg)) @ q0
+            o.keyframe_insert("rotation_quaternion", frame=_F(self.T(t)))
+        o.rotation_quaternion = q0; o.keyframe_insert("rotation_quaternion", frame=1)
+        ts = max(0.02, min(t0 - 0.06, (getattr(self, "_settle", 0.0) / self.DUR) + 0.08))
+        self.handle(g, [(ts, pts[0][1])] + pts + [(1.0, pts[-1][1])], side=side, back=None, both=False, under=0.0, lead=0.9)
+        self._caused = getattr(self, "_caused", set()) | {o.name}
+        self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(self.parts(o) or []))
+        return out
 
     def follow(self, k=1.0, t0=0.0, t1=1.0):
         """THE LENS TRAVELS WITH HIM: it trucks k of the way he moves off his mark between shares t0 and t1 (1.0 keeps
