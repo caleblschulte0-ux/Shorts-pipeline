@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90_r11",
+  "slug": "china-beats-everyone-on-scientific-and-technical-journal-art",
+  "by": "chatgpt",
+  "written_at": "2026-12-20T12:28:00Z",
+  "title": "China Publishes Twice America’s Research Articles As Global Patents Surge",
+  "hook": "China’s research machine now outsizes America’s, while patents cross borders.",
+  "closing": "Research scale now determines who spreads discoveries and who races to protect the technology behind them.",
+  "question": "Who wins the research race?",
+  "segments": [
+    {
+      "topic": "Research Workforce",
+      "say": "Researchers reached 1,652 per million people, giving scientific output a much larger workforce."
+    },
+    {
+      "topic": "China Research Output",
+      "say": "China published 932,712 scientific articles, making it the largest listed research producer."
+    },
+    {
+      "topic": "Research Patents",
+      "say": "Nonresident patent applications reached 1,022,400, showing research ideas increasingly cross borders before protection."
+    }
+  ]
+}
