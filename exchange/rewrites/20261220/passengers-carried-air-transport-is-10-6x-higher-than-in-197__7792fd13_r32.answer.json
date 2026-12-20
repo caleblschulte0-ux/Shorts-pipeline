@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r32",
+  "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+  "by": "chatgpt",
+  "written_at": "2026-12-20T12:38:00Z",
+  "title": "Passenger And Container Traffic Boomed While Tourism Export Share Slipped",
+  "hook": "Billions now fly while ports swell and tourism loses export share.",
+  "closing": "More movement transformed travel and trade, but tourism captured a smaller share of export value.",
+  "question": "Which traffic boom changed your life?",
+  "segments": [
+    {
+      "topic": "Passenger Air",
+      "say": "Air passengers reached 4.27 billion, making mass flight the clearest sign of the transport boom."
+    },
+    {
+      "topic": "Passenger China",
+      "say": "China carried 946,499 million passenger-kilometers, showing enormous overland demand beside the aviation boom."
+    },
+    {
+      "topic": "Container Traffic",
+      "say": "Container traffic reached 913.3 million units, showing the same movement boom reshaped trade."
+    },
+    {
+      "topic": "Tourism Share",
+      "say": "Tourism receipts were 7.39 percent of exports, so travel’s economic share still lagged its traffic boom."
+    }
+  ]
+}
