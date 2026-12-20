@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r24",
+  "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
+  "by": "chatgpt",
+  "written_at": "2026-12-20T12:18:00Z",
+  "title": "India's 172.1 Million Hunger Load Is Pulling Global Progress Backward",
+  "hook": "India carries the largest hunger load as worldwide progress reverses.",
+  "closing": "Global hunger will not fall again unless progress returns inside its largest hotspot.",
+  "question": "What reversed hunger progress?",
+  "segments": [
+    {
+      "topic": "Worldwide hunger reversal",
+      "say": "Worldwide undernourishment climbed to 685.6 million after its low. Years of hunger progress reversed."
+    },
+    {
+      "topic": "India hunger burden",
+      "say": "India has 172.1 million undernourished people. Its burden dominates the countries listed."
+    },
+    {
+      "topic": "India hunger rebound",
+      "say": "India rebounded to 172.1 million after its low. The largest burden is now moving the wrong way."
+    }
+  ]
+}
