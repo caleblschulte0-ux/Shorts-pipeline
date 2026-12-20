@@ -179,7 +179,8 @@ class WhatTheViewerPassedIsKept(unittest.TestCase):
         from third_capture import shot_plan
         plans, drawn = [], []
         old = (ru.author_plan, ru._framed, ru.look, ru.render,
-               ru.one_seat_each, shot_plan._probe_wh_dur)
+               ru.one_seat_each, shot_plan._probe_wh_dur, ru.screen)
+        ru.screen = lambda clips, what, work: clips
 
         def plan(what, clips, tries=2):
             plans.append(len(clips))
@@ -206,7 +207,7 @@ class WhatTheViewerPassedIsKept(unittest.TestCase):
             return led, plans, drawn
         finally:
             (ru.author_plan, ru._framed, ru.look, ru.render,
-             ru.one_seat_each, shot_plan._probe_wh_dur) = old
+             ru.one_seat_each, shot_plan._probe_wh_dur, ru.screen) = old
 
     def test_the_passed_parts_are_cut_without_a_second_plan(self):
         led, plans, drawn = self._make(
@@ -220,6 +221,59 @@ class WhatTheViewerPassedIsKept(unittest.TestCase):
             [["", "no", "no", "no", ""], ["", "", ""]], "abcbd")
         self.assertIsNone(led)          # a, d: two streamers are no event
         self.assertEqual(drawn, [])
+
+
+class TheEventIsSortedOutOnThePictures(unittest.TestCase):
+    """Dry runs 50644249889 and 50654647069: the finder reads titles
+    ("a", "LMAO"), named a desk stream and a Roblox clip as a ski trip,
+    and the trip's real clips were in the pool the whole time."""
+
+    def _pool(self):
+        rows = [("adapt", 0, 50), ("silky", 1, 40), ("marlon", 2, 30),
+                ("adapt", 1.5, 900), ("silky", 3.5, 800),
+                ("adapt", 30, 999), ("xqc", 1, 999)]
+        return [{"url": f"u{i}", "streamer": w, "created": 1e6 + h * 3600,
+                 "views": v} for i, (w, h, v) in enumerate(rows)]
+
+    def test_the_same_streamers_same_hours_are_brought_in(self):
+        pool = self._pool()
+        got = [c["url"] for c in ru.widen(pool[:3], pool)]
+        self.assertEqual(got, ["u0", "u1", "u2", "u3", "u4"])
+
+    def test_no_more_than_the_candidates(self):
+        pool = self._pool() + [
+            {"url": f"x{i}", "streamer": "adapt", "created": 1e6 + 60 * i,
+             "views": i} for i in range(40)]
+        self.assertEqual(len(ru.widen(pool[:3], pool)), ru.CANDIDATES)
+
+    def _screen(self, said):
+        import tempfile
+        old = (ru.look, ru._framed)
+        ru._framed = lambda plan, clips: None
+        ru.look = lambda plan, what, work: (
+            None if said is None else said[:len(plan["parts"])])
+        try:
+            clips = [{"path": f"/{i}", "streamer": f"s{i}", "dur": 20.0}
+                     for i in range(3)]
+            return ru.screen(clips, "w", Path(tempfile.mkdtemp()))
+        finally:
+            ru.look, ru._framed = old
+
+    def test_a_clip_that_is_not_the_event_is_left_out_before_the_plan(self):
+        got = self._screen(["", "not about the event (desk)",
+                            "what happens cannot be seen (far)"])
+        # whether the moment can be seen is asked of the cut seconds
+        self.assertEqual([c["path"] for c in got], ["/0", "/2"])
+
+    def test_nobody_looking_is_no_roundup(self):
+        self.assertIsNone(self._screen(None))
+
+    def test_the_maker_screens_before_it_listens(self):
+        src = Path(ru.__file__).read_text()
+        src = src[src.index("def make("):]
+        self.assertLess(src.index("screen("), src.index("transcribe(Path"))
+        self.assertLess(src.index("transcribe(Path"),
+                        src.index("author_plan("))
 
 
 class TwoStreamsOfOneCameraAreOneSeat(unittest.TestCase):
