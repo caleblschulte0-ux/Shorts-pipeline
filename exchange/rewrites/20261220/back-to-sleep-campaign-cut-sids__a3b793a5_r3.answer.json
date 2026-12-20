@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "back-to-sleep-campaign-cut-sids__a3b793a5_r3",
+  "slug": "back-to-sleep-campaign-cut-sids",
+  "by": "chatgpt",
+  "written_at": "2026-12-20T12:49:00Z",
+  "title": "Three SIDS Numbers Explain Why Back Sleeping Still Matters",
+  "hook": "The rate fell, the risky position is clear, and deaths still remain.",
+  "closing": "Back sleeping remains a simple protection parents can use every night.",
+  "question": "Do new parents know this rule?",
+  "segments": [
+    {
+      "topic": "SIDS Rate",
+      "say": "The SIDS rate fell to 0.64 per thousand births, proving prevention changed infant survival."
+    },
+    {
+      "topic": "SIDS Position",
+      "say": "That improvement matters because 85.4 percent of cases once involved stomach-down placement."
+    },
+    {
+      "topic": "SIDS Deaths",
+      "say": "Yet 3,400 sleep-related infant deaths still occur yearly, so safe sleep remains essential."
+    }
+  ]
+}
