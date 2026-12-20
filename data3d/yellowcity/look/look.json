@@ -3,230 +3,186 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "Data walks across a mottled yellow-stained parking lot with a few modern houses and parked cars, toward a blue upright board and a yellow sausage-shaped blob, then stands with his hand on the board next to a black mat.",
+   "sees": "A teal cartoon scientist walks up to a blue upright slab in a suburban street of white houses and parked cars; the pavement has a mottled mustard-yellow stain, and a lumpy yellow pile sits beside the slab, then grows into big yellow mounds while a black mat appears under him.",
    "props": [
     {
-     "name": "the city (Atlanta)",
+     "name": "the city (houses, cars, streets)",
      "visible": true,
-     "reads_as": "three low modern houses and a parking lot",
+     "reads_as": "a few white modern houses and old cars on a dirty yellowish lot",
      "size_reads": false
     },
     {
-     "name": "yellow coating (pollen) over everything",
+     "name": "yellow coating of pollen over everything",
      "visible": true,
-     "reads_as": "patchy yellow-brown stained ground, like dirty sand or a wet floor",
+     "reads_as": "patchy yellow stain on the ground only; roofs, cars, trees and sky are clean",
      "size_reads": false
-    },
-    {
-     "name": "blue board",
-     "visible": true,
-     "reads_as": "blue plank / blue sign with nothing on it",
-     "size_reads": null
-    },
-    {
-     "name": "yellow blob",
-     "visible": true,
-     "reads_as": "yellow foam sausage, or a banana/slug",
-     "size_reads": null
     }
    ],
-   "he_does": "walks up and rests a hand on a blank blue board",
+   "he_does": "Walks to a blue slab and leans on it, then turns to the camera.",
    "problems": [
-    "The 'whole city' is three houses and a parking lot, not a city.",
-    "The yellow reads as dirty, stained pavement, not a coat of yellow powder; the houses, sky, trees and car roofs stay clean, so nothing 'woke up yellow'.",
-    "There is no change: the place is yellow from the first frame, so we never see a city turn yellow.",
-    "The blue board is blank and does nothing; Data holds a prop with no meaning.",
-    "The long yellow foam sausage has no clear meaning and could read as silly or rude.",
-    "The black mat that appears in stills 3\u20134 is a blank dark slab and means nothing.",
-    "The top half of the frame is empty sky and clouds, and the bottom is flat ground.",
-    "Not a thumb-stopper: a small figure in a parking lot, with no shocking image in the first second.",
-    "the city (Atlanta): its size does not read",
-    "yellow coating (pollen) over everything: its size does not read"
+    "The city is not yellow: the roofs, walls, cars, trees and blue sky are all their normal colours, and only the ground has a blotchy stain that reads as dirty concrete.",
+    "The blue slab, the black mat and the yellow lumps (they read as bananas, then as sponge cushions) mean nothing a stranger can name.",
+    "Nothing changes from normal to yellow across the four stills, so the 'woke up yellow' reveal never happens.",
+    "Roughly the top half of the frame is empty sky and clouds.",
+    "A wide, static suburb with a small character on the left would not stop a scrolling thumb in one second.",
+    "It is a few houses, not a city, so 'the whole city' does not read.",
+    "the city (houses, cars, streets): its size does not read",
+    "yellow coating of pollen over everything: its size does not read"
    ],
-   "fix": "Open on a high, tight view of a street of cars, roofs and trees, all clean and colourful. In 1 second a thick yellow dust falls over everything, so car roofs, windshields and leaves go bright powder-yellow with soft piled edges. Data stands centre-low (head below 30% down), runs a finger across a yellow car hood that fills the lower third, and holds up a finger caked in yellow, with a shocked face. Lose the blue board, the sausage and the mat.",
+   "fix": "Open close on Data in pyjamas throwing open a window shutter at frame centre (face at 35\u201345% down). Behind him a skyline with streets and parked cars is entirely coated in thick yellow dust: yellow roofs, yellow cars, a yellow haze in the sky. Over the four stills, a time-lapse sweep turns the street from grey to yellow, ending on his jaw-drop.",
    "line": "One morning, the whole city of Atlanta woke up yellow."
   },
   {
    "shot": 2,
-   "sees": "A huge close-up of a yellow wooden picnic-table top, with Data behind it cut off at the chest; he puts a hand on a small dark slab and talks to camera.",
+   "sees": "Data's big head pops up behind a yellow wooden picnic table, and black block letters spelling DATA appear on the planks as he reaches across.",
    "props": [
     {
-     "name": "pollen layer",
+     "name": "pollen layer thick enough to write in",
      "visible": true,
-     "reads_as": "yellow-painted wooden boards",
+     "reads_as": "yellow-painted wooden planks, not dust",
      "size_reads": false
     },
     {
-     "name": "car",
+     "name": "a car",
      "visible": false,
-     "reads_as": "tiny parked cars at the far edges, cut off by the frame",
+     "reads_as": "only a sliver of a car at the frame edge",
      "size_reads": null
     },
     {
-     "name": "porch",
+     "name": "a porch",
      "visible": false,
-     "reads_as": "nothing; a picnic table stands in for it",
+     "reads_as": "picnic table/deck",
      "size_reads": null
     },
     {
-     "name": "name written in the pollen",
-     "visible": false,
-     "reads_as": "nothing written; a dark brown bar like a chocolate bar under his hand",
+     "name": "the written name",
+     "visible": true,
+     "reads_as": "black stencil letters lying on top of the wood",
      "size_reads": false
     }
    ],
-   "he_does": "lays his hand flat on a dark slab and talks",
+   "he_does": "Reaches a hand across the table while the letters DATA appear.",
    "problems": [
-    "The wood itself reads as painted yellow, not covered in powder; there is no thickness, no dust and no contrast.",
-    "No car and no porch are in the shot.",
-    "The key image, writing your name in the pollen, never happens; no finger traces letters.",
-    "The dark slab under his hand reads as a chocolate bar or a phone and means nothing.",
-    "Data is cut off at the chest behind the table, so he looks buried in the ground.",
-    "'March 2025' is not shown anywhere.",
-    "'Thick enough to write your name in' gives the depth no scale.",
-    "pollen layer: its size does not read",
-    "car: not visible",
-    "porch: not visible",
-    "name written in the pollen: not visible",
-    "name written in the pollen: its size does not read"
+    "The pollen reads as yellow paint on wood: it has no thickness and no powder, so 'thick enough' is not visible.",
+    "The name is raised black letters sitting on top, not a finger trail cut through dust down to the clean surface underneath.",
+    "His finger never touches the planks where the letters form, so the writing act has no contact.",
+    "Neither a car nor a porch is in frame, though the line names both.",
+    "His giant head behind the table, mostly hidden, reads as odd and blocks the background.",
+    "pollen layer thick enough to write in: its size does not read",
+    "a car: not visible",
+    "a porch: not visible",
+    "the written name: its size does not read"
    ],
-   "fix": "Close on the dark windshield or hood of a car, filling the lower 60% of the frame and carpeted in a visibly raised yellow powder layer. Data's teal finger drags through it and writes 'DATA' in dark letters that show the paint underneath (high contrast, letters well inside the frame edges). A small paper calendar reading 'MARCH 2025' sits on the dashboard. In the last still, Data holds up his yellow-coated fingertip next to the word.",
+   "fix": "Put a dark-blue car hood big in the lower half under a thick, fuzzy yellow powder layer with visible depth at the edge. Data's fingertip drags through it across the four stills, leaving dark-blue letters D-A-T-A where the paint shows through, with a puff of dust lifting off his finger. A porch railing coated the same way sits behind.",
    "line": "It was March 2025, and pollen lay on every car and porch, thick enough to write your name in."
   },
   {
    "shot": 3,
-   "sees": "A tall, thin pine stands in front of houses while a small Data at the bottom left looks up, and a yellow haze washes over the right half of the frame until everything is tinted yellow.",
+   "sees": "A tall, thin pine trunk splits the frame while Data stands small at the bottom left with his back turned, and a yellow haze drifts in from behind the right side until it washes the upper frame yellow.",
    "props": [
     {
      "name": "pine trees",
      "visible": true,
-     "reads_as": "one thin, sparse pine",
+     "reads_as": "one thin pine",
      "size_reads": null
     },
     {
      "name": "pollen pouring like smoke",
      "visible": true,
-     "reads_as": "a yellow colour filter / tinted haze over the image, not clouds coming off the branches",
+     "reads_as": "a yellow fog/filter in the background",
      "size_reads": false
     },
     {
-     "name": "allergy doctors' old record",
+     "name": "the doctors' old record vs the new count (by half)",
      "visible": false,
-     "reads_as": "nothing",
-     "size_reads": false
-    },
-    {
-     "name": "new record (1.5x)",
-     "visible": false,
-     "reads_as": "nothing",
+     "reads_as": "absent",
      "size_reads": false
     }
    ],
-   "he_does": "stands at the bottom edge and looks up",
+   "he_does": "Stands with his back to the camera and gestures at the tree.",
    "problems": [
-    "The record comparison, the main fact, is not in the picture at all: no old-record versus new-record bars, no counter, no number.",
-    "The 'smoke' reads as a yellow camera filter spreading across the frame, not puffs streaming off the branches.",
-    "Data stands beside the event; he is small and cut off by the bottom edge in stills 3\u20134.",
-    "The bare trunk splits the frame in half, and most of it is sky and branches.",
-    "Same yellow-stained ground as shots 1 and 2.",
+    "The record comparison is missing: there is no old-record bar versus a new bar that is 50% taller, nor any counter.",
+    "The pollen does not pour off the pine's branches; it is a haze that comes from behind and to the right, unconnected to the tree.",
+    "Data is small, cut off by the bottom edge, and facing away, so he only stands beside the event.",
+    "A bare trunk in the middle of the frame splits the picture, and the top is sky and branches.",
     "pollen pouring like smoke: its size does not read",
-    "allergy doctors' old record: not visible",
-    "allergy doctors' old record: its size does not read",
-    "new record (1.5x): not visible",
-    "new record (1.5x): its size does not read"
+    "the doctors' old record vs the new count (by half): not visible",
+    "the doctors' old record vs the new count (by half): its size does not read"
    ],
-   "fix": "Split the frame: on the left, a dense pine cone-laden pine is shaken by a gust, with thick yellow puffs billowing off the branch tips and drifting toward the camera. On the right, Data stands beside two tall bar gauges labelled 'OLD RECORD' (a short bar) and '2025' (rising to 1.5 times its height, bursting past the top mark), dark labels on white. In stills 1\u20134 the 2025 bar visibly climbs past the old one while the cloud thickens, and Data jumps back coughing.",
+   "fix": "Data shakes a pine branch in the foreground and a thick yellow plume visibly gushes off the needles, rolling across the frame. Then he slams a tall gauge beside him: a labelled 'OLD RECORD' bar and a 'MARCH 2025' bar that shoots up to 1.5\u00d7 its height, side by side, with the numbers in big dark text on white.",
    "line": "It smashed the allergy doctors' old record by half, and you could watch it pour off the pines like smoke."
   },
   {
    "shot": 4,
-   "sees": "In a backyard Data stands next to a grey-white snowman, and the bare dead trees behind them suddenly become full green trees.",
+   "sees": "In a grassy backyard, Data walks up to a fluffy snowman wearing a top hat, and the bare dead-looking trees behind them cut abruptly to full leafy trees while the snowman stays intact.",
    "props": [
     {
-     "name": "winter (snowman)",
+     "name": "winter letting go (snowman / snow)",
      "visible": true,
-     "reads_as": "grey lumpy snowman with no face, hat or arms",
+     "reads_as": "snowman, intact",
      "size_reads": null
     },
     {
-     "name": "trees bursting open",
+     "name": "every tree bursting open",
      "visible": true,
-     "reads_as": "bare trees swapped for leafy trees between stills",
+     "reads_as": "bare trees, then a hard cut to leafy trees",
      "size_reads": false
     },
     {
-     "name": "same week",
+     "name": "same week / early (calendar or timing)",
      "visible": false,
-     "reads_as": "nothing",
+     "reads_as": "absent",
      "size_reads": false
     }
    ],
-   "he_does": "stands and reacts beside the snowman",
+   "he_does": "Stands beside the snowman and gestures.",
    "problems": [
-    "The snowman never melts or shrinks, so 'winter let go early' is not shown happening.",
-    "The snowman is a featureless grey lump stack with no face, hat, twig arms or snow texture; it reads as stone balls.",
-    "The trees jump-cut from bare to green with no buds bursting or pollen release; it reads as an edit, not trees blooming.",
-    "'Every tree in the city in the same week' is not shown: there is no calendar, no city-wide view and no simultaneity.",
+    "The snowman never melts, so 'winter let go' is not shown happening, and he is on green grass from the first still anyway.",
+    "The trees swap between stills 2 and 3 instead of bursting open: there are no buds or flowers popping and no pollen released.",
+    "Nothing shows 'early' or 'the same week', so it never reads that this wasn't a fluke.",
     "Data only stands beside the snowman and does nothing to it.",
-    "The trees burst into leaf, not pollen, so the shot is disconnected from the yellow story.",
-    "The top third is empty sky.",
-    "trees bursting open: its size does not read",
-    "same week: not visible",
-    "same week: its size does not read"
+    "every tree bursting open: its size does not read",
+    "same week / early (calendar or timing): not visible",
+    "same week / early (calendar or timing): its size does not read"
    ],
-   "fix": "Put a calendar page that flips from 'FEB' to 'MARCH' in the top right. A classic snowman with a carrot nose and a scarf sits centre-frame and slumps into a puddle across the 4 stills, while a row of 5 bare trees behind it all pop open at once, each spraying a yellow pollen puff. Data, in the foreground, pulls the scarf off the melting snowman and wraps it over his nose.",
+   "fix": "Data tears a big wall calendar page from February to early March, labelled in large letters. The snowman beside him slumps into a puddle across the four stills while a row of five trees behind them all pop open buds at once, each puffing a yellow cloud in the same beat.",
    "line": "It wasn't a fluke. Winter let go early that year, and every tree in the city burst open in the same week."
   },
   {
    "shot": 5,
-   "sees": "Data stands by a red metal cabinet next to a glass greenhouse, with a grey car parked behind, while a yellow cloud rises over a tree in the background.",
+   "sees": "Data stands in a backyard beside a black-framed greenhouse with a grey car and a big tree behind, pointing at a wooden post while a yellow cloud appears in the sky above the trees.",
    "props": [
     {
-     "name": "car exhaust",
+     "name": "car exhaust / CO2",
      "visible": false,
-     "reads_as": "a parked grey car far back, with no exhaust and no tailpipe",
+     "reads_as": "a parked grey car with no exhaust coming out",
      "size_reads": null
     },
     {
-     "name": "carbon dioxide",
-     "visible": false,
-     "reads_as": "nothing",
-     "size_reads": null
-    },
-    {
-     "name": "red box",
+     "name": "tree growing more pollen than it used to (then vs now)",
      "visible": true,
-     "reads_as": "red mailbox / fuse cabinet",
-     "size_reads": null
-    },
-    {
-     "name": "greenhouse / plant food",
-     "visible": true,
-     "reads_as": "black-framed glass greenhouse with pot plants",
-     "size_reads": null
-    },
-    {
-     "name": "more pollen than it used to (then vs now)",
-     "visible": true,
-     "reads_as": "a single yellow cloud over one tree, with no 'before' tree to compare",
+     "reads_as": "one tree with a yellow cloud above it",
      "size_reads": false
+    },
+    {
+     "name": "the car you would give up",
+     "visible": true,
+     "reads_as": "partly hidden sedan in the background",
+     "size_reads": null
     }
    ],
-   "he_does": "leans a hand on the red cabinet and looks worried",
+   "he_does": "Points at a fence post and looks worried.",
    "problems": [
-    "No exhaust and no tailpipe; the car is a background prop, cut off and grey.",
-    "CO2 going into the trees as 'plant food' is not shown.",
-    "The red box is unexplained; it reads as a mailbox or electrical cabinet, and Data's hand on it does nothing.",
-    "The 'more pollen than it used to' comparison has no then-versus-now tree side by side, so the difference cannot be read.",
-    "The greenhouse is a big unrelated prop.",
-    "The question ('give up your car?') has no visual: no car versus clean spring.",
-    "The last shot doesn't show the answer clearly; the yellow cloud is partly cut off at the top-right edge.",
-    "Same yellow-haze reveal as shot 3.",
-    "car exhaust: not visible",
-    "carbon dioxide: not visible",
-    "more pollen than it used to (then vs now): its size does not read"
+    "No exhaust leaves the car and no CO2 travels to the tree, so the cause-and-effect at the heart of the answer is never shown.",
+    "'More pollen than it used to' needs a then-versus-now comparison side by side, and there is none.",
+    "The greenhouse is irrelevant and takes up the right half of the frame.",
+    "Data points at a wooden post that does nothing while the cloud appears without him.",
+    "The car is small, in the background and half hidden behind Data and the post.",
+    "As the last shot, it does not show the answer clearly, and the yellow cloud repeats shot 3.",
+    "car exhaust / CO2: not visible",
+    "tree growing more pollen than it used to (then vs now): its size does not read"
    ],
-   "fix": "Put a car centre-left with its tailpipe facing the camera, puffing grey exhaust marked with 'CO\u2082' bubble labels that drift right into two pines side by side, labelled 'THEN' (left, small, one thin puff) and 'NOW' (right, huge, gushing a massive yellow cloud). Data stands between them holding the car key up toward the camera, looking from the key to the NOW tree. Delete the greenhouse and the red box.",
+   "fix": "Put a car big in the lower left with grey exhaust labelled CO2 drifting in a visible stream into a tree on the right. Data holds two pine cones at chest height side by side: a small one labelled 'THEN' and a huge, bulging one labelled 'NOW' that bursts a yellow cloud. End with him holding up car keys in one hand and the big cone in the other, facing the camera for the question.",
    "line": "Our own exhaust did the rest. Its carbon dioxide is plant food, so each tree grows more pollen than it used to. Would you give up your car for a spring without it?"
   }
  ],
@@ -234,15 +190,14 @@
  "worst": 2,
  "repeats": [
   {
-   "what": "Yellow-stained mottled ground filling the bottom of frame as the only 'pollen' visual",
+   "what": "A yellow haze or cloud fades into the sky behind trees as the 'pollen' event",
    "shots": [
-    1,
-    2,
-    3
+    3,
+    5
    ]
   },
   {
-   "what": "Data stands small beside a single object while something happens around him (board, tree, snowman, red box)",
+   "what": "Data stands at the left edge beside a passive object while something happens in the background without him",
    "shots": [
     1,
     3,
@@ -251,8 +206,17 @@
    ]
   },
   {
-   "what": "Yellow haze/filter appears over a tree in the background",
+   "what": "Yellow-stained ground or surfaces used as the pollen visual",
    "shots": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "what": "Wide suburban yard: houses, parked cars, trees and big blue sky with clouds, nearly identical framing",
+   "shots": [
+    1,
     3,
     5
    ]
@@ -261,25 +225,21 @@
  "dull": [
   {
    "shot": 1,
-   "why": "A static yellow parking lot and a blank board; nothing changes or alarms."
-  },
-  {
-   "shot": 2,
-   "why": "A talking head behind a table; the name-writing never happens."
+   "why": "A static suburb with a stained ground; nothing turns yellow and nothing surprises."
   },
   {
    "shot": 4,
-   "why": "A snowman stands unchanged and the trees just swap via a cut."
+   "why": "A snowman that doesn't melt and trees that swap by a cut; Data just stands there."
   },
   {
    "shot": 5,
-   "why": "Data leans on a red box by a greenhouse; the only motion is a distant yellow cloud."
+   "why": "Data points at a post beside a greenhouse; the only event is a faint yellow cloud already seen in shot 3."
   }
  ],
- "repeat_fix": "Shots 1\u20133: give each its own pollen picture. Shot 1 shows yellow dust falling over a whole street; shot 2 is a finger writing a name in powder on a car hood; shot 3 is a pine visibly blasting smoke-like pollen beside rising record bars. Shot 4: swap 'Data stands beside the thing' for Data acting, pulling the scarf off a melting snowman while the trees pop. Shot 5: replace the second yellow haze with car exhaust feeding a THEN-versus-NOW pair of trees, the NOW tree gushing a far bigger cloud.",
- "one_line": "Every shot shows yellow-stained ground or a yellow tint instead of the events the lines describe. The name is never written, the record is never compared, the snowman never melts, the exhaust and CO\u2082 never appear, and Data mostly stands beside blank props.",
- "shots_hash": "af26419b7278b700",
- "round": 2,
- "rev": "2",
- "sha": "9acf5fab678fe16ad450902057b2a3697969e59b"
+ "repeat_fix": "Shot 1: a time-lapse of the whole skyline turning from grey to yellow outside Data's window. Shot 2: his finger writing through thick dust on a car hood. Shot 3: Data shaking a pine branch so a yellow plume gushes off it, plus a record bar shooting up 1.5\u00d7. Shot 4: a calendar ripped to early March as the snowman melts and five trees pop open in one beat. Shot 5: exhaust labelled CO2 flowing into a tree, and a small THEN cone next to a huge NOW cone in Data's hands. Each shot then shows its own event, and Data acts in each one instead of standing aside.",
+ "one_line": "Nothing the narration promises actually happens on screen: the city isn't yellow, the pollen is paint, the record, the melt, the exhaust and the then-versus-now are never shown, and Data stands beside background hazes instead of acting.",
+ "shots_hash": "42294dbe0239cb49",
+ "round": 3,
+ "rev": "3",
+ "sha": "14cff5da08ccb4c77e638977525b6078858a25ba"
 }
