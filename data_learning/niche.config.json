@@ -42416,9 +42416,9 @@
   },
   {
    "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
-   "title": "Hunger Was Falling Worldwide, Then It Turned Back Up",
-   "hook": "The world was beating hunger. Now the hungry are coming back.",
-   "closing": "So when India's hunger moves, the world's moves with it, and that decides whether hunger ever ends.",
+   "title": "India Holds The Largest Undernourished Count As World Hunger Rises Again",
+   "hook": "India carries more undernourished people than any other listed country.",
+   "closing": "When India’s undernourished count rises, a major piece of world hunger progress reverses.",
    "hashtags": [
     "hunger",
     "india",
@@ -42426,7 +42426,7 @@
     "datastory",
     "shorts"
    ],
-   "question": "",
+   "question": "What would restart India’s progress?",
    "segments": [
     {
      "source": "offline",
@@ -42436,8 +42436,8 @@
      },
      "insight_type": "trend",
      "role": "1 · UNDERNOURISHED PEO",
-     "topic": "Undernourished people: worldwide",
-     "say": "The world's hungry were shrinking for years, then it turned around. By 2023 it was back up to 685,600,000 people."
+     "topic": "Undernourished Worldwide",
+     "say": "Worldwide undernourishment reached 685.6 million people, reversing part of the earlier decline."
     },
     {
      "source": "offline",
@@ -42447,8 +42447,8 @@
      },
      "insight_type": "rank",
      "role": "2 · UNDERNOURISHED PEO",
-     "topic": "Undernourished people: top five",
-     "say": "India has 172,100,000 hungry people, nearly four times the next country, Nigeria. Nobody else is close."
+     "topic": "Undernourished India",
+     "say": "India has 172.1 million undernourished people, the largest listed national total by a wide margin."
     },
     {
      "source": "offline",
@@ -42458,8 +42458,8 @@
      },
      "insight_type": "trend",
      "role": "3 · UNDERNOURISHED PEO",
-     "topic": "Undernourished people: India",
-     "say": "India cut its hungry from 243,900,000 in 2005, but progress stalled, and lately the count is creeping back up."
+     "topic": "Undernourished India",
+     "say": "India’s undernourished count rose to 172.1 million, confirming its recent decline had stalled."
     }
    ],
    "brief": {
@@ -42494,24 +42494,25 @@
      }
     ]
    },
-   "words_by": "brain(attempt 3)",
+   "words_by": "chatgpt-rewrite",
    "editorial": {
-    "fp": "82aeaeae01d9",
+    "fp": "fcb8fc07ad71",
     "judged": "editorial/v1",
-    "ok": false,
-    "reasons": [
-     "premise: brain: The hook is vague and lacks a concrete, picture‑able surprise or stakes, making the pitch too generic."
-    ],
+    "ok": true,
+    "reasons": [],
     "brain": {
      "premise": {
-      "ok": false,
-      "reasons": [
-       "brain: The hook is vague and lacks a concrete, picture‑able surprise or stakes, making the pitch too generic."
-      ],
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
       "judge": "llm"
      }
     },
-    "at": "2026-12-03T12:07:51Z"
+    "at": "2026-12-20T12:32:45Z"
    },
    "scorecard": {
     "scores": {
@@ -42529,7 +42530,8 @@
     "note": "Add a clearer narrative shift between beats—show why the stall in India matters beyond raw numbers—to make the arc feel less like a list of facts.",
     "fp": "47fff36785f4ac7d"
    },
-   "hook_was": "World hunger is climbing again, and one country holds a quarter of the hungry."
+   "hook_was": "World hunger is climbing again, and one country holds a quarter of the hungry.",
+   "rewritten_at": "2026-12-20T12:32:45Z"
   },
   {
    "slug": "one-country-drove-the-world-s-recent-displacement-surge",
