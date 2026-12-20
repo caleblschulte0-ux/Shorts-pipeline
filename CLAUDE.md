@@ -1129,7 +1129,9 @@ Compilation dedupe rides `story_key` (member-set hash), never member
   the whole video, no narrator. Somebody LOOKS before it is cut (`roundup.look`,
   dry run 50633638410: a streamer at his desk in a ski trip, a fall too
   far away to see): a viewer reads a row of frames per part and a part
-  that is not the event or cannot be seen at phone size is left out and
+  that is not the event, cannot be seen at phone size or in which nothing
+  happens is left out (the planner, who cannot see, is told each clip's
+  loudest seconds: `roundup.loud`) and
   the parts that passed are cut as they are when they are still a
   roundup (`still_a_roundup`), else the rest is planned again; nobody to look is no roundup. Two streamers carrying
   ONE camera are one seat (`roundup.one_seat_each`, measured on the
