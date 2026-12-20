@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r26",
+  "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
+  "by": "chatgpt",
+  "written_at": "2026-12-20T12:44:00Z",
+  "title": "India Holds The Largest Undernourished Count As World Hunger Rises Again",
+  "hook": "India carries more undernourished people than any other listed country.",
+  "closing": "When India’s undernourished count rises, a major piece of world hunger progress reverses.",
+  "question": "What would restart India’s progress?",
+  "segments": [
+    {
+      "topic": "Undernourished Worldwide",
+      "say": "Worldwide undernourishment reached 685.6 million people, reversing part of the earlier decline."
+    },
+    {
+      "topic": "Undernourished India",
+      "say": "India has 172.1 million undernourished people, the largest listed national total by a wide margin."
+    },
+    {
+      "topic": "Undernourished India",
+      "say": "India’s undernourished count rose to 172.1 million, confirming its recent decline had stalled."
+    }
+  ]
+}
