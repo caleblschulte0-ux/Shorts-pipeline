@@ -1,7 +1,19 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-20T12:22:50Z",
+ "updated": "2026-12-20T12:25:31Z",
  "open": [
+  {
+   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r32",
+   "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+   "filed": "2026-12-20T12:25:31Z",
+   "why": [
+    "narration: beat 1 reads off 3 numbers: say one, and what it means",
+    "narration: beat 2 reads off 2 numbers: say one, and what it means",
+    "narration: beat 3 reads off 3 numbers: say one, and what it means"
+   ],
+   "request": "exchange/rewrites/20261220/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r32.request.json",
+   "answer_path": "exchange/rewrites/20261220/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r32.answer.json"
+  },
   {
    "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r36",
    "slug": "school-is-not-as-evenly-spread-as-you-think",
@@ -11,18 +23,6 @@
    ],
    "request": "exchange/rewrites/20261220/school-is-not-as-evenly-spread-as-you-think__785e1c40_r36.request.json",
    "answer_path": "exchange/rewrites/20261220/school-is-not-as-evenly-spread-as-you-think__785e1c40_r36.answer.json"
-  },
-  {
-   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r31",
-   "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
-   "filed": "2026-12-20T12:22:44Z",
-   "why": [
-    "narration: beat 1 reads off 3 numbers: say one, and what it means",
-    "narration: beat 2 reads off 2 numbers: say one, and what it means",
-    "narration: beat 3 reads off 3 numbers: say one, and what it means"
-   ],
-   "request": "exchange/rewrites/20261220/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r31.request.json",
-   "answer_path": "exchange/rewrites/20261220/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r31.answer.json"
   },
   {
    "id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r25",
@@ -96,6 +96,17 @@
    ],
    "request": "exchange/rewrites/20261220/america-is-flying-less-while-the-world-flies-more__3e2ccecc_r23.request.json",
    "answer_path": "exchange/rewrites/20261220/america-is-flying-less-while-the-world-flies-more__3e2ccecc_r23.answer.json"
+  },
+  {
+   "id": "pakistan-has-more-teachers-than-america__496d1940_r26",
+   "slug": "pakistan-has-more-teachers-than-america",
+   "filed": "2026-12-20T12:20:14Z",
+   "why": [
+    "thesis: seg1 ('Teachers primary education') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Discusses global primary teacher growth, not Pakistan vs America and doesn't follow from beat 0.",
+    "thesis: seg2 ('Military expenditure') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Talks about military spending, unrelated to teacher numbers and not a logical continuation."
+   ],
+   "request": "exchange/rewrites/20261220/pakistan-has-more-teachers-than-america__496d1940_r26.request.json",
+   "answer_path": "exchange/rewrites/20261220/pakistan-has-more-teachers-than-america__496d1940_r26.answer.json"
   },
   {
    "id": "back-to-sleep-campaign-cut-sids__a3b793a5_r2",
