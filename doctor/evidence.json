@@ -4436,8 +4436,8 @@
     }
   },
   "recent_commits": [
-    "51b4201 2026-12-20 claim: mailbox verdicts 2026-12-20T04:48Z [skip ci]",
-    "3dcd664 2026-12-20 claim: mailbox verdicts 2026-12-20T03:48Z [skip ci]"
+    "2943aa4 2026-12-20 watchdog: phase A readiness 20261220 [skip ci]",
+    "019e9cf 2026-12-20 exchange: phase A bundle for 20261220 [skip ci]"
   ],
   "channel_performance": {
     "trending": {
@@ -4539,31 +4539,31 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 169,
+      "videos": 171,
       "top_by_vph": [
         {
-          "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-          "vph": 1.05,
-          "views": 749
-        },
-        {
-          "title": "Jerma985 Launches Into Orbit And Laughs About It",
-          "vph": 0.62,
-          "views": 17
-        },
-        {
-          "title": "Jynxzi Reacts To Mbappe Goal After He Breaks Defender's Ankles",
-          "vph": 0.61,
-          "views": 28
-        },
-        {
-          "title": "Fuslie Says Getting High Feels Good In Clip",
-          "vph": 0.55,
+          "title": "IShowSpeed Drives A Busted Car To Unserly's House In GTA 6",
+          "vph": 0.88,
           "views": 2
         },
         {
+          "title": "Jerma985 Shotgun Clip: Posting Any Available Units To Keep Lotto",
+          "vph": 0.76,
+          "views": 4
+        },
+        {
+          "title": "Jynxzi Reacts To Mbappe Goal After He Breaks Defender's Ankles",
+          "vph": 0.62,
+          "views": 35
+        },
+        {
+          "title": "Jerma985 Launches Into Orbit And Laughs About It",
+          "vph": 0.6,
+          "views": 23
+        },
+        {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.45,
+          "vph": 0.44,
           "views": 175
         }
       ],
