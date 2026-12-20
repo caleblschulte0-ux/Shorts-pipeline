@@ -1,37 +1,37 @@
 {
  "date": "2026-12-20",
- "note": "Batch written for the hands-on rules (README 'His hands do the event'): every hero object is at least Data's size. One new candidate (pollen_clouds) plus ten sourced candidates from the 12-18 and 12-19 batches that were never built.",
+ "note": "Second batch of 2026-12-20: the first (kept as 2026-12-20.a) passed nothing; its best WHY (pollen, why 9, mine 9) was too familiar (rare 5). Re-pitched as the real record event, Atlanta's yellow city of March 2025. Hero objects are all at least Data's size.",
  "candidates": [
   {
-   "id": "pollen_clouds",
+   "id": "yellow_city",
    "stake": "you",
-   "when": 2026,
-   "hook": "The trees are dumping a fifth more pollen on you than they did in 1990.",
-   "story": "If your allergies feel worse every year, they are. Pollen counts from 60 stations across North America show the season now starts about twenty days earlier than in 1990 and carries about a fifth more pollen, and in April 2026 a Lancet report found Europe's season up to two weeks longer than in the 1990s. The why: the last frost comes earlier so trees start sooner, and the extra carbon dioxide in the air is plant food, so every tree and weed makes more pollen.",
-   "seen": "A man bumps a pine tree and a thick yellow cloud of pollen bursts off it and rolls over a parked car, turning it yellow.",
-   "question": "Why is allergy season getting longer and worse every year?",
+   "when": 2025,
+   "hook": "Atlanta's air held so much pollen it turned the whole city yellow, a record.",
+   "story": "On March 29, 2025, Atlanta counted 14,801 grains of pollen in every cubic metre of air, the most in 35 years of records and about ten times the level doctors call extremely high; cars, porches and dogs went yellow, and the next day beat the old record too. It was not a freak. Pollen counts across North America show the season starting about twenty days earlier than in 1990 with a fifth more pollen. The why: winters end sooner so trees start early, and the extra carbon dioxide in the air is plant food, so every tree makes more.",
+   "seen": "A whole street with every car, porch and dog coated thick yellow, and a pine tree letting go a yellow cloud like smoke when a man bumps it.",
+   "question": "Why did a whole city turn yellow with pollen, and why is it getting worse?",
    "data": {
-    "finding": "Pollen counts from 60 North American stations show the season starting about 20 days earlier and carrying about 21% more pollen in 2018 than in 1990 (Anderegg et al., PNAS 2021); the Lancet Countdown in Europe 2026 report found the season prolonged by one to two weeks against 1991 to 2000.",
-    "publisher": "PNAS / The Lancet Public Health",
-    "url": "https://www.carbonbrief.org/climate-change-has-worsened-north-americas-pollen-season/"
+    "finding": "Atlanta Allergy and Asthma counted 14,801 pollen grains per cubic metre on March 29, 2025, the highest in 35 years of records (old record 9,369, set in 2012; 'extremely high' starts at 1,500). Across 60 North American stations the season starts about 20 days earlier and carries about 21% more pollen than in 1990 (Anderegg et al., PNAS 2021).",
+    "publisher": "Atlanta Journal-Constitution / PNAS",
+    "url": "https://ajc.com/news/atlanta-news/atlanta-records-highest-level-of-pollen-in-35-years/UXXRROPPH5D4JI4G66OLA53RS4"
    },
    "w5": {
-    "who": "Everyone with hay fever, across North America and Europe",
-    "what": "Pollen season starts weeks earlier and the air carries about a fifth more pollen",
-    "when": "1990 to now; the Lancet report came out in April 2026",
-    "where": "North America and Europe, worst in Texas, the Midwest and the Southeast",
-    "why": "Earlier last frosts start the trees sooner, and extra carbon dioxide feeds plants so they make more pollen"
+    "who": "People in Atlanta, Georgia, and everyone with hay fever",
+    "what": "A record pollen count turned a city yellow; pollen season is longer and heavier every decade",
+    "when": "March 29, 2025; the trend runs from 1990 to now",
+    "where": "Atlanta, Georgia, and across North America",
+    "why": "No hard freeze and an early warm spring set every tree off at once; warmer winters and extra carbon dioxide make trees start sooner and make more pollen"
    },
    "sources": [
+    "https://ajc.com/news/atlanta-news/atlanta-records-highest-level-of-pollen-in-35-years/UXXRROPPH5D4JI4G66OLA53RS4",
     "https://www.carbonbrief.org/climate-change-has-worsened-north-americas-pollen-season/",
-    "https://news.stv.tv/world/hay-fever-season-two-weeks-longer-compared-to-the-90s-review-claims",
-    "https://www.hsph.harvard.edu/c-change/news/climate-change-is-driving-longer-more-severe-pollen-seasons-study-finds/"
+    "https://news.stv.tv/world/hay-fever-season-two-weeks-longer-compared-to-the-90s-review-claims"
    ],
    "beats": [
-    "A man shoves a pine trunk and a thick yellow pollen cloud bursts off it and buries his car in yellow",
-    "He pushes a squeegee across the yellow windscreen and a second cloud rolls down the whole street",
+    "A man shoves a pine trunk and a thick yellow cloud bursts off it and rolls down a street where every car is already yellow",
+    "He pushes a wide broom down a driveway and a knee-high drift of yellow dust builds in front of it",
     "He carries the last block of winter ice out of the garden and the bare tree behind him bursts into catkins weeks early",
-    "He opens the valve on a gas cylinder into a glass greenhouse and the ragweed inside doubles in height and puffs yellow",
+    "He opens the valve on a gas cylinder into a glass greenhouse and the small pine inside doubles in height and puffs yellow",
     "He sneezes so hard he is blown back into the hedge, which puffs yellow too"
    ]
   },

@@ -1,0 +1,370 @@
+{
+ "date": "2026-12-20",
+ "note": "Batch written for the hands-on rules (README 'His hands do the event'): every hero object is at least Data's size. One new candidate (pollen_clouds) plus ten sourced candidates from the 12-18 and 12-19 batches that were never built.",
+ "candidates": [
+  {
+   "id": "pollen_clouds",
+   "stake": "you",
+   "when": 2026,
+   "hook": "The trees are dumping a fifth more pollen on you than they did in 1990.",
+   "story": "If your allergies feel worse every year, they are. Pollen counts from 60 stations across North America show the season now starts about twenty days earlier than in 1990 and carries about a fifth more pollen, and in April 2026 a Lancet report found Europe's season up to two weeks longer than in the 1990s. The why: the last frost comes earlier so trees start sooner, and the extra carbon dioxide in the air is plant food, so every tree and weed makes more pollen.",
+   "seen": "A man bumps a pine tree and a thick yellow cloud of pollen bursts off it and rolls over a parked car, turning it yellow.",
+   "question": "Why is allergy season getting longer and worse every year?",
+   "data": {
+    "finding": "Pollen counts from 60 North American stations show the season starting about 20 days earlier and carrying about 21% more pollen in 2018 than in 1990 (Anderegg et al., PNAS 2021); the Lancet Countdown in Europe 2026 report found the season prolonged by one to two weeks against 1991 to 2000.",
+    "publisher": "PNAS / The Lancet Public Health",
+    "url": "https://www.carbonbrief.org/climate-change-has-worsened-north-americas-pollen-season/"
+   },
+   "w5": {
+    "who": "Everyone with hay fever, across North America and Europe",
+    "what": "Pollen season starts weeks earlier and the air carries about a fifth more pollen",
+    "when": "1990 to now; the Lancet report came out in April 2026",
+    "where": "North America and Europe, worst in Texas, the Midwest and the Southeast",
+    "why": "Earlier last frosts start the trees sooner, and extra carbon dioxide feeds plants so they make more pollen"
+   },
+   "sources": [
+    "https://www.carbonbrief.org/climate-change-has-worsened-north-americas-pollen-season/",
+    "https://news.stv.tv/world/hay-fever-season-two-weeks-longer-compared-to-the-90s-review-claims",
+    "https://www.hsph.harvard.edu/c-change/news/climate-change-is-driving-longer-more-severe-pollen-seasons-study-finds/"
+   ],
+   "beats": [
+    "A man shoves a pine trunk and a thick yellow pollen cloud bursts off it and buries his car in yellow",
+    "He pushes a squeegee across the yellow windscreen and a second cloud rolls down the whole street",
+    "He carries the last block of winter ice out of the garden and the bare tree behind him bursts into catkins weeks early",
+    "He opens the valve on a gas cylinder into a glass greenhouse and the ragweed inside doubles in height and puffs yellow",
+    "He sneezes so hard he is blown back into the hedge, which puffs yellow too"
+   ]
+  },
+  {
+   "id": "japan_bears",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Japan's forests ran out of acorns, so the bears went shopping.",
+   "story": "The oaks and beeches in northern Japan's mountains dropped almost no nuts in 2025, and the farm villages that used to stand between forest and town have emptied of people, so hungry bears walked straight down into the streets: sightings in Akita rose six-fold to more than 8,000, a record 13 people were killed, one bear walked into a supermarket, and in November the army was sent in to set traps. 2026 opened with record sightings again.",
+   "seen": "A black bear pushing a shopping trolley aside in a supermarket aisle while soldiers carry a steel box trap past the door.",
+   "question": "Why are bears suddenly walking into Japan's supermarkets?",
+   "data": {
+    "finding": "Japan's Environment Ministry counted a record 13 people killed by bears in the year from April 2025, more than double the old record of six; Akita's sightings rose six-fold to over 8,000, and the ministry blames a poor acorn crop.",
+    "publisher": "NPR / Japan Ministry of the Environment",
+    "url": "https://www.npr.org/2025/11/06/nx-s1-5600582/japan-bear-attacks"
+   },
+   "w5": {
+    "who": "People in the towns of Akita and Iwate, northern Japan",
+    "what": "Record bear attacks in streets, homes and shops; soldiers sent to trap them",
+    "when": "Autumn 2025, with record sightings again in 2026",
+    "where": "Akita and Iwate prefectures, Japan",
+    "why": "The mountain acorn crop failed and the emptying villages no longer keep bears away from towns"
+   },
+   "sources": [
+    "https://www.npr.org/2025/11/06/nx-s1-5600582/japan-bear-attacks",
+    "https://www.nbcnews.com/world/asia/japan-bear-attacks-troops-deployed-akita-record-sightings-rcna242058",
+    "https://www.popsci.com/environment/japan-deploys-army-bears/"
+   ],
+   "beats": [
+    "A bear walks into a supermarket aisle and shoppers scatter",
+    "Up the mountain the oaks are bare: a thin bear shakes a tree and not one acorn falls",
+    "The bear strolls down through an abandoned farm village, eating persimmons off a tree nobody picks",
+    "Soldiers haul a steel box trap baited with honey into town",
+    "A bear rings a doorbell as the sightings board spins past 8,000"
+   ]
+  },
+  {
+   "id": "heathrow_fatberg",
+   "stake": "you",
+   "when": 2026,
+   "hook": "A half-kilometre monster grew in the sewer under Heathrow, and your wet wipes built it.",
+   "story": "In March 2026 sewer crews near Heathrow Airport found a fatberg 500 metres long, months after 100 and 120 tonne ones were dug out of London and Oxford. The why: a wipe labelled flushable does not fall apart, it snags, cooking fat poured down sinks cools and sets around it like candle wax, and the lump grows until the sewer backs up into homes.",
+   "seen": "A brick sewer tunnel plugged wall to wall by a pale greasy mass with wipes hanging out of it, a worker with a shovel beside it for scale.",
+   "question": "How does a sewer grow a monster?",
+   "data": {
+    "finding": "Water UK says about 2.9 billion wet wipes are flushed in Britain each year and wipes are in 94% of sewer blockages; the fatberg found near Heathrow in March 2026 was 500 metres long.",
+    "publisher": "Water UK / Thames Water",
+    "url": "https://water.org.uk/news-views-publications/views/one-year-go-upcoming-ban-plastic-wet-wipes"
+   },
+   "w5": {
+    "who": "Thames Water's sewer crews, and every household that flushes a wipe",
+    "what": "A 500 metre fatberg blocking the sewers by Heathrow Airport",
+    "when": "March 2026",
+    "where": "West London, England",
+    "why": "Wet wipes do not break down, and cooking fat cools and hardens around them"
+   },
+   "sources": [
+    "https://water.org.uk/news-views-publications/views/one-year-go-upcoming-ban-plastic-wet-wipes",
+    "https://www.thameswater.co.uk/news/2025/oct/thames-water-removes-100-tonne-fatberg",
+    "https://www.thameswater.co.uk/news/2025/aug/120-tonne-fatberg-removed-from-oxford-sewer"
+   ],
+   "beats": [
+    "A sewer tunnel plugged wall to wall by a pale greasy mass",
+    "A wipe goes down a toilet and comes out of the pipe whole, snagging on a brick",
+    "A frying pan of fat is poured down a sink and sets white around the wipe",
+    "The lump rolls and grows like a snowball until it fills the tunnel",
+    "A street manhole burps and a bathroom floor floods"
+   ]
+  },
+  {
+   "id": "trash_geyser",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "A landfill outside Los Angeles just erupted like a volcano made of trash.",
+   "story": "A closed landfill near Los Angeles has been cooking itself from the inside since 2022. Buried garbage got so hot it started to break down into gas and a black boiling liquid, and the heat keeps spreading under the cover. On November sixteenth, 2026, a crew drilled a new well to let the pressure out, hit a gas pocket a hundred and fifty feet down, and the hole blew a geyser of rotting trash into the sky. Six workers were hosed down by hazmat teams and the county told neighbors to go to hotels.",
+   "seen": "A drill rig on a tarp-covered hill of garbage, and a brown geyser of trash and gas blasting out of the hole high over the workers.",
+   "question": "Why did a landfill erupt like a volcano?",
+   "data": {
+    "finding": "Chiquita Canyon Landfill has had an underground heat-producing reaction since 2022 that liquefies trash and builds up gas; on Nov. 16, 2026 crews drilling a relief well hit a pressurized gas pocket about 150 feet down and it erupted, sending four workers to hospital and prompting an emergency health order.",
+    "publisher": "KTLA / U.S. EPA",
+    "url": "https://ktla.com/news/local-news/massive-geyser-of-rotting-trash-prompts-emergency-health-order-in-l-a-county/amp/"
+   },
+   "w5": {
+    "who": "Drill crews at Chiquita Canyon Landfill and the families living beside it in Castaic",
+    "what": "A relief well hit a gas pocket and a geyser of rotting trash and gas erupted",
+    "when": "November 16, 2026; the underground reaction began in 2022",
+    "where": "Castaic, Los Angeles County, California",
+    "why": "Buried trash is reacting and heating itself deep in the mound, turning garbage into trapped gas and boiling liquid until something lets the pressure out"
+   },
+   "sources": [
+    "https://ktla.com/news/local-news/massive-geyser-of-rotting-trash-prompts-emergency-health-order-in-l-a-county/amp/",
+    "https://www.bostonglobe.com/2026/11/30/nation/trash-geyser-is-latest-trouble-closed-california-landfill/",
+    "https://epa.gov/ca/chiquita-canyon-landfill",
+    "https://calepa.ca.gov/chiquita-canyon-response/"
+   ],
+   "beats": [
+    "A drill bites into a tarp-covered hill and a brown geyser of trash blasts out of the hole",
+    "Cut-open hill: deep inside, the garbage glows and smokes with no flame",
+    "A black liquid boils up a pipe and fills a row of tanks to the brim",
+    "The plastic cover over the hill swells into a giant bubble and splits",
+    "Neighbors' houses below the hill: a brown cloud rolls down and families load cars"
+   ]
+  },
+  {
+   "id": "starlink_falling",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "One or two satellites now fall out of the sky every single day.",
+   "story": "Astronomer Jonathan McDowell counted in October 2025: one to two Starlink satellites burn up over Earth every day, and people keep filming the fireballs. The why: each satellite is built to last about five years and is then steered down on purpose, and with thousands launched the retirements now come daily; he expects about five a day once the big constellations are complete.",
+   "seen": "A string of bright fireballs breaking apart across the night sky over a quiet street while a man films on his phone.",
+   "question": "Why are satellites falling out of the sky every day now?",
+   "data": {
+    "finding": "Smithsonian astrophysicist Jonathan McDowell said one to two Starlink satellites are reentering every day, and about five a day could reenter once planned constellations reach about 30,000 satellites.",
+    "publisher": "EarthSky",
+    "url": "https://earthsky.org/human-world/1-to-2-starlink-satellites-falling-back-to-earth-each-day/"
+   },
+   "w5": {
+    "who": "Astronomer Jonathan McDowell and people filming fireballs",
+    "what": "Satellites burning up in the atmosphere daily",
+    "when": "Counted in October 2025, rising since May 2024",
+    "where": "Low Earth orbit, seen worldwide",
+    "why": "Satellites last about five years and are deorbited on purpose, and there are now thousands"
+   },
+   "sources": [
+    "https://earthsky.org/human-world/1-to-2-starlink-satellites-falling-back-to-earth-each-day/",
+    "https://www.theregister.com/2025/10/06/starlink_vaporizes_satellites_daily/"
+   ],
+   "beats": [
+    "A fireball breaks into a string of sparks over a suburb",
+    "A rocket fairing opens and a stack of flat satellites fans out",
+    "A satellite's clock hits five years and its thruster turns it down",
+    "It glows, melts and trails metal smoke",
+    "A tally board flips to two today"
+   ]
+  },
+  {
+   "id": "kilauea_fountains",
+   "stake": "extreme",
+   "when": 2026,
+   "hook": "Hawaii's volcano has shot lava three Statues of Liberty high, 58 times in a row.",
+   "story": "Since December 2024 Kilauea has erupted in bursts: the crater goes quiet for days, then a fountain of lava roars up for a few hours and dies within minutes. In July 2026 episode 51 reached about 950 feet, and on December 14, 2026 episode 58 threw lava 500 feet up. The why: as magma rises, the gas dissolved in it comes out as bubbles, exactly like opening a shaken bottle of soda, and the foam blasts out of a narrow vent; then the chamber has to refill before it can do it again.",
+   "seen": "A roaring orange fountain of lava three times taller than the Statue of Liberty standing out of a black crater at night, glowing rock raining down around it.",
+   "question": "Why does Kilauea keep shooting lava a thousand feet into the air and then stopping?",
+   "data": {
+    "finding": "USGS measured Kilauea's episode 51 fountain at about 950 feet (290 m) in July 2026; episode 58 on December 14, 2026 reached about 500 feet. USGS says gas coming out of the rising magma as bubbles, like opening a bottle of soda, is a major driving force of the fountains.",
+    "publisher": "USGS Hawaiian Volcano Observatory",
+    "url": "https://www.usgs.gov/observatories/hvo/news/volcano-watch-when-have-lava-fountains-formed-kilauea-and-what-are-their"
+   },
+   "w5": {
+    "who": "Scientists at the USGS Hawaiian Volcano Observatory and visitors on the crater rim",
+    "what": "58 separate lava fountain episodes from one crater, up to about 950 feet high",
+    "when": "December 2024 to December 2026, the latest on December 14, 2026",
+    "where": "Halemaumau crater, Kilauea, Hawaii",
+    "why": "Gas bubbles out of rising magma like a shaken soda and blasts foam through a narrow vent, then the chamber refills"
+   },
+   "sources": [
+    "https://www.usgs.gov/observatories/hvo/news/volcano-watch-when-have-lava-fountains-formed-kilauea-and-what-are-their",
+    "https://volcanoes.usgs.gov/hans-public/notice/DOI-USGS-HVO-2026-07-16T03:55:25+00:00",
+    "https://mauinow.com/2026/12/14/episode-58-of-kilauea-summit-eruption-brings-500-foot-lava-fountains-ends-after-6-hours/"
+   ],
+   "beats": [
+    "A lava fountain taller than three Statues of Liberty roars out of a black crater",
+    "A giant shaken soda bottle is opened and foam blasts out of its narrow neck",
+    "Underground: bubbles swell in rising magma and squeeze up a thin pipe",
+    "The fountain dies in minutes and glowing lava drains back down the vent like a bathtub",
+    "Golden glass hair and light black pebbles rain on a car park as the counter clicks to 58"
+   ]
+  },
+  {
+   "id": "michigan_ice_shove",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "In Michigan the frozen lake climbed out of the water and smashed into people's houses.",
+   "story": "In April 2026, after heavy rain and snowmelt flooded Cheboygan County, wind drove the breaking lake ice of Black Lake and Mullett Lake onto shore. The sheets piled into walls of ice that rammed through windows, doors and walls of lakeside homes, in places as high as the roof; one woman's house was damaged beyond repair. The why: a lake's ice sheet is a raft miles wide; when a thaw loosens it from the shore and floodwater lifts it, a steady wind pushes the whole sheet, and the shore is where it has to go.",
+   "seen": "A wall of broken lake ice grinding up a lawn and punching through the side of a lake cottage.",
+   "question": "How does a frozen lake crawl into people's houses?",
+   "data": {
+    "finding": "In April 2026 wind-driven ice shoves on Black Lake and Mullett Lake pushed ice into homes, in places reaching rooftop height, after nearly every waterway in Cheboygan County overflowed.",
+    "publisher": "Associated Press (via WTOP)",
+    "url": "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/"
+   },
+   "w5": {
+    "who": "Lakeside homeowners in Cheboygan County, Michigan",
+    "what": "Ice shoves: lake ice pushed ashore into houses",
+    "when": "April 2026",
+    "where": "Black Lake and Mullett Lake, northern Michigan",
+    "why": "Floodwater lifted and loosened the ice sheet and the wind shoved the whole sheet ashore"
+   },
+   "sources": [
+    "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/",
+    "https://bridgemi.com/michigan-environment-watch/after-floods-ice-chunks-battering-homes-in-northern-michigan/",
+    "https://fortune.com/2026/04/23/its-raining-ice-in-michigan-theyre-mini-glaciers-if-you-will/"
+   ],
+   "beats": [
+    "A wall of ice punches through a lake cottage",
+    "Rain and snowmelt flood the lake and lift the ice",
+    "The ice sheet breaks free of the shore",
+    "Wind shoves the whole sheet up the lawn",
+    "Ice stacks as high as the roof"
+   ]
+  },
+  {
+   "id": "radioactive_shrimp",
+   "stake": "you",
+   "when": 2025,
+   "hook": "Radioactive shrimp reached American freezers, and a scrapyard is why.",
+   "story": "In August 2025 customs scanners at four US ports found cesium-137 in frozen shrimp from Indonesia, and bags sold at big supermarkets were recalled for months. The why: a steel plant next door to the shrimp packer melted scrap metal that hid an old radioactive source, and the furnace dust settled over the industrial park; the same dust later turned up on cloves.",
+   "seen": "A supermarket freezer door open on bags of shrimp while a Geiger counter needle swings across.",
+   "question": "How did shrimp become radioactive?",
+   "data": {
+    "finding": "The FDA measured about 68 becquerels of cesium-137 per kilogram in the shrimp, far under its 1,200 limit but enough to recall it; Indonesia traced it to a steel maker that smelted contaminated scrap.",
+    "publisher": "Consumer Reports / FDA",
+    "url": "https://www.consumerreports.org/health/food-safety/radioactive-shrimp-explained-a5493175857"
+   },
+   "w5": {
+    "who": "American shoppers and the FDA's port inspectors",
+    "what": "Frozen shrimp carrying radioactive cesium recalled from supermarkets",
+    "when": "August to December 2025",
+    "where": "US ports and stores; an industrial park in Cikande, Indonesia",
+    "why": "A steel plant melted scrap with a radioactive source in it and the dust spread to the shrimp packer next door"
+   },
+   "sources": [
+    "https://www.consumerreports.org/health/food-safety/radioactive-shrimp-explained-a5493175857",
+    "https://www.foodsafetynews.com/2025/12/more-shrimp-recalled-for-possible-radioactivity/",
+    "https://www.clickorlando.com/health/2025/09/05/radioactive-metal-at-an-indonesia-industrial-site-may-be-linked-to-shrimp-recall/"
+   ],
+   "beats": [
+    "A freezer door opens on bags of shrimp and a Geiger counter needle swings",
+    "A port scanner arch flashes red over a shipping container",
+    "A scrapyard claw drops an old lead capsule into a glowing furnace",
+    "Grey dust drifts from the chimney over the fence onto trays of shrimp",
+    "A shopper's trolley: the shrimp bag is swapped for a recall notice on the shelf"
+   ]
+  },
+  {
+   "id": "city_rats_boom",
+   "stake": "you",
+   "when": 2025,
+   "hook": "Rats are taking over cities, and warm winters are why.",
+   "story": "A 2025 study of 16 cities found rat numbers climbing in 11 of them, fastest in Washington, San Francisco, Toronto and New York. The why: rats stop breeding and stay underground when it is cold, and the cities that warmed the most gained the most rats, because every extra warm week is another week to feed and another litter.",
+   "seen": "A city pavement at night where rats pour out of a split rubbish bag while snow that should be there is rain.",
+   "question": "Why are cities filling up with rats?",
+   "data": {
+    "finding": "Of 16 cities studied, 11 showed significant rises in rats, and the cities that warmed the most had the biggest increases (Science Advances, January 2025).",
+    "publisher": "Science Advances / University of Richmond",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11784805/"
+   },
+   "w5": {
+    "who": "People in Washington, San Francisco, Toronto, New York and seven other cities",
+    "what": "Rat sightings and complaints rising year after year",
+    "when": "Study published January 2025",
+    "where": "Sixteen cities, mostly in North America",
+    "why": "Warmer winters give rats more weeks to forage above ground and breed"
+   },
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11784805/",
+    "https://www.npr.org/2025/01/31/nx-s1-5279426/population-rats-climate-change-cities",
+    "https://www.nationalgeographic.com/animals/article/cities-urban-rat-populations-warmer-climate"
+   ],
+   "beats": [
+    "Rats pour out of a split rubbish bag on a wet pavement",
+    "A street thermometer climbs and a frozen burrow thaws; a nose pokes out",
+    "One rat pair on a calendar becomes a heap of pups, page after page",
+    "A city inspector's map of pins doubles, then covers the wall",
+    "A rat drags a whole pizza slice down the subway stairs past a trap"
+   ]
+  },
+  {
+   "id": "sargassum_wall",
+   "stake": "you",
+   "when": 2026,
+   "hook": "A belt of rotting seaweed wider than the Atlantic is burying beaches.",
+   "story": "Before 2011 this seaweed belt did not exist. Now it stretches from Africa to Mexico, and scientists say it has more than doubled every five years. In June 2026 the Gulf alone held five million tons, nearly double its old record. It lands on beaches in brown walls, and as it rots it gives off the gas that smells like rotten eggs. Mexico can only haul away about twelve hundred tons a day. The why: rivers carry farm fertilizer into the ocean, and the seaweed feeds on it.",
+   "seen": "A white Caribbean resort beach buried under a waist-high brown wall of seaweed, with a tractor trying to push it back.",
+   "question": "Why is a giant belt of seaweed burying beaches?",
+   "data": {
+    "finding": "University of South Florida satellite counts put the Gulf at 5 million metric tons of sargassum in June 2026, nearly double its previous record, and the Atlantic belt has more than doubled every five years since it appeared in 2011.",
+    "publisher": "NASA Earth Observatory / University of South Florida",
+    "url": "https://science.nasa.gov/earth/earth-observatory/sizing-up-the-sargassum-belt/"
+   },
+   "w5": {
+    "who": "Beach towns from the Caribbean to Florida and Mexico",
+    "what": "Record amounts of sargassum seaweed piling onto beaches and rotting",
+    "when": "Summer 2026; the belt first appeared in 2011",
+    "where": "The Atlantic, the Caribbean and the Gulf",
+    "why": "Fertilizer washed down rivers feeds the seaweed, and warm water lets it grow into a belt that currents push onto the shore"
+   },
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/sizing-up-the-sargassum-belt/",
+    "https://www.pbs.org/newshour/science/huge-blankets-of-seaweed-are-smothering-coastlines-from-the-caribbean-to-mexico",
+    "https://gizmodo.com/nasa-map-reveals-record-blob-of-vacation-wrecking-seaweed-2000792400",
+    "https://e360.yale.edu/features/sargassum-belt"
+   ],
+   "beats": [
+    "A brown wave rolls onto a white resort beach and leaves a waist-high wall of seaweed",
+    "From space: a brown belt stretching from Africa to Mexico",
+    "A river mouth pours green farm water into the sea and the seaweed swells",
+    "The pile rots, yellow gas rises and beach chairs empty",
+    "A tractor pushes the wall back while the next brown wave arrives behind it"
+   ]
+  },
+  {
+   "id": "horned_rabbits",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "Rabbits in Colorado grew black horns and face tentacles, and it is a virus.",
+   "story": "In August 2025 people in Fort Collins, Colorado photographed wild cottontails with black spikes growing from their heads and mouths. The why: the Shope papillomavirus, carried between rabbits by summer ticks and fleas, makes skin cells pile up into hard keratin horns; most rabbits beat it and the horns fall off. It cannot infect people, and studying it is how scientists learned that viruses can cause cancer.",
+   "seen": "A wild rabbit on a suburban lawn with a crown of black horns growing out of its face.",
+   "question": "Why are rabbits growing horns?",
+   "data": {
+    "finding": "Colorado Parks and Wildlife said the growths are caused by the Shope papillomavirus, first identified in 1933 and spread by the fleas and ticks that are most active in summer; it affects only rabbits and hares.",
+    "publisher": "CBS News / Colorado Parks and Wildlife",
+    "url": "https://www.cbsnews.com/news/rabbits-horns-colorado-shope-papillomavirus"
+   },
+   "w5": {
+    "who": "Residents of Fort Collins and Colorado Parks and Wildlife",
+    "what": "Wild rabbits with horn-like growths on their heads",
+    "when": "August 2025",
+    "where": "Fort Collins, Colorado",
+    "why": "A rabbit virus carried by ticks and fleas makes skin grow into keratin horns"
+   },
+   "sources": [
+    "https://www.cbsnews.com/news/rabbits-horns-colorado-shope-papillomavirus",
+    "https://www.scientificamerican.com/article/why-are-rabbits-sprouting-tentacles/",
+    "https://www.nbcnews.com/news/us-news/rabbits-horns-colorado-are-called-frankenstein-bunnies-rcna224941"
+   ],
+   "beats": [
+    "A horned rabbit hops across a lawn and a jogger stops dead",
+    "A tick drops from long grass onto a rabbit's ear",
+    "Under the skin: cells stack up like bricks into a black spike",
+    "The horn snaps off and the rabbit is fine",
+    "A jackalope on a souvenir shop sign winks"
+   ]
+  }
+ ]
+}

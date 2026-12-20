@@ -411,7 +411,10 @@ def prompt_for(script):
     return prompt
 
 
-def judge(story, runs=3):
+RUNS = 3
+
+
+def judge(story, runs=RUNS):
     """a panel of cold readers; the story passes only if a majority pass it, and the verdict kept is the median one"""
     script = json.loads((STORIES / story / "script.json").read_text())
     prompt = prompt_for(script)
@@ -419,6 +422,11 @@ def judge(story, runs=3):
     procs = [subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for _ in range(runs)]
     vs = [v for v in (parse(p.communicate(timeout=600)[0], lines=len(script["lines"]), ground=grounded(script),
                             story=storied(script)) for p in procs) if v]
+    return settle(story, script, vs)
+
+
+def settle(story, script, vs):
+    """the panel's answers become the verdict: majority to pass, the median reader's words kept"""
     if not vs:
         raise SystemExit("STORY GATE: no judge answered: nothing written, the gate stays shut")
     vs.sort(key=lambda v: int(v.get("score") or 0))
@@ -433,9 +441,23 @@ def judge(story, runs=3):
     return v
 
 
+def record(story, files):
+    """the same verdict from readers run OUTSIDE this process (a session whose `claude` CLI is not signed in hands
+    prompt_for() to cold readers itself): each file is one reader's raw answer, parsed and settled by the same code.
+    RUNS readers at least, or nothing is written."""
+    script = json.loads((STORIES / story / "script.json").read_text())
+    vs = [v for v in (parse(Path(f).read_text(), lines=len(script["lines"]), ground=grounded(script), story=storied(script))
+                      for f in files) if v]
+    if len(vs) < RUNS:
+        raise SystemExit(f"STORY GATE: {len(vs)} readable answers, {RUNS} needed: nothing written")
+    return settle(story, script, vs)
+
+
 def main(argv):
-    if len(argv) == 3 and argv[1] == "judge":
-        v = judge(argv[2])
+    if len(argv) == 3 and argv[1] == "prompt":
+        print(prompt_for(json.loads((STORIES / argv[2] / "script.json").read_text()))); return 0
+    if (len(argv) == 3 and argv[1] == "judge") or (len(argv) > 3 and argv[1] == "record"):
+        v = judge(argv[2]) if argv[1] == "judge" else record(argv[2], argv[3:])
         print(f"STORY GATE {argv[2]}: {'PASS' if v['pass'] else 'FAIL'} {v['scores']}\n  retell: {v.get('retell')}\n"
               f"  twist: {v.get('twist')}\n  payoff: {v.get('payoff')}\n  cut: {v.get('cut')}  physical: {v.get('physical')}  unshowable: {v.get('unshowable')}  stiff: {v.get('stiff')}\n  problems: {v.get('problems')}")
         for r in v.get("panel") or []:
@@ -445,7 +467,7 @@ def main(argv):
         script = json.loads((STORIES / argv[2] / "script.json").read_text())
         ps = problems(argv[2], script)
         print("\n".join(ps) or "STORY GATE: ok"); return 1 if ps else 0
-    print("usage: story_gate.py judge STORY | check STORY"); return 1
+    print("usage: story_gate.py judge STORY | prompt STORY | record STORY ANSWER.json ANSWER.json ANSWER.json | check STORY"); return 1
 
 
 if __name__ == "__main__":
