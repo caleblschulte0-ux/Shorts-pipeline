@@ -518,7 +518,14 @@ def one_seat_each(clips: list[dict], thumbs=_thumbs) -> list[dict]:
     return [c for c in clips if id(c) in keep]
 
 
-LOOKS = 2                       # a plan, and one more without what failed
+LOOKS = 3                       # a plan, and two more without what failed
+
+
+def still_a_roundup(parts: list[dict]) -> bool:
+    """Do the parts a viewer passed make a roundup by themselves? Pure."""
+    secs = sum(float(p["end"]) - float(p["start"]) for p in parts)
+    return (len(parts) >= MIN_PARTS and secs >= MIN_S
+            and len({p["streamer"] for p in parts}) >= MIN_STREAMERS)
 
 
 def make(event: dict, out: Path, work: Path, *, fetch, transcribe) -> dict | None:
@@ -558,15 +565,23 @@ def make(event: dict, out: Path, work: Path, *, fetch, transcribe) -> dict | Non
                 break
             for src, why in bad.items():
                 print(f"[roundup] a part is left out: {why}", flush=True)
-            # the clip that failed is not offered again; what is left
-            # has to be an event by itself
-            clips = [c for c in clips if c["path"] not in bad]
-            plan = None
-            why = event_problems(clips)
-            if why:
-                print("[roundup] what is left is not a roundup: "
-                      + "; ".join(why), flush=True)
-                return None
+            # what the viewer passed is cut as it is when it is still a
+            # roundup by itself: a second plan is a second set of parts
+            # nobody has looked at
+            left = [p for p in plan["parts"] if p["src"] not in bad]
+            if not still_a_roundup(left):
+                # the clip that failed is not offered again; what is
+                # left has to be an event by itself
+                clips = [c for c in clips if c["path"] not in bad]
+                plan = None
+                why = event_problems(clips)
+                if why:
+                    print("[roundup] what is left is not a roundup: "
+                          + "; ".join(why), flush=True)
+                    return None
+                continue
+            plan["parts"] = left
+            break
         if plan is None:
             print("[roundup] no plan a viewer passed", flush=True)
             return None
