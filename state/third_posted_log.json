@@ -28785,6 +28785,25 @@
         "end": 29.5
       },
       "director_cut": true
+    },
+    "rejected-glutenfreepoisedlegritzmitz-zsf2ntuwvqsuvc8p": {
+      "source_url": "https://www.twitch.tv/kaicenat/clip/GlutenFreePoisedLegRitzMitz-zSf2NTuWvQSUvC8P",
+      "streamer": "kaicenat",
+      "title": "???",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.12 < 0.35 (car chat about players, no event)",
+      "ts": "2026-12-20T19:34:46.661352+00:00"
+    },
+    "clip-20261220-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/dragonboba_vt/clip/CuriousHealthyAyeayeJKanStyle-uD14lhpVUL9KO0zk",
+      "story_key": null,
+      "streamer": "dragonboba_vt",
+      "title": "Dragonboba Vt Rages At Game Making Him Watch Every Moment Of His Bike Fight",
+      "kind": "twitch_clip",
+      "ts": "2026-12-20T19:38:16.762640+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
