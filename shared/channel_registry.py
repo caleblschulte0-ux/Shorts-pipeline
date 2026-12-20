@@ -412,6 +412,27 @@ def hard_edit_now(cid: str, dry_run: bool, fid: str = "clip",
     return state == "on" or (state == "sample" and bool(dry_run))
 
 
+ROUNDUP_STATES = ("off", "sample")
+
+
+def roundup(cid: str, fid: str = "clip", reg=None) -> str:
+    """A clip format's `roundup.state`: "off" or "sample" (a dry run makes
+    one and publishes it with the run's previews; nothing is uploaded).
+    There is no "on" until the upload path for a roundup is built, which
+    waits on the operator's word on a sample. Anything else is "off"."""
+    try:
+        h = format_spec(cid, fid, reg).get("roundup")
+    except Exception:  # noqa: BLE001
+        h = None
+    state = h.get("state") if isinstance(h, dict) else None
+    return state if state in ROUNDUP_STATES else "off"
+
+
+def roundup_now(cid: str, dry_run: bool, fid: str = "clip", reg=None) -> bool:
+    """Does THIS run make a roundup sample? Only "sample", on a dry run."""
+    return roundup(cid, fid, reg) == "sample" and bool(dry_run)
+
+
 def target_mix(cid: str, reg=None) -> dict:
     """{format: how many today}. Active formats only — a retired format is
     absent entirely, not present with a zero, so a caller iterating the mix

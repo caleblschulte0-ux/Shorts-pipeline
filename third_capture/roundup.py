@@ -1,0 +1,401 @@
+"""THE ROUNDUP: one thing that happened, seen from several streams.
+
+Operator, 2026-12-14: *"We need to change from a clip channel to an edit
+channel"*; of a single clip tightened and punched up, 2026-12-16: *"How
+is that different"*. It was not: one clip with zooms and captions is
+still someone else's clip, and YouTube's 2026-10-01 change holds back
+channels that re-upload clips "without significant changes".
+
+A roundup is a video nobody else has. Streamers who are together (a
+trip, an event, a lobby) or who all watch the same thing each get
+clipped on their OWN channel, and nobody puts those clips side by side.
+This module does:
+
+  * `find`    a brain reads the week's clips (streamer, title, when) and
+              proposes EVENTS; code keeps one only when it has clips
+              from enough different streamers inside one window of time.
+  * `author_plan`  a brain reads what each clip SAYS and picks the few
+              seconds of each that are the moment, their order (the
+              biggest last) and the one line; `problems` checks it.
+  * `render`  each part full frame, a tag saying whose stream it is and
+              where we are ("2/4"), a whoosh on every cut, the one line
+              for the whole video. No narrator, no speed change, no
+              music over the voices.
+
+It never raises and never falls back to a stock plan: no brain, or no
+event that holds, is no roundup.
+"""
+from __future__ import annotations
+
+import subprocess
+from pathlib import Path
+
+from third_capture import caption_line, hard_edit
+
+W, H, FPS = hard_edit.W, hard_edit.H, hard_edit.FPS
+REPO = Path(__file__).resolve().parent.parent
+SFX = REPO / "assets" / "sfx"
+ANTON = REPO / "assets" / "fonts" / "Anton-Regular.ttf"
+
+MIN_STREAMERS = 3               # fewer is a clip and a reply, not a roundup
+MIN_PARTS, MAX_PARTS = 3, 6
+PART_MIN_S, PART_MAX_S = 2.5, 12.0
+MIN_S, MAX_S = 14.0, 55.0
+CATALOGUE_MAX = 260             # clips the finder reads
+WINDOW_H = 72.0                 # one event: its clips are made within this
+LINE_MAX = 70
+TAG_Y = 150
+TAG_SIZE = 84
+WORDS_Y = 1180
+LINE_Y = caption_line.LINE_Y
+
+
+def _run(cmd, timeout=900):
+    subprocess.run(cmd, check=True, timeout=timeout,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+
+
+def _shown(streamer: str) -> str:
+    from third_capture import names
+    return names.display(streamer) or str(streamer)
+
+
+# ---- which clips are one event -------------------------------------------
+FIND_SYSTEM = """You find ROUNDUPS for a streamer edit channel. You get \
+this week's clips, one per line: index, streamer, when it was clipped \
+(hours ago), views, title. A roundup is ONE thing that happened, seen \
+from several streamers' channels: streamers on the same trip or at the \
+same event or in the same lobby whose clips show the same moment or the \
+same day going the same way for each of them; or several streamers each \
+reacting to the same thing. Titles are written by viewers and are often \
+junk ("a", "LMAO"): go by names that appear in each other's titles, by \
+clips made within minutes of each other, and by the same words.
+
+Return JSON: {"events": [{"what": "<what happened, one plain sentence>", \
+"clips": [<index>, ...]}]} with at most 3 events, best first. An event \
+needs clips from at least 3 different streamers. Do not pad one with \
+clips that are not about it. Never propose an event about a death, an \
+injury that is not plainly a harmless fall, an illness or an accusation. \
+No event that holds: {"events": []}."""
+
+
+def catalogue(pool: list[dict], now: float) -> str:
+    """One line per clip, the way the finder reads it. Pure."""
+    rows = []
+    for i, c in enumerate(pool):
+        hrs = max(0.0, (now - float(c.get("created") or now)) / 3600.0)
+        rows.append(f"{i} {_shown(c.get('streamer', '?'))} {hrs:.0f}h "
+                    f"{int(c.get('views') or 0)}v {str(c.get('title') or '')[:90]}")
+    return "\n".join(rows)
+
+
+def event_problems(clips: list[dict]) -> list[str]:
+    """Why these clips are not one event seen from several streams."""
+    out = []
+    who = {str(c.get("streamer") or "").lower() for c in clips} - {""}
+    if len(who) < MIN_STREAMERS:
+        out.append(f"clips from {len(who)} streamer(s), not {MIN_STREAMERS}")
+    if len(clips) < MIN_PARTS:
+        out.append(f"{len(clips)} clip(s), not {MIN_PARTS}")
+    when = [float(c["created"]) for c in clips if c.get("created")]
+    if when and (max(when) - min(when)) / 3600.0 > WINDOW_H:
+        out.append(f"clips made more than {WINDOW_H:.0f}h apart")
+    return out
+
+
+def find(pool: list[dict], now: float) -> list[dict]:
+    """[{"what", "clips": [clip, ...]}] the brain proposed and the code
+    kept, best first. [] with no brain or nothing that holds."""
+    from third_capture import author
+    if len(pool) < MIN_PARTS:
+        return []
+    user = "Clips:\n" + catalogue(pool, now)
+    ans = author._call_claude(user, FIND_SYSTEM) \
+        or author._call_text_fallback(user, FIND_SYSTEM, tag="roundup")
+    out = []
+    for ev in (ans or {}).get("events") or [] if isinstance(ans, dict) else []:
+        try:
+            idx = sorted({int(i) for i in ev.get("clips") or []
+                          if 0 <= int(i) < len(pool)})
+        except (TypeError, ValueError):
+            continue
+        clips = [pool[i] for i in idx][:MAX_PARTS + 2]
+        why = event_problems(clips)
+        what = str(ev.get("what") or "").strip()
+        if why or not what:
+            print(f"[roundup] event refused ({what[:50]!r}): "
+                  + "; ".join(why or ["no sentence"]), flush=True)
+            continue
+        out.append({"what": what, "clips": clips})
+    return out
+
+
+# ---- the plan --------------------------------------------------------------
+PLAN_SYSTEM = """You are the editor of a streamer EDIT channel cutting a \
+ROUNDUP: one thing that happened, seen from several streamers' clips. \
+You get what happened and, for each clip, the streamer and every word \
+said with its time. Pick from each clip you use the few seconds that ARE \
+the moment (the fall, the scream, the reaction), starting just before it \
+and ending when the reaction is over, never mid-word. Order them so the \
+video builds: the best part LAST. Leave a clip out when it has no moment \
+or shows the same seconds as another clip from a worse seat.
+
+Return JSON: {"parts": [{"clip": <clip number>, "start": <seconds>, \
+"end": <seconds>}, ...], "line": "<the one line on screen the whole \
+video>"}. 3 to 6 parts from at least 3 different streamers, each 3 to 10 \
+seconds, 15 to 50 seconds in all. The line is one sentence-case sentence \
+under 70 characters that says what happened to ALL of them, the way a \
+fan would post it, with one emoji at the end; it names no one who is not \
+in the clips and gives no ending away."""
+
+
+def problems(answer: dict, clips: list[dict]) -> list[str]:
+    """Why a brain's roundup plan cannot be cut. Empty means it can."""
+    if not isinstance(answer, dict):
+        return ["not an object"]
+    out, parts = [], answer.get("parts") or []
+    if not MIN_PARTS <= len(parts) <= MAX_PARTS:
+        out.append(f"{len(parts)} parts (it must be {MIN_PARTS}-{MAX_PARTS})")
+    total, who, used = 0.0, set(), []
+    for p in parts:
+        try:
+            i, a, b = int(p["clip"]), float(p["start"]), float(p["end"])
+        except (KeyError, TypeError, ValueError):
+            out.append("a part needs clip, start and end")
+            break
+        if not 0 <= i < len(clips):
+            out.append("a part names a clip that is not there")
+            break
+        dur = float(clips[i].get("dur") or 0)
+        if a < 0 or b <= a or (dur and b > dur + 0.05):
+            out.append(f"part of clip {i} runs outside the clip")
+            break
+        if not PART_MIN_S <= b - a <= PART_MAX_S:
+            out.append(f"a part runs {b - a:.1f}s (it must be "
+                       f"{PART_MIN_S:.1f}-{PART_MAX_S:.0f}s)")
+            break
+        if any(j == i and a < y and x < b for j, x, y in used):
+            out.append("the same seconds of a clip are used twice")
+            break
+        used.append((i, a, b))
+        total += b - a
+        who.add(str(clips[i].get("streamer") or "").lower())
+    else:
+        if len(who) < MIN_STREAMERS:
+            out.append(f"parts from {len(who)} streamer(s), "
+                       f"not {MIN_STREAMERS}")
+        if parts and not MIN_S <= total <= MAX_S:
+            out.append(f"the roundup would run {total:.1f}s "
+                       f"(it must be {MIN_S:.0f}-{MAX_S:.0f}s)")
+    line = str(answer.get("line") or "").strip()
+    if not line or len(line) > LINE_MAX:
+        out.append(f"the line is missing or over {LINE_MAX} characters")
+    return out
+
+
+def to_plan(answer: dict, clips: list[dict]) -> dict:
+    """A checked answer as the plan `render` draws."""
+    parts = []
+    for p in answer["parts"]:
+        c = clips[int(p["clip"])]
+        a, b = float(p["start"]), float(p["end"])
+        parts.append({"src": str(c["path"]), "start": round(a, 2),
+                      "end": round(b, 2), "streamer": c.get("streamer"),
+                      "url": c.get("url"),
+                      "words": [w for w in c.get("words") or []
+                                if w["s"] >= a - 0.05 and w["e"] <= b + 0.05]})
+    return {"parts": parts, "line": str(answer["line"]).strip()}
+
+
+def author_plan(what: str, clips: list[dict], tries: int = 2) -> dict | None:
+    """The brain's cut of this event, checked, its problems fed back
+    once. None with no brain or no plan that holds."""
+    from third_capture import author
+    blocks = []
+    for i, c in enumerate(clips):
+        said = " ".join(f"[{w['s']:.1f}]{w['w']}" if k % 5 == 0 else w["w"]
+                        for k, w in enumerate(c.get("words") or []))
+        blocks.append(f"CLIP {i}: {_shown(c.get('streamer', '?'))}, "
+                      f"{float(c.get('dur') or 0):.0f}s, titled "
+                      f"{str(c.get('title') or '')[:80]!r}\n{said or '(no words)'}")
+    user = f"What happened: {what}\n\n" + "\n\n".join(blocks)
+    said = ""
+    for _ in range(max(1, tries)):
+        ans = author._call_claude(user + said, PLAN_SYSTEM) \
+            or author._call_text_fallback(user + said, PLAN_SYSTEM,
+                                          tag="roundup")
+        if not ans:
+            print("[roundup] no brain answered", flush=True)
+            return None
+        why = problems(ans, clips)
+        if not why:
+            return to_plan(ans, clips)
+        print("[roundup] plan refused: " + "; ".join(why), flush=True)
+        said = ("\n\nYOUR LAST PLAN COULD NOT BE CUT: " + "; ".join(why)
+                + ". Fix exactly that.")
+    return None
+
+
+# ---- the picture -----------------------------------------------------------
+def window(an: dict | None, sw: int = 0, sh: int = 0) -> list[int]:
+    """[x, y, w, h]: the tallest 9:16 window of the source, over the
+    face that talks when there is one, else over where the picture
+    MOVES (an IRL wide shot keeps its subject, not its middle)."""
+    full = hard_edit.full(an) if an else None
+    sw = int((an or {}).get("sw") or sw)
+    sh = int((an or {}).get("sh") or sh)
+    if full is None:
+        w = int(min(sw, sh * W / H)) // 2 * 2
+        return [max(0, (sw - w) // 2), 0, w, sh // 2 * 2]
+    x, y, w, h = full["full"]
+    faces = [s for s in an.get("subjects") or []
+             if getattr(s, "presence", 0) >= hard_edit.PRESENT]
+    energy = list(an.get("col_energy") or [])
+    if not faces and len(energy) == sw and sw > w:
+        # the window with the most motion in it; the outer tenth of the
+        # frame is where chat boxes and overlays scroll
+        lo, hi = int(sw * 0.10), int(sw * 0.90)
+        pre = [0.0]
+        for i, v in enumerate(energy):
+            pre.append(pre[-1] + (float(v) if lo <= i < hi else 0.0))
+        best = max(range(0, sw - w + 1, 4),
+                   key=lambda a: (pre[a + w] - pre[a], -abs(a + w / 2 - sw / 2)))
+        x = best
+    return [int(x), int(y), int(w), int(h)]
+
+
+def _tag(text: str, out: Path) -> Path:
+    """The tag in the top-left corner: whose stream, and where we are."""
+    from PIL import Image, ImageDraw, ImageFont
+    font = ImageFont.truetype(str(ANTON), TAG_SIZE)
+    box = font.getbbox(text, stroke_width=6)
+    img = Image.new("RGBA", (box[2] - box[0] + 24, box[3] - box[1] + 24),
+                    (0, 0, 0, 0))
+    ImageDraw.Draw(img).text((12 - box[0], 12 - box[1]), text, font=font,
+                             fill=(255, 255, 255, 255), stroke_width=6,
+                             stroke_fill=(0, 0, 0, 255))
+    img.save(out)
+    return out
+
+
+def render(plan: dict, out: Path, work: Path) -> dict:
+    """Draw the plan. Each part: {"src", "start", "end", "streamer",
+    "crop": [x, y, w, h], "words", "own_captions"}."""
+    work.mkdir(parents=True, exist_ok=True)
+    parts, n = plan["parts"], len(plan["parts"])
+    segs, total = [], 0.0
+    for i, p in enumerate(parts):
+        a, b = float(p["start"]), float(p["end"])
+        x, y, w, h = p["crop"]
+        tag = _tag(f"{i + 1}/{n}  {_shown(p['streamer']).upper()}",
+                   work / f"tag{i}.png")
+        keep = [[a, b]]
+        caps = ([] if p.get("own_captions")
+                else hard_edit.captions(p.get("words") or [], keep))
+        sub = hard_edit.ass(caps, work / f"words{i}.ass", WORDS_Y)
+        seg = work / f"seg{i}.mkv"
+        _run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}",
+              "-t", f"{b - a:.3f}", "-i", str(p["src"]), "-i", str(tag),
+              "-filter_complex",
+              f"[0:v]crop={w}:{h}:{x}:{y},scale={W}:{H},setsar=1,fps={FPS},"
+              f"subtitles={sub}:fontsdir={hard_edit.FONT_DIR}[v0];"
+              f"[v0][1:v]overlay=60:{TAG_Y}[v];"
+              f"[0:a]{hard_edit.VOICE_PEAK},aresample=44100,"
+              f"afade=t=in:d=0.03,afade=t=out:st={b - a - 0.05:.3f}:d=0.05[a]",
+              "-map", "[v]", "-map", "[a]", "-c:v", "libx264",
+              "-preset", "veryfast", "-crf", "16", "-c:a", "pcm_s16le",
+              "-ac", "2", str(seg)])
+        segs.append((seg, total))
+        total += b - a
+    cmd = ["ffmpeg", "-y", "-v", "error"]
+    for seg, _ in segs:
+        cmd += ["-i", str(seg)]
+    fc = "".join(f"[{i}:v][{i}:a]" for i in range(n))
+    fc += f"concat=n={n}:v=1:a=1[vc][voice]"
+    k, last, mix = n, "vc", ["[voice]"]
+    for i, (_, at) in enumerate(segs):
+        if i == 0:
+            continue
+        final = i == n - 1
+        snd = SFX / ("boom.wav" if final else "whoosh.wav")
+        cmd += ["-i", str(snd)]
+        fc += (f";[{k}:a]aresample=44100,volume={0.7 if final else 0.9},"
+               f"adelay={int(max(0.0, at - 0.08) * 1000)}:all=1[s{k}]")
+        mix.append(f"[s{k}]")
+        k += 1
+    png = caption_line.render(plan["line"], work / "line.png")
+    if png:
+        cmd += ["-i", str(png)]
+        fc += f";[{last}][{k}:v]overlay=0:{LINE_Y}[vl]"
+        last = "vl"
+    fc += (";" + "".join(mix) + f"amix=inputs={len(mix)}:normalize=0:"
+           f"duration=first,alimiter=limit=0.95[aout]")
+    cmd += ["-filter_complex", fc, "-map", f"[{last}]", "-map", "[aout]",
+            "-t", f"{total:.2f}", "-r", str(FPS), "-c:v", "libx264",
+            "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+            str(out)]
+    _run(cmd)
+    return {"secs": round(total, 2), "parts": n}
+
+
+def make(event: dict, out: Path, work: Path, *, fetch, transcribe) -> dict | None:
+    """The whole roundup of one event. `fetch(clip, path) -> Path|None`
+    downloads a clip, `transcribe(path) -> [words]` says what is said.
+    Returns a ledger, or None with the reason printed. NEVER raises."""
+    try:
+        from third_capture import clip_edit, shot_plan
+        work = Path(work)
+        work.mkdir(parents=True, exist_ok=True)
+        clips = []
+        for i, c in enumerate(event["clips"]):
+            path = fetch(c, work / f"src{i}.mp4")
+            if not path:
+                continue
+            words = transcribe(Path(path)) or []
+            dur = shot_plan._probe_wh_dur(Path(path))[2]
+            clips.append(dict(c, path=str(path), words=words, dur=dur))
+        why = event_problems(clips)
+        if why:
+            print("[roundup] not enough of the event could be fetched: "
+                  + "; ".join(why), flush=True)
+            return None
+        plan = author_plan(event["what"], clips)
+        if plan is None:
+            return None
+        seen: dict = {}
+        for p in plan["parts"]:
+            src = p["src"]
+            if src not in seen:
+                an = shot_plan.analyze(Path(src))
+                if an is None:
+                    sw, sh, _ = shot_plan._probe_wh_dur(Path(src))
+                    seen[src] = (window(None, sw, sh), False)
+                else:
+                    try:
+                        own = bool(clip_edit.own_captions(
+                            Path(src), [w for c in clips
+                                        if c["path"] == src
+                                        for w in c["words"]]))
+                    except Exception:  # noqa: BLE001
+                        own = False
+                    seen[src] = (window(an), own)
+            p["crop"], p["own_captions"] = seen[src]
+        led = render(plan, Path(out), work / "render")
+        who = []
+        for p in plan["parts"]:
+            if p["streamer"] not in who:
+                who.append(p["streamer"])
+        print(f"[roundup] {led['secs']}s, {led['parts']} parts from "
+              f"{len(who)} streamers: {plan['line']}", flush=True)
+        return {"kind": "twitch_roundup", "render_level": "roundup",
+                "what": event["what"], "hook": plan["line"],
+                "duration_s": led["secs"], "streamers": who,
+                "credit": ", ".join(_shown(s) for s in who),
+                "parts": [{"url": p.get("url"), "streamer": p["streamer"],
+                           "cut": [p["start"], p["end"]]}
+                          for p in plan["parts"]]}
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::[roundup] failed ({type(e).__name__}: {e})",
+              flush=True)
+        return None

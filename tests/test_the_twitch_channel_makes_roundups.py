@@ -1,0 +1,167 @@
+"""A ROUNDUP is one thing that happened, seen from several streams.
+
+Operator, 2026-12-16, of one clip tightened and punched up: "How is that
+different". It was not. `third_capture/roundup.py`.
+"""
+import ast
+import unittest
+from pathlib import Path
+
+from shared import channel_registry
+from third_capture import roundup as ru
+
+REPO = Path(__file__).resolve().parent.parent
+
+
+def _clip(streamer, created=1000.0, dur=30.0, n=40):
+    return {"streamer": streamer, "created": created, "dur": dur,
+            "title": "t", "url": f"https://x/{streamer}/{created}",
+            "path": f"/tmp/{streamer}.mp4",
+            "words": [{"w": f"w{i}", "s": i * 0.5, "e": i * 0.5 + 0.3}
+                      for i in range(n)]}
+
+
+CLIPS = [_clip("adapt"), _clip("silky"), _clip("marlon"), _clip("lacy")]
+GOOD = {"parts": [{"clip": 0, "start": 1, "end": 8},
+                  {"clip": 1, "start": 9, "end": 17},
+                  {"clip": 2, "start": 5, "end": 14}],
+        "line": "The snow trip went wrong for everybody 😭"}
+
+
+class AnEventIsSeveralStreamersAtOnce(unittest.TestCase):
+    def test_three_streamers_in_one_window_is_an_event(self):
+        self.assertEqual(ru.event_problems(CLIPS), [])
+
+    def test_one_streamer_clipped_five_times_is_not(self):
+        self.assertTrue(ru.event_problems([_clip("silky")] * 5))
+
+    def test_clips_a_week_apart_are_not_one_event(self):
+        late = _clip("marlon", created=1000.0 + 200 * 3600)
+        self.assertTrue(ru.event_problems(CLIPS[:2] + [late]))
+
+    def test_no_brain_no_event(self):
+        from third_capture import author
+        old = author._call_claude, author._call_text_fallback
+        author._call_claude = lambda *a, **k: None
+        author._call_text_fallback = lambda *a, **k: None
+        try:
+            self.assertEqual(ru.find(CLIPS, 2000.0), [])
+        finally:
+            author._call_claude, author._call_text_fallback = old
+
+    def test_a_padded_proposal_is_refused_by_code(self):
+        from third_capture import author
+        old = author._call_claude
+        author._call_claude = lambda *a, **k: {"events": [
+            {"what": "two of them fell", "clips": [0, 1]},
+            {"what": "the trip went wrong", "clips": [0, 1, 2, 99]}]}
+        try:
+            got = ru.find(CLIPS, 2000.0)
+        finally:
+            author._call_claude = old
+        self.assertEqual([e["what"] for e in got], ["the trip went wrong"])
+        self.assertEqual(len(got[0]["clips"]), 3)
+
+
+class ThePlanIsChecked(unittest.TestCase):
+    def test_a_good_plan_can_be_cut(self):
+        self.assertEqual(ru.problems(GOOD, CLIPS), [])
+        plan = ru.to_plan(GOOD, CLIPS)
+        self.assertEqual([p["streamer"] for p in plan["parts"]],
+                         ["adapt", "silky", "marlon"])
+        self.assertTrue(all(1 - 0.05 <= w["s"] and w["e"] <= 8.05
+                            for w in plan["parts"][0]["words"]))
+
+    def test_two_streamers_is_a_clip_and_a_reply(self):
+        bad = dict(GOOD, parts=[dict(p, clip=p["clip"] % 2)
+                                for p in GOOD["parts"]])
+        self.assertTrue(ru.problems(bad, CLIPS))
+
+    def test_a_part_outside_its_clip_or_too_long_is_refused(self):
+        for part in ({"clip": 0, "start": 25, "end": 34},
+                     {"clip": 0, "start": 0, "end": 20},
+                     {"clip": 9, "start": 0, "end": 5}):
+            bad = dict(GOOD, parts=GOOD["parts"][:2] + [part])
+            self.assertTrue(ru.problems(bad, CLIPS), part)
+
+    def test_the_same_seconds_are_never_used_twice(self):
+        bad = dict(GOOD, parts=GOOD["parts"] + [
+            {"clip": 0, "start": 4, "end": 10}])
+        self.assertTrue(ru.problems(bad, CLIPS))
+
+    def test_no_line_or_a_paragraph_is_refused(self):
+        self.assertTrue(ru.problems(dict(GOOD, line=""), CLIPS))
+        self.assertTrue(ru.problems(dict(GOOD, line="x" * 90), CLIPS))
+
+    def test_a_refused_plan_is_fed_back_then_dropped(self):
+        from third_capture import author
+        asked = []
+        old = author._call_claude
+        author._call_claude = lambda user, system=None, **k: (
+            asked.append(user) or dict(GOOD, line=""))
+        try:
+            self.assertIsNone(ru.author_plan("what", CLIPS))
+        finally:
+            author._call_claude = old
+        self.assertEqual(len(asked), 2)
+        self.assertIn("COULD NOT BE CUT", asked[1])
+
+
+class ThePictureKeepsItsSubject(unittest.TestCase):
+    def test_a_wide_shot_is_cropped_to_where_it_moves(self):
+        energy = [0.0] * 1920
+        for i in range(1300, 1500):
+            energy[i] = 5.0
+        x, y, w, h = ru.window({"sw": 1920, "sh": 1080, "subjects": [],
+                                "col_energy": energy})
+        self.assertAlmostEqual(w / h, 9 / 16, delta=0.01)
+        self.assertTrue(x <= 1300 and x + w >= 1500)
+
+    def test_a_chat_box_at_the_edge_does_not_pull_the_crop(self):
+        energy = [0.0] * 1920
+        for i in range(1800, 1920):
+            energy[i] = 50.0
+        x, _, w, _ = ru.window({"sw": 1920, "sh": 1080, "subjects": [],
+                                "col_energy": energy})
+        self.assertAlmostEqual(x + w / 2, 960, delta=8)
+
+    def test_a_picture_nobody_read_is_the_middle(self):
+        x, y, w, h = ru.window(None, 1920, 1080)
+        self.assertAlmostEqual(x + w / 2, 960, delta=2)
+        self.assertEqual(h, 1080)
+
+
+class TheRegistrySaysWhenARoundupIsMade(unittest.TestCase):
+    def test_it_is_a_sample_and_only_on_a_dry_run(self):
+        self.assertEqual(channel_registry.roundup("third"), "sample")
+        self.assertTrue(channel_registry.roundup_now("third", True))
+        self.assertFalse(channel_registry.roundup_now("third", False))
+
+    def test_a_state_nobody_defined_is_off(self):
+        reg = {"channels": {"third": {"formats": {"clip": {
+            "state": "active", "roundup": {"state": "on"}}}}}}
+        try:
+            got = channel_registry.roundup("third", reg=reg)
+        except Exception:  # noqa: BLE001
+            got = "off"
+        self.assertEqual(got, "off")
+
+    def test_the_run_asks_the_registry_and_the_sample_never_uploads(self):
+        tree = ast.parse((REPO / "scripts" / "run_third.py").read_text())
+        calls = {(getattr(c.func.value, "id", ""), c.func.attr)
+                 for c in ast.walk(tree) if isinstance(c, ast.Call)
+                 and isinstance(c.func, ast.Attribute)}
+        self.assertIn(("channel_registry", "roundup_now"), calls)
+        fn = next(n for n in ast.walk(tree)
+                  if isinstance(n, ast.FunctionDef)
+                  and n.name == "_roundup_sample")
+        inner = {(getattr(c.func.value, "id", ""), c.func.attr)
+                 for c in ast.walk(fn) if isinstance(c, ast.Call)
+                 and isinstance(c.func, ast.Attribute)}
+        self.assertIn(("roundup", "make"), inner)
+        self.assertFalse({a for _, a in inner} & {"upload", "_save_log",
+                                                  "claim"})
+
+
+if __name__ == "__main__":
+    unittest.main()

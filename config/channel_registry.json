@@ -488,6 +488,10 @@
             "state": "sample",
             "ruled": "2026-12-14 operator: 'We need to change from a clip channel to an edit channel.' One moment kept whole, edited hard (third_capture/hard_edit.py). sample = dry runs only, until the operator has watched one and said yes; then on."
           },
+          "roundup": {
+            "state": "sample",
+            "ruled": "2026-12-16 operator, of one clip tightened and punched up: 'How is that different'. A roundup is one thing that happened seen from several streamers' clips (third_capture/roundup.py). sample = a dry run makes one and uploads nothing, until the operator has watched one and said yes."
+          },
           "state": "active",
           "target": 6,
           "renderer": "scripts/run_third.py",
