@@ -1124,7 +1124,11 @@ Compilation dedupe rides `story_key` (member-set hash), never member
   inside `WINDOW_H`; a brain picks each clip's few seconds and the order
   (the best last), `problems` checks it; each part is full frame over
   where the picture moves, tagged with whose stream it is, one line for
-  the whole video, no narrator. The registry's `roundup.state` is
+  the whole video, no narrator. Somebody LOOKS before it is cut (`roundup.look`,
+  dry run 50633638410: a streamer at his desk in a ski trip, a fall too
+  far away to see): a viewer reads a row of frames per part and a part
+  that is not the event or cannot be seen at phone size is left out and
+  the rest planned again once; nobody to look is no roundup. The registry's `roundup.state` is
   `sample`: a dry run makes one beside its previews
   (`run_third._roundup_sample`) and uploads nothing. There is no "on"
   until the operator has said yes to a sample and the upload path is

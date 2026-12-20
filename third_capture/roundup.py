@@ -339,6 +339,134 @@ def render(plan: dict, out: Path, work: Path) -> dict:
     return {"secs": round(total, 2), "parts": n}
 
 
+# ---- somebody LOOKS before it is cut ---------------------------------------
+LOOK_SYSTEM = """You check a ROUNDUP before it is cut: one thing that \
+happened, seen from several streamers' clips. You get what happened and a \
+contact sheet image: one ROW per part, three frames across each part, \
+exactly as a phone will show it. For each row answer two things from the \
+picture alone:
+  about: is this part plainly that event (the same place, trip, show or \
+thing)? A streamer at a desk playing a game is not part of a ski trip.
+  seen: can a viewer SEE what happens in it at phone size? People as \
+specks far away on a hill, a black frame, a wall of chat: no.
+
+Return JSON: {"parts": [{"row": 1, "about": true, "seen": true, \
+"why": "<five words>"}, ...]} with one entry per row, in order."""
+
+LOOK_FRAMES = 3
+
+
+def sheet(plan: dict, out: Path) -> Path | None:
+    """The contact sheet the viewer reads: a row per part, cropped the
+    way the part will be drawn."""
+    rows = []
+    for i, p in enumerate(plan["parts"]):
+        a, b = float(p["start"]), float(p["end"])
+        x, y, w, h = p["crop"]
+        row = out.parent / f"{out.stem}_row{i}.jpg"
+        try:
+            _run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.2f}",
+                  "-t", f"{b - a:.2f}", "-i", str(p["src"]), "-vf",
+                  f"fps={LOOK_FRAMES}/{b - a:.2f},crop={w}:{h}:{x}:{y},"
+                  f"scale=270:480,tile={LOOK_FRAMES}x1", "-frames:v", "1",
+                  str(row)], timeout=120)
+        except Exception:  # noqa: BLE001
+            return None
+        rows.append(row)
+    try:
+        from PIL import Image
+        ims = [Image.open(r).convert("RGB") for r in rows]
+        w = max(i.width for i in ims)
+        img = Image.new("RGB", (w, sum(i.height for i in ims)), "black")
+        y = 0
+        for i in ims:
+            img.paste(i, (0, y))
+            y += i.height
+        img.save(out, quality=88)
+        return out
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def look(plan: dict, what: str, work: Path) -> list[str] | None:
+    """What a viewer says is wrong with each part: [] for a part that is
+    about the event and can be seen, a reason otherwise. None when nobody
+    could look, and then there is NO roundup: the first one the pipeline
+    cut by itself (dry run 50633638410) put a streamer playing a game at
+    his desk into a ski trip and ended on a fall too far away to see."""
+    from third_capture import author
+    work.mkdir(parents=True, exist_ok=True)
+    img = sheet(plan, work / "look.jpg")
+    if img is None:
+        return None
+    n = len(plan["parts"])
+    user = (f"What happened: {what}\nContact sheet image ({n} rows, "
+            f"{LOOK_FRAMES} frames each): {img}\n"
+            + "\n".join(f"Row {i + 1}: {_shown(p['streamer'])}'s stream"
+                        for i, p in enumerate(plan["parts"])))
+    ans = None
+    try:
+        ans = author._call_claude(user, LOOK_SYSTEM, read_files=True)
+    except Exception:  # noqa: BLE001
+        ans = None
+    if not _rows(ans, n):
+        try:
+            ans = author._call_gemini_vision(user, LOOK_SYSTEM, str(img),
+                                             tag="roundup")
+        except Exception:  # noqa: BLE001
+            ans = None
+    rows = _rows(ans, n)
+    if not rows:
+        print("[roundup] nobody could look at the parts: no roundup",
+              flush=True)
+        return None
+    out = []
+    for r in rows:
+        why = str(r.get("why") or "").strip()[:60]
+        if r.get("about") is not True:
+            out.append(f"not about the event ({why})")
+        elif r.get("seen") is not True:
+            out.append(f"what happens cannot be seen ({why})")
+        else:
+            out.append("")
+    return out
+
+
+def _rows(ans, n: int) -> list | None:
+    """The viewer's answer, one dict per part in order, or None when it
+    is not a whole answer (half an answer is no answer)."""
+    rows = (ans or {}).get("parts") if isinstance(ans, dict) else None
+    if not isinstance(rows, list) or len(rows) != n \
+            or not all(isinstance(r, dict) for r in rows):
+        return None
+    return rows
+
+
+def _framed(plan: dict, clips: list[dict]) -> None:
+    """Each part's crop and whether its stream captions itself."""
+    from third_capture import clip_edit, shot_plan
+    seen: dict = {}
+    for p in plan["parts"]:
+        src = p["src"]
+        if src not in seen:
+            an = shot_plan.analyze(Path(src))
+            if an is None:
+                sw, sh, _ = shot_plan._probe_wh_dur(Path(src))
+                seen[src] = (window(None, sw, sh), False)
+            else:
+                try:
+                    own = bool(clip_edit.own_captions(
+                        Path(src), [w for c in clips if c["path"] == src
+                                    for w in c["words"]]))
+                except Exception:  # noqa: BLE001
+                    own = False
+                seen[src] = (window(an), own)
+        p["crop"], p["own_captions"] = seen[src]
+
+
+LOOKS = 2                       # a plan, and one more without what failed
+
+
 def make(event: dict, out: Path, work: Path, *, fetch, transcribe) -> dict | None:
     """The whole roundup of one event. `fetch(clip, path) -> Path|None`
     downloads a clip, `transcribe(path) -> [words]` says what is said.
@@ -360,27 +488,33 @@ def make(event: dict, out: Path, work: Path, *, fetch, transcribe) -> dict | Non
             print("[roundup] not enough of the event could be fetched: "
                   + "; ".join(why), flush=True)
             return None
-        plan = author_plan(event["what"], clips)
+        plan = None
+        for go in range(LOOKS):
+            plan = author_plan(event["what"], clips)
+            if plan is None:
+                return None
+            _framed(plan, clips)
+            said = look(plan, event["what"], work / f"look{go}")
+            if said is None:
+                return None
+            bad = {p["src"]: why for p, why in zip(plan["parts"], said)
+                   if why}
+            if not bad:
+                break
+            for src, why in bad.items():
+                print(f"[roundup] a part is left out: {why}", flush=True)
+            # the clip that failed is not offered again; what is left
+            # has to be an event by itself
+            clips = [c for c in clips if c["path"] not in bad]
+            plan = None
+            why = event_problems(clips)
+            if why:
+                print("[roundup] what is left is not a roundup: "
+                      + "; ".join(why), flush=True)
+                return None
         if plan is None:
+            print("[roundup] no plan a viewer passed", flush=True)
             return None
-        seen: dict = {}
-        for p in plan["parts"]:
-            src = p["src"]
-            if src not in seen:
-                an = shot_plan.analyze(Path(src))
-                if an is None:
-                    sw, sh, _ = shot_plan._probe_wh_dur(Path(src))
-                    seen[src] = (window(None, sw, sh), False)
-                else:
-                    try:
-                        own = bool(clip_edit.own_captions(
-                            Path(src), [w for c in clips
-                                        if c["path"] == src
-                                        for w in c["words"]]))
-                    except Exception:  # noqa: BLE001
-                        own = False
-                    seen[src] = (window(an), own)
-            p["crop"], p["own_captions"] = seen[src]
         led = render(plan, Path(out), work / "render")
         who = []
         for p in plan["parts"]:
