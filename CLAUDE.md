@@ -1115,6 +1115,20 @@ Compilation dedupe rides `story_key` (member-set hash), never member
   Why?": GTA 6 picks at 20k source views got a median of 1 view):
   past `saturated_views` (10k) the score stops growing with views
   (`run_third._unsaturated`), so the freshest wins among saturated clips.
+- **A ROUNDUP is one thing that happened, seen from several streams**
+  (operator, 2026-12-14: *"We need to change from a clip channel to an
+  edit channel"*; 2026-12-16, of one clip tightened and punched up
+  (`third_capture/hard_edit.py`): *"How is that different"*).
+  `third_capture/roundup.py`: a brain reads the week's clips and proposes
+  EVENTS, code keeps one only with clips from `MIN_STREAMERS` streamers
+  inside `WINDOW_H`; a brain picks each clip's few seconds and the order
+  (the best last), `problems` checks it; each part is full frame over
+  where the picture moves, tagged with whose stream it is, one line for
+  the whole video, no narrator. The registry's `roundup.state` is
+  `sample`: a dry run makes one beside its previews
+  (`run_third._roundup_sample`) and uploads nothing. There is no "on"
+  until the operator has said yes to a sample and the upload path is
+  built. `tests/test_the_twitch_channel_makes_roundups.py`.
 - **The channel is a SEARCH channel** — ~89% of views are YouTube search.
   `_search_guidance` hands the title author the real queries for that
   streamer ("lang buddha", "jasontheween news"), with an honesty rule and

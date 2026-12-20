@@ -3959,6 +3959,62 @@ def _synthesize_fallback_packages(date: str) -> list[tuple[dict, None]]:
     return packages
 
 
+def _roundup_sample(pkg: dict, date: str, log: dict) -> dict | None:
+    """One ROUNDUP from this week's clips, rendered beside the run's
+    previews (`output/third/third_roundup-<date>.mp4`, which a dry run
+    publishes to preview-renders). The registry's `roundup.state` is
+    "sample": nothing here uploads, claims or touches the posted log.
+    Never raises: a roundup that cannot be made costs the run nothing."""
+    try:
+        import time as _time
+
+        from third_capture import clip_edit, roundup
+        spec = pkg.get("capture") or {}
+        sources = spec.get("sources") or {}
+        pool = _sweep(clip_edit, sources, "7d", int(spec.get("top", 8)))
+        posted = {_clip_key(v.get("source_url") or "")
+                  for v in log.get("posted", {}).values()}
+        now = _time.time()
+        seen, rows = set(), []
+        for c in sorted(pool, key=lambda c: -int(c.get("views") or 0)):
+            key = _clip_key(c["url"])
+            if key in seen or key in posted:
+                continue
+            seen.add(key)
+            rows.append({"url": c["url"], "streamer": c.get("channel"),
+                         "title": c.get("title"), "views": c.get("views"),
+                         "created": now - float(c.get("age_h") or 0) * 3600})
+        rows = rows[:roundup.CATALOGUE_MAX]
+        events = roundup.find(rows, now)
+        print(f"[roundup] {len(rows)} clips read, {len(events)} event(s) "
+              f"proposed", flush=True)
+        work = OUTPUT_DIR / "third" / "_roundup"
+
+        def _fetch(clip, path):
+            try:
+                return clip_edit.download(clip["url"], work / "src",
+                                          max_s=90)["path"]
+            except Exception as e:  # noqa: BLE001
+                print(f"[roundup] {clip['url']}: {type(e).__name__}",
+                      flush=True)
+                return None
+
+        for ev in events:
+            out = OUTPUT_DIR / "third" / f"third_roundup-{date}.mp4"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            led = roundup.make(ev, out, work, fetch=_fetch,
+                               transcribe=clip_edit.transcribe_words)
+            if led:
+                (out.parent / f"roundup-{date}.ledger.json").write_text(
+                    json.dumps(led, indent=2))
+                return led
+        return None
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::[roundup] sample failed ({type(e).__name__}: "
+              f"{e})", flush=True)
+        return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=datetime.now(timezone.utc)
@@ -4064,6 +4120,9 @@ def main() -> int:
 
     def _posted_today() -> int:
         return sum(1 for s in _day_slugs if s in log["posted"])
+
+    if channel_registry.roundup_now("third", args.dry_run):
+        _roundup_sample(packages[0][0], args.date, log)
 
     for pkg, path in packages:
         if wave_cap is not None and pkg["slug"] not in log["posted"] \
