@@ -283,14 +283,35 @@ def words_collide(v: dict) -> bool:
     (its subtitles, a scorebug, a burned-in title). Four of the 68 holds
     in the 2026-11-14 audit said so while OCR had read the band as free;
     the repair then turned the line, never the words, off it."""
-    text = " ".join([str(v.get("one_line") or "")]
-                    + [str(x) for x in v.get("problems") or []]
-                    + [str(x) for x in v.get("auto_fails") or []]).lower()
-    ours = ("caption" in text or "subtitle" in text or "our words" in text)
-    clash = any(w in text for w in ("collide", "on top of", "stacked",
-                                    "over the clip's own", "burned-in",
-                                    "burned in", "scorebug", "overlap"))
-    return ours and clash
+    # ONE NOTE HAS TO SAY BOTH (2026-12-21, Bucky Irving: "our line runs
+    # over the TV scorebug in the game cut-in" in one note and "with no
+    # captions the payoff only lands with sound on" in another read as a
+    # caption clash, the repair took the word captions off, and the judge
+    # asked for them back twice more). A note that the captions are
+    # MISSING is never a clash.
+    notes = [str(v.get("one_line") or "")] \
+        + [str(x) for x in v.get("problems") or []] \
+        + [str(x) for x in v.get("auto_fails") or []]
+    for note in notes:
+        for part in re.split(r"(?<=[.;:!?])\s+|,\s+(?:and|but)\s+",
+                             note.lower()):
+            if _MISSING_WORDS.search(part):
+                continue
+            ours = ("caption" in part or "subtitle" in part
+                    or "our words" in part)
+            clash = any(w in part for w in (
+                "collide", "on top of", "stacked", "over the clip's own",
+                "burned-in", "burned in", "scorebug", "overlap"))
+            if ours and clash:
+                return True
+    return False
+
+
+_MISSING_WORDS = re.compile(
+    r"\b(?:no|without|lacks?|missing|needs?|add|adds|adding|absent)\b"
+    r"[^.;]{0,40}\b(?:captions?|subtitles?)\b"
+    r"|\b(?:captions?|subtitles?)\b[^.;]{0,25}\b(?:missing|absent|"
+    r"would help|are needed)\b")
 
 
 def repair_notes(v: dict, meta: dict) -> str:
