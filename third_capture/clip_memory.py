@@ -178,6 +178,11 @@ def note_story_tried(mem: dict, member_urls: list[str], *, premise: str = "",
 # re-rolling the plan. It still has to pass the same critic at the same 80.
 KEEP_MIN = 70
 KEEP_MAX = 30
+# The edit the operator approved, rendered again, is the same file: when a
+# MECHANICAL check refuses it (its length, a story already shipped), the
+# next render is refused the same way. Such a refusal starts with this, and
+# an approval does not outrank it (`settles_approved`).
+MECHANICAL = "the approved edit, rendered: "
 KEEP_RETRIES = 2
 
 
@@ -243,6 +248,15 @@ def already_tried(mem: dict, member_urls: list[str],
         if len(keys & pk) / len(keys | pk) >= thresh:
             return t
     return None
+
+
+def settles_approved(tried: dict | None) -> bool:
+    """Was this remembered refusal earned by the APPROVED edit itself at a
+    mechanical check? An approval outranks an older editorial "no" about
+    the footage (2026-10-30); it does not make a 21s render 25s, and the
+    same approved cut was rendered and refused for its length in six runs
+    (third.yml 50801321658, 2026-12-21). Pure."""
+    return str((tried or {}).get("why") or "").startswith(MECHANICAL)
 
 
 def evidence(mem: dict, source_url: str) -> str:

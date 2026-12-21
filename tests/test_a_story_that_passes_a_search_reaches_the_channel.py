@@ -131,3 +131,46 @@ class TheChannelTakesItFirst(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AnApprovedEditThatCannotPassIsNotRenderedEveryRun(unittest.TestCase):
+    """third.yml 50801321658 (2026-12-21): the approved ohnepixel edit
+    rendered at 21s, outside the 25-90s story band, for the sixth run, and
+    the health check failed the run on "a refusal nobody remembered". The
+    refusal WAS remembered; the approval overrode it."""
+
+    URLS = ["https://clips.twitch.tv/AaaBbb", "https://clips.twitch.tv/CccDdd"]
+
+    def test_a_mechanical_refusal_of_the_approved_edit_stands(self):
+        from third_capture import clip_memory as cm
+        mem = {}
+        cm.note_story_tried(mem, self.URLS, premise="p", rendered=True,
+                            why=cm.MECHANICAL + "rendered 21s, outside "
+                            "the 25-90s story band")
+        was = cm.already_tried(mem, self.URLS)
+        self.assertIsNotNone(was)
+        self.assertTrue(cm.settles_approved(was))
+
+    def test_an_older_editorial_no_still_yields_to_the_approval(self):
+        from third_capture import clip_memory as cm
+        mem = {}
+        cm.note_story_tried(mem, self.URLS, premise="p",
+                            why="two unrelated moments")
+        self.assertFalse(cm.settles_approved(
+            cm.already_tried(mem, self.URLS)))
+        self.assertFalse(cm.settles_approved(None))
+
+    def test_the_run_asks_before_it_overrides_and_marks_the_refusal(self):
+        import re
+        from pathlib import Path
+        src = (Path(__file__).resolve().parent.parent / "scripts"
+               / "run_third.py").read_text()
+        self.assertRegex(
+            src, r'cluster\.get\("proven_edl"\)\s*\\\s*\n\s*and not '
+                 r'clip_memory\.settles_approved\(_was\)')
+        at = src.index('_story_verdict(elbl, "duration"')
+        self.assertIn("clip_memory.MECHANICAL if _approved",
+                      src[at:at + 1200])
+        self.assertTrue(re.search(r"def settles_approved", (
+            Path(__file__).resolve().parent.parent / "third_capture"
+            / "clip_memory.py").read_text()))

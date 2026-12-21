@@ -947,6 +947,9 @@ Compilation dedupe rides `story_key` (member-set hash), never member
   rendered without table reads or repairs, no old refusal skips it, the
   critic's score is recorded but the operator is the bar, and every
   mechanical check (render QA, vision, dedupe, duration) still applies.
+  And a mechanical refusal of the approved edit itself is remembered
+  over the approval (`clip_memory.MECHANICAL`, `settles_approved`): the
+  same 21s cut was rendered and refused for its length in six runs.
 - **A plan is READ before it is rendered, and a near-miss KEEPS ITS EDIT**
   (2026-10-08, backtests 7-8). The critic reads the words a plan would
   hold (`story.plan_ledger`, held equal to the render's ledger) and the
