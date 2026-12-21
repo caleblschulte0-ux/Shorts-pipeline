@@ -912,12 +912,22 @@ def groq_words_from(res: dict) -> list[dict]:
 def _ocr_text(img: Path) -> str:
     """Letters tesseract reads in a frame, lowercased and run together, so
     a word glued to its neighbour ("SOMEBODYSTOLE") still matches."""
+    return _letters(img)
+
+
+def _letters(img: Path) -> str:
     out = []
     for psm in ("11", "6"):
         r = subprocess.run(["tesseract", str(img), "-", "--psm", psm],
                            capture_output=True, text=True, timeout=60)
         out.append(re.sub(r"[^a-z]", "", (r.stdout or "").lower()))
     return " ".join(out)
+
+
+def _ocr_as_is(img: Path) -> str:
+    """`_ocr_text` of a frame nothing was filtered out of (the second read
+    `own_captions` gives a frame whose white pixels showed no caption)."""
+    return _letters(img)
 
 
 def own_captions(video: Path, words: list[dict], samples: int = 8) -> bool:
@@ -968,9 +978,31 @@ def own_captions(video: Path, words: list[dict], samples: int = 8) -> bool:
             # mostly short words
             pairs = {a + b for a, b in zip(seq, seq[1:])
                      if a and b and len(a + b) >= 6}
-            if (sum(1 for n in near if len(n) >= 4 and n in seen) >= 2
-                    or any(p in seen for p in pairs)):
+
+            def shows(text: str) -> bool:
+                return (sum(1 for n in near if len(n) >= 4 and n in text)
+                        >= 2 or any(p in text for p in pairs))
+
+            if shows(seen):
                 hits += 1
+                continue
+            # ...AND CAPTIONS THAT ARE NOT WHITE (the judge, 2026-12-21,
+            # of a Kevin Durant repost with black words on a yellow box:
+            # "our line covers the source's subtitles through the whole
+            # video, and it is a re-upload of another channel's edit";
+            # this read 0/8 on it). The same frame as it is, read again:
+            # the test is still the words being said, which no scorebug
+            # shows.
+            try:
+                subprocess.run(
+                    ["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}",
+                     "-i", str(video), "-frames:v", "1",
+                     "-vf", "crop=iw:ih*0.7:0:ih*0.3,scale=iw*2.5:-2,"
+                     "format=gray", str(fr)], check=True, timeout=60)
+                if shows(_ocr_as_is(fr)):
+                    hits += 1
+            except Exception:  # noqa: BLE001
+                pass
     print(f"[edit] own captions: {hits}/{read} frames show the words said",
           flush=True)
     # word-by-word captions (two or three words at a time, a yellow word
@@ -1041,7 +1073,21 @@ TITLE_SHARE = 0.8
 TITLE_TOP = 0.55
 
 
-def title_box(video: Path, read=None, grab=None) -> list[str]:
+def _white_only(img: Path) -> Path:
+    """`img` with only its near-white pixels kept, as black on white, in a
+    file beside it; `img` itself when that cannot be made."""
+    out = img.with_name(img.stem + "_w.png")
+    try:
+        subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-i", str(img), "-vf",
+             "format=gray,lut=y='if(gt(val\\,215)\\,0\\,255)'",
+             str(out)], check=True, timeout=60)
+        return out
+    except Exception:  # noqa: BLE001
+        return img
+
+
+def title_box(video: Path, read=None, grab=None, white=None) -> list[str]:
     """The words of a title someone typed over this video, or [] (the
     judge, 2026-12-21: "a reupload of another account's finished edit,
     with their caption box burned into every frame", found only after the
@@ -1055,6 +1101,7 @@ def title_box(video: Path, read=None, grab=None) -> list[str]:
         if not shutil.which("tesseract"):
             return []
         read = _ocr_blocks
+        white = white or _white_only
     try:
         if grab is None:
             dur = float(subprocess.check_output(
@@ -1077,7 +1124,16 @@ def title_box(video: Path, read=None, grab=None) -> list[str]:
         seen: list[list[set]] = []
         for k in range(TITLE_FRAMES):
             try:
-                seen.append([set(b) for b in read(grab(k))])
+                fr = grab(k)
+                blocks = [set(b) for b in read(fr)]
+                # ...AND AS ITS WHITE PIXELS ALONE: a title typed over the
+                # footage itself, white with a black outline, is how most
+                # reposts are titled, and read as it is the picture behind
+                # the letters hides them (measured 2026-12-21 on such a
+                # line: nothing read plain, every word read this way)
+                if white is not None:
+                    blocks += [set(b) for b in read(white(fr))]
+                seen.append(blocks)
             except Exception:  # noqa: BLE001
                 continue
     except Exception:  # noqa: BLE001
