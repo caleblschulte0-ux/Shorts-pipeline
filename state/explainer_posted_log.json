@@ -6172,6 +6172,14 @@
       "state": "posted",
       "style_arm": "3d",
       "duration_s": 29.3
+    },
+    "atlanta-city-turned-yellow-pollen-3d": {
+      "claimed_at": "2026-12-21T18:31:39.395396+00:00",
+      "title": "Why a Whole City Turned Yellow",
+      "publish_at": null,
+      "url": null,
+      "state": "uploading",
+      "style_arm": "3d"
     }
   },
   "uploads": [
@@ -8059,6 +8067,15 @@
       "style_arm": "3d",
       "slug": "alaska-rivers-turning-orange-3d",
       "at": "2026-12-18T14:03:13.837483+00:00"
+    },
+    {
+      "claimed_at": "2026-12-21T18:31:39.395396+00:00",
+      "title": "Why a Whole City Turned Yellow",
+      "publish_at": null,
+      "url": null,
+      "state": "uploading",
+      "style_arm": "3d",
+      "slug": "atlanta-city-turned-yellow-pollen-3d"
     }
   ]
 }
