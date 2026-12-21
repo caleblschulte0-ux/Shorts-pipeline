@@ -1700,7 +1700,64 @@ def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
                   f"({fc:.0%} of the line)")
 
 
+WORD_FLOOR_S = 0.12       # a word is on screen at least this long
+
+
+def within(words: list[dict], dur: float) -> list[dict]:
+    """`words` with no word ending after the file does. The transcriber
+    times the last words of a clip by guess, and puts them up to half a
+    second past the end of the audio they were heard in (2026-12-21, Bucky
+    Irving, four renders: "...each and every day." ended 0.43s after the
+    file by the transcript's clock, so the cut "ended mid-sentence" and
+    went back six seconds to "man.", or stayed and never drew "DAY"; the
+    judge: "the cut seems to stop mid-sentence on 'EVERY'"). A word that
+    was heard was said before the file ended."""
+    if not dur or dur <= 0:
+        return words
+    out, moved = [], 0
+    for w in words or []:
+        try:
+            s, e = float(w["s"]), float(w["e"])
+        except Exception:  # noqa: BLE001
+            out.append(w)
+            continue
+        if e > dur:
+            e = dur
+            s = max(0.0, min(s, e - WORD_FLOOR_S))
+            w = dict(w, s=round(s, 3), e=round(e, 3))
+            moved += 1
+        out.append(w)
+    # ...and none starts before the one ahead of it has ended
+    for i in range(len(out) - 2, -1, -1):
+        try:
+            if float(out[i]["e"]) > float(out[i + 1]["s"]) \
+                    and float(out[i + 1]["e"]) >= dur - 1e-6:
+                e = float(out[i + 1]["s"])
+                out[i] = dict(out[i], e=round(e, 3), s=round(max(
+                    0.0, min(float(out[i]["s"]), e - WORD_FLOOR_S)), 3))
+        except Exception:  # noqa: BLE001
+            break
+    if moved:
+        print(f"[edit] {moved} word(s) the transcript timed past the end "
+              f"of the file ({dur:.1f}s) brought inside it", flush=True)
+    return out
+
+
+def _file_dur(video: Path) -> float:
+    try:
+        return float(subprocess.check_output(
+            ["ffprobe", "-v", "quiet", "-show_entries", "format=duration",
+             "-of", "csv=p=0", str(video)], text=True, timeout=30).strip())
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+
 def transcribe_words(video: Path, model_name: str = "small") -> list[dict]:
+    """What is said in `video`, word by word, timed inside the file."""
+    return within(_transcribe_words(video, model_name), _file_dur(video))
+
+
+def _transcribe_words(video: Path, model_name: str = "small") -> list[dict]:
     import os
     if os.environ.get("THIRD_ASR", "").lower() == "groq":
         gpath = _transcript_cache_path(Path(video), "groq-" + GROQ_ASR_MODEL)
