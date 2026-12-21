@@ -225,6 +225,26 @@ class NoCaptionsOnASourceThatCaptionsItself(unittest.TestCase):
         self.assertEqual(y, cl.LINE_Y)
         self.assertEqual(clip_edit.LAST_SPOT["captioned"], ["middle"])
 
+    def test_a_sponsor_wall_read_badly_is_one_sign_not_captions(self):
+        # Bucky Irving, 2026-12-21: a hand-held close-up in front of a
+        # sponsor wall, read a little differently in every frame
+        wall = ["adventhealth", "advent health", "dventhealth ad",
+                "adventheal th", "health advent", "adventhealth",
+                "tadventhealth", "adven health"]
+        ocr = _by_frame("middle", set(range(8)),
+                        words=lambda k: wall[k].split())
+        y, why, taken = _spot(ocr=ocr, speech=True)
+        self.assertFalse(taken, why)
+        self.assertEqual(clip_edit.LAST_SPOT["captioned"], [])
+        self.assertEqual(clip_edit.changing_words(
+            [frozenset(w.split()) for w in wall]), 1)
+
+    def test_captions_that_share_one_common_word_are_still_captions(self):
+        reads = [frozenset(x.split()) for x in (
+            "thought about the game", "talking about nothing here",
+            "what about those three guys", "never about money")]
+        self.assertEqual(clip_edit.changing_words(reads), 4)
+
     def test_a_sign_that_says_the_same_thing_all_video_is_not_captions(self):
         ocr = _by_frame("middle", set(range(8)), words=("gatorade", "zero"))
         self.assertFalse(_spot(ocr=ocr, speech=True)[2])
