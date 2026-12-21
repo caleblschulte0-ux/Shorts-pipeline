@@ -1,0 +1,39 @@
+{
+ "slug": "yellowcity",
+ "lines": [
+  "One morning, the whole city of Atlanta woke up yellow.",
+  "It was March 2025, and pollen lay on every car and porch, thick enough to write your name in.",
+  "It smashed the allergy doctors' old record by half, and you could watch it pour off the pines like smoke.",
+  "It wasn't a fluke. Winter let go early that year, and every tree in the city burst open in the same week.",
+  "Our own exhaust did the rest. Its carbon dioxide is plant food, so each tree grows more pollen than it used to. Would you give up your car for a spring without it?"
+ ],
+ "windows": [
+  [
+   0.0,
+   3.1419580000000003
+  ],
+  [
+   3.1419580000000003,
+   8.638041000000001
+  ],
+  [
+   8.638041000000001,
+   13.872208
+  ],
+  [
+   13.872208,
+   19.480958
+  ],
+  [
+   19.480958,
+   28.193458
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}
