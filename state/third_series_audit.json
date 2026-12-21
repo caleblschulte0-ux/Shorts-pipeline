@@ -3,11 +3,11 @@
   "content_series": {
     "chaos": {
       "n": 82,
-      "median_vph": 0.005
+      "median_vph": 0.0
     },
     "fail": {
       "n": 25,
-      "median_vph": 0.0
+      "median_vph": 0.01
     },
     "extended": {
       "n": 13,
@@ -29,11 +29,11 @@
       "n": 6,
       "median_vph": 0.015
     },
-    "win": {
-      "n": 1,
-      "median_vph": 0.0
-    },
     "clutch": {
+      "n": 2,
+      "median_vph": 0.215
+    },
+    "win": {
       "n": 1,
       "median_vph": 0.0
     },
