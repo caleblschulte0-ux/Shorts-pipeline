@@ -255,27 +255,70 @@ class TheEventIsSortedOutOnThePictures(unittest.TestCase):
              "views": i} for i in range(40)]
         self.assertEqual(len(ru.widen(pool[:3], pool)), ru.CANDIDATES)
 
-    def _screen(self, said):
+    def _screen(self, rows):
         import tempfile
-        old = (ru.look, ru._framed)
-        ru._framed = lambda plan, clips: None
-        ru.look = lambda plan, what, work: (
-            None if said is None else said[:len(plan["parts"])])
+        from third_capture import author
+        old = (ru.strip, ru._framed, author._call_claude,
+               author._call_gemini_vision)
+
+        def framed(plan, clips):
+            for p in plan["parts"]:
+                p["crop"], p["own_captions"] = [0, 0, 9, 16], False
+        ru._framed, ru.strip = framed, lambda clips, out: out
+        author._call_claude = lambda *a, **k: (
+            None if rows is None else {"clips": rows})
+        author._call_gemini_vision = lambda *a, **k: None
         try:
-            clips = [{"path": f"/{i}", "streamer": f"s{i}", "dur": 20.0}
+            clips = [{"path": f"/{i}", "streamer": f"s{i}", "dur": 24.0}
                      for i in range(3)]
             return ru.screen(clips, "w", Path(tempfile.mkdtemp()))
         finally:
-            ru.look, ru._framed = old
+            (ru.strip, ru._framed, author._call_claude,
+             author._call_gemini_vision) = old
 
-    def test_a_clip_that_is_not_the_event_is_left_out_before_the_plan(self):
-        got = self._screen(["", "not about the event (desk)",
-                            "what happens cannot be seen (far)"])
-        # whether the moment can be seen is asked of the cut seconds
-        self.assertEqual([c["path"] for c in got], ["/0", "/2"])
+    def test_a_clip_is_kept_with_the_second_its_moment_is_seen_at(self):
+        """Dry runs 50664799353 and 50673435035: the planner reads words
+        and cut the talk round the falls."""
+        got = self._screen([{"clip": 1, "about": True, "at": 9},
+                            {"clip": 2, "about": False, "at": 4},
+                            {"clip": 3, "about": True, "at": None}])
+        self.assertEqual([(c["path"], c["seen"]) for c in got],
+                         [("/0", 9.0)])
+
+    def test_a_second_outside_the_clip_is_no_moment(self):
+        got = self._screen([{"clip": 1, "about": True, "at": 99},
+                            {"clip": 2, "about": True, "at": True},
+                            {"clip": 3, "about": True}])
+        self.assertEqual(got, [])
 
     def test_nobody_looking_is_no_roundup(self):
         self.assertIsNone(self._screen(None))
+        self.assertIsNone(self._screen([{"clip": 1, "about": True,
+                                         "at": 3}]))
+
+    def test_a_part_has_to_hold_the_seen_moment(self):
+        clips = [{"streamer": w, "dur": 60.0, "seen": 30.0} for w in "abc"]
+        ans = {"line": "It went wrong for all of them 😭", "parts": [
+            {"clip": 0, "start": 26, "end": 34},
+            {"clip": 1, "start": 27, "end": 35},
+            {"clip": 2, "start": 2, "end": 10}]}
+        self.assertTrue(any("misses its moment" in w
+                            for w in ru.problems(ans, clips)))
+        ans["parts"][2].update(start=28, end=36)
+        self.assertEqual(ru.problems(ans, clips), [])
+
+    def test_the_planner_is_told_where_it_is_seen(self):
+        from third_capture import author
+        seen = []
+        old = (author._call_claude, author._call_text_fallback)
+        author._call_claude = lambda u, s, **k: seen.append(u)
+        author._call_text_fallback = lambda *a, **k: None
+        try:
+            ru.author_plan("w", [{"streamer": "a", "dur": 30, "title": "t",
+                                  "words": [], "seen": 12.0}])
+        finally:
+            author._call_claude, author._call_text_fallback = old
+        self.assertIn("SEEN AT ABOUT 12s", seen[0])
 
     def test_the_maker_screens_before_it_listens(self):
         src = Path(ru.__file__).read_text()

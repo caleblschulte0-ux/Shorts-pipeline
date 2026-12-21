@@ -164,8 +164,10 @@ You get what happened and, for each clip, the streamer and every word \
 said with its time. Pick from each clip you use the few seconds that ARE \
 the moment (the fall, the scream, the reaction), starting just before it \
 and ending when the reaction is over, never mid-word. You cannot see the \
-picture: a clip's loudest seconds are given, and a shout, a crash or a \
-burst of laughing is usually where the moment is. People standing around \
+picture: somebody who can has given the second each clip's moment is SEEN \
+at (to within a few seconds), and a part must hold it. A clip's loudest \
+seconds are given too: a shout, a crash or a burst of laughing close to \
+the seen second is the moment itself. People standing around \
 talking are not a moment, and the line has to be true of every part. Order them so the \
 video builds: the best part LAST. Leave a clip out when it has no moment \
 or shows the same seconds as another clip from a worse seat.
@@ -203,6 +205,12 @@ def problems(answer: dict, clips: list[dict]) -> list[str]:
         if not PART_MIN_S <= b - a <= PART_MAX_S:
             out.append(f"a part runs {b - a:.1f}s (it must be "
                        f"{PART_MIN_S:.1f}-{PART_MAX_S:.0f}s)")
+            break
+        at = clips[i].get("seen")
+        if at is not None and not (a <= at + around(clips[i])
+                                   and b >= at - around(clips[i]) + 1.0):
+            out.append(f"the part of clip {i} ({a:.0f}-{b:.0f}s) misses "
+                       f"its moment, seen at {float(at):.0f}s")
             break
         if any(j == i and a < y and x < b for j, x, y in used):
             out.append("the same seconds of a clip are used twice")
@@ -248,6 +256,8 @@ def author_plan(what: str, clips: list[dict], tries: int = 2) -> dict | None:
         blocks.append(f"CLIP {i}: {_shown(c.get('streamer', '?'))}, "
                       f"{float(c.get('dur') or 0):.0f}s, titled "
                       f"{str(c.get('title') or '')[:80]!r}"
+                      + (f", THE MOMENT IS SEEN AT ABOUT {c['seen']:.0f}s"
+                         if c.get("seen") is not None else "")
                       + (", loudest at " + ", ".join(
                           f"{t:.0f}s" for t in c["loud"])
                          if c.get("loud") else "")
@@ -476,31 +486,145 @@ def look(plan: dict, what: str, work: Path) -> list[str] | None:
     return out
 
 
-SCREEN_ROWS = 6                 # clips on one sheet the viewer reads
+SCREEN_ROWS = 3                 # clips on one sheet the viewer reads
+SPOT_FRAMES = 12                # frames of each clip, each with its second
+SPOT_COLS = 6
+SPOT_W, SPOT_H = 180, 320
+
+SPOT_SYSTEM = """You find THE MOMENT in clips for a ROUNDUP: one thing \
+that happened, seen from several streamers' clips. You get what happened \
+and a sheet image. Each clip is a block of two rows of frames in time \
+order, cropped as a phone will show them; every frame has the second it \
+was taken at printed on it, and each block is headed with its clip \
+number. For each clip answer from the picture alone:
+  about: is this clip plainly that event (the same place, trip, show or \
+thing)? A streamer at a desk playing a game is not part of a ski trip.
+  at: the second printed on the frame where something HAPPENS that a \
+viewer can see at phone size: a fall, a crash, a jump, a chase, a big \
+reaction on a face. People only standing, sitting or walking while they \
+talk, people as specks far away, a black frame: there is no moment, and \
+at is null. When it happens across several frames give the first.
+
+Return JSON: {"clips": [{"clip": 1, "about": true, "at": 12, \
+"why": "<five words>"}, ...]} with one entry per clip, in order."""
+
+
+def spot_times(dur: float) -> list[float]:
+    """The seconds a clip's frames are taken at. Pure."""
+    n = SPOT_FRAMES
+    return [round((i + 0.5) * max(1.0, float(dur)) / n, 1) for i in range(n)]
+
+
+def strip(clips: list[dict], out: Path) -> Path | None:
+    """The sheet `spot` reads: for each clip a headed block of
+    SPOT_FRAMES frames, cropped as drawn, its second on every frame."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+        font = ImageFont.truetype(str(ANTON), 30)
+        rows = -(-SPOT_FRAMES // SPOT_COLS)
+        head = 44
+        img = Image.new("RGB", (SPOT_COLS * SPOT_W,
+                                len(clips) * (head + rows * SPOT_H)),
+                        "black")
+        dr = ImageDraw.Draw(img)
+        for k, c in enumerate(clips):
+            top = k * (head + rows * SPOT_H)
+            dr.text((8, top + 4), f"CLIP {k + 1}: "
+                    f"{_shown(c['streamer'])}", font=font, fill="yellow")
+            x, y, w, h = c["crop"]
+            for i, t in enumerate(spot_times(c["dur"])):
+                f = out.parent / f"{out.stem}_{k}_{i}.jpg"
+                _run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}",
+                      "-i", str(c["path"]), "-frames:v", "1", "-vf",
+                      f"crop={w}:{h}:{x}:{y},scale={SPOT_W}:{SPOT_H}",
+                      str(f)], timeout=60)
+                fr = Image.open(f).convert("RGB")
+                px = (i % SPOT_COLS) * SPOT_W
+                py = top + head + (i // SPOT_COLS) * SPOT_H
+                img.paste(fr, (px, py))
+                dr.rectangle([px, py, px + 62, py + 36], fill="black")
+                dr.text((px + 4, py), f"{t:.0f}s", font=font, fill="white")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        img.save(out, quality=88)
+        return out
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _spots(ans, n: int) -> list | None:
+    """The viewer's answer, one dict per clip, or None (half an answer
+    is no answer)."""
+    rows = (ans or {}).get("clips") if isinstance(ans, dict) else None
+    if not isinstance(rows, list) or len(rows) != n \
+            or not all(isinstance(r, dict) for r in rows):
+        return None
+    return rows
 
 
 def screen(clips: list[dict], what: str, work: Path) -> list[dict] | None:
-    """The fetched clips a viewer says ARE the event, read whole before
-    anything is listened to or planned. None when nobody could look."""
+    """The fetched clips a viewer says ARE the event and in which the
+    moment can be SEEN, each with the second it is seen at (`seen`),
+    read whole before anything is listened to or planned. None when
+    nobody could look. The planner reads words and cannot see: dry runs
+    50664799353 and 50673435035 cut the talk around the falls, and every
+    part was then refused as "nothing happens in it"."""
+    from third_capture import author
     kept: list = []
+    work.mkdir(parents=True, exist_ok=True)
     for at in range(0, len(clips), SCREEN_ROWS):
         some = clips[at:at + SCREEN_ROWS]
-        whole = {"parts": [{"src": c["path"], "streamer": c["streamer"],
-                            "start": 0.0, "end": max(1.0, float(c["dur"]))}
+        whole = {"parts": [{"src": c["path"], "streamer": c["streamer"]}
                            for c in some]}
         _framed(whole, [dict(c, words=[]) for c in some])
-        said = look(whole, what, work / f"screen{at}")
-        if said is None:
+        some = [dict(c, crop=p["crop"])
+                for c, p in zip(some, whole["parts"])]
+        img = strip(some, work / f"spot{at}.jpg")
+        if img is None:
+            print("[roundup] the clips could not be laid out to look at",
+                  flush=True)
             return None
-        for c, why in zip(some, said):
-            # three frames of a whole clip say whether it is the event;
-            # whether the MOMENT can be seen is asked of the cut seconds
-            if why.startswith("not about"):
-                print(f"[roundup] {_shown(c['streamer'])}'s clip is left "
-                      f"out: {why}", flush=True)
-            else:
-                kept.append(c)
+        user = (f"What happened: {what}\nSheet image ({len(some)} clips): "
+                f"{img}")
+        ans = None
+        try:
+            ans = author._call_claude(user, SPOT_SYSTEM, read_files=True)
+        except Exception:  # noqa: BLE001
+            ans = None
+        if not _spots(ans, len(some)):
+            try:
+                ans = author._call_gemini_vision(user, SPOT_SYSTEM,
+                                                 str(img), tag="roundup")
+            except Exception:  # noqa: BLE001
+                ans = None
+        rows = _spots(ans, len(some))
+        if not rows:
+            print("[roundup] nobody could look at the clips: no roundup",
+                  flush=True)
+            return None
+        for c, r in zip(some, rows):
+            why = str(r.get("why") or "").strip()[:60]
+            who = _shown(c["streamer"])
+            if r.get("about") is not True:
+                print(f"[roundup] {who}'s clip is left out: not about "
+                      f"the event ({why})", flush=True)
+                continue
+            try:
+                seen = float(r["at"])
+            except (KeyError, TypeError, ValueError):
+                seen = -1.0
+            if isinstance(r.get("at"), bool) \
+                    or not 0 <= seen <= float(c["dur"]):
+                print(f"[roundup] {who}'s clip is left out: nothing "
+                      f"happens in it ({why})", flush=True)
+                continue
+            kept.append(dict(c, seen=seen))
     return kept
+
+
+def around(clip: dict) -> float:
+    """How far from `seen` the moment may really be: the frames the
+    viewer read are this far apart. Pure."""
+    return max(1.5, float(clip.get("dur") or 0) / SPOT_FRAMES)
 
 
 def _rows(ans, n: int) -> list | None:
@@ -519,6 +643,16 @@ def _framed(plan: dict, clips: list[dict]) -> None:
     seen: dict = {}
     for p in plan["parts"]:
         src = p["src"]
+        had = next((c["crop"] for c in clips
+                    if c["path"] == src and c.get("crop")), None)
+        if src not in seen and had:
+            try:
+                own = bool(clip_edit.own_captions(
+                    Path(src), [w for c in clips if c["path"] == src
+                                for w in c.get("words") or []]))
+            except Exception:  # noqa: BLE001
+                own = False
+            seen[src] = (list(had), own)
         if src not in seen:
             an = shot_plan.analyze(Path(src))
             if an is None:
