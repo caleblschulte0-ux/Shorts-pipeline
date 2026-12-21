@@ -1,7 +1,7 @@
 {
   "schema": "chatgpt-production-blocker/v1",
   "date": "20261221",
-  "written_at": "2026-12-21T12:27:00Z",
+  "written_at": "2026-12-21T12:30:00Z",
   "step": "verify_actual_channel_output",
   "status": "blocked",
   "attempts": [
@@ -44,13 +44,19 @@
       "step": "mailbox_round_followup",
       "result": "completed",
       "detail": "No reviews or newly filed requests; existing Ask and Rewrite indexes remained unchanged, so settled answers were reused rather than needlessly retriggered."
+    },
+    {
+      "step": "mailbox_round_followup_rewrite",
+      "result": "answered",
+      "detail": "Claim rejection filed passenger transport revision r34; answered at its exact path in commit 05567290977cea184642c3ab67c9594bb33e5b29 and read back. Its claim run is still active."
     }
   ],
   "pending_requests": {
     "reviews": 0,
     "ask_keys": 56,
     "rewrites": 82,
-    "new_after_downstream": 0
+    "new_after_downstream": 1,
+    "new_after_downstream_answered": 1
   },
   "remaining_shortfall": {
     "trending": {
