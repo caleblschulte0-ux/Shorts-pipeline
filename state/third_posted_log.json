@@ -29080,13 +29080,50 @@
       "ts": "2026-12-21T19:50:16.340274+00:00"
     },
     "clip-20261221-4": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/ishowspeed/clip/SpunkyUgliestOstrichHumbleLife-gGjru-q-OTYnXjYF",
-      "story_key": null,
-      "streamer": "ishowspeed",
+      "url": "https://youtube.com/shorts/lPBTV0VbatQ",
       "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
       "kind": "twitch_clip",
-      "ts": "2026-12-21T20:17:29.662153+00:00",
+      "ts": "2026-12-21T20:17:37.751085+00:00",
+      "uploaded_at": "2026-12-21T20:17:37.751100+00:00",
+      "publish_at": "2026-12-22T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261221-ishowspeed-rages-at-how-slow-it-is-then-yells-ge-5c15fb09",
+        "tiktok": "queued for 2026-12-22T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/SpunkyUgliestOstrichHumbleLife-gGjru-q-OTYnXjYF",
+      "streamer": "ishowspeed",
+      "series": "rage",
+      "hook": "Speed had zero patience for this \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2450,
+      "banger": 0.52,
+      "cut": {
+        "start": 12.0,
+        "end": 33.3
+      },
+      "director_cut": true
+    },
+    "rejected-billowinguninterestedhorseradishfloof-5rtizhtt2tksvsmw": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/BillowingUninterestedHorseradishFloof-5RtIzhtt2tkSVSmW",
+      "streamer": "jynxzi",
+      "title": "Jynxzi Loses A Knight In Chess, Calls Himself Worst Player Ever",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "audio dead for 3.0s at 12.1s; audio dead for 3.0s at 15.2s; vision: Sharp picture is a thin strip, about a third of the frame height instead of about three quarters; the rest is blurred ch; vision: Full desktop capture left uncropped (browser tabs, taskbar, sidebars, move list), so the board and Jyn",
+      "ts": "2026-12-21T20:20:19.960309+00:00"
+    },
+    "clip-20261221-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/LittleOriginalPicklesDxAbomb-iauiBKr-ESMhlSBH",
+      "story_key": null,
+      "streamer": "stableronaldo",
+      "title": "Stable Ronaldo Guides The Way Through The Gates: 'Excuse Me Sir?!'",
+      "kind": "twitch_clip",
+      "ts": "2026-12-21T20:25:47.851167+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
