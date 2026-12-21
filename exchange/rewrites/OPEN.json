@@ -1,33 +1,11 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-21T12:27:39Z",
+ "updated": "2026-12-21T12:30:19Z",
  "open": [
-  {
-   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r34",
-   "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
-   "filed": "2026-12-21T12:27:39Z",
-   "why": [
-    "narration: beat 1 reads off 3 numbers: say one, and what it means",
-    "narration: beat 2 reads off 2 numbers: say one, and what it means",
-    "narration: beat 3 reads off 3 numbers: say one, and what it means"
-   ],
-   "request": "exchange/rewrites/20261221/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r34.request.json",
-   "answer_path": "exchange/rewrites/20261221/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r34.answer.json"
-  },
-  {
-   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r39",
-   "slug": "school-is-not-as-evenly-spread-as-you-think",
-   "filed": "2026-12-21T12:27:39Z",
-   "why": [
-    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
-   ],
-   "request": "exchange/rewrites/20261221/school-is-not-as-evenly-spread-as-you-think__785e1c40_r39.request.json",
-   "answer_path": "exchange/rewrites/20261221/school-is-not-as-evenly-spread-as-you-think__785e1c40_r39.answer.json"
-  },
   {
    "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r23",
    "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
-   "filed": "2026-12-21T12:27:37Z",
+   "filed": "2026-12-21T12:30:18Z",
    "why": [
     "thesis: seg1 ('Tuberculosis cases cured') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Discusses tuberculosis cures, which does not support or explain the headline about Congo's malaria case numbers.",
     "thesis: seg2 ('Life expectancy despite malaria') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Focuses on life expectancy improvements, not directly proving the malaria case claim."
@@ -36,9 +14,31 @@
    "answer_path": "exchange/rewrites/20261221/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r23.answer.json"
   },
   {
+   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r35",
+   "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+   "filed": "2026-12-21T12:30:18Z",
+   "why": [
+    "narration: beat 1 reads off 3 numbers: say one, and what it means",
+    "narration: beat 2 reads off 2 numbers: say one, and what it means",
+    "narration: beat 3 reads off 3 numbers: say one, and what it means"
+   ],
+   "request": "exchange/rewrites/20261221/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r35.request.json",
+   "answer_path": "exchange/rewrites/20261221/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r35.answer.json"
+  },
+  {
+   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r39",
+   "slug": "school-is-not-as-evenly-spread-as-you-think",
+   "filed": "2026-12-21T12:30:18Z",
+   "why": [
+    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
+   ],
+   "request": "exchange/rewrites/20261221/school-is-not-as-evenly-spread-as-you-think__785e1c40_r39.request.json",
+   "answer_path": "exchange/rewrites/20261221/school-is-not-as-evenly-spread-as-you-think__785e1c40_r39.answer.json"
+  },
+  {
    "id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r12",
    "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
-   "filed": "2026-12-21T12:27:36Z",
+   "filed": "2026-12-21T12:30:17Z",
    "why": [
     "narration: beat 1 reads off 2 numbers: say one, and what it means",
     "narration: beat 2 reads off 2 numbers: say one, and what it means",
@@ -50,7 +50,7 @@
   {
    "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r24",
    "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
-   "filed": "2026-12-21T12:27:35Z",
+   "filed": "2026-12-21T12:30:16Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stake for viewers."
    ],
@@ -60,7 +60,7 @@
   {
    "id": "brazil-s-forest-loss-is-heating-the-planet-again__81a4d468_r12",
    "slug": "brazil-s-forest-loss-is-heating-the-planet-again",
-   "filed": "2026-12-21T12:27:35Z",
+   "filed": "2026-12-21T12:30:16Z",
    "why": [
     "story: fatal: invented_fact, unrenderable_visual, missing_payoff — fix the words so it is true and pays off what it promises"
    ],
@@ -70,7 +70,7 @@
   {
    "id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r26",
    "slug": "america-is-flying-less-while-the-world-flies-more",
-   "filed": "2026-12-21T12:27:33Z",
+   "filed": "2026-12-21T12:30:14Z",
    "why": [
     "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
    ],
@@ -80,7 +80,7 @@
   {
    "id": "pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r1",
    "slug": "pol3-immunization-is-4-6x-higher-than-in-1980",
-   "filed": "2026-12-21T12:27:33Z",
+   "filed": "2026-12-21T12:30:14Z",
    "why": [
     "narration: beat 1 reads off 5 numbers: say one, and what it means",
     "narration: beat 2 reads off 3 numbers: say one, and what it means",

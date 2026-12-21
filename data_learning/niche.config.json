@@ -40484,6 +40484,28 @@
     "worldbank"
    ],
    "question": "Who wins the research race?",
+   "words_by": "chatgpt-rewrite",
+   "retold": "retell/v4",
+   "rewritten_at": "2026-12-21T12:30:17Z",
+   "editorial": {
+    "fp": "6463c3c9d188",
+    "judged": "editorial/v1",
+    "ok": true,
+    "reasons": [],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-12-21T12:30:17Z"
+   },
    "segments": [
     {
      "source": "offline",
@@ -40520,29 +40542,7 @@
      "topic": "Research Patents",
      "say": "Nonresident patent applications reached 1,022,400, showing the research race moved from papers toward protected technology."
     }
-   ],
-   "words_by": "chatgpt-rewrite",
-   "retold": "retell/v4",
-   "rewritten_at": "2026-12-21T12:27:36Z",
-   "editorial": {
-    "fp": "6463c3c9d188",
-    "judged": "editorial/v1",
-    "ok": true,
-    "reasons": [],
-    "brain": {
-     "premise": {
-      "ok": true,
-      "reasons": [],
-      "judge": "llm-pass"
-     },
-     "thesis": {
-      "ok": true,
-      "reasons": [],
-      "judge": "llm"
-     }
-    },
-    "at": "2026-12-21T12:27:36Z"
-   }
+   ]
   },
   {
    "slug": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x",

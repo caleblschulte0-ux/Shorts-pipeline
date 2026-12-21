@@ -1,12 +1,11 @@
 {
  "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r23",
  "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
- "settled": "2026-12-21T12:27:35Z",
+ "settled": "2026-12-21T12:30:16Z",
  "decision": "rejected",
  "problems": [
-  "still held by the gate: thesis: seg0 ('Health Tuberculosis') does not continue the story of the headline ('Four Health Numbers Show Progress Can Hide Unequal Risk') — brain: Shows progress but doesn't address hidden unequal risk claim.",
-  "still held by the gate: thesis: seg1 ('Health Infant Survival') does not continue the story of the headline ('Four Health Numbers Show Progress Can Hide Unequal Risk') — brain: Another progress metric; no link to unequal risk or previous beat.",
-  "still held by the gate: thesis: seg2 ('Health Maternal Risk') does not continue the story of the headline ('Four Health Numbers Show Progress Can Hide Unequal Risk') — brain: Relevant to claim but not a logical continuation of beat 1.",
-  "still held by the gate: thesis: seg3 ('Health Tobacco Use') does not continue the story of the headline ('Four Health Numbers Show Progress Can Hide Unequal Risk') — brain: Adds a new fact; does not follow from beat 2."
+  "still held by the gate: thesis: seg1 ('Health Infant Survival') does not continue the story of the headline ('Four Health Numbers Show Progress Can Hide Unequal Risk') — brain: Does not follow causally from TB decline; it's just another fact.",
+  "still held by the gate: thesis: seg2 ('Health Maternal Risk') does not continue the story of the headline ('Four Health Numbers Show Progress Can Hide Unequal Risk') — brain: Not a logical continuation of infant mortality trend; no cause-effect link.",
+  "still held by the gate: thesis: seg3 ('Health Tobacco Use') does not continue the story of the headline ('Four Health Numbers Show Progress Can Hide Unequal Risk') — brain: Tobacco use reduction is unrelated to prior maternal risk point."
  ]
 }

@@ -1,0 +1,10 @@
+{
+ "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r34",
+ "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+ "settled": "2026-12-21T12:30:18Z",
+ "decision": "rejected",
+ "problems": [
+  "segment 1: new named entity not in the data: Rail",
+  "segment 2: new named entity not in the data: Goods"
+ ]
+}
