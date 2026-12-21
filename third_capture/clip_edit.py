@@ -2244,6 +2244,7 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
         # full-width-gameplay. None → blur-fill whole frame (action always
         # visible). Never blocks the render.
         reframed, sp_summary = None, None
+        _read_subs = None
         if auto:
             try:
                 from third_capture import shot_plan as spn
@@ -2254,8 +2255,15 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                 # then ran analyze(analyze_on=cut) on the identical file —
                 # a full cv2 decode plus a Haar pass, 15-45s, twice per
                 # render, ~10 renders a run.
+                # ...and say whether the words on screen are what is said
+                # (read once, here; reused for the captions below): on
+                # television a bar of words that are not is a graphic
+                _read_subs = own_captions(cut, words)
+                _capt = (False if broadcast and said_words(words)
+                         and not _read_subs else None)
                 reframed, sp_summary = spn.build(program, tmp, analyze_on=cut,
                                                  broadcast=broadcast,
+                                                 captioned=_capt,
                                                  an=_cut_an, title=hook)
                 ledger_ae["shot_plan"] = sp_summary
             except Exception:  # noqa: BLE001
@@ -2263,7 +2271,8 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
 
         # NO CAPTIONS OVER CAPTIONS (operator, 2026-10-09): a stream that
         # already shows what is said gets no second copy on top of it
-        own_subs = own_captions(cut, words) if auto else False
+        own_subs = (own_captions(cut, words) if _read_subs is None
+                    else _read_subs) if auto else False
         # A GRAPHIC WHERE OUR WORDS GO IS NOT THEIR CAPTIONS (2026-12-16:
         # five real press conferences in one run, a name bar or a sponsor
         # wall behind each, were refused for good as "someone else's

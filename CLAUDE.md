@@ -1026,6 +1026,14 @@ Compilation dedupe rides `story_key` (member-set hash), never member
   framer calls "whole" whose named columns fit a tall window gets that
   window, not a square on a blur (`shot_plan.framed`).
   `tests/test_our_line_is_never_on_a_face_and_a_punch_in_keeps_it.py`.
+  And WHAT IS BEHIND THE PERSON IS NOT THE SHOT (the judge, 2026-12-21:
+  49 of a week's 125 Baller Bro verdicts named a band on a blur; Bucky
+  Irving's close-up was widened to keep a wall logo "whole", Paul Skenes'
+  talk-show box went out whole because a ticker read as subtitles). A
+  face under `shot_plan.BACKGROUND_SHARE` of the biggest one in the span
+  never widens a crop, and the editor tells the framer when the words on
+  screen are not what is said (`build(captioned=False)`).
+  `tests/test_what_is_behind_the_person_is_not_the_shot.py`.
   And a face BESIDE what it shows gets both (operator, 2026-10-13, of a
   commentator next to the texts he was reading: one crop "split the
   difference and ended up catching nothing"): `shot_plan.face_and_content`
