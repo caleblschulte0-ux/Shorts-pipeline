@@ -28897,13 +28897,68 @@
       "ts": "2026-12-20T23:15:51.364935+00:00"
     },
     "clip-20261221-1": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-5ce9e2668c7cc568",
-      "streamer": "fps_shaka",
+      "url": "https://youtube.com/shorts/q8xLZQYBT-k",
       "title": "Fps Shaka: Human bowling on an ice rink ends with the staff on the floor",
       "kind": "story",
-      "ts": "2026-12-21T12:58:04.456692+00:00",
+      "ts": "2026-12-21T12:58:17.443447+00:00",
+      "uploaded_at": "2026-12-21T12:58:17.443463+00:00",
+      "publish_at": "2026-12-21T17:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261221-fps-shaka-human-bowling-on-an-ice-rink-ends-with-62d5e6df",
+        "tiktok": "queued for 2026-12-21T17:00:00Z"
+      },
+      "story_key": "story-5ce9e2668c7cc568",
+      "member_keys": [
+        "vodmine://2958865060/1112-1352",
+        "https://www.twitch.tv/fps_shaka/clip/StrongTemperedKleePermaSmug-31EaEZL52vmWsZ8i",
+        "https://www.twitch.tv/fps_shaka/clip/StrongTemperedKleePermaSmug-31EaEZL52vmWsZ8i",
+        "vodmine://2958865060/1371-1611"
+      ],
+      "streamer": "fps_shaka",
+      "who": [
+        "fpsshaka"
+      ],
+      "series": "extended",
+      "experiment_arm": "extended",
+      "structure": "extended",
+      "actual_structure": "extended",
+      "n_beats": 4,
+      "story_structure": "chronological",
+      "duration_s": 43.2,
+      "narrative_score": 0,
+      "narrative_summary": "Streamer fps_shaka rides a chair across an ice rink to knock down bowling pins, shouting that it's cold, and the staff member standing at the pins ends up sprawled on the ice.",
+      "revision_count": 1,
+      "used_vod_expansion": true,
+      "used_narration": false,
+      "context_overlay_count": 0,
+      "replay_count": 0
+    },
+    "rejected-outstandingempathicbulgogiunclenox-3gowub6swrvmt-ym": {
+      "source_url": "https://www.twitch.tv/kaicenat/clip/OutstandingEmpathicBulgogiUncleNox-3GOwub6swrVmt-Ym",
+      "streamer": "kaicenat",
+      "title": "LMAOO",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Grocery walk, chatter, no visible event)",
+      "ts": "2026-12-21T12:59:21.161268+00:00"
+    },
+    "rejected-bravewittykudupermasmug-fg4usstt17gbppvs": {
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/BraveWittyKuduPermaSmug-FG4usSTT17gbpPvs",
+      "streamer": "ohnepixel",
+      "title": "he forgot he was live",
+      "qa_rejected": true,
+      "rejected_by": "preflight",
+      "rejected_why": "source too dark (avg luma 27/255) \u2014 unwatchable IRL/night footage",
+      "ts": "2026-12-21T12:59:50.464804+00:00"
+    },
+    "clip-20261221-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/ToughSavageLapwingStoneLightning-mNYZ4MhdNn7yJu7m",
+      "story_key": null,
+      "streamer": "ishowspeed",
+      "title": "IShowSpeed Hugs Red Hulk In Gameplay And Feels Bad",
+      "kind": "twitch_clip",
+      "ts": "2026-12-21T13:03:56.586336+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
