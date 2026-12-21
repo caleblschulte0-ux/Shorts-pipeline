@@ -1,0 +1,403 @@
+{
+ "date": "2026-12-21",
+ "format": "sports_moment",
+ "want": 2,
+ "dry_run": true,
+ "slots": [
+  {
+   "sub": "nfl",
+   "who": "Eli Manning and Peyton Manning",
+   "why": "The Mannings crack dick-and-ball jokes mid play breakdown and can't keep a straight face.",
+   "post_title": "[Highlight] Eli and Peyton make dick and ball jokes while breaking down play calls on the Manningcast: \"Does it rhyme with rock?\"",
+   "upvotes": 2825,
+   "url": "https://www.reddit.com/r/nfl/comments/1yl55ao/highlight_eli_and_peyton_make_dick_and_ball_jokes/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yl55ao/highlight_eli_and_peyton_make_dick_and_ball_jokes",
+   "skipped": "same story (brain): repeats 'Peyton Manning Explains His Snap Count Code Words To Eli On ManningCast' (2026-12-19, https://youtube.com/shorts/S1utPLX_qHk)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Chris Simms",
+   "why": "A live on-air moment where Simms tells Florio to shut up and the table reacts.",
+   "post_title": "[Highlight] Chris Simms tells Mike Florio to shut up.",
+   "upvotes": 1172,
+   "url": "https://www.reddit.com/r/nfl/comments/1ymkq33/highlight_chris_simms_tells_mike_florio_to_shut_up/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ymkq33/highlight_chris_simms_tells_mike_florio_to_shut_up",
+   "title": "Chris Simms Tells Mike Florio To Shut Up For A Second",
+   "hook": "Simms snaps at Florio for talking \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "zoom@18.44"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.292,
+      0.292,
+      0.292,
+      0.292,
+      0.289
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.0,
+       0.317
+      ],
+      [
+       0.502,
+       0.835
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "NFL game clock@7.62"
+    ],
+    "cut_in_s": 2.75,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 79,
+     "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": ""
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "ok": true,
+   "video_url": "(dry-run)",
+   "file": "02_chris-simms.mp4"
+  },
+  {
+   "sub": "nba",
+   "who": "Erik Spoelstra",
+   "why": "A coach gushes about Giannis' passing in a candid, quotable line about a named star.",
+   "post_title": "Erik Spoelstra on Giannis' playmaking: \"His passing was 'Magic Antetokounmpo' - I think he had 8 assists in that 2nd quarter. He's just a brilliant passer ... He could score 40 or 50 if he put his hea",
+   "upvotes": 1350,
+   "url": "https://streamable.com/hw30vk",
+   "topic": "https://www.reddit.com/r/nba/comments/1yln1bb/erik_spoelstra_on_giannis_playmaking_his_passing",
+   "title": "Erik Spoelstra Says Giannis Antetokounmpo Passes Like Magic With 8 Assists In One Quarter",
+   "hook": "Spoelstra on Giannis's passing \ud83e\udde0",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@0.66"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 29.3,
+       "reason": "the framer: Erik Spoelstra alone at the podium; his head, hair to chin, sits in columns 4-5 \u2014 one person talking: the tall window on their head",
+       "crop": [
+        404,
+        720,
+        438,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.815,
+      0.815,
+      0.815,
+      0.815,
+      0.815
+     ],
+     "graphics_not_subtitles": true,
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.032,
+       0.71
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Giannis Antetokounmpo@5.1"
+    ],
+    "cut_in_s": 3.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 79,
+     "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
+  },
+  {
+   "sub": "nfl",
+   "who": "Dexter Lawrence",
+   "why": "A mic'd-up player screaming and laughing through his first career touchdown.",
+   "post_title": "[Highlight] Sexy Dexy Mic'd up on his first career TD!",
+   "upvotes": 605,
+   "url": "https://www.reddit.com/r/nfl/comments/1yku95b/highlight_sexy_dexy_micd_up_on_his_first_career_td/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yku95b/highlight_sexy_dexy_micd_up_on_his_first_career_td",
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "hockey",
+   "who": "Michkov and Marchand",
+   "why": "A broadcast view of Michkov chirping Marchand while Marchand yaps right back.",
+   "post_title": "[FLA - PHI] Broadcast view of Michkov chirping Marchand and Marchand yapping back",
+   "upvotes": 590,
+   "url": "https://www.reddit.com/r/hockey/comments/1yl4vq7/fla_phi_broadcast_view_of_michkov_chirping/",
+   "topic": "https://www.reddit.com/r/hockey/comments/1yl4vq7/fla_phi_broadcast_view_of_michkov_chirping",
+   "title": "Michkov Has Words For Michkov and Marchand At The Bench After His 15th Goal",
+   "hook": "Michkov had words for Marchand \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@9.2",
+     "zoom@11.8"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "5 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 4.07,
+       "reason": "the framer: Scrum in front of the net: Panthers defenders, goalie 40 and the Flyers attackers are in columns 3-7 (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        1080,
+        1080,
+        420,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 4.07,
+       "t1": 5.0,
+       "reason": "the framer: Michkov's head and face, hair to chin, in columns 5-6 with his helmet and number; columns 4-6 keep the whole head \u2014 one person talking: the tall window on their head",
+       "crop": [
+        608,
+        1080,
+        752,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.0,
+       "t1": 10.6,
+       "reason": "the framer: Ref, Michkov 39 and Benoit 44 skating by the Flyers bench, columns 3-6; the Panthers player at the far left is too far away to keep",
+       "crop": [
+        810,
+        1080,
+        554,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 10.6,
+       "t1": 12.87,
+       "reason": "the framer: Panthers bench with players and coaches in columns 5-8 \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        810,
+        1080,
+        670,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 12.87,
+       "t1": 16.27,
+       "reason": "the framer: Michkov from behind, pointing at the bench; his head is in columns 4-5 and the pointing hand is at column 1-2 \u2014 one person talking: the tall window on their head",
+       "crop": [
+        608,
+        1080,
+        656,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.203,
+       0.625
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The setup (the goal and Michkov skating to the bench) is clear, but the payoff never lands: Marchand's reply is not visible, and the wide shots are bands on blur."
+    },
+    {
+     "score": 74,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 80"
+  },
+  {
+   "sub": "soccer",
+   "who": "Jamie O'Hara",
+   "why": "A radio host's face when he sees a player celebrate with a mask of his own face.",
+   "post_title": "Jamie O'Hara's reaction on TALKSport Radio when he sees Hull's Oli McBurnie celebrating the goal with a mask with his face.",
+   "upvotes": 9178,
+   "url": "https://www.reddit.com/r/soccer/comments/1ykxtc0/jamie_oharas_reaction_on_talksport_radio_when_he/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ykxtc0/jamie_oharas_reaction_on_talksport_radio_when_he",
+   "skipped": "same story (brain): repeats \"Matt Crooks And McBurnie Wear Jamie O'Hara Mask After Hull Goals\" (2026-12-16, https://youtube.com/shorts/U4lhLW7NbNw)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Dave Canales",
+   "why": "A coach chokes up over Jonathan Brooks' first TD after years of season-ending injuries, and the field reaction shows it.",
+   "post_title": "[Highlight] Dave Canales on field reaction to Jonathan Brooks\u2019 first NFL TD, three years after being drafted: \u201cIf that don\u2019t get your eyes watery, I don\u2019t know what will.\u201d After multiple season-ending",
+   "upvotes": 706,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylvtn8/highlight_dave_canales_on_field_reaction_to/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylvtn8/highlight_dave_canales_on_field_reaction_to",
+   "skipped": "same story (brain): repeats 'Jonathan Brooks scores first NFL touchdown three years after injuries' (2026-12-15, https://youtube.com/shorts/H_R2lHmzXzQ)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Trevor Lawrence",
+   "why": "The wild story of Lawrence scoring the winner after being tripped by his own lineman.",
+   "post_title": "[Highlight] The last time the Jaguars played on Monday Night Football, Trevor Lawrence scored the winning touchdown after being tripped by his own lineman.",
+   "upvotes": 892,
+   "url": "https://www.reddit.com/r/nfl/comments/1yl1cxm/highlight_the_last_time_the_jaguars_played_on/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yl1cxm/highlight_the_last_time_the_jaguars_played_on",
+   "title": "Trevor Lawrence Scores Winning Touchdown On Monday Night Football After Stumbling",
+   "hook": "Lawrence gets back up and scores \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@7.04",
+     "whoa@11.56"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 12.8,
+       "reason": "the framer: The goal-line play: linemen and defenders around the ball carrier at the scrum in columns 3-6.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 12.8,
+       "t1": 15.0,
+       "reason": "the framer: Jaguars players celebrating, with the central player's face and helmet in columns 4-6.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.073,
+      0.134,
+      0.073,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 78,
+     "reason": ""
+    },
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The touchdown is real and comes through, but the trip the line promises is never shown big enough to see, and the opening is two and a half seconds of a pre-snap wide shot."
+    },
+    {
+     "score": 74,
+     "reason": ""
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "ok": true,
+   "video_url": "(dry-run)",
+   "file": "08_trevor-lawrence.mp4"
+  }
+ ],
+ "already_today": 3,
+ "pool": 227,
+ "already_posted": 14,
+ "refused_before": 40,
+ "shipped": 2
+}
