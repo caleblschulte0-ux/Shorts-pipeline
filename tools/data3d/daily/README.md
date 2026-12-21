@@ -373,3 +373,25 @@ cloud the sources it needs and no more.
 A road laid above its pavement leaves an open seam the lens reads as a black line across the frame. The road deck
 sits under the pavement top, and the pavement block's own side is the kerb. Ground pollen (`coat(ground=1.12)`) is
 one blanket, not blotches that show the asphalt.
+
+## The director frames the shot; a story does not type camera numbers (2026-12-21)
+
+Operator, of yellowcity: *"our framing sucks ... We need to be framing stuff like a movie director. And right now, we
+frame stuff like a kid copy and pasting assets onto a blank page ... I've said this so many times, and you've never
+fixed it"*, then *"what did we fix in the system to make stuff like this never happen again"*. So a shot says only
+`s.hero(u=, height=, yaw=)` and builds its set; `Shot.done()` does the rest, for every story:
+
+- **The lens finds its own height** (`_balance`). With no `cam_h`, it measures the ground share (the FLOOR check's
+  own rays) and the sky share once the set stands, comes down while the dirt is winning, and raises the far land
+  while bare sky is, keeping his face where it was framed. Read its `BALANCE` line. Passing `cam_h` turns this off:
+  do that only for a shot that looks down onto a surface he works (a name written on a bonnet).
+- **The world does not end in a ruled line** (`FX.far_land` + `FX.far_trees`). Every outdoor shot gets a ring of
+  hills beyond the set with scanned trees standing on them. `"far_land": false` in the script for a sea or a plain.
+- **The near ground is not a blank strip** (`_foreground`). Real stones lie between the lens and him, clear of his
+  path. Made ground (anything named street, road, pavement, floor, deck, ice) is left clean; `"foreground": false`.
+- **A set is dressed in heaps, not three props** (`FX.heap`): mounds of copies of scanned things, sharing meshes.
+- **A liquid on the ground is a spill** (`FX.spill`), never a disc or a slab. Grow it by keying its x/y scale.
+
+What still fails EMPTY after all that is usually the event itself (a white steam cloud is a smooth region): make the
+burst smaller or thinner (`FX.billow(dense=)`), never raise the limit. trashgeyser is the story built this way with
+no per-shot camera number; copy its `dump()` for how a place is dressed.
