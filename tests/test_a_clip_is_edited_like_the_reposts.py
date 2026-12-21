@@ -152,7 +152,7 @@ class NoCaptionsOverCaptions(unittest.TestCase):
     def test_the_edit_skips_its_own_captions_then(self):
         src = inspect.getsource(clip_edit.edit)
         self.assertIn("own_captions(cut, words)", src)
-        self.assertIn("[] if own_subs else words", src)
+        self.assertIn("[] if own_subs else _spoken", src)
 
 
 if __name__ == "__main__":
