@@ -1195,6 +1195,37 @@ FACE_SHARE = 1 / 3
 #: whatever language (`own_captions` only knows captions that match our
 #: English transcript, in white).
 CAPTION_FRAMES = 3
+#: Two reads share a word when one holds at least this many letters of it.
+SAME_WORD = 4
+
+
+def _same_words(a, b) -> bool:
+    """Two frames' reads are the same sign read twice: at least half the
+    long words of the shorter read are (or are inside, or hold) a word of
+    the other. One shared "about" between two captions is not that."""
+    la = [x for x in a if len(x) >= SAME_WORD]
+    lb = [y for y in b if len(y) >= SAME_WORD]
+    if not la or not lb:
+        return False
+    small, big = (la, lb) if len(la) <= len(lb) else (lb, la)
+    hit = sum(1 for x in small if any(x in y or y in x for y in big))
+    return hit * 2 >= len(small)
+
+
+def changing_words(reads: list) -> int:
+    """How many of the frames' reads are DIFFERENT words from each other.
+    A sponsor wall behind a hand-held close-up reads "adventhealth",
+    "advent", "tHealth" as the camera moves: three reads that are not
+    equal, and one sign (Bucky Irving, 2026-12-21: no word captions, and
+    the judge asked for them three times). Captions say new words."""
+    kept: list = []
+    for r in reads:
+        r = {str(w).lower() for w in r}
+        if not any(_same_words(r, k) for k in kept):
+            kept.append(r)
+    return len(kept)
+
+
 #: The band between the top zones and the word captions, read for the
 #: footage's own captions (a repost captions itself mid-frame).
 MIDDLE_BAND = (560, 520)        # (y, height) on the 1080x1920 picture
@@ -1653,7 +1684,7 @@ def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
     # the footage captions ITSELF: words that change, frame to frame
     captioned = [n for n in ("middle", "speech", "bottom")
                  if len(seen.get(n) or []) >= CAPTION_FRAMES
-                 and len(set(seen[n])) >= CAPTION_FRAMES]
+                 and changing_words(seen[n]) >= CAPTION_FRAMES]
     speech_taken = speech and bool(
         taken("speech") or text("bottom") or captioned)
     LAST_SPOT.update(read=read, text=dict(hits), faces=dict(faces),
