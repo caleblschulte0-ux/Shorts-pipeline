@@ -7573,6 +7573,52 @@
         "story-3614822bd4a706c3"
       ],
       "last_updated": "2026-12-18"
+    },
+    "gensyxa-about-curly-2026w51": {
+      "event_id": "gensyxa-about-curly-2026w51",
+      "people": [
+        "gensyxa"
+      ],
+      "actions": [
+        "about",
+        "curly",
+        "eats",
+        "hair"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-21",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2959416384/18015-18255",
+        "https://www.twitch.tv/gensyxa/clip/BumblingElatedTrayPermaSmug-sCrNIlYrpET2XNzt",
+        "vodmine://2959416384/18279-18519"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-21"
+    },
+    "fpsshaka-bowl-chair-2026w51": {
+      "event_id": "fpsshaka-bowl-chair-2026w51",
+      "people": [
+        "fpsshaka"
+      ],
+      "actions": [
+        "bowl",
+        "chair",
+        "memb",
+        "staff"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-21",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2958865060/1112-1352",
+        "https://www.twitch.tv/fps_shaka/clip/StrongTemperedKleePermaSmug-31EaEZL52vmWsZ8i",
+        "vodmine://2958865060/1371-1611"
+      ],
+      "published_versions": [
+        "story-5ce9e2668c7cc568"
+      ],
+      "last_updated": "2026-12-21"
     }
   }
 }

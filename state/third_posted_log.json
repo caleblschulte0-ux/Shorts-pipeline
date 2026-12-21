@@ -28895,6 +28895,16 @@
       "rejected_by": "director",
       "rejected_why": "clip incomplete (no setup / payoff cut off)",
       "ts": "2026-12-20T23:15:51.364935+00:00"
+    },
+    "clip-20261221-1": {
+      "pending": true,
+      "source_url": "",
+      "story_key": "story-5ce9e2668c7cc568",
+      "streamer": "fps_shaka",
+      "title": "Fps Shaka: Human bowling on an ice rink ends with the staff on the floor",
+      "kind": "story",
+      "ts": "2026-12-21T12:58:04.456692+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
