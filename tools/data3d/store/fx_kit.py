@@ -418,7 +418,8 @@ def billow_mat(col=None, name=None, soft=0.55):
     em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (*[c ** 2.2 for c in col], 1); em.inputs["Strength"].default_value = 0.08
     add = nt.nodes.new("ShaderNodeAddShader"); tr = nt.nodes.new("ShaderNodeBsdfTransparent"); mix = nt.nodes.new("ShaderNodeMixShader")
     lw = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = soft
-    rp = nt.nodes.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].position = 0.25; rp.color_ramp.elements[1].position = 0.8
+    rp = nt.nodes.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].position = 0.02; rp.color_ramp.elements[1].position = 0.5
+    rp.color_ramp.elements[0].color = (0.3, 0.3, 0.3, 1)
     nt.links.new(bs.outputs[0], add.inputs[0]); nt.links.new(em.outputs[0], add.inputs[1])
     nt.links.new(lw.outputs["Facing"], rp.inputs["Fac"]); nt.links.new(rp.outputs["Color"], mix.inputs["Fac"])
     nt.links.new(add.outputs[0], mix.inputs[1]); nt.links.new(tr.outputs[0], mix.inputs[2]); nt.links.new(mix.outputs[0], out.inputs["Surface"])
@@ -447,7 +448,7 @@ def billow(name, sources, drift, f0, f1, n=14, size=0.3, life=46, col=None, rise
                 for pl in me.polygons: pl.use_smooth = True
                 me.materials.append(mat); base = me
             o = bpy.data.objects.new(f"{name} puff {si}-{k}", base); _link(o); o.parent = root
-            md = o.modifiers.new("lumps", 'DISPLACE'); md.texture = tex; md.strength = 0.45; md.texture_coords = 'LOCAL'
+            md = o.modifiers.new("lumps", 'DISPLACE'); md.texture = tex; md.strength = 0.18; md.texture_coords = 'LOCAL'
             o.visible_shadow = False
             fb = f0 + (f1 - f0) * (k + rnd.random() * 0.8) / n; fd = fb + life * rnd.uniform(0.8, 1.25)
             p0 = V(src) + V((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))) * 0.04

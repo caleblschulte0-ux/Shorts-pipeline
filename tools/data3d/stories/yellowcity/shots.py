@@ -360,7 +360,7 @@ def shot1():
     hands on it and shoves it down the pavement; a clean dark strip opens behind it and a yellow drift builds in front."""
     s = D.Shot(globals(), "yellow_street_pusher_drift")
     s.sky("day", sun_az=-150, strength=1.0)
-    s.hero(u=0.3, height=0.3, face_v=0.44, cam_h=0.36, yaw=84)
+    s.hero(u=0.3, height=0.16, face_v=0.4, cam_h=0.3, yaw=84)
     rt, fh, yc = basis(s)
     s.enter((-0.4, 0.0), t1=0.16)
     suburb(s, rt, fh, yc, seed=1)
@@ -483,21 +483,22 @@ def shot3():
     out of the branches and rolls down the street like smoke."""
     s = D.Shot(globals(), "pine_shove_pollen_cloud")
     s.sky("day", sun_az=-150, strength=1.0)
-    s.hero(u=0.3, height=0.27, face_v=0.34, cam_h=0.45, yaw=84)
+    s.hero(u=0.3, height=0.22, face_v=0.3, cam_h=0.45, yaw=72)
     rt, fh, yc = basis(s)
     s.enter((-0.45, 0.0), t1=0.24)
     suburb(s, rt, fh, yc, seed=5)
     cars(s, rt, fh, yc, ((2.4, 2.4, 0), (-2.6, 5.0, 1), (5.4, 5.0, 3)))
     coat(s)
     t0, t1 = 0.34, 0.42
-    pine = s.real("spruce", at=(0, 0, 0), yaw=YAW3, height=2.9, name="kerb pine")
+    pine = s.real("spruce", at=(0, 0, 0), yaw=YAW3, height=3.3, name="kerb pine")
+    pine.scale = (pine.scale[0] * 0.5, pine.scale[1] * 0.5, pine.scale[2])
     s.lean(pine, t0, t1, r=0.1, grip=(0.82, 0.3, -0.1))
     bpy.context.view_layer.update()
-    p = Vector(pine.location); H = 2.9 * D.U
+    p = Vector(pine.location); H = 3.3 * D.U
     _keyrot(s, pine, [(0.0, (0, 0, YAW3)), (t1 - 0.02, (0, 0, YAW3)), (t1 + 0.04, (0, 2.2, YAW3)), (t1 + 0.1, (0, -1.2, YAW3)), (t1 + 0.18, (0, 0.5, YAW3)), (t1 + 0.26, (0, 0, YAW3)), (1.0, (0, 0, YAW3))])
     tp = [Vector((p.x, p.y, 0)) + rt * r_ + fh * f_ + Vector((0, 0, z_)) for r_, f_, z_ in
-          ((0.15, -0.1, 0.55), (0.3, -0.15, 0.85), (0.1, -0.1, 1.15), (0.4, 0.0, 0.45), (0.25, 0.05, 1.0), (-0.1, -0.2, 0.9), (0.05, -0.15, 1.4))]
-    FX.billow("pine pollen dust cloud", [tuple(q) for q in tp], tuple(rt * 0.45 - fh * 0.2), D._F(s.T(t1)), D._F(s.T(0.99)), n=30, size=0.1, life=80,
+          ((0.1, -0.08, 0.7), (0.2, -0.1, 0.95), (0.08, -0.08, 1.25), (0.25, 0.0, 0.6), (0.15, 0.05, 1.1), (-0.05, -0.12, 1.0), (0.04, -0.1, 1.55))]
+    FX.billow("pine pollen dust cloud", [tuple(q) for q in tp], tuple(rt * 0.45 - fh * 0.2), D._F(s.T(t1)), D._F(s.T(0.99)), n=44, size=0.085, life=80,
               rise=0.22, spread=0.16, seed=3, grow=1.8)
     s.act([(0.05, "face", "determined"), (t1 + 0.03, "look", Vector((p.x, p.y, H * 0.5)), 0.5), (t1 + 0.08, "face", "alarmed", 1.0)])
     nm = ["street", "pavement", "lawn", "house", "street tree", "parked car", "kerb pine", "pine pollen smoke", "pine pollen dust", "debris"]
@@ -515,7 +516,7 @@ def shot4():
     the ice away across the garden, and behind him every bare tree bursts into leaf in a yellow puff, one after another."""
     s = D.Shot(globals(), "garden_last_snowman_trees_burst")
     s.sky("day", sun_az=-140, strength=1.0)
-    s.hero(u=0.25, height=0.27, face_v=0.4, cam_h=0.45, yaw=84)
+    s.hero(u=0.2, height=0.42, face_v=0.36, cam_h=0.3, yaw=84)
     rt, fh, yc = basis(s)
     s.enter((-0.4, 0.0), t1=0.24)
     FX.ground("grass", area=(-30, 30, -30, 30), relief=0.04, seed=4, name="garden lawn", tint=GREEN)
@@ -536,7 +537,7 @@ def shot4():
     for k, dr in enumerate((-0.04, 0.04)):
         e_ = K.sph(f"snowman eye {k}", (rt.x * dr - fh.x * 0.085, rt.y * dr - fh.y * 0.085, 0.76), 0.016, _mat("coal", "#101010", rough=0.6)); e_.parent = man
     t0, t1 = 0.34, 0.6
-    s.shove(man, (0.8, 0.0), t0, t1)
+    s.shove(man, (0.5, 0.0), t0, t1)
     ice = man
     _keyscale(s, man, [(0.0, (1, 1, 1)), (t0, (1, 1, 1)), (t1, (1.1, 1.1, 0.8)), (0.74, (1.35, 1.35, 0.42)), (0.9, (1.6, 1.6, 0.2)), (1.0, (1.7, 1.7, 0.16))])
     spots = ((-0.5, 2.6), (0.5, 3.1), (1.5, 2.6), (2.5, 3.1))
@@ -553,7 +554,7 @@ def shot4():
         FX.billow(f"tree pollen dust burst {k}", [tuple(W(rt, fh, r + dr, f - 0.3, z)) for dr, z in ((-0.3, 1.3), (0.25, 1.6), (0.0, 1.95), (0.35, 1.15))],
                   tuple(rt * 0.25 - fh * 0.3), D._F(s.T(tk)), D._F(s.T(min(0.99, tk + 0.45))), n=12, size=0.16, life=70, rise=0.3, spread=0.25, seed=20 + k, grow=1.9)
     caused(s, ice, *woke)
-    s.follow(0.5, t0, t1)
+    s.follow(1.0, t0, t1)
     s.act([(0.05, "face", "determined"), (0.78, "face", "surprised", 1.0)])
     nm = ["garden lawn", "garden", "house", "hedge spruce", "old snow", "snowman", "bare tree", "woken tree", "tree pollen dust", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
@@ -569,7 +570,7 @@ def shot5():
     tailpipe onto the little pine, which swells to three times its size and bursts yellow."""
     s = D.Shot(globals(), "car_shoved_exhaust_pine")
     s.sky("day", sun_az=-150, strength=1.0)
-    s.hero(u=0.42, height=0.24, face_v=0.38, cam_h=0.4, yaw=84)
+    s.hero(u=0.42, height=0.26, face_v=0.38, cam_h=0.4, yaw=84)
     rt, fh, yc = basis(s)
     s.enter((-0.4, 0.0), t1=0.16)
     FX.ground("grass", area=(-30, 30, -30, 30), relief=0.03, seed=6, name="garden lawn", tint=GREEN)
