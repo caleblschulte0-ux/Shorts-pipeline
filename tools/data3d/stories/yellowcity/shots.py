@@ -380,7 +380,7 @@ def shot1():
         lump = K.sph(f"pollen drift lump {k}", (x + r_, rnd.uniform(-0.42, 0.42), rnd.uniform(0.0, 0.5 * r_)), r_, pm,
                      scale=(rnd.uniform(0.9, 1.3), rnd.uniform(0.9, 1.4), rnd.uniform(0.7, 1.0)), seg=16, ring=10)
         lump.rotation_euler.z = rnd.uniform(-0.5, 0.5); lump.parent = heap
-    lay = FX.powder("pavement pollen dust layer", W(rt, fh, 0.9, 0.05, 0.0), (5.4, 1.6), yaw=yc, thick=0.05, step=0.035, seed=3)
+    lay = FX.powder("pavement pollen dust layer", W(rt, fh, 0.9, 0.05, 0.0), (5.4, 1.6), yaw=yc, thick=0.035, step=0.035, seed=3)
     strip = slab("swept cutter", rt, fh, yc, -0.5, 0.5, -0.42, 0.42, -0.05, 0.3, _mat("cutter", "#000000"))
     FX.powder_cut(lay, strip)
     r_start = Vector((b0.x, b0.y, 0)).dot(rt); f_mid = Vector((b0.x, b0.y, 0)).dot(fh)
@@ -391,6 +391,10 @@ def shot1():
         heap.keyframe_insert("location", frame=f); heap.keyframe_insert("scale", frame=f)
         c = W(rt, fh, r_start - 0.02 + max(0.02, k) / 2, f_mid, 0.125); strip.location = c; strip.scale = (max(0.02, k), 1, 1)
         strip.keyframe_insert("location", frame=f); strip.keyframe_insert("scale", frame=f)
+    kick = FX.billow("pavement pollen dust kicked up", [(b0.x + rt.x * 0.1 + fh.x * a, b0.y + rt.y * 0.1 + fh.y * a, 0.1) for a in (-0.3, 0.0, 0.3)],
+                     tuple(rt * 0.3), D._F(s.T(t0)), D._F(s.T(t1 + 0.04)), n=14, size=0.07, life=34, rise=0.35, spread=0.1, seed=2, grow=1.8)
+    s.sc.frame_set(1); bpy.context.view_layer.update()
+    kick["root"].parent = blade; kick["root"].matrix_parent_inverse = blade.matrix_world.inverted()
     caused(s, blade, heap, strip)
     s.follow(0.62, t0, t1)
     s.act([(0.05, "face", "surprised"), (0.3, "face", "determined"), (t1 + 0.08, "look", "lens", 0.8), (t1 + 0.1, "face", "worried", 1.0)])
@@ -486,16 +490,15 @@ def shot3():
     cars(s, rt, fh, yc, ((2.4, 2.4, 0), (-2.6, 5.0, 1), (5.4, 5.0, 3)))
     coat(s)
     t0, t1 = 0.34, 0.42
-    pine = s.real("pine", at=(0, 0, 0), yaw=YAW3, height=6.5, name="kerb pine")
+    pine = s.real("spruce", at=(0, 0, 0), yaw=YAW3, height=2.9, name="kerb pine")
     s.lean(pine, t0, t1, r=0.1, grip=(0.82, 0.3, -0.1))
     bpy.context.view_layer.update()
-    p = Vector(pine.location); H = 6.5 * D.U
+    p = Vector(pine.location); H = 2.9 * D.U
     _keyrot(s, pine, [(0.0, (0, 0, YAW3)), (t1 - 0.02, (0, 0, YAW3)), (t1 + 0.04, (0, 2.2, YAW3)), (t1 + 0.1, (0, -1.2, YAW3)), (t1 + 0.18, (0, 0.5, YAW3)), (t1 + 0.26, (0, 0, YAW3)), (1.0, (0, 0, YAW3))])
     tp = [Vector((p.x, p.y, 0)) + rt * r_ + fh * f_ + Vector((0, 0, z_)) for r_, f_, z_ in
-          ((0.25, 0.0, 1.25), (0.5, 0.15, 1.55), (0.75, -0.05, 1.05), (1.0, 0.2, 1.45), (0.4, 0.1, 1.85), (0.85, 0.0, 1.8), (1.15, 0.1, 1.2))]
-    for k, q in enumerate(tp):
-        haze(s, (q.x, q.y, q.z - 0.25), t1 + 0.02 * k, w=1.0, h=1.5, lean=(1.6, 0.1), dens=7.0, seed=4.0 + k, name=f"pine pollen smoke {k}")
-        puff(s, (q.x, q.y, q.z - 0.2), t1 + 0.02 * k, w=0.7, h=0.8, dur=2.0, dens=4.0, seed=15.0 + k, lean=(0.9, 0.0), name=f"pine pollen dust {k}")
+          ((0.15, -0.1, 0.55), (0.3, -0.15, 0.85), (0.1, -0.1, 1.15), (0.4, 0.0, 0.45), (0.25, 0.05, 1.0), (-0.1, -0.2, 0.9), (0.05, -0.15, 1.4))]
+    FX.billow("pine pollen dust cloud", [tuple(q) for q in tp], tuple(rt * 0.45 - fh * 0.2), D._F(s.T(t1)), D._F(s.T(0.99)), n=30, size=0.1, life=80,
+              rise=0.22, spread=0.16, seed=3, grow=1.8)
     s.act([(0.05, "face", "determined"), (t1 + 0.03, "look", Vector((p.x, p.y, H * 0.5)), 0.5), (t1 + 0.08, "face", "alarmed", 1.0)])
     nm = ["street", "pavement", "lawn", "house", "street tree", "parked car", "kerb pine", "pine pollen smoke", "pine pollen dust", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
@@ -532,9 +535,10 @@ def shot4():
     nose = K.cyl("snowman carrot", (-fh.x * 0.13, -fh.y * 0.13, 0.72), 0.018, 0.1, _mat("carrot", "#E8731A", rough=0.6), rot=(math.pi / 2, 0, yc)); nose.parent = man
     for k, dr in enumerate((-0.04, 0.04)):
         e_ = K.sph(f"snowman eye {k}", (rt.x * dr - fh.x * 0.085, rt.y * dr - fh.y * 0.085, 0.76), 0.016, _mat("coal", "#101010", rough=0.6)); e_.parent = man
-    t0, t1 = 0.34, 0.74
-    s.shove(man, (1.3, 0.0), t0, t1)
+    t0, t1 = 0.34, 0.6
+    s.shove(man, (0.8, 0.0), t0, t1)
     ice = man
+    _keyscale(s, man, [(0.0, (1, 1, 1)), (t0, (1, 1, 1)), (t1, (1.1, 1.1, 0.8)), (0.74, (1.35, 1.35, 0.42)), (0.9, (1.6, 1.6, 0.2)), (1.0, (1.7, 1.7, 0.16))])
     spots = ((-0.5, 2.6), (0.5, 3.1), (1.5, 2.6), (2.5, 3.1))
     woke = []
     for k, (r, f) in enumerate(spots):
@@ -546,62 +550,55 @@ def shot4():
         sc = tuple(leaf.scale)
         _keyscale(s, leaf, [(0.0, tuple(v * 0.7 for v in sc)), (tk, tuple(v * 0.7 for v in sc)), (tk + 0.06, tuple(v * 1.05 for v in sc)), (tk + 0.1, sc), (1.0, sc)])
         woke.append(leaf)
+        FX.billow(f"tree pollen dust burst {k}", [tuple(W(rt, fh, r + dr, f - 0.3, z)) for dr, z in ((-0.3, 1.3), (0.25, 1.6), (0.0, 1.95), (0.35, 1.15))],
+                  tuple(rt * 0.25 - fh * 0.3), D._F(s.T(tk)), D._F(s.T(min(0.99, tk + 0.45))), n=12, size=0.16, life=70, rise=0.3, spread=0.25, seed=20 + k, grow=1.9)
     caused(s, ice, *woke)
-    s.follow(0.6, t0, t1)
-    s.act([(0.05, "face", "determined"), (0.5, "look", "lens", 0.6), (0.78, "face", "surprised", 1.0)])
-    nm = ["garden lawn", "garden", "house", "hedge spruce", "old snow", "snowman", "bare tree", "woken tree", "debris"]
+    s.follow(0.5, t0, t1)
+    s.act([(0.05, "face", "determined"), (0.78, "face", "surprised", 1.0)])
+    nm = ["garden lawn", "garden", "house", "hedge spruce", "old snow", "snowman", "bare tree", "woken tree", "tree pollen dust", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("in a late-winter garden with patches of old snow, Data shoves the last snowman out of the garden with both hands; as it goes, the row of four bare trees behind him bursts into green leaf one after another",
+    s.happens("in a late-winter garden with patches of old snow, Data shoves the last snowman out of the garden with both hands; as it goes, the row of four bare trees behind him bursts into green leaf one after another, each in a cloud of yellow pollen, while the snowman slumps and melts",
               [ice] + woke, 0.1, 0.95, moves=[ice])
     return s.done()
 
 
 # ============================================================ 5: our exhaust does the rest
 def shot5():
-    """FEELING: unease. TECHNIQUE: MEDIUM (0.24), a slow push to the glass. Blocking: a glass greenhouse on a lawn
-    with a small pine inside, a parked car whose exhaust pipe runs into it through a red valve at Data's hand.
-    Performance: he winds the valve wheel; grey exhaust pours into the glass, the pine doubles and puffs yellow."""
-    s = D.Shot(globals(), "greenhouse_exhaust_pine")
+    """FEELING: unease. TECHNIQUE: MEDIUM (0.25), a slow push. Blocking: his car on the lawn, a small pine just behind
+    its tailpipe. Performance: he puts both hands on the boot and shoves the car away; grey exhaust pours back off the
+    tailpipe onto the little pine, which swells to three times its size and bursts yellow."""
+    s = D.Shot(globals(), "car_shoved_exhaust_pine")
     s.sky("day", sun_az=-150, strength=1.0)
-    s.hero(u=0.25, height=0.25, face_v=0.4, cam_h=0.5, yaw=40)
+    s.hero(u=0.42, height=0.24, face_v=0.38, cam_h=0.4, yaw=84)
     rt, fh, yc = basis(s)
-    s.enter((-0.4, 0.2), t1=0.19)
+    s.enter((-0.4, 0.0), t1=0.16)
     FX.ground("grass", area=(-30, 30, -30, 30), relief=0.03, seed=6, name="garden lawn", tint=GREEN)
-    for k, (r, f, h) in enumerate(((-4.5, 7.4, 9.0), (-1.6, 8.0, 10.0), (4.6, 7.6, 9.5), (8.0, 7.4, 9.0))):
+    for k, (r, f, h) in enumerate(((-4.5, 7.4, 9.0), (4.6, 7.6, 9.5), (8.0, 7.4, 9.0))):
         s.real("oak" if k % 2 else "pine", at=tuple(W(rt, fh, r, f)), yaw=31.0 * k, height=h, name=f"garden tree {k}")
-    s.real("house", at=tuple(W(rt, fh, 2.5, 14.0)), yaw=math.degrees(yc), pick=1, name="house 0")
-    garden(s, rt, fh, yc, f=6.0, r0=-7.0, r1=9.0, things=(("log_pile", -2.2, 3.6, 0.7, 0), ("watering_can", -0.9, 1.5, 0.35, 40), ("trash_bin", -3.0, 4.6, 1.0, 0)))
-    hp = s.hand_point("R", (0.6, 0.6, -0.1), 0.22)
-    shd = s.data.arm.matrix_world @ s.data.pb["arm.R"].head
-    back = max(Vector((shd.x, shd.y, 0)).dot(fh), Vector((hp.x, hp.y, 0)).dot(fh)) + 0.14
-    wheel = s.real("valve_wheel", at=(hp.x + fh.x * 0.03, hp.y + fh.y * 0.03, hp.z - 0.09), yaw=math.degrees(yc), height=0.18, name="exhaust valve wheel")
-    hr, hf = Vector((hp.x, hp.y, 0)).dot(rt), Vector((hp.x, hp.y, 0)).dot(fh)
-    st_ = steel("pipe steel")
-    slab("exhaust valve body", rt, fh, yc, hr - 0.05, hr + 0.05, back, back + 0.1, 0.0, hp.z + 0.07, st_, bev=0.01)
-    slab("exhaust valve axle", rt, fh, yc, hr - 0.012, hr + 0.012, hf + 0.04, back, hp.z - 0.012, hp.z + 0.012, st_)
-    fm = back + 0.11
-    slab("exhaust pipe run", rt, fh, yc, hr + 0.05, hr + 0.5, back + 0.01, back + 0.09, 0.1, 0.19, st_)
-    slab("exhaust pipe back", rt, fh, yc, hr - 0.045, hr + 0.045, back + 0.1, fm + 1.5, 0.1, 0.19, st_)
-    car = s.real("car", at=tuple(W(rt, fh, hr - 0.1, fm + 2.7)), yaw=math.degrees(yc) + 90, pick=0, name="idling car")
-    gq = W(rt, fh, hr + 0.72, fm + 0.2)
-    gh = s.real("greenhouse", at=tuple(gq), yaw=math.degrees(yc), height=2.2, name="glass greenhouse")
-    small = s.real("pine", at=(gq.x, gq.y, 0.02), yaw=10, height=1.0, name="greenhouse pine")
-    turns = s.crank(wheel, 0.3, 0.72, turns=1.0, r=0.05)
+    s.real("house", at=tuple(W(rt, fh, 2.5, 12.0)), yaw=math.degrees(yc), pick=1, name="house 0")
+    garden(s, rt, fh, yc, f=6.0, r0=-7.0, r1=9.0, things=(("log_pile", -2.4, 3.8, 0.7, 0), ("trash_bin", 3.4, 4.6, 1.0, 0)))
+    t0, t1 = 0.34, 0.7
+    car = s.real("car", at=(0, 0, 0), yaw=math.degrees(yc) + 90, pick=0, height=1.05, name="his car")
+    s.shove(car, (0.4, 0.0), t0, t1)
+    bpy.context.view_layer.update(); s.sc.frame_set(1)
+    hm = (s.hand_point("R", (0.82, 0.2, -0.1)) + s.hand_point("L", (0.82, 0.2, -0.1))) / 2
+    tail = Vector((hm.x, hm.y, 0.0)) - fh * 0.2 + Vector((0, 0, 0.1))
+    ex = FX.billow("exhaust smoke cloud", [tuple(tail)], tuple(-rt * 0.7 + fh * 0.45), D._F(s.T(0.2)), D._F(s.T(0.99)), n=70, size=0.13, life=70,
+                   col=(0.42, 0.42, 0.44), rise=0.25, spread=0.12, seed=5, grow=2.0)
+    ex["root"].parent = car; ex["root"].matrix_parent_inverse = car.matrix_world.inverted()
+    pq = W(rt, fh, Vector((hm.x, hm.y, 0)).dot(rt) - 0.5, Vector((hm.x, hm.y, 0)).dot(fh) + 0.45)
+    small = s.real("spruce", at=(pq.x, pq.y, 0.0), yaw=10, height=1.3, name="exhaust pine")
     sc = tuple(small.scale)
-    _keyscale(s, small, [(0.0, sc)] + [(t, tuple(v * (1.0 + 2.4 * dg / turns[-1][1]) for v in sc)) for t, dg in turns[::6]] + [(1.0, tuple(v * 3.4 for v in sc))])
-    FX.smoke_column(base=(gq.x, gq.y, 2.0 * D.U), w=0.8, h=1.4, lean=(0.3, 0.0), col=(0.4, 0.4, 0.42), dens=2.4, seed=3.0, name="exhaust smoke",
-                    keys=[(s.T(0.0), 0.0), (s.T(0.32), 0.0), (s.T(0.5), 1.0), (s.T(1.0), 0.8)])
-    haze(s, (gq.x, gq.y, 2.3 * D.U), 0.62, w=1.5, h=1.6, lean=(0.5, 0.0), dens=7.0, seed=9.0, name="greenhouse pollen dust")
-    cq = W(rt, fh, hr - 0.1, fm + 1.6)
-    FX.smoke_column(base=(cq.x, cq.y, 0.12), w=0.5, h=1.1, lean=(-0.4, 0.0), col=(0.3, 0.3, 0.32), dens=5.0, seed=5.0, name="tailpipe smoke",
-                    keys=[(s.T(0.0), 0.9), (s.T(1.0), 0.9)])
-    caused(s, wheel, small)
-    s.act([(0.05, "face", "determined"), (0.78, "face", "alarmed", 1.0)])
-    nm = ["garden lawn", "garden", "garden tree", "house", "exhaust valve", "exhaust pipe", "idling car", "glass greenhouse", "greenhouse pine", "exhaust smoke", "tailpipe smoke", "greenhouse pollen dust", "debris"]
+    _keyscale(s, small, [(0.0, sc), (0.36, sc), (0.6, tuple(v * 1.6 for v in sc)), (0.85, tuple(v * 2.3 for v in sc)), (1.0, tuple(v * 2.4 for v in sc))])
+    FX.billow("pine pollen dust burst", [(pq.x + rt.x * a, pq.y + rt.y * a, z) for a, z in ((-0.2, 0.7), (0.2, 0.9), (0.0, 1.3), (0.3, 0.5))],
+              tuple(-rt * 0.2 - fh * 0.3), D._F(s.T(0.62)), D._F(s.T(0.99)), n=16, size=0.13, life=70, rise=0.3, spread=0.2, seed=8, grow=1.9)
+    caused(s, car, small)
+    s.act([(0.05, "face", "determined"), (0.8, "face", "alarmed", 1.0)])
+    nm = ["garden lawn", "garden", "garden tree", "house", "his car", "exhaust smoke", "exhaust pine", "pine pollen dust", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("on a lawn a parked car's exhaust pipe runs through a red valve into a glass greenhouse with a small pine inside; Data winds the valve wheel, grey exhaust fills the glass, the little pine grows to twice its height and puffs out a yellow cloud",
-              [wheel, small], 0.1, 0.95, moves=[wheel, small])
-    s.push(0.0, 1.0, to=Vector((gq.x, gq.y, 1.0)), k=0.1)
+    s.happens("on a lawn Data puts both hands on the back of his car and shoves it away; grey exhaust pours back off its tailpipe onto a small pine behind it, and the pine swells to three times its size and bursts into a yellow cloud",
+              [car, small], 0.1, 0.95, moves=[car, small])
+    s.push(0.0, 1.0, to=Vector((pq.x, pq.y, 0.6)), k=0.04)
     return s.done()
 
 

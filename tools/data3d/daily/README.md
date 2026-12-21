@@ -243,6 +243,11 @@ Six videos in a row were held for the same reason (`decorative_mascot`): Data be
    with `FX.powder_trace`. Leave the thing UNDER the layer its own colour (skip it in the coat) so the cut shows
    red paint or dark road, not more yellow. Name the layer with "dust". A word on a surface has to be shot from
    above (cam_h about 1.9 over a bonnet) and stretched into the depth (`up` times 2) or it reads as a scuff.
+   **A gas does not read at phone size; a billow does.** Four looks called `smoke_column` and `dust_puff` "a faint
+   haze behind the tree", "weather", "a camera filter". `FX.billow(name, sources, drift, f0, f1, n, size, life, col)`
+   is lit puffs born one after another AT the source points, swelling as they drift: pollen off a tree, exhaust off a
+   tailpipe (grey `col`), dust off a blade. Parent its root to a thing that travels (set the frame to 1 first) and the
+   cloud trails it. Keep the tree small enough to fit the frame with him (a 2.9 m spruce), not a 12 m trunk.
    A cloud has to LEAVE FROM its source: several small columns on the branches, inside the frame (the frame is
    only about 1.5 wide at his depth), never one big column near the tree.
 

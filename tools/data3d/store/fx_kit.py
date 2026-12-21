@@ -408,6 +408,60 @@ def powder_cut(layer, cutter):
     return md
 
 
+def billow_mat(col=None, name=None, soft=0.55):
+    """a puff of powder or smoke you can SEE: a lit, matt body whose rim thins away, so a heap of them reads as one cloud"""
+    col = col or POLLEN; name = name or "fx billow dust %02x%02x%02x" % tuple(int(255 * c) for c in col)
+    if name in bpy.data.materials: return bpy.data.materials[name]
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
+    bs = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
+    bs.inputs["Roughness"].default_value = 1.0; bs.inputs["Base Color"].default_value = (*[c ** 2.2 for c in col], 1)
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (*[c ** 2.2 for c in col], 1); em.inputs["Strength"].default_value = 0.08
+    add = nt.nodes.new("ShaderNodeAddShader"); tr = nt.nodes.new("ShaderNodeBsdfTransparent"); mix = nt.nodes.new("ShaderNodeMixShader")
+    lw = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = soft
+    rp = nt.nodes.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].position = 0.25; rp.color_ramp.elements[1].position = 0.8
+    nt.links.new(bs.outputs[0], add.inputs[0]); nt.links.new(em.outputs[0], add.inputs[1])
+    nt.links.new(lw.outputs["Facing"], rp.inputs["Fac"]); nt.links.new(rp.outputs["Color"], mix.inputs["Fac"])
+    nt.links.new(add.outputs[0], mix.inputs[1]); nt.links.new(tr.outputs[0], mix.inputs[2]); nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    for k, v in (("blend_method", 'BLEND'), ("surface_render_method", 'BLENDED'), ("shadow_method", 'NONE')):
+        try: setattr(m, k, v)
+        except Exception: pass
+    for k in ("Specular IOR Level", "Specular"):
+        if k in bs.inputs: bs.inputs[k].default_value = 0.0
+    return m
+
+
+def billow(name, sources, drift, f0, f1, n=14, size=0.3, life=46, col=None, rise=0.25, spread=0.35, seed=0, grow=2.2):
+    """A cloud that visibly LEAVES its sources: puffs born one after another at each source point from frame f0 to f1,
+    each swelling to `size` x `grow` while it drifts along `drift` (world units over its life) and lifts by `rise`, then
+    thinning away. Lit bodies, not a gas: it reads at phone size and in a still. Put "dust" or "smoke" in the name."""
+    import bmesh
+    from mathutils import Vector as V
+    rnd = random.Random(seed); mat = billow_mat(col); root = bpy.data.objects.new(name, None); _link(root)
+    tex = bpy.data.textures.get("fx billow lumps") or bpy.data.textures.new("fx billow lumps", 'CLOUDS'); tex.noise_scale = 0.22
+    base = None; objs = [root]; drift = V(drift)
+    for si, src in enumerate(sources):
+        for k in range(n):
+            if base is None:
+                me = bpy.data.meshes.new(name + " puff mesh"); bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=3, radius=0.5)
+                bm.to_mesh(me); bm.free()
+                for pl in me.polygons: pl.use_smooth = True
+                me.materials.append(mat); base = me
+            o = bpy.data.objects.new(f"{name} puff {si}-{k}", base); _link(o); o.parent = root
+            md = o.modifiers.new("lumps", 'DISPLACE'); md.texture = tex; md.strength = 0.45; md.texture_coords = 'LOCAL'
+            o.visible_shadow = False
+            fb = f0 + (f1 - f0) * (k + rnd.random() * 0.8) / n; fd = fb + life * rnd.uniform(0.8, 1.25)
+            p0 = V(src) + V((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))) * 0.04
+            p1 = p0 + drift * rnd.uniform(0.6, 1.2) + V((rnd.uniform(-1, 1) * spread, rnd.uniform(-1, 1) * spread, rise * rnd.uniform(0.4, 1.4)))
+            sz = size * rnd.uniform(0.7, 1.25)
+            for t, sc in ((0.0, 0.02), (0.18, 0.7), (0.7, grow), (1.0, 0.02)):
+                fr = fb + (fd - fb) * t; e = 1.0 - (1.0 - t) ** 2
+                o.location = p0.lerp(p1, e); o.scale = (sz * sc,) * 3
+                o.keyframe_insert("location", frame=fr); o.keyframe_insert("scale", frame=fr)
+            o.scale = (0.0, 0.0, 0.0); o.keyframe_insert("scale", frame=fb - 1); o.keyframe_insert("scale", frame=fd + 1)
+            o.rotation_euler = (rnd.uniform(0, 6.28), rnd.uniform(0, 6.28), rnd.uniform(0, 6.28)); objs.append(o)
+    return dict(objects=objs, root=root)
+
+
 def _snowed(m, col=None, lo=0.8, lie=None):
     """a copy of material m with snow lying on whatever faces up (needles, roofs, bonnets): white mixed in by the
     surface normal, broken up by noise so it sits in clumps, not a paint line. col: what lies there instead of snow
