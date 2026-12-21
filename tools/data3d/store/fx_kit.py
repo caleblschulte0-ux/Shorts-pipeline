@@ -543,7 +543,7 @@ def billow_mat(col=None, name=None, soft=0.55, dense=1.0):
     return m
 
 
-def billow(name, sources, drift, f0, f1, n=14, size=0.3, life=46, col=None, rise=0.25, spread=0.35, seed=0, grow=2.2):
+def billow(name, sources, drift, f0, f1, n=14, size=0.3, life=46, col=None, rise=0.25, spread=0.35, seed=0, grow=2.2, dense=1.0):
     """A cloud that visibly LEAVES its sources: puffs born one after another at each source point from frame f0 to f1,
     each swelling to `size` x `grow` while it drifts along `drift` (world units over its life) and lifts by `rise`, then
     thinning away. Lit bodies, not a gas: it reads at phone size and in a still. Put "dust" or "smoke" in the name."""
@@ -552,7 +552,7 @@ def billow(name, sources, drift, f0, f1, n=14, size=0.3, life=46, col=None, rise
     n = n * 2; size = size * 2.0
     try: bpy.context.scene.cycles.volume_bounces = max(bpy.context.scene.cycles.volume_bounces, 1)
     except Exception: pass
-    rnd = random.Random(seed); mat = billow_mat(col); root = bpy.data.objects.new(name, None); _link(root)
+    rnd = random.Random(seed); mat = billow_mat(col, dense=dense); root = bpy.data.objects.new(name, None); _link(root)
     tex = bpy.data.textures.get("fx billow lumps") or bpy.data.textures.new("fx billow lumps", 'CLOUDS'); tex.noise_scale = 0.22
     base = None; objs = [root]; drift = V(drift)
     for si, src in enumerate(sources):
@@ -784,8 +784,120 @@ def ground(kind="gravel", area=(-8, 8, -6, 12), zfn=None, relief=0.06, seed=0, s
     if fallback: print("FX FALLBACK " + fallback, flush=True)
     z = zfn or (lambda x, y: relief * fbm(x * 0.35, y * 0.35, seed))
     m = ph_mat(aid, scale=scale, tint=tint or t0, name=f"fx ground {kind} {tint}", bump=1.4)
+    LAND["kind"], LAND["tint"] = kind, tint
     g = grid(name or f"{kind} ground", area[0], area[1], area[2], area[3], z, m, step=step)
     return dict(objects=[g], ground=g, zfn=z, fallback=fallback)
+
+
+def heap(protos, centre, n=40, radius=1.6, height=1.2, seed=0, size=(0.8, 1.25), name="heap", zfn=None):
+    """A REAL HEAP OF REAL THINGS: n copies of the scanned models in `protos` (the roots s.real() returns) tumbled into
+    a mound at `centre`, each turned and tipped its own way, sharing the scans' meshes so a hundred cost what one
+    does. A set dressed with three props on a bare plane is the blank page (caaleb 2026-12-21); a dump is hills of
+    bags, a harbour is stacks of crates. Returns the copies' roots."""
+    rnd = random.Random(seed); out = []; cx, cy = centre[0], centre[1]
+    def dup(o, parent=None):
+        c = o.copy(); _link(c); c.parent = parent
+        if parent is not None: c.matrix_parent_inverse = o.matrix_parent_inverse.copy()
+        for ch in o.children: dup(ch, c)
+        return c
+    for k in range(n):
+        r = radius * math.sqrt(rnd.random()); a = rnd.uniform(0, 2 * math.pi)
+        x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+        z = (zfn(x, y) if zfn else 0.0) + height * max(0.0, 1.0 - (r / radius) ** 1.6) * rnd.uniform(0.75, 1.0)
+        c = dup(protos[k % len(protos)]); c.name = f"{name} {k}"
+        c.location = (x, y, z - 0.08); k_ = rnd.uniform(*size); c.scale = tuple(v * k_ for v in c.scale)
+        c.rotation_mode = 'XYZ'; c.rotation_euler = (rnd.uniform(-0.5, 0.5), rnd.uniform(-0.5, 0.5), rnd.uniform(0, 6.28))
+        out.append(c)
+    return out
+
+
+FAR_AS = {"mud": "meadow", "gravel": "meadow", "lawn": "meadow", "trail": "meadow", "burned": "meadow"}
+
+
+def far_trees(land, protos, eye, fw, n=260, spread=0.8, near=35.0, far=100.0, size=(0.55, 1.15), seed=0, name="far land tree"):
+    """A HILL WITH NOTHING ON IT IS A WALL. n copies of the scanned trees in `protos` stand on the far land inside the
+    lens's view (within `spread` radians of `fw` from `eye`), sharing the scans' meshes; each is set on the hill's own
+    surface, so they climb it and break its skyline. The director does this for every outdoor shot (Shot.done)."""
+    rnd = random.Random(seed); out = []; dg = bpy.context.evaluated_depsgraph_get(); sc = bpy.context.scene
+    a0 = math.atan2(fw.y, fw.x)
+    def dup(o, parent=None):
+        c = o.copy(); _link(c); c.parent = parent
+        if parent is not None: c.matrix_parent_inverse = o.matrix_parent_inverse.copy()
+        for ch in o.children: dup(ch, c)
+        return c
+    tries = miss = steep = 0
+    while len(out) < n and tries < n * 6:
+        tries += 1
+        a = a0 + rnd.uniform(-spread, spread); r = near + (far - near) * rnd.random() ** 1.15
+        x, y = eye.x + r * math.cos(a), eye.y + r * math.sin(a)
+        inv = land.matrix_world.inverted()
+        hit, lc, ln, _i = land.ray_cast(inv @ Vector((x, y, 300.0)), Vector((0, 0, -1)))   # the hill's own surface (a scene ray meets the sky's clouds first)
+        if not hit: miss += 1; continue
+        loc = land.matrix_world @ lc; nor = (inv.transposed().to_3x3() @ ln).normalized()
+        if abs(nor.z) < 0.3: steep += 1; continue                                          # not on a cliff face
+        c = dup(protos[len(out) % len(protos)]); c.name = f"{name} {len(out)}"
+        k = rnd.uniform(*size); c.location = (x, y, loc.z - 0.3); c.scale = tuple(v * k for v in c.scale)
+        c.rotation_mode = 'XYZ'; c.rotation_euler.z = rnd.uniform(0, 6.28); out.append(c)
+    if len(out) < n: print(f"FAR TREES: {len(out)} of {n} placed ({miss} off the land, {steep} on cliffs)", flush=True)
+    return out
+
+
+LAND = {"kind": None, "tint": None}     # what the last ground() was made of: the far land is the same country
+
+
+def _far_look(m):
+    """far land is never one flat colour: darker scrub lies in patches and in the gullies, and the air between the lens
+    and a hill pales it with distance, which is what makes a hill read as FAR instead of as a brown cone behind him."""
+    if m.get("far_look"): return
+    m["far_look"] = 1; nt = m.node_tree; bs = nt.nodes["Principled BSDF"]; N = nt.nodes.new; L = nt.links.new
+    src = bs.inputs["Base Color"].links[0].from_socket if bs.inputs["Base Color"].links else None
+    tc = N("ShaderNodeTexCoord"); geo = N("ShaderNodeNewGeometry"); cd = N("ShaderNodeCameraData")
+    n1 = N("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = 0.16; n1.inputs["Detail"].default_value = 6.0; n1.inputs["Roughness"].default_value = 0.6
+    n2 = N("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 1.7; n2.inputs["Detail"].default_value = 4.0
+    L(tc.outputs["Object"], n1.inputs["Vector"]); L(tc.outputs["Object"], n2.inputs["Vector"])
+    ad = N("ShaderNodeMath"); ad.operation = 'MULTIPLY'; L(n1.outputs["Fac"], ad.inputs[0]); L(n2.outputs["Fac"], ad.inputs[1])
+    pr = N("ShaderNodeMapRange"); pr.interpolation_type = 'SMOOTHSTEP'; L(ad.outputs[0], pr.inputs["Value"])
+    pr.inputs["From Min"].default_value = 0.2; pr.inputs["From Max"].default_value = 0.34
+    sx = N("ShaderNodeMix"); sx.data_type = 'RGBA'; sx.blend_type = 'MULTIPLY'; L(pr.outputs["Result"], sx.inputs[0])
+    if src: L(src, sx.inputs[6])
+    else: sx.inputs[6].default_value = bs.inputs["Base Color"].default_value
+    sx.inputs[7].default_value = (0.3, 0.42, 0.22, 1)                                   # scrub: dark, a little green
+    hz = N("ShaderNodeMapRange"); L(cd.outputs["View Distance"], hz.inputs["Value"])
+    hz.inputs["From Min"].default_value = 25.0; hz.inputs["From Max"].default_value = 150.0; hz.inputs["To Max"].default_value = 0.3
+    hx = N("ShaderNodeMix"); hx.data_type = 'RGBA'; L(hz.outputs["Result"], hx.inputs[0]); L(sx.outputs[2], hx.inputs[6])
+    hx.inputs[7].default_value = (0.62, 0.72, 0.84, 1)                                  # the air
+    L(hx.outputs[2], bs.inputs["Base Color"])
+
+
+def far_land(centre=(0.0, 0.0), r0=34.0, r1=110.0, h=(7.0, 19.0), seed=0, kind=None, tint=None, name="far land hills"):
+    """THE WORLD DOES NOT END IN A RULED LINE (caaleb 2026-12-21: "we frame stuff like a kid copy and pasting assets onto
+    a blank page ... our scenes have no true feel to them"). Every outdoor shot stood on one flat plane that met the
+    sky in a straight edge. This is the land beyond the set: a ring of rolling hills from r0 to r1 around `centre`,
+    made of the same ground the shot stands on, rising from nothing at its inner edge. The director adds it to every
+    outdoor shot by itself (store/director.py Shot.done); a story builds its own only to change it."""
+    kind = kind or LAND["kind"] or "meadow"; tint = tint if tint is not None else LAND["tint"]
+    if kind in FAR_AS: kind, tint = FAR_AS[kind], None          # a yard's mud or a garden's lawn is not what a hillside is made of
+    aids, scale, t0 = GROUNDS[kind]; aid, _second = first(*aids)
+    m = ph_mat(aid, scale=scale * 3.0, tint=tint or t0, name=f"fx far land4 {kind} {tint}", bump=1.0)
+    _far_look(m)
+    bm = bmesh.new(); na, nr = 288, 52; rows = []
+    for j in range(nr + 1):
+        u = j / nr; r = r0 + (r1 - r0) * u; row = []
+        for i in range(na):
+            a = 2 * math.pi * i / na; x = centre[0] + r * math.cos(a); y = centre[1] + r * math.sin(a)
+            big = 0.5 + 0.5 * fbm(x * 0.017 + 11.0, y * 0.017 - 7.0, seed, octaves=2)            # ridges and saddles, each tens of metres
+            z = (h[0] + (h[1] - h[0]) * big) * math.sin(math.pi * min(1.0, u * 1.25)) ** 1.3 * (0.85 + 0.3 * fbm(x * 0.06, y * 0.06, seed + 3))
+            gully = 1.0 - abs(2.0 * fbm(x * 0.09 + 3.0, y * 0.09, seed + 5) - 1.0)        # ridged: spurs and the gullies between them
+            z *= 0.86 + 0.2 * gully ** 2; z += 0.3 * (fbm(x * 0.9, y * 0.9, seed + 9) - 0.5)
+            row.append(bm.verts.new((x, y, max(-0.3, z * min(1.0, u * 5.0) - 0.3))))
+        rows.append(row)
+    for j in range(nr):
+        for i in range(na):
+            bm.faces.new((rows[j][i], rows[j][(i + 1) % na], rows[j + 1][(i + 1) % na], rows[j + 1][i]))
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for pl in me.polygons: pl.use_smooth = True
+    me.materials.append(m); o = bpy.data.objects.new(name, me); _link(o)
+    return dict(objects=[o], land=o)
 
 
 @element("ground", "a real asphalt road (scanned asphalt, a worn centre line, gravel shoulders with loose stones)")
@@ -1823,6 +1935,31 @@ def lava_fountain(base=(0, 0, 0), h=12.0, w=1.6, length=0.0, yaw=0.0, clots=900,
 
 
 # ================================================================ WATER
+def spill(name, centre, r=1.0, col="#0B0A09", rough=0.05, seed=0, z=0.03):
+    """A LIQUID ON THE GROUND IS A SPILL, NOT A DISC (caaleb 2026-12-21, of pollen: "flat sheets"; a black cylinder laid
+    on a yard read as a slab with a ruled edge). A puddle with a wandering outline, lobes and inlets, thinning to
+    nothing at its rim and mirror-wet, of radius about r at `centre`. Grow it by keying its scale (x, y only); its
+    origin is where the liquid lands. Returns the object."""
+    bm = bmesh.new(); na, nr = 72, 8; rings = []; mid = bm.verts.new((0, 0, z))
+    for j in range(1, nr + 1):
+        u = j / nr; ring = []
+        for i in range(na):
+            a = 2 * math.pi * i / na
+            edge = 0.62 + 0.75 * fbm(3.0 + 1.3 * math.cos(a), 1.3 * math.sin(a), seed) + 0.12 * math.sin(a * 5 + seed)
+            rr = r * u * (1 - u + u * edge)                                  # round near the middle, wandering at the rim
+            ring.append(bm.verts.new((rr * math.cos(a), rr * math.sin(a), z * (1 - 0.75 * u ** 3))))      # stands just proud of rough ground, rim lowest
+        rings.append(ring)
+    for i in range(na): bm.faces.new((mid, rings[0][i], rings[0][(i + 1) % na]))
+    for j in range(nr - 1):
+        for i in range(na): bm.faces.new((rings[j][i], rings[j + 1][i], rings[j + 1][(i + 1) % na], rings[j][(i + 1) % na]))
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for pl in me.polygons: pl.use_smooth = True
+    m = bpy.data.materials.new(name + " wet"); m.use_nodes = True; bs = m.node_tree.nodes["Principled BSDF"]
+    bs.inputs["Base Color"].default_value = (*K.lin(col), 1); bs.inputs["Roughness"].default_value = rough
+    me.materials.append(m); o = bpy.data.objects.new(name, me); o.location = (centre[0], centre[1], centre[2] if len(centre) > 2 else 0.0); _link(o)
+    return o
+
+
 @element("water", "open water: a dark, glossy surface with two scales of moving waves that mirrors the real sky "
                   "(sea, harbour, lake); never a flat blue plane")
 def water(area=(-20, 20, 4, 60), z=0.0, col="#0E2A30", wave=0.5, rough=0.06, drift=(0.15, 0.05), name="water"):

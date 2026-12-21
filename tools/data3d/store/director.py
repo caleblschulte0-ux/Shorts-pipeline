@@ -45,7 +45,7 @@ LENS = 24.0
 # shot stands back on a long lens with the background soft unless its script pins another ("lens": 24 in script.json,
 # as the stories written for the old wide lens do). At 50 mm a lens about 0.7 high keeps the sky and the ground both
 # to a strip (measured on the yellow city shots: 0.64-0.8 passed EMPTY and FLOOR, 0.45 was half sky, 1.1 was dirt).
-FILM_LENS = 50.0; FILM_FSTOP = 2.8; FILM_CAM_H = 0.7
+FILM_LENS = 50.0; FILM_FSTOP = 2.8; FILM_CAM_H = 0.42   # below his chest: the world stands up behind him, the ground is a strip
 # WHAT THE SHOT IS ABOUT (caaleb 2026-12-21, of the name Data wrote in the pollen: "unreadable"; the judge of the cut
 # rebuilt that day: a caption sat across the written name). Every shot keeps a list of the things a viewer has to SEE:
 # what the lens cranes or racks to, what his hands work, anything a story names with s.subject(). store/shots.py
@@ -192,7 +192,7 @@ class Shot:
     # ------------------------------------------------------------------------------------------------ the hero and the lens
     lens = LENS; tanv = TANV; tanh = TANH
 
-    def hero(self, u=0.3, height=0.42, yaw=None, face_v=0.56, cam_h=None, costume=None, lens=None, fstop=None):
+    def hero(self, u=0.3, height=0.42, yaw=None, face_v=None, cam_h=None, costume=None, lens=None, fstop=None):
         """Data at the origin, three-quarter to the lens, his face at (u, face_v) of the frame and `height` of it
         tall. lens: 24 mm unless given; a LONG lens (50-85) stands further back, so the world behind him is big and
         close and the sky is a strip, and fstop 2.0-4.0 lets it fall soft behind him (the film look; 24 mm at f/11
@@ -200,6 +200,12 @@ class Shot:
         a little toward the far side of the frame, where the event is."""
         d = self.data = self.G["load_data"]()
         scr = self.G.get("SCRIPT") or {}
+        # HIS FEET NEAR THE BOTTOM OF THE FRAME, THE WORLD ABOVE THEM (caaleb 2026-12-12: "90% of this frame is dirt";
+        # 2026-12-21: "our framing sucks ... I don't know how many times I can tell you this"). A face left at 0.56 of
+        # the frame with a figure 0.16 tall put his feet at 0.40: four tenths of the picture was the ground in front of
+        # him. With no face_v given his feet stand about a seventh up the frame, whatever his size.
+        if face_v is None: face_v = max(0.3, min(0.6, height + 0.15))
+        self._auto_h = cam_h is None                  # the lens height is the director's to balance once the set stands (_balance)
         lens = lens or scr.get("lens") or FILM_LENS; fstop = fstop or scr.get("fstop") or (FILM_FSTOP if lens >= 40 else 11.0)
         self.lens = float(lens); self.tanv = 18.0 / self.lens; self.tanh = self.tanv * 9.0 / 16.0
         LENS = self.lens
@@ -223,8 +229,86 @@ class Shot:
             C.z = max(0.12, C.z)
             self.cam.location = tuple(C); self.cam.rotation_euler = (L - C).to_track_quat('-Z', 'Y').to_euler(); self.cam.data.dof.focus_distance = (L - C).length
             self._basis()
+        bpy.context.view_layer.update(); self._face0 = Vector(compose.data_points(d)[0])   # where his face is as framed
         if fv < face_v: print(f"TITLE shot {self.G.get('SHOT')}: his face moved from {face_v:.2f} to {fv:.2f} of the frame, under the hook title", flush=True)
         return d
+
+    def _foreground(self):
+        """THE GROUND IN FRONT OF HIM IS NOT A BLANK STRIP. Through a long lens the near ground is out of focus, and a
+        soft bare strip across the bottom of every frame is the blank page again (the bare-set check measured it as the
+        largest empty region in three of five landfill shots, 2026-12-21). Real stones and boulders lie between the lens
+        and him, clear of everywhere he stands or walks; a story says "foreground": false to keep its ground clean
+        (a road, a floor, a rink)."""
+        if (self.G.get("SCRIPT") or {}).get("foreground", True) is False or getattr(self, "_env", None) is not None: return
+        if any(o.name.startswith("foreground") or any(w in o.name.lower() for w in ("street", "road", "pavement", "floor", "runway", "deck", "ice"))
+               for o in bpy.data.objects): return                                         # made ground is kept clean
+        try:
+            import fx_kit as _FX
+            if (_FX.LAND.get("kind") or "") in ("", "lawn") or not _FX.LAND.get("kind"): return     # only on open ground the shot laid with FX.ground
+            sc = self.sc; f0 = sc.frame_current; path = []
+            for i in range(9):
+                sc.frame_set(max(1, int(1 + (self.NF - 1) * i / 8))); p = self.data.pos(); path.append(Vector((p.x, p.y)))
+            sc.frame_set(f0); self._basis()
+            C = Vector((self.C.x, self.C.y)); fh = Vector((self.fw.x, self.fw.y)).normalized(); rt = Vector((self.rt.x, self.rt.y)).normalized()
+            dmin = min((q - C).dot(fh) for q in path)
+            def avoid(x, y):
+                q = Vector((x, y)); d = (q - C).dot(fh); r = (q - C).dot(rt)
+                if d < dmin * 0.3 or d > dmin * 0.86 or abs(r) > d * 0.42: return True      # outside the strip the lens sees in front of him
+                return any((q - a).length < 0.45 for a in path)
+            pts = [C + fh * d + rt * r for d in (dmin * 0.3, dmin * 0.86) for r in (-dmin * 0.4, dmin * 0.4)]
+            area = (min(q.x for q in pts), max(q.x for q in pts), min(q.y for q in pts), max(q.y for q in pts))
+            got = _FX.rocks(n=46, area=area, size=(0.05, 0.14), seed=len(self.name), avoid=avoid, stones=3.0, name="foreground")
+            print(f"FOREGROUND {self.name}: {len(got.get('boulders', []))} stones lie in front of him", flush=True)
+        except Exception as _e: print(f"FOREGROUND {self.name}: none ({_e})", flush=True)
+
+    def _balance(self):
+        """THE LENS FINDS ITS OWN HEIGHT (caaleb 2026-12-21: "we need to be framing stuff like a movie director ... I've
+        said this so many times, and you've never fixed it"). Every shot's lens height used to be a number a story
+        typed and then tuned against two checks: too high and the frame is the dirt in front of him, too low and it is
+        bare sky. With no cam_h given, the director measures both once the set is built (the FLOOR check's own rays;
+        sky = rays that hit nothing) and moves the lens down while ground is winning and up while sky is, keeping his
+        face exactly where it was framed; and when the lens is as low as it goes and the frame is still bare sky,
+        it raises the far land (FX.far_land) until the horizon stands behind him."""
+        if not getattr(self, "_auto_h", False) or getattr(self, "_face0", None) is None: return
+        import floor
+        from bpy_extras.object_utils import world_to_camera_view as w2c
+        sc = self.sc; cam = self.cam; dg = bpy.context.evaluated_depsgraph_get()
+        f0 = sc.frame_current; sc.frame_set(max(1, int(self.NF * 0.5))); bpy.context.view_layer.update()
+        v0 = None
+
+        def sky():
+            mw = cam.matrix_world; fr = [mw @ v for v in cam.data.view_frame(scene=sc)]; o = mw.translation; miss = 0; n = 0
+            for j in range(18):
+                for i in range(10):
+                    a = (i + 0.5) / 10; b = (j + 0.5) / 18
+                    top = fr[3].lerp(fr[0], a); bot = fr[2].lerp(fr[1], a); p = bot.lerp(top, b)
+                    hit = sc.ray_cast(dg, o, (p - o).normalized())[0]; n += 1; miss += 0 if hit else 1
+            return miss / n
+
+        def aim(z):
+            """the lens at height z, pitched so his face sits where it was framed"""
+            cam.location.z = z; e = cam.rotation_euler; lo, hi = e.x - 0.6, e.x + 0.6
+            for _ in range(22):
+                e.x = (lo + hi) / 2; bpy.context.view_layer.update()
+                if w2c(sc, cam, self._face0).y > v0: lo = e.x          # face too high in frame: tip the lens up
+                else: hi = e.x
+            bpy.context.view_layer.update()
+
+        cam.rotation_mode = 'XYZ'; bpy.context.view_layer.update(); v0 = w2c(sc, cam, self._face0).y
+        z = z0 = cam.location.z; log = []
+        land = [o for o in sc.objects if o.name.startswith("far land")]; k = 1.0
+        for _ in range(9):
+            F = floor.share(sc, cam, self.data); S = sky(); log.append(f"{z:.2f} m x{k:.1f}: ground {F:.0%} sky {S:.0%}")
+            if F > 0.29 and z > 0.16: z = max(0.14, z - 0.08); aim(z)           # the dirt is winning: come down
+            elif S > 0.2 and F < 0.22 and z < 1.6: z += 0.08; aim(z)          # room under him: come up, the land rises in frame
+            elif S > 0.2 and land and k < 3.0:                                 # still bare sky: the horizon is too low for this lens
+                k *= 1.25
+                for o in land: o.scale.z = k
+                bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+            else: break
+        both = F > 0.31 or S > 0.2
+        print(f"BALANCE {self.name}: lens {z0:.2f} -> {z:.2f} m, far land x{k:.1f} ({'; '.join(log[-3:])})" + (" -> still bare: dress the set" if both else ""), flush=True)
+        sc.frame_set(f0); self._basis()
 
     def _under_title(self, d, face_v):
         """THE TITLE IS NOT ON HIS FACE (judge 2026-12-04 on the tarantulas: "the hook title sits on top of Data's face
@@ -1029,10 +1113,28 @@ class Shot:
 
     def done(self):
         d = self.data
+        # the land beyond the set (FX.far_land): every outdoor shot gets it unless the story built one or says "far_land": false
+        if (self.G.get("SCRIPT") or {}).get("far_land", True) is not False and getattr(self, "_env", None) is None \
+                and not any(o.name.startswith("far land") for o in bpy.data.objects):
+            try:
+                import fx_kit as _FX
+                self._far = _FX.far_land(centre=(self.C.x, self.C.y), seed=len(self.name))["land"]
+            except Exception as _e: print(f"FAR LAND {self.name}: not built ({_e})", flush=True)
         d.alive(0.0, self.DUR + 0.3)
         d.finish()
         self._key_tethers()
         self.cam.data.dof.focus_distance = (d.pos() + Vector((0, 0, 0.5)) - self.C).length
+        self._balance()
+        if getattr(self, "_far", None) is not None:          # the hills carry trees, set on them once the horizon has its height
+            try:
+                import fx_kit as _FX
+                back = self.C - self.fw * 400.0
+                protos = [self.real(w, at=(back.x, back.y, -60.0), name=f"far land {w} proto") for w in ("oak", "spruce")]
+                bpy.context.view_layer.update()
+                n = len(_FX.far_trees(self._far, protos, self.C, Vector((self.fw.x, self.fw.y, 0)).normalized(), seed=len(self.name)))
+                print(f"FAR LAND {self.name}: {n} trees on the hills", flush=True)
+            except Exception as _e: print(f"FAR LAND {self.name}: no trees ({_e})", flush=True)
+        self._foreground()
         self._cam_path()                                    # the director's moves (reveal, push, crane, orbit, dolly zoom, rack) and the shudders
         import surface                                       # the event is the richest surface in the frame, never a flat block (surface.py)
         heroes = []
