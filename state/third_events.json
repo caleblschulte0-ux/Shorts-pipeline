@@ -5664,7 +5664,7 @@
         "https://www.twitch.tv/ohnepixel/clip/RelatedComfortableBillPartyTime-iwOeTC82RSBb_jVO"
       ],
       "published_versions": [],
-      "last_updated": "2026-12-15"
+      "last_updated": "2026-12-21"
     },
     "kaicenat-about-cenat-2026w46": {
       "event_id": "kaicenat-about-cenat-2026w46",
@@ -7617,6 +7617,53 @@
       ],
       "published_versions": [
         "story-5ce9e2668c7cc568"
+      ],
+      "last_updated": "2026-12-21"
+    },
+    "xqc-about-charact-2026w48": {
+      "event_id": "xqc-about-charact-2026w48",
+      "people": [
+        "xqc"
+      ],
+      "actions": [
+        "about",
+        "charact",
+        "give",
+        "rating"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-21",
+      "known_claims": [],
+      "candidate_sources": [
+        "https://www.twitch.tv/xqc/clip/KnottyTameRhinocerosHeyGirl-OgpyqkXK-_K-KA15",
+        "https://www.twitch.tv/xqc/clip/ResilientDrabGrasshopperWow-fKAbKH4GGUaEC2dl",
+        "https://www.twitch.tv/xqc/clip/DullPrettyCaterpillarKappaWealth-_PBk2Ut1sJ0GUkqc"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-21"
+    },
+    "sypherpk-dock-ends-2026w48": {
+      "event_id": "sypherpk-dock-ends-2026w48",
+      "people": [
+        "sypherpk"
+      ],
+      "actions": [
+        "dock",
+        "ends",
+        "read",
+        "sypherpk"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-21",
+      "known_claims": [],
+      "candidate_sources": [
+        "https://www.twitch.tv/sypherpk/clip/ArtsyNeighborlyMarrowJonCarnage-MWIXsfykGLE9nlGt",
+        "https://www.twitch.tv/sypherpk/clip/PlumpBombasticWerewolfKreygasm-StYJhDjrsdyLvhTK",
+        "https://www.twitch.tv/sypherpk/clip/SteamyFineHummingbirdRaccAttack-xZVFeVpDTBt1QJUE",
+        "https://www.twitch.tv/sypherpk/clip/HungryTangentialSparrowCharlieBitMe-yxTKSVdzdrEBVn3w"
+      ],
+      "published_versions": [
+        "story-51e5ff75623df7f8"
       ],
       "last_updated": "2026-12-21"
     }

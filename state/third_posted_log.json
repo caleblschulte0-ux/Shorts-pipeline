@@ -28952,13 +28952,41 @@
       "ts": "2026-12-21T12:59:50.464804+00:00"
     },
     "clip-20261221-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/ishowspeed/clip/ToughSavageLapwingStoneLightning-mNYZ4MhdNn7yJu7m",
-      "story_key": null,
-      "streamer": "ishowspeed",
+      "url": "https://youtube.com/shorts/jhdgtmzguVs",
       "title": "IShowSpeed Hugs Red Hulk In Gameplay And Feels Bad",
       "kind": "twitch_clip",
-      "ts": "2026-12-21T13:03:56.586336+00:00",
+      "ts": "2026-12-21T13:04:10.434480+00:00",
+      "uploaded_at": "2026-12-21T13:04:10.434495+00:00",
+      "publish_at": "2026-12-21T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261221-ishowspeed-hugs-red-hulk-in-gameplay-and-feels-b-f5f888b2",
+        "tiktok": "queued for 2026-12-21T18:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/ToughSavageLapwingStoneLightning-mNYZ4MhdNn7yJu7m",
+      "streamer": "ishowspeed",
+      "series": "chaos",
+      "hook": "Speed wants to hug the Red Hulk \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3594,
+      "banger": 0.55,
+      "cut": {
+        "start": 0.0,
+        "end": 36.0
+      },
+      "director_cut": true
+    },
+    "clip-20261221-3": {
+      "pending": true,
+      "source_url": "",
+      "story_key": "story-51e5ff75623df7f8",
+      "streamer": "sypherpk",
+      "title": "SypherPK thinks his game is haunted",
+      "kind": "story",
+      "ts": "2026-12-21T13:44:44.851369+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
