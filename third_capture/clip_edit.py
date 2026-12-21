@@ -1073,7 +1073,21 @@ TITLE_SHARE = 0.8
 TITLE_TOP = 0.55
 
 
-def title_box(video: Path, read=None, grab=None) -> list[str]:
+def _white_only(img: Path) -> Path:
+    """`img` with only its near-white pixels kept, as black on white, in a
+    file beside it; `img` itself when that cannot be made."""
+    out = img.with_name(img.stem + "_w.png")
+    try:
+        subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-i", str(img), "-vf",
+             "format=gray,lut=y='if(gt(val\\,215)\\,0\\,255)'",
+             str(out)], check=True, timeout=60)
+        return out
+    except Exception:  # noqa: BLE001
+        return img
+
+
+def title_box(video: Path, read=None, grab=None, white=None) -> list[str]:
     """The words of a title someone typed over this video, or [] (the
     judge, 2026-12-21: "a reupload of another account's finished edit,
     with their caption box burned into every frame", found only after the
@@ -1087,6 +1101,7 @@ def title_box(video: Path, read=None, grab=None) -> list[str]:
         if not shutil.which("tesseract"):
             return []
         read = _ocr_blocks
+        white = white or _white_only
     try:
         if grab is None:
             dur = float(subprocess.check_output(
@@ -1109,7 +1124,16 @@ def title_box(video: Path, read=None, grab=None) -> list[str]:
         seen: list[list[set]] = []
         for k in range(TITLE_FRAMES):
             try:
-                seen.append([set(b) for b in read(grab(k))])
+                fr = grab(k)
+                blocks = [set(b) for b in read(fr)]
+                # ...AND AS ITS WHITE PIXELS ALONE: a title typed over the
+                # footage itself, white with a black outline, is how most
+                # reposts are titled, and read as it is the picture behind
+                # the letters hides them (measured 2026-12-21 on such a
+                # line: nothing read plain, every word read this way)
+                if white is not None:
+                    blocks += [set(b) for b in read(white(fr))]
+                seen.append(blocks)
             except Exception:  # noqa: BLE001
                 continue
     except Exception:  # noqa: BLE001

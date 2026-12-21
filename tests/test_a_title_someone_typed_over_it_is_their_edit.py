@@ -63,3 +63,20 @@ def test_the_post_is_refused_before_the_author_and_a_clean_original_too():
     import sports_samples as ss
     assert "clip_edit.title_box(" in inspect.getsource(ss.their_edit)
     assert "clip_edit.title_box(" in inspect.getsource(ss.clean_source)
+
+
+def test_a_white_outlined_title_is_read_from_its_white_pixels():
+    """Measured 2026-12-21 on a white, outlined line over footage: read as
+    it is, nothing; read from its white pixels alone, every word."""
+    plain = [[["espn"]] for _ in range(8)]
+    whites = [[TITLE] for _ in range(8)]
+    got = clip_edit.title_box(
+        Path("x.mp4"), grab=lambda k: k,
+        read=lambda f: whites[f[1]] if isinstance(f, tuple) else plain[f],
+        white=lambda k: ("white", k))
+    assert set(got) >= set(TITLE)
+
+
+def test_the_real_reader_reads_both():
+    src = inspect.getsource(clip_edit.title_box)
+    assert "white = white or _white_only" in src
