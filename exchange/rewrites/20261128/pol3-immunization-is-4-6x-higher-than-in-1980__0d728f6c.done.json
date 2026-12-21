@@ -1,0 +1,10 @@
+{
+ "id": "pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c",
+ "slug": "pol3-immunization-is-4-6x-higher-than-in-1980",
+ "settled": "2026-12-21T12:27:33Z",
+ "decision": "rejected",
+ "problems": [
+  "segment 1: new named entity not in the data: Child",
+  "segment 2: number(s) not derivable from this beat's data: 3"
+ ]
+}

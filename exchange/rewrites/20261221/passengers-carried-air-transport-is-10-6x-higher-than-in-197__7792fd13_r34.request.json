@@ -1,7 +1,7 @@
 {
  "schema": "shorts-rewrite-request/v1",
  "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r34",
- "filed": "2026-12-21T12:25:13Z",
+ "filed": "2026-12-21T12:27:39Z",
  "status": "open",
  "channel": "explainer",
  "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
@@ -215,8 +215,9 @@
  ],
  "judge": null,
  "prior_rejection": [
-  "still held by the gate: thesis: seg1 ('Transport Rail') does not continue the story of the headline ('Four Transport Numbers Show Global Growth Is Uneven') — brain: Adds a new transport fact without causal link to air travel; breaks sequential flow.",
-  "still held by the gate: thesis: seg2 ('Transport Ports') does not continue the story of the headline ('Four Transport Numbers Show Global Growth Is Uneven') — brain: Introduces another independent statistic; does not follow from rail beat."
+  "still held by the gate: thesis: seg1 ('Transport Rail') does not continue the story of the headline ('Four Transport Numbers Show Global Growth Is Uneven') — brain: Shows rail growth but does not directly support the claim of uneven growth; it adds a separate fact.",
+  "still held by the gate: thesis: seg2 ('Transport Ports') does not continue the story of the headline ('Four Transport Numbers Show Global Growth Is Uneven') — brain: Ports traffic adds another unrelated growth metric, not a logical continuation of the unevenness claim.",
+  "still held by the gate: thesis: seg3 ('Transport Tourism') does not continue the story of the headline ('Four Transport Numbers Show Global Growth Is Uneven') — brain: While it highlights uneven tourism impact, it does not follow logically from the previous ports beat."
  ],
  "rules": [
   "The PREMISE must be CONCRETE: the TITLE or HOOK names the story's own subject plainly (a word its topics or data are labelled with) and promises a specific surprise, threat or scale the viewer can picture. The video says the number; the hook says what it means.",
