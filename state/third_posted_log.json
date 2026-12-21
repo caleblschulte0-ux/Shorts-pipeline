@@ -28980,14 +28980,40 @@
       "director_cut": true
     },
     "clip-20261221-3": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-51e5ff75623df7f8",
-      "streamer": "sypherpk",
+      "url": "https://youtube.com/shorts/7tnpBApvt1o",
       "title": "SypherPK thinks his game is haunted",
       "kind": "story",
-      "ts": "2026-12-21T13:44:44.851369+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-21T13:45:01.394139+00:00",
+      "uploaded_at": "2026-12-21T13:45:01.394153+00:00",
+      "publish_at": "2026-12-21T20:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261221-sypherpk-thinks-his-game-is-haunted-8318bdfb",
+        "tiktok": "queued for 2026-12-21T20:00:00Z"
+      },
+      "story_key": "story-51e5ff75623df7f8",
+      "member_keys": [
+        "https://www.twitch.tv/sypherpk/clip/ArtsyNeighborlyMarrowJonCarnage-MWIXsfykGLE9nlGt",
+        "https://www.twitch.tv/sypherpk/clip/PlumpBombasticWerewolfKreygasm-StYJhDjrsdyLvhTK",
+        "https://www.twitch.tv/sypherpk/clip/PlumpBombasticWerewolfKreygasm-StYJhDjrsdyLvhTK"
+      ],
+      "streamer": "sypherpk",
+      "who": [
+        "sypherpk"
+      ],
+      "series": "story",
+      "experiment_arm": "story",
+      "structure": "story",
+      "actual_structure": "story",
+      "n_beats": 3,
+      "story_structure": "escalation",
+      "duration_s": 60.8,
+      "narrative_score": 82,
+      "narrative_summary": "SypherPK keeps thinking he sees monsters, first a skinwalker and Vecna in a dark hallway, then Bigfoot while his truck crashes into a swamp and an alligator comes for him, until he asks if the game is listening to him.",
+      "revision_count": 0,
+      "used_vod_expansion": true,
+      "used_narration": false,
+      "context_overlay_count": 1,
+      "replay_count": 0
     }
   }
 }
