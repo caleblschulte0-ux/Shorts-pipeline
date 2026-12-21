@@ -324,6 +324,24 @@ def garden(s, rt, fh, yc, f=5.2, r0=-6.0, r1=8.0, things=()):
         s.real(kind, at=tuple(W(rt, fh, r, ff)), yaw=math.degrees(yc) + yw, height=h, name=f"garden {kind} {k}")
 
 
+def tips(o, n, rt, lo=0.14, hi=0.5, seed=0, near=0.25, far_=1.4, fh=None):
+    """n points out on the branches of a scanned tree, on its frame-right side: where what it sheds leaves from"""
+    bpy.context.view_layer.update(); rnd = random.Random(seed); pts = []
+    for x in [o] + list(o.children_recursive):
+        if x.type != 'MESH': continue
+        vs = x.data.vertices; M = x.matrix_world
+        for k in range(0, len(vs), max(1, len(vs) // 4000)): pts.append(M @ vs[k].co)
+    if not pts: return [o.matrix_world.translation.copy()]
+    zs = [q.z for q in pts]; z0, z1 = min(zs), max(zs); c = o.matrix_world.translation
+    far = sorted([q for q in pts if z0 + (z1 - z0) * lo <= q.z <= z0 + (z1 - z0) * hi and near < (q - c).dot(rt) < far_ and (fh is None or -0.25 < (q - c).dot(fh) < 1.2)],
+                 key=lambda q: -(Vector((q.x - c.x, q.y - c.y, 0)).length))[:max(n * 12, 40)]
+    out = []
+    for q in far:
+        if all((q - r_).length > 0.3 for r_ in out): out.append(q)
+        if len(out) >= n: break
+    return out or [c + Vector((0, 0, (z0 + z1) / 2))]
+
+
 def frames(s):
     return range(D._F(s.T(0.0)), D._F(s.T(1.0)) + 1)
 
@@ -342,11 +360,13 @@ def shot1():
     hands on it and shoves it down the pavement; a clean dark strip opens behind it and a yellow drift builds in front."""
     s = D.Shot(globals(), "yellow_street_pusher_drift")
     s.sky("day", sun_az=-150, strength=1.0)
-    s.hero(u=0.3, height=0.3, face_v=0.46, cam_h=0.5, yaw=84)
+    s.hero(u=0.3, height=0.3, face_v=0.44, cam_h=0.36, yaw=84)
     rt, fh, yc = basis(s)
     s.enter((-0.4, 0.0), t1=0.16)
     suburb(s, rt, fh, yc, seed=1)
     cars(s, rt, fh, yc, ((-3.2, 5.0, 0), (0.4, 5.0, 1), (3.8, 5.0, 2), (2.2, 2.2, 3)))
+    for k, r in enumerate((-2.6, 0.2, 2.6)):
+        s.real("pine" if k % 2 else "oak", at=tuple(W(rt, fh, r, 7.9)), yaw=70.0 * k, height=12.0, name=f"street tree tall {k}")
     coat(s)
     GR = (0.82, 0.2, -0.1); t0, t1 = 0.34, 0.64; PUSH = 0.85
     blade = slab("yard pusher blade", rt, fh, yc, 0.0, 0.06, -0.42, 0.42, 0.012, 0.42, _mat("pusher blue", "#2F6FD0", rough=0.45, metal=0.2))
@@ -360,70 +380,92 @@ def shot1():
         lump = K.sph(f"pollen drift lump {k}", (x + r_, rnd.uniform(-0.42, 0.42), rnd.uniform(0.0, 0.5 * r_)), r_, pm,
                      scale=(rnd.uniform(0.9, 1.3), rnd.uniform(0.9, 1.4), rnd.uniform(0.7, 1.0)), seg=16, ring=10)
         lump.rotation_euler.z = rnd.uniform(-0.5, 0.5); lump.parent = heap
-    strip = slab("swept strip", rt, fh, yc, -0.5, 0.5, -0.42, 0.42, 0.002, 0.009, asphalt("swept asphalt", tint="#3A3C40"))
+    lay = FX.powder("pavement pollen dust layer", W(rt, fh, 0.9, 0.05, 0.0), (5.4, 1.6), yaw=yc, thick=0.05, step=0.035, seed=3)
+    strip = slab("swept cutter", rt, fh, yc, -0.5, 0.5, -0.42, 0.42, -0.05, 0.3, _mat("cutter", "#000000"))
+    FX.powder_cut(lay, strip)
     r_start = Vector((b0.x, b0.y, 0)).dot(rt); f_mid = Vector((b0.x, b0.y, 0)).dot(fh)
     for f in frames(s):
         s.sc.frame_set(f); q = blade.matrix_world.translation.copy(); k = max(0.0, Vector((q.x, q.y, 0)).dot(rt) - r_start)
         heap.location = (q.x + rt.x * 0.06, q.y + rt.y * 0.06, 0.0); g = 0.15 + 0.85 * min(1.0, k / PUSH)
         heap.scale = (g, 0.75 + 0.25 * g, g)
         heap.keyframe_insert("location", frame=f); heap.keyframe_insert("scale", frame=f)
-        c = W(rt, fh, r_start - 0.03 + k / 2, f_mid, 0.0055); strip.location = c; strip.scale = (max(0.02, k), 1, 1)
+        c = W(rt, fh, r_start - 0.02 + max(0.02, k) / 2, f_mid, 0.125); strip.location = c; strip.scale = (max(0.02, k), 1, 1)
         strip.keyframe_insert("location", frame=f); strip.keyframe_insert("scale", frame=f)
     caused(s, blade, heap, strip)
     s.follow(0.62, t0, t1)
     s.act([(0.05, "face", "surprised"), (0.3, "face", "determined"), (t1 + 0.08, "look", "lens", 0.8), (t1 + 0.1, "face", "worried", 1.0)])
-    nm = ["street", "pavement", "lawn", "house", "street tree", "parked car", "yard pusher", "pollen drift", "swept strip", "debris"]
+    nm = ["street", "pavement", "lawn", "house", "street tree", "parked car", "yard pusher", "pollen drift", "pavement pollen dust", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("on a suburban street where the road, the lawns and every parked car are coated yellow, Data shoves a wide blue pusher blade down the pavement with both hands; a clean dark strip opens behind it and a drift of yellow dust builds in front of it up to his knees",
-              [blade, heap, strip], 0.1, 0.95, moves=[blade, heap])
+              [blade, heap, lay], 0.1, 0.95, moves=[blade, heap])
     return s.done()
 
 
 # ============================================================ 2: thick enough to write in
+def deck(car, rt, fh, end=1):
+    """the flat deck (bonnet or boot lid) at the frame-right (end=1) or frame-left end of a scanned car standing side-on
+    to the lens: (r0, r1, f0, f1, z) of the rectangle a layer of powder can lie on"""
+    bpy.context.view_layer.update()
+    vs = [x.matrix_world @ v.co for x in [car] + list(car.children_recursive) if x.type == 'MESH' for v in x.data.vertices]
+    rs = [q.dot(rt) for q in vs]; fs_ = [q.dot(fh) for q in vs]; r0, r1 = min(rs), max(rs); fc = (min(fs_) + max(fs_)) / 2; hw = (max(fs_) - min(fs_)) / 2
+    n = 24; top = [0.0] * n
+    for q in vs:
+        if abs(q.dot(fh) - fc) < hw * 0.5:
+            b = min(n - 1, int((q.dot(rt) - r0) / (r1 - r0) * n)); top[b] = max(top[b], q.z)
+    roof = max(top); order = range(n - 2, -1, -1) if end > 0 else range(1, n)
+    bins = []
+    for b in order:
+        if top[b] > roof * 0.8: break
+        bins.append(b)
+    if end == 0:                                                     # the roof
+        bins = [b for b in range(n) if top[b] > roof * 0.93]; hw *= 0.78
+    bins = bins[1:] if len(bins) > 3 and end != 0 else bins          # not the bumper's slope
+    z = sorted(top[b] for b in bins)[len(bins) // 2]
+    ra = r0 + (r1 - r0) * min(bins) / n; rb = r0 + (r1 - r0) * (max(bins) + 1) / n
+    return ra, rb, fc - hw * 0.8, fc + hw * 0.8, z
+
+
 def shot2():
-    """FEELING: unease. TECHNIQUE: CLOSE (0.42), a slow push to his hand. Blocking: his front garden, a picnic table
-    coated yellow at his right hand, a yellow car and the porch behind. Performance: he drags his hand across the
-    table top, leaving one clean dark stripe, and a yellow puff comes up into his face."""
-    s = D.Shot(globals(), "yellow_table_written_name")
+    """FEELING: unease. TECHNIQUE: HIGH ANGLE over a parked car's bonnet, a slow push to his hand. Blocking: his own
+    car at the kerb, its dark bonnet buried in yellow powder between him and the lens, the yellow street behind.
+    Performance: he reaches onto the bonnet and writes DATA in the pollen with his hand; the dark paint shows in the
+    furrows and a yellow puff comes up into his face."""
+    s = D.Shot(globals(), "yellow_car_written_name")
     s.sky("day", sun_az=-140, strength=1.0)
-    s.hero(u=0.32, height=0.4, face_v=0.62, cam_h=1.0, yaw=30)
+    s.hero(u=0.45, height=0.32, face_v=0.72, cam_h=1.9, yaw=30)
     rt, fh, yc = basis(s)
     s.enter((-0.3, 0.12), t1=0.12)
     suburb(s, rt, fh, yc, seed=3)
-    cars(s, rt, fh, yc, ((2.6, 3.0, 1), (-3.0, 5.0, 2)))
-    A = (0.75, -0.25, -0.28); B = (0.35, 0.95, -0.28); t0, t1 = 0.34, 0.6
-    pa = s.hand_point("R", A, t0); pb = s.hand_point("R", B, t1)
-    top = min(pa.z, pb.z) - 0.035
-    mid = (pa + pb) / 2
-    tb = FX.ph_model("wooden_picnic_table", loc=(mid.x, mid.y, 0.0), rot=(0, 0, yc), scale=1.0, name="picnic table")
-    bpy.context.view_layer.update()
-    zs = [(o.matrix_world @ Vector(c)).z for o in tb.children_recursive if o.type == 'MESH' for c in o.bound_box]
-    k = top / max(zs); tb.scale = (k, k, k); bpy.context.view_layer.update()
-    coat(s, ground=1.2)
-    e = _E("wipe grip")
+    cars(s, rt, fh, yc, ((2.6, 4.6, 1), (-3.0, 5.0, 2)))
+    t0, t1 = 0.34, 0.62
+    car = s.real("car", at=(0, 0, 0), yaw=math.degrees(yc) + 90, pick=3, height=1.05, name="his car")
+    ra, rb, f0, f1, zd = deck(car, rt, fh)
+    sh = s.data.arm.matrix_world @ s.data.pb["arm.R"].head
+    Lr = (s.data.pb["arm.R"].bone.length + s.data.pb["fore.R"].bone.length) * s.data.arm.matrix_world.to_scale().z * 0.92
+    up = max(-0.6, min(0.1, (zd + 0.045 - sh.z) / Lr))
+    A = (0.75, -0.25, up); B = (0.35, 0.95, up)
+    pa = s.hand_point("R", A, t0); pb = s.hand_point("R", B, t1); mid = (pa + pb) / 2
+    mv = rt * (Vector((mid.x, mid.y, 0)).dot(rt) + 0.08 - (ra + rb) / 2) + fh * (min(Vector((pa.x, pa.y, 0)).dot(fh), Vector((pb.x, pb.y, 0)).dot(fh)) + 0.03 - f1)
+    car.location = Vector(car.location) + Vector((mv.x, mv.y, 0)); bpy.context.view_layer.update()
+    ra, rb, f0, f1, zd = deck(car, rt, fh)
+    coat(s, ground=1.2, skip=("his car",))
+    for k_, en in enumerate((0, -1)):
+        a_, b_, c_, d_, z_ = deck(car, rt, fh, end=en)
+        FX.powder(f"car pollen dust layer {k_}", W(rt, fh, (a_ + b_) / 2, (c_ + d_) / 2, z_ + 0.004), (b_ - a_, d_ - c_), yaw=yc, thick=0.022, step=0.02, seed=7 + k_, edge=0.05)
+    st = FX.powder("bonnet pollen dust layer", W(rt, fh, (ra + rb) / 2, (f0 + f1) / 2, zd + 0.004), (rb - ra, f1 - f0), yaw=yc, thick=0.026, step=0.008, seed=5, edge=0.04)
+    e = _E("write grip")
     s.handle(e, rel([(0.2, A), (t0, A), (t1, B), (1.0, B)], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
-    wood = _mat("wiped wood", "#2E1F14", rough=0.6)
-    fs = list(frames(s)); path = []
-    for f in fs:
-        s.sc.frame_set(f); path.append(e.matrix_world.translation.copy())
-    fa, fb = D._F(s.T(t0)), D._F(s.T(t1)); ha, hb = path[fa - fs[0]], path[fb - fs[0]]
-    d = hb - ha; L = max(0.02, Vector((d.x, d.y, 0)).length); ang = math.atan2(d.y, d.x); dirn = Vector((d.x, d.y, 0)).normalized()
-    st = _E("written name"); cx = (ha + hb) / 2; word = "DATA"; cw = 0.125
-    for k, ch in enumerate(word):
-        cu = bpy.data.curves.new(f"name letter {k}", 'FONT'); cu.body = ch; cu.size = 0.15; cu.extrude = 0.0015; cu.align_x = 'CENTER'
-        lt = bpy.data.objects.new(f"written name letter {k}", cu); bpy.context.collection.objects.link(lt); cu.materials.append(wood)
-        q = W(rt, fh, Vector((cx.x, cx.y, 0)).dot(rt) + (k - 1.5) * cw, Vector((cx.x, cx.y, 0)).dot(fh) - 0.24, top + 0.002)
-        lt.location = q; lt.rotation_euler.z = yc; lt.parent = st
-        tk = t0 + (t1 - t0) * (k + 0.6) / len(word)
-        s.appear(lt, 0.0, show=False); s.appear(lt, tk)
-    puff(s, (pb.x, pb.y, top), t1 - 0.04, w=0.5, h=0.7, dur=2.2, dens=4.0, seed=3.0, name="table pollen dust")
+    sz = min(0.3, (f1 - f0) * 0.31, (rb - ra - 0.05) / 3.4 * 0.72); wd = sz * 3.4
+    org = W(rt, fh, ra + 0.05, max(f0 + 0.06, f1 - 0.2 - sz * 2.0), zd + 0.004)
+    FX.powder_write(st, "DATA", org, rt, fh * 2.0, sz, max(0.02, sz * 0.2), D._F(s.T(t0)), D._F(s.T(t1)), gap=0.2)
+    puff(s, (pb.x, pb.y, zd), t1 - 0.04, w=0.5, h=0.7, dur=2.2, dens=4.0, seed=3.0, name="bonnet pollen dust")
     caused(s, st)
-    s.act([(0.05, "face", "worried"), (0.25, "look", pa, 0.6), (t1 + 0.02, "face", "surprised", 0.8), (t1 + 0.12, "look", "lens", 0.8)])
-    nm = ["street", "pavement", "lawn", "house", "street tree", "parked car", "picnic table", "written name", "wipe grip", "table pollen dust", "debris"]
+    s.act([(0.05, "face", "worried"), (t1 + 0.02, "face", "surprised", 0.8)])
+    nm = ["street", "pavement", "lawn", "house", "street tree", "parked car", "his car", "car pollen dust", "bonnet pollen dust", "write grip", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("in a front garden where the car, the lawn and a picnic table are coated thick yellow, Data drags his hand across the table top and the letters D A T A appear, written dark in the yellow, one after another; a yellow puff comes up off the table into his face",
+    s.happens("on a yellow street Data stands at his parked car, whose bonnet is buried in thick yellow powder, and writes the letters D A T A in it with his hand; the dark paint shows in the furrows and a yellow puff comes up into his face",
               [st], 0.1, 0.95, moves=[])
-    s.push(0.0, 1.0, to=Vector((mid.x, mid.y, top)), k=0.12)
+    s.push(0.0, 1.0, to=Vector((mid.x, mid.y, zd)), k=0.08)
     return s.done()
 
 
@@ -449,10 +491,11 @@ def shot3():
     bpy.context.view_layer.update()
     p = Vector(pine.location); H = 6.5 * D.U
     _keyrot(s, pine, [(0.0, (0, 0, YAW3)), (t1 - 0.02, (0, 0, YAW3)), (t1 + 0.04, (0, 2.2, YAW3)), (t1 + 0.1, (0, -1.2, YAW3)), (t1 + 0.18, (0, 0.5, YAW3)), (t1 + 0.26, (0, 0, YAW3)), (1.0, (0, 0, YAW3))])
-    haze(s, (p.x + rt.x * 0.3, p.y + rt.y * 0.3 - fh.y * 0.0, H * 0.22), t1, w=3.2, h=3.2, lean=(2.0, -0.3), dens=7.5, seed=4.0, name="pine pollen smoke")
-    for k in range(10):
-        dr = 0.2 + 0.32 * k; z = 0.3 - 0.012 * k
-        puff(s, (p.x + rt.x * dr, p.y + rt.y * dr, H * z), t1 + 0.035 * k, w=0.8, h=0.9, dur=2.4, dens=4.0, seed=5.0 + k, lean=(0.9, 0.0), name=f"pine pollen dust {k}")
+    tp = [Vector((p.x, p.y, 0)) + rt * r_ + fh * f_ + Vector((0, 0, z_)) for r_, f_, z_ in
+          ((0.25, 0.0, 1.25), (0.5, 0.15, 1.55), (0.75, -0.05, 1.05), (1.0, 0.2, 1.45), (0.4, 0.1, 1.85), (0.85, 0.0, 1.8), (1.15, 0.1, 1.2))]
+    for k, q in enumerate(tp):
+        haze(s, (q.x, q.y, q.z - 0.25), t1 + 0.02 * k, w=1.0, h=1.5, lean=(1.6, 0.1), dens=7.0, seed=4.0 + k, name=f"pine pollen smoke {k}")
+        puff(s, (q.x, q.y, q.z - 0.2), t1 + 0.02 * k, w=0.7, h=0.8, dur=2.0, dens=4.0, seed=15.0 + k, lean=(0.9, 0.0), name=f"pine pollen dust {k}")
     s.act([(0.05, "face", "determined"), (t1 + 0.03, "look", Vector((p.x, p.y, H * 0.5)), 0.5), (t1 + 0.08, "face", "alarmed", 1.0)])
     nm = ["street", "pavement", "lawn", "house", "street tree", "parked car", "kerb pine", "pine pollen smoke", "pine pollen dust", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)

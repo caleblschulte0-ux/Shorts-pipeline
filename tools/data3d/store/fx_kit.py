@@ -298,6 +298,116 @@ _OV = {}
 POLLEN = (0.83, 0.74, 0.12)          # the yellow-green of pine pollen lying on a car
 
 
+def powder_mat(col=None, name=None):
+    """loose powder (pollen, ash, flour, dust): matt, two tones of its colour broken by fine noise, a grainy bump"""
+    col = col or POLLEN; name = name or "fx powder dust %02x%02x%02x" % tuple(int(255 * c) for c in col)
+    if name in bpy.data.materials: return bpy.data.materials[name]
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
+    bs = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); bs.inputs["Roughness"].default_value = 0.95
+    tc = nt.nodes.new("ShaderNodeTexCoord"); nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 55.0; nz.inputs["Detail"].default_value = 6.0
+    rp = nt.nodes.new("ShaderNodeValToRGB")
+    rp.color_ramp.elements[0].position = 0.35; rp.color_ramp.elements[0].color = (*[(c * 0.8) ** 2.2 for c in col], 1)
+    rp.color_ramp.elements[1].position = 0.7; rp.color_ramp.elements[1].color = (*[min(1.0, c * 1.1) ** 2.2 for c in col], 1)
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.7
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"]); nt.links.new(nz.outputs["Fac"], rp.inputs["Fac"])
+    nt.links.new(rp.outputs["Color"], bs.inputs["Base Color"])
+    nt.links.new(nz.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
+    return m
+
+
+def powder(name, centre, size, yaw=0.0, thick=0.03, col=None, step=0.03, seed=0, edge=0.12):
+    """A LAYER OF POWDER WITH REAL DEPTH lying on a flat surface (operator's outside looks, 2026-12-20, of a pollen
+    coat that was only a colour: "reads as stained concrete", "yellow paint on wood", "no thickness, no powder"). A
+    closed mesh `size` (across, deep) round `centre` (its z is the surface it lies on), turned by `yaw`, its top
+    heaped unevenly up to `thick` and thinning to nothing over `edge` at its border, so it has a lit edge wherever
+    something cuts it. Cut it with powder_cut. Name it with "dust" so a foot or a hand may pass through it."""
+    from mathutils import noise as _n
+    sx, sy = size; nx = max(2, int(sx / step)); ny = max(2, int(sy / step)); bm = bmesh.new(); top = []; bot = []
+    for j in range(ny + 1):
+        rt_, rb = [], []
+        for i in range(nx + 1):
+            x = -sx / 2 + sx * i / nx; y = -sy / 2 + sy * j / ny
+            b = min(x + sx / 2, sx / 2 - x, y + sy / 2, sy / 2 - y) / max(edge, 1e-4); b = max(0.0, min(1.0, b)); b = b * b * (3 - 2 * b)
+            h = thick * b * (0.62 + 0.38 * (0.5 + 0.5 * _n.noise(Vector((x * 9 + seed, y * 9, seed * 1.7))))) + 0.0015
+            rt_.append(bm.verts.new((x, y, h))); rb.append(bm.verts.new((x, y, -0.004)))
+        top.append(rt_); bot.append(rb)
+    for j in range(ny):
+        for i in range(nx):
+            bm.faces.new((top[j][i], top[j][i + 1], top[j + 1][i + 1], top[j + 1][i]))
+            bm.faces.new((bot[j][i], bot[j + 1][i], bot[j + 1][i + 1], bot[j][i + 1]))
+    for i in range(nx):
+        bm.faces.new((top[0][i], bot[0][i], bot[0][i + 1], top[0][i + 1])); bm.faces.new((top[ny][i], top[ny][i + 1], bot[ny][i + 1], bot[ny][i]))
+    for j in range(ny):
+        bm.faces.new((top[j][0], top[j + 1][0], bot[j + 1][0], bot[j][0])); bm.faces.new((top[j][nx], bot[j][nx], bot[j + 1][nx], top[j + 1][nx]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for p_ in me.polygons: p_.use_smooth = True
+    me.materials.append(powder_mat(col))
+    o = _link(bpy.data.objects.new(name, me)); o.location = tuple(centre); o.rotation_euler.z = yaw
+    return o
+
+
+def powder_trace(layer, pts, width, f0, f1, chunks=None, depth=1.0):
+    """A FINGER (a stick, a wheel) DRAWN THROUGH A POWDER LAYER: the line `pts` (world x, y points) is pressed out of
+    it down to the surface, progressively from frame f0 to f1, the way the line is drawn, with the powder it moved
+    heaped in a low rim beside it. Robust where a boolean of a letter is not: it only moves the layer's own points
+    (one shape key per piece of the line), so it needs the layer's `step` well under `width`."""
+    me = layer.data; Mi = layer.matrix_world.inverted()
+    P = [Mi @ Vector((q[0], q[1], layer.matrix_world.translation.z)) for q in pts]
+    segs = [(P[i], P[i + 1]) for i in range(len(P) - 1)]; ls = [(b - a).length for a, b in segs]; tot = sum(ls) or 1e-6
+    n = chunks or max(1, min(24, int(tot / (width * 1.5)))); cum = [0.0]
+    for l_ in ls: cum.append(cum[-1] + l_)
+    if not me.shape_keys: layer.shape_key_add(name="Basis")
+    base = [v.co.copy() for v in me.vertices]; keys = [layer.shape_key_add(name=f"trace {len(me.shape_keys.key_blocks)}", from_mix=False) for _ in range(n)]
+    for vi, co in enumerate(base):
+        if co.z <= 0.0: continue
+        best = None
+        for (a, b), c0, l_ in zip(segs, cum, ls):
+            ab = b - a; t = 0.0 if l_ < 1e-9 else max(0.0, min(1.0, (Vector((co.x - a.x, co.y - a.y, 0))).dot(Vector((ab.x, ab.y, 0))) / (l_ * l_)))
+            d = (Vector((co.x, co.y, 0)) - Vector((a.x + ab.x * t, a.y + ab.y * t, 0))).length
+            if best is None or d < best[0]: best = (d, (c0 + l_ * t) / tot)
+        d, u = best
+        if d > width: continue
+        k = keys[min(n - 1, int(u * n))]
+        if d < width * 0.5: k.data[vi].co.z = co.z * (1.0 - depth) + 0.0012 * depth
+        else: k.data[vi].co.z = co.z * (1.0 + 0.55 * (1.0 - (d - width * 0.5) / (width * 0.5)))
+    for i, k in enumerate(keys):
+        fa = f0 + (f1 - f0) * i / n; fb = f0 + (f1 - f0) * (i + 1) / n
+        k.value = 0.0; k.keyframe_insert("value", frame=int(fa)); k.value = 1.0; k.keyframe_insert("value", frame=max(int(fa) + 1, int(fb))); k.value = 0.0
+    return keys
+
+
+STROKES = {"D": [[(0, 0), (0, 1), (0.42, 1), (0.7, 0.75), (0.7, 0.25), (0.42, 0), (0, 0)]],
+           "A": [[(0, 0), (0.35, 1), (0.7, 0)], [(0.16, 0.4), (0.54, 0.4)]],
+           "T": [[(0, 1), (0.7, 1)], [(0.35, 1), (0.35, 0)]],
+           "O": [[(0.35, 0), (0.05, 0.25), (0.05, 0.75), (0.35, 1), (0.65, 0.75), (0.65, 0.25), (0.35, 0)]],
+           "H": [[(0, 0), (0, 1)], [(0.7, 0), (0.7, 1)], [(0, 0.5), (0.7, 0.5)]], "I": [[(0.35, 0), (0.35, 1)]],
+           "X": [[(0, 0), (0.7, 1)], [(0, 1), (0.7, 0)]], "L": [[(0, 1), (0, 0), (0.7, 0)]]}
+
+
+def powder_write(layer, word, origin, across, up, size, width, f0, f1, gap=0.3):
+    """a word finger-written in a powder layer, letter by letter and stroke by stroke: `origin` is the bottom-left of
+    the first letter (world), `across`/`up` the writing directions (unit vectors in the surface), `size` a letter's
+    height. Letters come from STROKES (add the ones a story needs)."""
+    strokes = []
+    for i, ch in enumerate(word):
+        for st in STROKES[ch]:
+            strokes.append([Vector(origin) + Vector(across) * ((x + i * (0.7 + gap)) * size) + Vector(up) * (y * size) for x, y in st])
+    L = [sum((b - a).length for a, b in zip(st, st[1:])) for st in strokes]; tot = sum(L) or 1e-6; f = float(f0)
+    for st, l_ in zip(strokes, L):
+        fe = f + (f1 - f0) * l_ / tot; powder_trace(layer, st, width, f, fe); f = fe
+
+
+def powder_cut(layer, cutter):
+    """what a hand, a blade or a tyre takes out of a powder layer: `cutter` (any closed mesh, keyed to grow or to
+    arrive) is cut out of it on every frame, down to the clean surface, with a real edge. The cutter is never seen."""
+    md = layer.modifiers.new(f"cut {cutter.name}", 'BOOLEAN'); md.operation = 'DIFFERENCE'; md.object = cutter; md.solver = 'EXACT'
+    cutter.hide_render = True; cutter.display_type = 'WIRE'
+    cutter.visible_camera = False; cutter.visible_shadow = False; cutter.visible_diffuse = False; cutter.visible_glossy = False
+    return md
+
+
 def _snowed(m, col=None, lo=0.8, lie=None):
     """a copy of material m with snow lying on whatever faces up (needles, roofs, bonnets): white mixed in by the
     surface normal, broken up by noise so it sits in clumps, not a paint line. col: what lies there instead of snow

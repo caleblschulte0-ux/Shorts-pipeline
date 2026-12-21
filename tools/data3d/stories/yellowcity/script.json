@@ -89,14 +89,14 @@
  ],
  "sets": [
   "yellow_street_pusher_drift",
-  "yellow_table_written_name",
+  "yellow_car_written_name",
   "pine_shove_pollen_cloud",
   "garden_last_snowman_trees_burst",
   "greenhouse_exhaust_pine"
  ],
- "sets_why": "his own street where the road, lawns and every car are coated yellow and the pusher blade he shoves builds a drift, his front garden where his hand leaves one clean stripe across a yellow picnic table, the kerb where the pine he shoves lets go a yellow cloud that rolls down the street, a late-winter garden where he shoves the last snowman out and the bare trees behind him burst into leaf, and a lawn where the valve he winds sends a car's exhaust into a glass greenhouse and the pine inside doubles",
+ "sets_why": "his own street where the road, lawns and every car are coated yellow and the pusher blade he shoves builds a drift, his own car at the kerb where his hand writes a name in the yellow powder on its bonnet, the kerb where the pine he shoves lets go a yellow cloud that rolls down the street, a late-winter garden where he shoves the last snowman out and the bare trees behind him burst into leaf, and a lawn where the valve he winds sends a car's exhaust into a glass greenhouse and the pine inside doubles",
  "world": {
-  "logline": "Data is a homeowner on the yellowest morning Atlanta has measured: he shoves a pusher down his yellow pavement until the dust is a drift, drags one clean stripe across his garden table, shoves the pine at the kerb and it lets go a cloud like smoke, shoves the last snowman out of the garden as the trees wake behind him, and winds a car's exhaust into a greenhouse where the pine inside doubles",
+  "logline": "Data is a homeowner on the yellowest morning Atlanta has measured: he shoves a pusher down his yellow pavement until the dust is a drift, writes his name in the powder on his car's bonnet, shoves the pine at the kerb and it lets go a cloud like smoke, shoves the last snowman out of the garden as the trees wake behind him, and winds a car's exhaust into a greenhouse where the pine inside doubles",
   "place": "a house, street and garden in Atlanta, Georgia",
   "hero": "Data as the homeowner",
   "goal": "find out why his whole street turned yellow",
@@ -104,7 +104,7 @@
   "weather": "warm, dry, sunny, the air hazy yellow",
   "path": [
    "yellow_street_pusher_drift",
-   "yellow_table_written_name",
+   "yellow_car_written_name",
    "pine_shove_pollen_cloud",
    "garden_last_snowman_trees_burst",
    "greenhouse_exhaust_pine"
@@ -146,7 +146,7 @@
  ],
  "storyboard": [
   "A sunny suburban street where the road, the lawns and every parked car are coated yellow. Data walks up to a wide blue pusher blade standing on the pavement, puts both hands on it and shoves it along; a clean dark strip opens behind it and a drift of yellow dust builds in front of it up to his knees.",
-  "A front garden coated yellow, a yellow car behind. Data stands at a picnic table buried in yellow dust and drags his hand across the top; the letters D A T A appear, written dark in the yellow, and a yellow puff comes up off the table into his face.",
+  "A yellow street. Data stands at his parked car, its bonnet buried in thick yellow powder, and writes the letters D A T A in it with his hand; the dark paint shows in the furrows and a yellow puff comes up into his face.",
   "The yellow street, a tall pine at the kerb. Data walks up to the pine and shoves its trunk with both hands; the tree shakes and a huge yellow cloud bursts out of its branches and rolls away down the street over the parked cars like smoke.",
   "A late-winter garden with patches of old snow and a row of four bare trees. Data shoves the last snowman out of the garden with both hands; as it goes, the bare trees behind him burst into green leaf one after another.",
   "A lawn with a glass greenhouse, a small pine inside it, and a parked car whose exhaust pipe runs into the glass through a red valve. Data winds the valve wheel; grey exhaust fills the greenhouse, the little pine grows to twice its height and puffs out a yellow cloud."

@@ -235,6 +235,17 @@ Six videos in a row were held for the same reason (`decorative_mascot`): Data be
    What pours off a thing like smoke is `FX.smoke_column` in that colour with keys that hold (yellowcity `haze()`),
    not a `dust_puff`, which is gone in three seconds.
 
+   **A coat is only a colour. What the story is ABOUT needs depth** (three outside looks of the pollen story,
+   2026-12-20: "stained concrete", "yellow paint on wood", "no thickness, no powder"). Where he touches it, lay
+   `FX.powder(name, centre, (across, deep), yaw, thick)`: a real heaped layer with a lit edge. A blade or a tyre
+   takes a strip out of it with `FX.powder_cut(layer, cutter)` (key the cutter to grow behind the blade); a finger
+   writes in it with `FX.powder_write(layer, "WORD", origin, across, up, size, width, f0, f1)` or draws any line
+   with `FX.powder_trace`. Leave the thing UNDER the layer its own colour (skip it in the coat) so the cut shows
+   red paint or dark road, not more yellow. Name the layer with "dust". A word on a surface has to be shot from
+   above (cam_h about 1.9 over a bonnet) and stretched into the depth (`up` times 2) or it reads as a scuff.
+   A cloud has to LEAVE FROM its source: several small columns on the branches, inside the frame (the frame is
+   only about 1.5 wide at his depth), never one big column near the tree.
+
    Each verb places the thing at his hands itself (`s.bring`), so there is no hunt for the spot.
    `stories/handson` is the proving ground: one verb a shot, all five pass the physical checks. Run it after any
    change to the hand code in `director.py` or `character.py`
