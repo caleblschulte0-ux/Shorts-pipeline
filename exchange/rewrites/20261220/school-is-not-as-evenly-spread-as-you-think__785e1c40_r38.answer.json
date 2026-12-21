@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r38",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-21T12:25:00Z",
+  "title": "Five School Numbers Show Access Expanded Unevenly",
+  "hook": "School spread from preschool to college, but India packed the middle.",
+  "closing": "More access matters only when every school level can carry the students reaching it.",
+  "question": "Which school level needs attention?",
+  "segments": [
+    {
+      "topic": "School Primary",
+      "say": "Primary school now serves about 780 million pupils, making the education base far wider."
+    },
+    {
+      "topic": "School Secondary",
+      "say": "India has about 133 million secondary students, concentrating the middle rung in one country."
+    },
+    {
+      "topic": "School Tertiary",
+      "say": "Tertiary enrollment reached 43.6 percent, turning college study from rare into common."
+    },
+    {
+      "topic": "School Literacy",
+      "say": "Youth literacy reached 93.1 percent, showing wider school access translated into basic skills."
+    },
+    {
+      "topic": "School Preprimary",
+      "say": "Preprimary enrollment reached 60.9 percent, extending school access before first grade."
+    }
+  ]
+}
