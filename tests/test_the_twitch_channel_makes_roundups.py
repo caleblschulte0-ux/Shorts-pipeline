@@ -550,6 +550,56 @@ class ThePictureKeepsItsSubject(unittest.TestCase):
         self.assertEqual(h, 1080)
 
 
+class AFacecamStreamIsStackedNotCropped(unittest.TestCase):
+    STACK = {"top": [300, 40, 1200, 1000], "bottom": [0, 700, 560, 380],
+             "top_h": 900}
+
+    def test_a_stack_draws_both_panels_at_any_size(self):
+        from third_capture import hard_edit
+        for w, h in ((ru.W, ru.H), (180, 320), (270, 480)):
+            vf = ru.picture(self.STACK, w, h)
+            self.assertIn("crop=1200:1000:300:40", vf)
+            self.assertIn("crop=560:380:0:700", vf)
+            self.assertIn("vstack", vf)
+            top = int(round(900 * h / ru.H)) // 2 * 2
+            self.assertIn(f"scale={w}:{top}", vf)
+            self.assertIn(f"scale={w}:{h - top}", vf)
+        self.assertEqual(ru.picture([4, 0, 606, 1080]),
+                         f"crop=606:1080:4:0,scale={ru.W}:{ru.H},setsar=1")
+        self.assertEqual(ru.words_y(self.STACK), 900)
+        self.assertEqual(ru.words_y([0, 0, 2, 2]), ru.WORDS_Y)
+        self.assertEqual(ru.line_y([{"crop": self.STACK}]),
+                         hard_edit.LINE_Y)
+        self.assertEqual(ru.line_y([{"crop": [0, 0, 2, 2]}]), ru.LINE_Y)
+
+    def test_a_face_beside_a_game_is_framed_as_a_stack(self):
+        from third_capture import hard_edit
+        old = hard_edit.crops
+        hard_edit.crops = lambda an: {"top": [1, 2, 30, 40],
+                                      "bottom": [5, 6, 70, 80],
+                                      "lead": [9.0, 9.0, 9.0]}
+        try:
+            got = ru.frame({"sw": 1920, "sh": 1080, "subjects": []})
+        finally:
+            hard_edit.crops = old
+        self.assertEqual(got["top"], [1, 2, 30, 40])
+        self.assertEqual(got["bottom"], [5, 6, 70, 80])
+        self.assertEqual(got["top_h"], hard_edit.TOP_H)
+
+    def test_no_facecam_is_one_window(self):
+        got = ru.frame({"sw": 1920, "sh": 1080, "subjects": [],
+                        "col_energy": []})
+        self.assertEqual(len(got), 4)
+
+    def test_every_drawing_of_a_part_goes_through_the_one_picture(self):
+        src = Path(ru.__file__).read_text()
+        for fn in ("def render(", "def sheet(", "def strip("):
+            body = src[src.index(fn):]
+            body = body[:body.index("\ndef ", 10)]
+            self.assertIn("picture(", body, fn)
+            self.assertNotIn("crop={w}", body, fn)
+
+
 class TheRegistrySaysWhenARoundupIsMade(unittest.TestCase):
     def test_it_is_a_sample_and_only_on_a_dry_run(self):
         self.assertEqual(channel_registry.roundup("third"), "sample")

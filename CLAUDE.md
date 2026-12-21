@@ -1152,7 +1152,8 @@ Compilation dedupe rides `story_key` (member-set hash), never member
   second its moment is SEEN at, which its part must hold (a part that
   misses is moved onto it, `onto_moment`, never sent back); a brain picks each clip's few seconds and the order
   (the best last), `problems` checks it; each part is full frame over
-  where the picture moves, tagged with whose stream it is, one line for
+  where the picture moves, or the facecam stack when it is a face beside
+  a game (`roundup.frame`, `picture`), tagged with whose stream it is, one line for
   the whole video, no narrator. Somebody LOOKS before it is cut (`roundup.look`,
   dry run 50633638410: a streamer at his desk in a ski trip, a fall too
   far away to see): a viewer reads a row of frames per part and a part

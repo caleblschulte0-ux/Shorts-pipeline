@@ -415,6 +415,65 @@ def window(an: dict | None, sw: int = 0, sh: int = 0) -> list[int]:
     return [int(x), int(y), int(w), int(h)]
 
 
+def picture(crop, w: int = W, h: int = H) -> str:
+    """The filter chain that draws a part's picture w x h from its
+    source. `crop` is [x, y, w, h] (one full-frame window) or
+    {"top": [...], "bottom": [...], "top_h": n}: what a facecam stream
+    shows above, the faces below (`hard_edit.crops`). Dry run
+    50763089018 cut three Valorant streamers as one tall window each:
+    a scoreboard with half a face under it. Pure."""
+    if isinstance(crop, dict):
+        tx, ty, tw, th = crop["top"]
+        bx, by, bw, bh = crop["bottom"]
+        top = int(round(int(crop.get("top_h") or hard_edit.TOP_H)
+                        * h / H)) // 2 * 2
+        return (f"split[pa][pb];[pa]crop={tw}:{th}:{tx}:{ty},"
+                f"scale={w}:{top},setsar=1[pt];"
+                f"[pb]crop={bw}:{bh}:{bx}:{by},scale={w}:{h - top},"
+                f"setsar=1[pu];[pt][pu]vstack,setsar=1")
+    x, y, cw, ch = crop
+    return f"crop={cw}:{ch}:{x}:{y},scale={w}:{h},setsar=1"
+
+
+def words_y(crop) -> int:
+    """Where a part's word captions go: on the seam of a stack. Pure."""
+    if isinstance(crop, dict):
+        return int(crop.get("top_h") or hard_edit.TOP_H)
+    return WORDS_Y
+
+
+def line_y(parts: list[dict]) -> int:
+    """Where the one line goes: under the faces when any part is a
+    stack (its faces sit where the bottom third's line would), else
+    the bottom third. Pure."""
+    if any(isinstance(p.get("crop"), dict) for p in parts):
+        return hard_edit.LINE_Y
+    return LINE_Y
+
+
+def frame(an: dict | None, src: Path | None = None):
+    """A source's picture from its analysis: the facecam stack when it
+    is a face beside something worth seeing, else one window."""
+    try:
+        cr = hard_edit.crops(an)
+    except Exception:  # noqa: BLE001
+        cr = None
+    if cr is None:
+        return window(an)
+    if src is not None:
+        try:
+            from third_capture import shot_plan
+            cam = max(an["subjects"], key=lambda f: -abs(
+                f.cx - cr["lead"][0]) - abs(f.cy - cr["lead"][1]))
+            cr = hard_edit.to_the_cam(cr, shot_plan.cam_rect(
+                Path(src), cam, an["sw"], an["sh"],
+                float(an.get("dur") or 0)))
+        except Exception:  # noqa: BLE001
+            pass
+    return {"top": list(cr["top"]), "bottom": list(cr["bottom"]),
+            "top_h": int(cr.get("top_h") or hard_edit.TOP_H)}
+
+
 def _tag(text: str, out: Path) -> Path:
     """The tag in the top-left corner: whose stream, and where we are."""
     from PIL import Image, ImageDraw, ImageFont
@@ -437,18 +496,18 @@ def render(plan: dict, out: Path, work: Path) -> dict:
     segs, total = [], 0.0
     for i, p in enumerate(parts):
         a, b = float(p["start"]), float(p["end"])
-        x, y, w, h = p["crop"]
         tag = _tag(f"{i + 1}/{n}  {_shown(p['streamer']).upper()}",
                    work / f"tag{i}.png")
         keep = [[a, b]]
         caps = ([] if p.get("own_captions")
                 else hard_edit.captions(p.get("words") or [], keep))
-        sub = hard_edit.ass(caps, work / f"words{i}.ass", WORDS_Y)
+        sub = hard_edit.ass(caps, work / f"words{i}.ass",
+                            words_y(p["crop"]))
         seg = work / f"seg{i}.mkv"
         _run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}",
               "-t", f"{b - a:.3f}", "-i", str(p["src"]), "-i", str(tag),
               "-filter_complex",
-              f"[0:v]crop={w}:{h}:{x}:{y},scale={W}:{H},setsar=1,fps={FPS},"
+              f"[0:v]{picture(p['crop'])},fps={FPS},"
               f"subtitles={sub}:fontsdir={hard_edit.FONT_DIR}[v0];"
               f"[v0][1:v]overlay=60:{TAG_Y}[v];"
               f"[0:a]{hard_edit.VOICE_PEAK},aresample=44100,"
@@ -477,7 +536,7 @@ def render(plan: dict, out: Path, work: Path) -> dict:
     png = caption_line.render(plan["line"], work / "line.png")
     if png:
         cmd += ["-i", str(png)]
-        fc += f";[{last}][{k}:v]overlay=0:{LINE_Y}[vl]"
+        fc += f";[{last}][{k}:v]overlay=0:{line_y(parts)}[vl]"
         last = "vl"
     fc += (";" + "".join(mix) + f"amix=inputs={len(mix)}:normalize=0:"
            f"duration=first,alimiter=limit=0.95[aout]")
@@ -517,13 +576,13 @@ def sheet(plan: dict, out: Path) -> Path | None:
     rows = []
     for i, p in enumerate(plan["parts"]):
         a, b = float(p["start"]), float(p["end"])
-        x, y, w, h = p["crop"]
         row = out.parent / f"{out.stem}_row{i}.jpg"
         try:
             _run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.2f}",
                   "-t", f"{b - a:.2f}", "-i", str(p["src"]), "-vf",
-                  f"fps={LOOK_FRAMES}/{b - a:.2f},crop={w}:{h}:{x}:{y},"
-                  f"scale=270:480,tile={LOOK_FRAMES}x1", "-frames:v", "1",
+                  f"fps={LOOK_FRAMES}/{b - a:.2f},"
+                  f"{picture(p['crop'], 270, 480)},"
+                  f"tile={LOOK_FRAMES}x1", "-frames:v", "1",
                   str(row)], timeout=120)
         except Exception:  # noqa: BLE001
             return None
@@ -638,12 +697,11 @@ def strip(clips: list[dict], out: Path) -> Path | None:
             top = k * (head + rows * SPOT_H)
             dr.text((8, top + 4), f"CLIP {k + 1}: "
                     f"{_shown(c['streamer'])}", font=font, fill="yellow")
-            x, y, w, h = c["crop"]
             for i, t in enumerate(spot_times(c["dur"])):
                 f = out.parent / f"{out.stem}_{k}_{i}.jpg"
                 _run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}",
                       "-i", str(c["path"]), "-frames:v", "1", "-vf",
-                      f"crop={w}:{h}:{x}:{y},scale={SPOT_W}:{SPOT_H}",
+                      picture(c["crop"], SPOT_W, SPOT_H),
                       str(f)], timeout=60)
                 fr = Image.open(f).convert("RGB")
                 px = (i % SPOT_COLS) * SPOT_W
@@ -759,7 +817,8 @@ def _framed(plan: dict, clips: list[dict]) -> None:
                                 for w in c.get("words") or []]))
             except Exception:  # noqa: BLE001
                 own = False
-            seen[src] = (list(had), own)
+            seen[src] = (dict(had) if isinstance(had, dict)
+                         else list(had), own)
         if src not in seen:
             an = shot_plan.analyze(Path(src))
             if an is None:
@@ -772,7 +831,7 @@ def _framed(plan: dict, clips: list[dict]) -> None:
                                     for w in c["words"]]))
                 except Exception:  # noqa: BLE001
                     own = False
-                seen[src] = (window(an), own)
+                seen[src] = (frame(an, Path(src)), own)
         p["crop"], p["own_captions"] = seen[src]
 
 
