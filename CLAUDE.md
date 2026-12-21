@@ -1125,7 +1125,8 @@ Compilation dedupe rides `story_key` (member-set hash), never member
   hours (`widen`: titles are junk) and has a viewer read twelve timed frames of every
   fetched clip before any is listened to (`screen`): a clip that is not
   the event or shows no moment is left out, and a kept clip carries the
-  second its moment is SEEN at, which its part must hold; a brain picks each clip's few seconds and the order
+  second its moment is SEEN at, which its part must hold (a part that
+  misses is moved onto it, `onto_moment`, never sent back); a brain picks each clip's few seconds and the order
   (the best last), `problems` checks it; each part is full frame over
   where the picture moves, tagged with whose stream it is, one line for
   the whole video, no narrator. Somebody LOOKS before it is cut (`roundup.look`,

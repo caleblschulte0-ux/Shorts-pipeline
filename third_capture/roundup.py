@@ -207,8 +207,7 @@ def problems(answer: dict, clips: list[dict]) -> list[str]:
                        f"{PART_MIN_S:.1f}-{PART_MAX_S:.0f}s)")
             break
         at = clips[i].get("seen")
-        if at is not None and not (a <= at + around(clips[i])
-                                   and b >= at - around(clips[i]) + 1.0):
+        if not holds(a, b, clips[i]):
             out.append(f"the part of clip {i} ({a:.0f}-{b:.0f}s) misses "
                        f"its moment, seen at {float(at):.0f}s")
             break
@@ -229,6 +228,43 @@ def problems(answer: dict, clips: list[dict]) -> list[str]:
     if not line or len(line) > LINE_MAX:
         out.append(f"the line is missing or over {LINE_MAX} characters")
     return out
+
+
+LEAD = 0.6                      # of a moved part comes before its moment
+
+
+def holds(a: float, b: float, clip: dict) -> bool:
+    """A part from a to b shows the clip's seen moment. Pure."""
+    at = clip.get("seen")
+    return at is None or (a <= at + around(clip)
+                          and b >= at - around(clip) + 1.0)
+
+
+def onto_moment(answer: dict, clips: list[dict]) -> dict:
+    """The answer with every part that misses its clip's seen moment
+    moved onto it: the same length, the moment `LEAD` of the way in,
+    inside the clip. The planner cannot see; where it happens is the
+    viewer's word, so a miss is moved, not sent back. Pure."""
+    if not isinstance(answer, dict) or not isinstance(
+            answer.get("parts"), list):
+        return answer
+    parts = []
+    for p in answer["parts"]:
+        try:
+            i, a, b = int(p["clip"]), float(p["start"]), float(p["end"])
+            c = clips[i] if 0 <= i < len(clips) else None
+        except (KeyError, TypeError, ValueError):
+            c = None
+        if c is not None and b > a and not holds(a, b, c):
+            n, dur = b - a, float(c.get("dur") or 0)
+            a = max(0.0, float(c["seen"]) - LEAD * n)
+            if dur:
+                a = max(0.0, min(a, dur - n))
+            print(f"[roundup] part of clip {i} moved onto its moment: "
+                  f"{a:.1f}-{a + n:.1f}s", flush=True)
+            p = dict(p, start=round(a, 2), end=round(a + n, 2))
+        parts.append(p)
+    return dict(answer, parts=parts)
 
 
 def to_plan(answer: dict, clips: list[dict]) -> dict:
@@ -271,6 +307,7 @@ def author_plan(what: str, clips: list[dict], tries: int = 2) -> dict | None:
         if not ans:
             print("[roundup] no brain answered", flush=True)
             return None
+        ans = onto_moment(ans, clips)
         why = problems(ans, clips)
         if not why:
             return to_plan(ans, clips)

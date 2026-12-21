@@ -307,6 +307,35 @@ class TheEventIsSortedOutOnThePictures(unittest.TestCase):
         ans["parts"][2].update(start=28, end=36)
         self.assertEqual(ru.problems(ans, clips), [])
 
+    def test_a_part_that_misses_is_moved_onto_the_moment(self):
+        clips = [{"streamer": w, "dur": 60.0, "seen": 30.0} for w in "abc"]
+        clips[1]["seen"] = 2.0
+        clips[2]["seen"] = 59.0
+        ans = {"line": "It went wrong for all of them 😭", "parts": [
+            {"clip": 0, "start": 2, "end": 10},
+            {"clip": 1, "start": 40, "end": 48},
+            {"clip": 2, "start": 2, "end": 10}]}
+        self.assertTrue(ru.problems(ans, clips))
+        got = ru.onto_moment(ans, clips)
+        self.assertEqual(ru.problems(got, clips), [])
+        for p, c in zip(got["parts"], clips):
+            self.assertAlmostEqual(p["end"] - p["start"], 8.0)
+            self.assertLessEqual(p["start"], c["seen"])
+            self.assertGreaterEqual(p["end"], min(c["seen"] + 1, 60.0))
+            self.assertGreaterEqual(p["start"], 0)
+            self.assertLessEqual(p["end"], 60.0)
+        self.assertEqual(ans["parts"][0]["start"], 2)
+
+    def test_a_part_that_holds_its_moment_is_left_alone(self):
+        clips = [{"streamer": "a", "dur": 60.0, "seen": 30.0},
+                 {"streamer": "b", "dur": 60.0}]
+        ans = {"line": "x", "parts": [{"clip": 0, "start": 26, "end": 34},
+                                      {"clip": 1, "start": 2, "end": 10},
+                                      {"clip": 9, "start": 1, "end": 2},
+                                      {"clip": 0}]}
+        self.assertEqual(ru.onto_moment(ans, clips), ans)
+        self.assertEqual(ru.onto_moment("no", clips), "no")
+
     def test_the_planner_is_told_where_it_is_seen(self):
         from third_capture import author
         seen = []
