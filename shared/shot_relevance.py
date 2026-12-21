@@ -302,10 +302,16 @@ backdrop beside the people, never a shoulder where the speaker should \
 be). When what matters runs wider than about four columns (two people \
 far apart, a wide play), say whole=true and the shot is shown uncropped.
 
+When the shot is ONE person talking (an interview, a podium, a desk, a \
+locker room), say one=true and give the columns of their HEAD alone, \
+hair to chin: not their shoulders, their hood, the microphone or the wall \
+behind them. That shot fills the phone on their face. one=false for two \
+or more people who matter, and for any play.
+
 Return ONLY a JSON object, no prose:
 {{"shots": [{{"index": <shot number>, "first": <column>, "last": <column>, \
-"whole": <true|false>, "why": "<one line: who or what is in those \
-columns>"}}]}}
+"whole": <true|false>, "one": <true|false>, "why": "<one line: who or \
+what is in those columns>"}}]}}
 """
 
 
@@ -366,8 +372,12 @@ def framing(data, want: list[int]) -> dict[int, dict] | None:
             # frames the shot checks whether they fit a tall window after
             # all (third_capture.shot_plan.framed)
             out[i] = {"whole": True, "why": why,
-                      **({"cols": cols} if cols else {})}
+                      **({"cols": cols} if cols else {}),
+                      **({"one": True} if r.get("one") is True and cols
+                         else {})}
             continue
         if cols:
             out[i] = {"cols": cols, "why": why}
+            if r.get("one") is True:
+                out[i]["one"] = True
     return out if set(want) <= set(out) else None
