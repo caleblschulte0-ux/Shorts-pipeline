@@ -1452,6 +1452,32 @@ def whole_thought(c: dict, edit: dict, words: list[dict], dur: float,
     return edit
 
 
+#: Words a speaker starts on before saying anything: "Like I say, man,",
+#: "Yeah, I mean, you know,", "Well, look,".
+FILLER = frozenset("""like i say said mean man you know well look so yeah
+yes no oh okay ok right see hey listen honestly bro dude uh um and but as
+again just""".split())
+FILLER_WORDS = 5          # more than this is a clause, not a warm-up
+FILLER_S = 2.0
+
+
+def throat_clearing(words: list[dict], s0: float, lo: float) -> bool:
+    """Is everything a sentence says between its start `s0` and `lo` a
+    warm-up (the judge, 2026-12-21, of Bucky Irving: "the hook is filler
+    ('like I say, man')"; the pass that chose the cut had opened on "I
+    live and breathe football" and the mid-sentence rule moved it back)?
+    Only filler words, few of them, quick, and ending on a comma."""
+    head = [w for w in words or []
+            if s0 - 0.05 <= float(w["s"]) and float(w["e"]) <= lo + 0.15]
+    if not head or len(head) > FILLER_WORDS \
+            or float(head[-1]["e"]) - float(head[0]["s"]) > FILLER_S:
+        return False
+    if not str(head[-1]["w"]).rstrip().endswith(","):
+        return False
+    return all(re.sub(r"[^a-z]", "", str(w["w"]).lower()) in FILLER
+               for w in head)
+
+
 def hold_length(edit: dict, words: list[dict], dur: float,
                 min_s: float | None = None) -> dict:
     """The cut runs at least the registry's `min_cut_s` (operator,
@@ -1472,6 +1498,10 @@ def hold_length(edit: dict, words: list[dict], dur: float,
     # Dan Campbell on "we don't know anything else")
     for sent in sentences(words):
         if sent["s"] + 0.2 < lo < sent["e"]:
+            if throat_clearing(words, sent["s"], lo):
+                print("[cut] opens after the speaker's throat-clearing — "
+                      f"left at {lo:.1f}s", flush=True)
+                break
             lo = max(0.0, sent["s"] - 0.25)
             print(f"[cut] opened mid-sentence — moved back to {lo:.1f}s",
                   flush=True)
