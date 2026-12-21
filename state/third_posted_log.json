@@ -29078,6 +29078,16 @@
       "rejected_by": "director",
       "rejected_why": "clip incomplete (no setup / payoff cut off)",
       "ts": "2026-12-21T19:50:16.340274+00:00"
+    },
+    "clip-20261221-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/SpunkyUgliestOstrichHumbleLife-gGjru-q-OTYnXjYF",
+      "story_key": null,
+      "streamer": "ishowspeed",
+      "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
+      "kind": "twitch_clip",
+      "ts": "2026-12-21T20:17:29.662153+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
