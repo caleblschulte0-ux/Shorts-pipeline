@@ -9,7 +9,7 @@
 | wholesome | 6 | 0.015 |
 | rage | 6 | 0.02 |
 | argument | 6 | 0.015 |
-| clutch | 2 | 0.205 |
+| clutch | 2 | 0.2 |
 | win | 1 | 0.0 |
 | jumpscare | 1 | 0.0 |
 
