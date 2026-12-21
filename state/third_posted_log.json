@@ -29034,14 +29034,50 @@
       "ts": "2026-12-21T19:40:08.784856+00:00"
     },
     "clip-20261221-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/fuslie/clip/CuriousFlaccidMeerkatSMOrc-t5w5ks56gE1AH-2N",
-      "story_key": null,
-      "streamer": "fuslie",
+      "url": "https://youtube.com/shorts/gjhj53GMqRc",
       "title": "Fuslie Accidentally Shoots Hairdresser In The Head In Heist Game",
       "kind": "twitch_clip",
-      "ts": "2026-12-21T19:48:20.249108+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-21T19:48:39.548577+00:00",
+      "uploaded_at": "2026-12-21T19:48:39.548593+00:00",
+      "publish_at": "2026-12-21T23:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261221-fuslie-accidentally-shoots-hairdresser-in-the-he-49aa7d51",
+        "tiktok": "queued for 2026-12-21T23:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/fuslie/clip/CuriousFlaccidMeerkatSMOrc-t5w5ks56gE1AH-2N",
+      "streamer": "fuslie",
+      "series": "fail",
+      "hook": "Fuslie meant to threaten her \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1650,
+      "banger": 0.5,
+      "cut": {
+        "start": 0.0,
+        "end": 59.3
+      },
+      "director_cut": true
+    },
+    "rejected-carelesscrackydelicatakippa-imgautaifruhrz_s": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/CarelessCrackyDelicataKippa-imgAUtAIFRUHRZ_s",
+      "streamer": "jynxzi",
+      "title": "Philippians 4:8",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Static talking head, motivational monolo)",
+      "ts": "2026-12-21T19:49:52.758392+00:00"
+    },
+    "rejected-culturedwimpytubersvohiyo-7xm8gc3m3n4b0u7i": {
+      "source_url": "https://www.twitch.tv/dougdoug/clip/CulturedWimpyTubersVoHiYo-7Xm8Gc3M3N4B0u7I",
+      "streamer": "dougdoug",
+      "title": "GTA 6 Stop n' Go Challenge (!rules)",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "clip incomplete (no setup / payoff cut off)",
+      "ts": "2026-12-21T19:50:16.340274+00:00"
     }
   }
 }
