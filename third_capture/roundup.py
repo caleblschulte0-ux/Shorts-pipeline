@@ -113,6 +113,27 @@ def event_problems(clips: list[dict]) -> list[str]:
     return out
 
 
+def densest(clips: list[dict]) -> list[dict]:
+    """The most of these clips that were made inside one `WINDOW_H`:
+    an event the finder padded with a clip from another day keeps its
+    day and loses the stray. Dry run 50724109179 refused its second
+    event whole for one clip made days later. Pure."""
+    timed = sorted((c for c in clips if c.get("created")),
+                   key=lambda c: float(c["created"]))
+    if not timed:
+        return list(clips)
+    best, j = [], 0
+    for i, c in enumerate(timed):
+        while float(c["created"]) - float(timed[j]["created"]) \
+                > WINDOW_H * 3600:
+            j += 1
+        if i - j + 1 > len(best):
+            best = timed[j:i + 1]
+    keep = {id(c) for c in best}
+    return [c for c in clips if id(c) in keep or not c.get("created")]
+
+
+DEEP_TOP = 40                   # clips a streamer, where an event is widened
 CANDIDATES = 14                 # clips of one event that are fetched
 WIDEN_H = 2.0
 
@@ -140,9 +161,13 @@ def widen(clips: list[dict], pool: list[dict]) -> list[dict]:
     return out if not event_problems(out) else list(clips)
 
 
-def find(pool: list[dict], now: float) -> list[dict]:
+def find(pool: list[dict], now: float,
+         deep: list[dict] | None = None) -> list[dict]:
     """[{"what", "clips": [clip, ...]}] the brain proposed and the code
-    kept, best first. [] with no brain or nothing that holds."""
+    kept, best first. [] with no brain or nothing that holds. `deep` is
+    a longer list of the same streamers' clips (`DEEP_TOP` each) that an
+    event is widened from: the finder reads each streamer's few most
+    watched, and an event's best seconds are seldom among them."""
     from third_capture import author
     if len(pool) < MIN_PARTS:
         return []
@@ -156,7 +181,8 @@ def find(pool: list[dict], now: float) -> list[dict]:
                           if 0 <= int(i) < len(pool)})
         except (TypeError, ValueError):
             continue
-        clips = widen([pool[i] for i in idx][:MAX_PARTS + 2], pool)
+        clips = widen(densest([pool[i] for i in idx])[:MAX_PARTS + 2],
+                      deep or pool)
         why = event_problems(clips)
         what = str(ev.get("what") or "").strip()
         if why or not what:
