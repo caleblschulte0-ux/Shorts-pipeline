@@ -600,6 +600,19 @@ class AFacecamStreamIsStackedNotCropped(unittest.TestCase):
             self.assertNotIn("crop={w}", body, fn)
 
 
+class ADryRunMakesMoreThanOneRoundup(unittest.TestCase):
+    def test_the_sample_goes_on_to_the_next_event(self):
+        src = (REPO / "scripts" / "run_third.py").read_text()
+        src = src[src.index("def _roundup_sample("):]
+        src = src[:src.index("\ndef main(")]
+        self.assertIn("roundup.SAMPLES", src)
+        self.assertNotIn("return led", src)
+        self.assertGreaterEqual(ru.SAMPLES, 2)
+
+    def test_the_finder_is_asked_for_as_many_events_as_are_kept(self):
+        self.assertIn(f"at most {ru.EVENTS} events", ru.FIND_SYSTEM)
+
+
 class TheRegistrySaysWhenARoundupIsMade(unittest.TestCase):
     def test_it_is_a_sample_and_only_on_a_dry_run(self):
         self.assertEqual(channel_registry.roundup("third"), "sample")

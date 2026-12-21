@@ -77,7 +77,9 @@ category in the same hours, and a clip under a game's category in those \
 hours is that streamer at a desk, not on the trip.
 
 Return JSON: {"events": [{"what": "<what happened, one plain sentence>", \
-"clips": [<index>, ...]}]} with at most 3 events, best first. An event \
+"clips": [<index>, ...]}]} with at most 5 events, best first, \
+each a DIFFERENT thing that happened (never two events about one game's \
+release or one trip). An event \
 needs clips from at least 3 different streamers. Do not pad one with \
 clips that are not about it. Never propose an event about a death, an \
 injury that is not plainly a harmless fall, an illness or an accusation. \
@@ -133,6 +135,8 @@ def densest(clips: list[dict]) -> list[dict]:
     return [c for c in clips if id(c) in keep or not c.get("created")]
 
 
+EVENTS = 5                      # events the finder may propose
+SAMPLES = 2                     # roundups one dry run makes, of different events
 DEEP_TOP = 40                   # clips a streamer, where an event is widened
 CANDIDATES = 24                 # clips of one event that are fetched
 GUESTS = 6                      # of them, from streamers the finder did not name
@@ -224,7 +228,7 @@ def find(pool: list[dict], now: float,
                   + "; ".join(why or ["no sentence"]), flush=True)
             continue
         out.append({"what": what, "clips": clips})
-    return out
+    return out[:EVENTS]
 
 
 # ---- the plan --------------------------------------------------------------

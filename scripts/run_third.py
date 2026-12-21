@@ -4032,16 +4032,24 @@ def _roundup_sample(pkg: dict, date: str, log: dict) -> dict | None:
                       flush=True)
                 return None
 
+        # A dry run makes up to `SAMPLES` roundups, each of a different
+        # event (run 50788237459 made one, of a game the operator will
+        # not watch a sample of, and there was nothing else to show).
+        made = []
         for ev in events:
-            out = OUTPUT_DIR / "third" / f"third_roundup-{date}.mp4"
+            tail = "" if not made else f"-{len(made) + 1}"
+            out = OUTPUT_DIR / "third" / f"third_roundup-{date}{tail}.mp4"
             out.parent.mkdir(parents=True, exist_ok=True)
-            led = roundup.make(ev, out, work, fetch=_fetch,
+            led = roundup.make(ev, out, work / f"e{len(made) + 1}",
+                               fetch=_fetch,
                                transcribe=clip_edit.transcribe_words)
             if led:
-                (out.parent / f"roundup-{date}.ledger.json").write_text(
-                    json.dumps(led, indent=2))
-                return led
-        return None
+                (out.parent / f"roundup-{date}{tail}.ledger.json"
+                 ).write_text(json.dumps(led, indent=2))
+                made.append(led)
+                if len(made) >= roundup.SAMPLES:
+                    break
+        return made[0] if made else None
     except Exception as e:  # noqa: BLE001
         print(f"::warning::[roundup] sample failed ({type(e).__name__}: "
               f"{e})", flush=True)

@@ -1164,8 +1164,9 @@ Compilation dedupe rides `story_key` (member-set hash), never member
   roundup (`still_a_roundup`), else the rest is planned again; nobody to look is no roundup. Two streamers carrying
   ONE camera are one seat (`roundup.one_seat_each`, measured on the
   frames), so a "third streamer" is never the second one again. The registry's `roundup.state` is
-  `sample`: a dry run makes one beside its previews
-  (`run_third._roundup_sample`) and uploads nothing. There is no "on"
+  `sample`: a dry run makes up to `roundup.SAMPLES`, each of a different
+  event, beside its previews (`run_third._roundup_sample`) and uploads
+  nothing. There is no "on"
   until the operator has said yes to a sample and the upload path is
   built. `tests/test_the_twitch_channel_makes_roundups.py`.
 - **The channel is a SEARCH channel** — ~89% of views are YouTube search.
