@@ -1144,7 +1144,8 @@ Compilation dedupe rides `story_key` (member-set hash), never member
   category, and what `clip_memory` saw in them) and proposes
   EVENTS, code keeps one only with clips from `MIN_STREAMERS` streamers
   inside `WINDOW_H`, brings in what the same streamers clipped in the same
-  hours (`widen`: titles are junk; from `DEEP_TOP` clips a streamer, and
+  hours (`widen`: titles are junk; a turn each from `DEEP_TOP` clips a
+  streamer, plus streamers the event names or who share its game, and
   an event keeps its densest `WINDOW_H`, `densest`) and has a viewer read twelve timed frames of every
   fetched clip before any is listened to (`screen`): a clip that is not
   the event or shows no moment is left out, and a kept clip carries the

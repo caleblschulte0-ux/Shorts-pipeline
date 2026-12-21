@@ -134,30 +134,64 @@ def densest(clips: list[dict]) -> list[dict]:
 
 
 DEEP_TOP = 40                   # clips a streamer, where an event is widened
-CANDIDATES = 14                 # clips of one event that are fetched
+CANDIDATES = 24                 # clips of one event that are fetched
+GUESTS = 6                      # of them, from streamers the finder did not name
+COMMON = {"just chatting", "irl", ""}   # a category that says nothing
 WIDEN_H = 2.0
 
 
-def widen(clips: list[dict], pool: list[dict]) -> list[dict]:
-    """The event's clips plus what the SAME streamers clipped in the same
-    hours, most watched first, up to CANDIDATES. Titles are junk ("a",
-    "LMAO"), so the finder misses most of an event's clips and names
-    some that are not it; the viewer sorts them out on the pictures
-    (`screen`). Dry runs 50644249889 and 50654647069 each lost a ski
-    trip that was in the pool to four proposed clips that were not it.
-    Pure."""
+def widen(clips: list[dict], pool: list[dict],
+          said: str = "") -> list[dict]:
+    """The event's clips plus what was clipped in the same hours, up to
+    CANDIDATES: first the SAME streamers' clips, a turn each (most
+    watched first), then up to GUESTS clips of other streamers under the
+    event's own category when that category is not one everybody is in
+    (`COMMON`), or whom the event's sentence or its clips' titles name
+    (`said` is that sentence). Titles are junk ("a", "LMAO"), so the finder misses most
+    of an event's clips and names some that are not it; the viewer sorts
+    them out on the pictures (`screen`). Dry runs 50644249889 and
+    50654647069 each lost a ski trip that was in the pool to four
+    proposed clips that were not it; 50743925572 filled its fourteen
+    with one streamer's most watched talk while the falls the hand-made
+    sample used sat unread on two other channels. Pure."""
     when = [float(c["created"]) for c in clips if c.get("created")]
     who = {str(c.get("streamer") or "").lower() for c in clips} - {""}
     if not when or not who:
         return list(clips)
     lo, hi = min(when) - WIDEN_H * 3600, max(when) + WIDEN_H * 3600
     have = {c.get("url") for c in clips}
-    more = [c for c in pool
-            if c.get("url") not in have and c.get("created")
-            and str(c.get("streamer") or "").lower() in who
-            and lo <= float(c["created"]) <= hi]
-    more.sort(key=lambda c: -int(c.get("views") or 0))
-    out = list(clips) + more[:max(0, CANDIDATES - len(clips))]
+    near = sorted((c for c in pool
+                   if c.get("url") not in have and c.get("created")
+                   and lo <= float(c["created"]) <= hi),
+                  key=lambda c: -int(c.get("views") or 0))
+    seats: dict[str, list] = {}
+    for c in near:
+        name = str(c.get("streamer") or "").lower()
+        if name in who:
+            seats.setdefault(name, []).append(c)
+    more = []
+    while any(seats.values()):
+        for name in sorted(seats):
+            if seats[name]:
+                more.append(seats[name].pop(0))
+    games = [str(c.get("game") or "").strip().lower() for c in clips]
+    games = [g for g in games if g]
+    game = max(set(games), key=games.count) if games else ""
+    text = " ".join([said] + [str(c.get("title") or "")
+                              for c in clips]).lower()
+
+    def named(c) -> bool:
+        raw = str(c.get("streamer") or "").lower()
+        return any(len(n) >= 4 and n in text
+                   for n in (raw, _shown(raw).lower()))
+
+    guests = [c for c in near
+              if str(c.get("streamer") or "").lower() not in who
+              and (named(c) or (game and game not in COMMON and str(
+                  c.get("game") or "").strip().lower() == game))][:GUESTS]
+    room = max(0, CANDIDATES - len(clips))
+    own = more[:max(0, room - len(guests))]
+    out = list(clips) + own + guests[:room - len(own)]
     return out if not event_problems(out) else list(clips)
 
 
@@ -182,7 +216,7 @@ def find(pool: list[dict], now: float,
         except (TypeError, ValueError):
             continue
         clips = widen(densest([pool[i] for i in idx])[:MAX_PARTS + 2],
-                      deep or pool)
+                      deep or pool, str(ev.get("what") or ""))
         why = event_problems(clips)
         what = str(ev.get("what") or "").strip()
         if why or not what:
