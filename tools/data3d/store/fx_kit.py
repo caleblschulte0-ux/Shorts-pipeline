@@ -316,12 +316,14 @@ def powder_mat(col=None, name=None):
     return m
 
 
-def powder(name, centre, size, yaw=0.0, thick=0.03, col=None, step=0.03, seed=0, edge=0.12):
+def powder(name, centre, size, yaw=0.0, thick=0.03, col=None, step=0.03, seed=0, edge=0.12, on=None):
     """A LAYER OF POWDER WITH REAL DEPTH lying on a flat surface (operator's outside looks, 2026-12-20, of a pollen
     coat that was only a colour: "reads as stained concrete", "yellow paint on wood", "no thickness, no powder"). A
     closed mesh `size` (across, deep) round `centre` (its z is the surface it lies on), turned by `yaw`, its top
     heaped unevenly up to `thick` and thinning to nothing over `edge` at its border, so it has a lit edge wherever
     something cuts it. Cut it with powder_cut. Name it with "dust" so a foot or a hand may pass through it."""
+    if on is not None:                  # a flat layer is for flat ground: on a THING it is grown from the thing (coating)
+        return coating(name, on, thick=min(thick, 0.012), col=col, seed=seed)
     from mathutils import noise as _n
     sx, sy = size; nx = max(2, int(sx / step)); ny = max(2, int(sy / step)); bm = bmesh.new(); top = []; bot = []
     for j in range(ny + 1):

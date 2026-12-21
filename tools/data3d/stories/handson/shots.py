@@ -271,7 +271,7 @@ def shot1():
     s.sky("day", sun_az=-150); s.hero(u=0.15, height=0.22, face_v=0.36, cam_h=0.7, yaw=84)
     rt, fh, yc = yard(s)
     s.enter((-0.4, 0.0), t1=0.16)
-    box = slab("shove crate", rt, fh, yc, 0.0, 0.4, -0.2, 0.2, 0.0, 0.5, _mat("crate yellow", "#E2B21C", rough=0.5))
+    box = slab("shove trash bin", rt, fh, yc, 0.0, 0.4, -0.2, 0.2, 0.0, 0.5, _mat("crate yellow", "#E2B21C", rough=0.5))
     s.shove(box, (0.8, 0.0), 0.34, 0.62)
     s.follow(0.6, 0.34, 0.62)
     s.act([(0.05, "face", "determined")])

@@ -260,6 +260,14 @@ Six videos in a row were held for the same reason (`decorative_mascot`): Data be
    shot that has something to reveal starts level and cranes up onto it: `s.crane(t0, t1, rise, look=point, to=point,
    k=0.35)` (without `look` the frame drifts off him). Park real things behind the reveal frame, not bare ground.
 
+   **These are DEFAULTS now, not things to remember** (operator, 2026-12-21: "what did we fix in the system to make
+   stuff like this never happen again ... get that shit fixed"). `s.hero()` with no lens is 50 mm at f/2.8 from 0.7
+   high (a script pins the old wide lens with `"lens": 24`). `s.real(kind, coat=True)` grows a coat on a model, and
+   `FX.powder(..., on=obj)` becomes that coat instead of a slab. A hand-built shape handed to `s.shove`, `s.lean` or
+   `s.haul` is swapped for the scanned model its NAME says it is (name the stand-in for what it is: "yard trash bin",
+   "garden fence"; the log prints `SWAP`, or `HANDBUILT` when the catalogue has no such model, which is the cue to
+   find one with assets/ovfind.py before the shot is kept).
+
    **A gas does not read at phone size; a billow does.** Four looks called `smoke_column` and `dust_puff` "a faint
    haze behind the tree", "weather", "a camera filter". `FX.billow(name, sources, drift, f0, f1, n, size, life, col)`
    is lit puffs born one after another AT the source points, swelling as they drift: pollen off a tree, exhaust off a

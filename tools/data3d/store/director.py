@@ -40,6 +40,12 @@ import scene_kit as K, fx_kit as FX, compose
 from clock import FPS
 
 LENS = 24.0
+# THE FILM LOOK IS THE DEFAULT (operator, 2026-12-21: "we frame stuff like a kid copy and pasting assets onto a blank
+# page"; then, of a reframed shot: "what did we fix in the system to make stuff like this never happen again"). Every
+# shot stands back on a long lens with the background soft unless its script pins another ("lens": 24 in script.json,
+# as the stories written for the old wide lens do). At 50 mm a lens about 0.7 high keeps the sky and the ground both
+# to a strip (measured on the yellow city shots: 0.64-0.8 passed EMPTY and FLOOR, 0.45 was half sky, 1.1 was dirt).
+FILM_LENS = 50.0; FILM_FSTOP = 2.8; FILM_CAM_H = 0.7
 TANV = 18.0 / LENS                 # half the frame's height at 1 m (scene_kit.camera: a 36 mm vertical sensor)
 TANH = TANV * 9.0 / 16.0           # half its width
 U = K.U
@@ -186,13 +192,15 @@ class Shot:
         is a phone snapshot: a small figure on a wide flat ground under half a frame of sky). yaw: degrees he is turned toward frame right (+) or left (-); default: turned
         a little toward the far side of the frame, where the event is."""
         d = self.data = self.G["load_data"]()
-        if lens: self.lens = float(lens); self.tanv = 18.0 / self.lens; self.tanh = self.tanv * 9.0 / 16.0
+        scr = self.G.get("SCRIPT") or {}
+        lens = lens or scr.get("lens") or FILM_LENS; fstop = fstop or scr.get("fstop") or (FILM_FSTOP if lens >= 40 else 11.0)
+        self.lens = float(lens); self.tanv = 18.0 / self.lens; self.tanh = self.tanv * 9.0 / 16.0
         LENS = self.lens
         if yaw is None: yaw = 24 if u < 0.5 else -24
         d.place(0.0, 0.0, yaw); self.yaw = yaw
         d._own = {o.name for o in bpy.data.objects if o.type == 'MESH' and o.parent == d.arm}   # HIM; anything later is worn (store/fit.py)
         if costume: costume(d)
-        h = ENV_H if cam_h is None else cam_h
+        h = (FILM_CAM_H if self.lens >= 40 else ENV_H) if cam_h is None else cam_h
         side = -1 if u < 0.5 else 1                   # the lens stands off to the side he is on, so the far side opens up
         c0 = Vector((0.35 * side, -2.2, h)); l0 = Vector((0.0, 0.0, 0.55))
         C, L = compose.frame_data(d, c0, l0, LENS, face_at=(u, face_v), height=height, t=0.0, fps=FPS)
@@ -267,7 +275,7 @@ class Shot:
         for x in [o] + list(o.children_recursive): x["scanned"] = True
         return o
 
-    def real(self, what, u=0.7, depth=3.0, yaw=0.0, height=None, z=0.0, name=None, at=None, pick=0, snow=False):
+    def real(self, what, u=0.7, depth=3.0, yaw=0.0, height=None, z=0.0, name=None, at=None, pick=0, snow=False, coat=None):
         """A THING IS A REAL MODEL, NOT CODE SHAPES (caaleb 2026-12-14, of tube cows and box fences: "the way we're
         building assets is shit ... it doesn't look real"). `what` is a kind in tools/data3d/assets/models.json ("cow",
         "pickup", "house"...; `pick` chooses among its models) or an Objaverse uid. It stands on the ground at (u, depth)
@@ -284,6 +292,33 @@ class Shot:
                         name=name or f"{what} {self._n}", drop=tuple(e.get("drop", ())), snow=snow)
         self.things[o.name] = o
         for x in [o] + list(o.children_recursive): x["scanned"] = True     # surface.py leaves a real model as it is
+        if coat:                            # what lies on it (pollen, snow, ash, dust) is grown from its own surface
+            kw = dict(coat) if isinstance(coat, dict) else ({} if coat is True else dict(col=coat))
+            self.things[o.name + " coat"] = FX.coating(f"{o.name} dust coat", o, **kw)
+        return o
+
+    def _real_for(self, o):
+        """THE THING HE WORKS IS A REAL MODEL TOO (operator, 2026-12-21: "you could tell, oh, he's going to touch this
+        thing because it looks completely different than everything else"). A hand-built stand-in handed to a hands-on
+        verb is swapped for the catalogue's scanned model when its name says what it is ("yard bin" -> trash_bin,
+        "garden gate" -> ...): the model takes its place, footprint and height, and rides the same object."""
+        import json as _j
+        if o.get("scanned") or any(x.get("scanned") for x in o.children_recursive): return o
+        cat = _j.loads(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "models.json")).read())
+        nm = " " + o.name.lower().replace("_", " ") + " "; words = {k: (k.replace("_", " "),) + tuple(cat[k][0].get("aka", ())) for k in cat}
+        hit = [k for k, ws in words.items() if any(f" {w} " in nm for w in ws)]
+        if not hit:
+            print(f"HANDBUILT shot {self.G.get('SHOT')}: he works {o.name!r}, which is code shapes with no scanned model by that name: find one (assets/ovfind.py) or name it for what it is", flush=True)
+            return o
+        kind = max(hit, key=len); bpy.context.view_layer.update()
+        cs = self._extent(o); lo = Vector((min(c.x for c in cs), min(c.y for c in cs), min(c.z for c in cs)))
+        hi = Vector((max(c.x for c in cs), max(c.y for c in cs), max(c.z for c in cs))); mid = (lo + hi) / 2
+        m = self.real(kind, at=(mid.x, mid.y, lo.z), yaw=math.degrees(o.matrix_world.to_euler().z), height=max(0.05, (hi.z - lo.z) / U), name=o.name + " model")
+        bpy.context.view_layer.update()
+        for x in [o] + list(o.children_recursive):
+            if x.type == 'MESH' and not x.get("scanned"): x.hide_render = True; x.hide_viewport = True; x.data = bpy.data.meshes.new(x.name + " gone")
+        m.parent = o; m.matrix_parent_inverse = o.matrix_world.inverted(); o["scanned"] = True
+        print(f"SWAP shot {self.G.get('SHOT')}: the hand-built {o.name!r} is the scanned {kind} now", flush=True)
         return o
 
     def grove(self, models, n, u=(-0.4, 1.4), depth=(2.0, 20.0), scale=(0.8, 1.2), clear=1.0, seed=0, name="grove"):
@@ -656,6 +691,7 @@ class Shot:
         yaw, or enter(yaw=)), and enter() has to end about 0.18 of the shot before t0 so his arms have time. His hands
         stay on it until `hold` (a share; default: the end of the shot). A lens that follows him fully cancels the push
         on screen: s.follow(0.5..0.75, t0, t1). Call BEFORE s.act()."""
+        o = self._real_for(o)
         d = self.data; T0, T1 = self.T(t0), self.T(t1)
         p0 = d._obj_loc(T0)[0].copy(); v = self._lens_xy(by)
         if place: self.bring(o, grip, max(0.0, t0 - 0.01), toward=by)
@@ -675,6 +711,7 @@ class Shot:
         does to it (the sway, the cloud, the fruit falling) from t1. place=True stands its ORIGIN `r` (its radius: a
         trunk's, a post's) plus a palm's gap beyond where his hands END, so a tree is placed by its trunk and not by
         its crown. He has to face it (hero yaw). Call BEFORE s.act()."""
+        o = self._real_for(o)
         d = self.data; T0, T1 = self.T(t0), self.T(t1)
         p0 = d._obj_loc(T0)[0].copy(); f = Vector(d.forward()); f = Vector((f[0], f[1], 0)).normalized()
         if place:
@@ -727,6 +764,7 @@ class Shot:
         pile). It moves rigidly with his body, so his arms do not stutter the way a palm-carried prop does through a
         walk. place=True centres it on his palms first; it is in his hands from the first frame, so open the shot on
         him already holding it (or s.appear it). Keep it lighter-looking than he is tall. Call BEFORE s.act()."""
+        o = self._real_for(o)
         d = self.data; T0, T1 = self.T(t0), self.T(t1)
         p0 = d._obj_loc(T0)[0].copy(); v = self._lens_xy(by)
         back = self._fit_carry(o, grip, max(0.0, t0 - 0.01)) if place else 0.0
