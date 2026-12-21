@@ -4001,13 +4001,21 @@ def _roundup_sample(pkg: dict, date: str, log: dict) -> dict | None:
         deep = None
         if clip_edit._helix_creds():
             have = {r["url"] for r in rows}
+            more = [c for c in _sweep(clip_edit, sources, "7d",
+                                      roundup.DEEP_TOP)
+                    if c["url"] not in have
+                    and _clip_key(c["url"]) not in posted]
+            try:
+                gn = clip_edit.helix_game_names(
+                    [c.get("game_id") for c in more])
+            except Exception:  # noqa: BLE001
+                gn = {}
             deep = list(rows) + [
                 {"url": c["url"], "streamer": c.get("channel"),
                  "title": c.get("title"), "views": c.get("views"),
+                 "game": gn.get(str(c.get("game_id") or ""), ""),
                  "created": now - float(c.get("age_h") or 0) * 3600}
-                for c in _sweep(clip_edit, sources, "7d", roundup.DEEP_TOP)
-                if c["url"] not in have
-                and _clip_key(c["url"]) not in posted]
+                for c in more]
             print(f"[roundup] {len(deep)} clips to widen an event from",
                   flush=True)
         events = roundup.find(rows, now, deep)

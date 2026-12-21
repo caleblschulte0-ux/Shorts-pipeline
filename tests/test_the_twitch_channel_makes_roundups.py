@@ -97,6 +97,42 @@ class AnEventKeepsItsDayAndIsWidenedFromMore(unittest.TestCase):
                          ["a", "b", "c", "a2"])
         self.assertEqual(len(shallow[0]["clips"]), 3)
 
+    def test_every_streamer_gets_a_turn_and_named_guests_join(self):
+        h = 3600.0
+        ev = [{"streamer": w, "url": w, "title": "trip", "views": 9,
+               "game": "Just Chatting", "created": 100 * h} for w in "abc"]
+        ev[0]["title"] = "silkyfan falls over"
+        pool = ev + [{"streamer": "a", "url": f"a{i}", "views": 900 - i,
+                      "created": 100 * h} for i in range(30)] + [
+            {"streamer": "b", "url": "b1", "views": 1, "created": 100 * h},
+            {"streamer": "c", "url": "c1", "views": 1, "created": 100 * h},
+            {"streamer": "silkyfan", "url": "s1", "views": 2,
+             "game": "Just Chatting", "created": 100 * h},
+            {"streamer": "stranger", "url": "x1", "views": 999,
+             "game": "Just Chatting", "created": 100 * h},
+            {"streamer": "a", "url": "late", "views": 9999,
+             "created": 300 * h}]
+        got = [c["url"] for c in ru.widen(ev, pool)]
+        self.assertEqual(len(got), ru.CANDIDATES)
+        self.assertIn("b1", got)
+        self.assertIn("c1", got)
+        self.assertIn("s1", got)
+        self.assertNotIn("x1", got)
+        self.assertNotIn("late", got)
+
+    def test_a_game_event_takes_guests_from_its_category(self):
+        h = 3600.0
+        ev = [{"streamer": w, "url": w, "title": "t", "views": 9,
+               "game": "Fortnite", "created": 100 * h} for w in "abc"]
+        pool = ev + [
+            {"streamer": "dddd", "url": "d1", "views": 5,
+             "game": "Fortnite", "created": 100 * h},
+            {"streamer": "eeee", "url": "e1", "views": 5,
+             "game": "Chess", "created": 100 * h}]
+        got = [c["url"] for c in ru.widen(ev, pool)]
+        self.assertIn("d1", got)
+        self.assertNotIn("e1", got)
+
     def test_the_sample_widens_from_more_than_the_finder_reads(self):
         src = (Path(ru.__file__).parent.parent / "scripts"
                / "run_third.py").read_text()
