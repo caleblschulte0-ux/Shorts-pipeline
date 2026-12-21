@@ -29014,6 +29014,34 @@
       "used_narration": false,
       "context_overlay_count": 1,
       "replay_count": 0
+    },
+    "rejected-empathicpeppyhamburgerkevinturtle-bukdz9e6zqbmr1_v": {
+      "source_url": "https://www.twitch.tv/jinnytty/clip/EmpathicPeppyHamburgerKevinTurtle-buKDz9E6ZqbMR1_V",
+      "streamer": "jinnytty",
+      "title": "Jinnytty's Uber Cancels After 10 Minute Wait On Way To Airport",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin 16:9 strip, about one third of the 9:16 canvas, not the roughly three quarters expected. Mos; vision: After the first ~5s, Jinnytty is no longer visible. The frames show a distant street, dumpsters and passers-by, with no ; vision: Her face is the only readable su",
+      "ts": "2026-12-21T19:39:22.505110+00:00"
+    },
+    "rejected-tangentialvastopossumamptroppunch-qfky6_3sy3jip0fz": {
+      "source_url": "https://www.twitch.tv/emiru/clip/TangentialVastOpossumAMPTropPunch-qFKy6_3SY3jiP0FZ",
+      "streamer": "emiru",
+      "title": "uh",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (dark gameplay, cleaning, no clear event)",
+      "ts": "2026-12-21T19:40:08.784856+00:00"
+    },
+    "clip-20261221-5": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/fuslie/clip/CuriousFlaccidMeerkatSMOrc-t5w5ks56gE1AH-2N",
+      "story_key": null,
+      "streamer": "fuslie",
+      "title": "Fuslie Accidentally Shoots Hairdresser In The Head In Heist Game",
+      "kind": "twitch_clip",
+      "ts": "2026-12-21T19:48:20.249108+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
