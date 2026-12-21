@@ -1080,7 +1080,7 @@ def fetch(c: dict, work: Path) -> dict | None:
 
 
 THEIR_EDIT = ("someone else's edit: the footage already carries burned-in "
-              "captions of what is said")
+              "captions of what is said")     # or their title box
 
 
 def their_edit(info: dict) -> str:
@@ -1095,9 +1095,14 @@ def their_edit(info: dict) -> str:
     raw = Path(info["path"])
     try:
         words = clip_edit.transcribe_words(raw)
-        return THEIR_EDIT if clip_edit.own_captions(raw, words) else ""
+        if clip_edit.own_captions(raw, words):
+            return THEIR_EDIT
     except Exception:  # noqa: BLE001 — unread: the render reads it again
-        return ""
+        pass
+    # ...or a title someone typed over it, there from the first second to
+    # the last (it says nothing that is spoken, so the reading above never
+    # sees it; the judge refused two of those a run after two renders)
+    return THEIR_EDIT if clip_edit.title_box(raw) else ""
 
 
 def clean_source(c: dict, info: dict, work: Path) -> dict | None:
@@ -1118,7 +1123,8 @@ def clean_source(c: dict, info: dict, work: Path) -> dict | None:
             return why
         try:
             raw = Path(cand["path"])
-            if clip_edit.own_captions(raw, clip_edit.transcribe_words(raw)):
+            if (clip_edit.own_captions(raw, clip_edit.transcribe_words(raw))
+                    or clip_edit.title_box(raw)):
                 return THEIR_EDIT
         except Exception as e:  # noqa: BLE001
             return f"unread: its captions could not be checked ({type(e).__name__})"

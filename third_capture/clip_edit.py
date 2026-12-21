@@ -1005,6 +1005,106 @@ def _ocr_words(img: Path) -> list[str]:
     return out
 
 
+
+def _ocr_blocks(img: Path) -> list[list[str]]:
+    """The confident words tesseract reads in a picture, grouped by the
+    block of text it found them in: a sentence someone typed is one block,
+    a wall of sponsor logos is a dozen blocks of a word each."""
+    by: dict[str, list[str]] = {}
+    try:
+        r = subprocess.run(["tesseract", str(img), "-", "--psm", "11",
+                            "tsv"], capture_output=True, text=True,
+                           timeout=60)
+    except Exception:  # noqa: BLE001
+        return []
+    for row in (r.stdout or "").splitlines()[1:]:
+        cols = row.split("\t")
+        if len(cols) < 12:
+            continue
+        try:
+            conf = float(cols[10])
+        except ValueError:
+            continue
+        word = re.sub(r"[^A-Za-z]", "", cols[11])
+        if conf >= 70 and len(word) >= 3:
+            by.setdefault(cols[2], []).append(word.lower())
+    return list(by.values())
+
+
+#: A creator's TITLE BOX: one block of at least TITLE_WORDS words, the
+#: same words in TITLE_SHARE of TITLE_FRAMES frames spread over the whole
+#: video, in its top TITLE_TOP (a broadcast's lower third and score bug
+#: sit under that, and change).
+TITLE_FRAMES = 8
+TITLE_WORDS = 4
+TITLE_SHARE = 0.8
+TITLE_TOP = 0.55
+
+
+def title_box(video: Path, read=None, grab=None) -> list[str]:
+    """The words of a title someone typed over this video, or [] (the
+    judge, 2026-12-21: "a reupload of another account's finished edit,
+    with their caption box burned into every frame", found only after the
+    post had been authored, cut, given footage and rendered twice; a
+    title box says nothing that is spoken, so `own_captions` never sees
+    it). One sentence that sits in the same place from the first second
+    to the last is not the broadcast's. No tesseract, or a video that
+    cannot be read -> []."""
+    import shutil
+    if read is None:
+        if not shutil.which("tesseract"):
+            return []
+        read = _ocr_blocks
+    try:
+        if grab is None:
+            dur = float(subprocess.check_output(
+                ["ffprobe", "-v", "quiet", "-show_entries",
+                 "format=duration", "-of", "csv=p=0", str(video)],
+                text=True, timeout=30).strip())
+            if dur < 4:
+                return []
+            td = tempfile.mkdtemp(prefix="titlebox_")
+
+            def grab(k: int) -> Path:
+                fr = Path(td) / f"t{k}.png"
+                t = dur * (k + 0.5) / TITLE_FRAMES
+                subprocess.run(
+                    ["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}",
+                     "-i", str(video), "-frames:v", "1", "-vf",
+                     f"crop=iw:ih*{TITLE_TOP}:0:0,scale=iw*2:-2",
+                     str(fr)], check=True, timeout=60)
+                return fr
+        seen: list[list[set]] = []
+        for k in range(TITLE_FRAMES):
+            try:
+                seen.append([set(b) for b in read(grab(k))])
+            except Exception:  # noqa: BLE001
+                continue
+    except Exception:  # noqa: BLE001
+        return []
+    if len(seen) < TITLE_FRAMES - 2:
+        return []
+    need = TITLE_SHARE * len(seen)
+    for blocks in seen[:2]:
+        for block in blocks:
+            if len(block) < TITLE_WORDS:
+                continue
+            # the words of this block that some ONE block of each other
+            # frame also holds
+            held = {w: 0 for w in block}
+            for other in seen:
+                best = max((block & b for b in other), key=len,
+                           default=set())
+                for w in best:
+                    held[w] += 1
+            stays = sorted(w for w, n in held.items() if n >= need)
+            if len(stays) >= TITLE_WORDS:
+                print(f"[edit] title box: {' '.join(stays)!r} is on "
+                      f"screen the whole video", flush=True)
+                return stays
+    return []
+
+
 def _has_text(words: list[str]) -> bool:
     return len(words) >= 2 and any(len(w) >= 4 for w in words)
 
