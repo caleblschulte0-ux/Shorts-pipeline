@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "back-to-sleep-campaign-cut-sids__a3b793a5_r4",
+  "slug": "back-to-sleep-campaign-cut-sids",
+  "by": "chatgpt",
+  "written_at": "2026-12-21T12:25:00Z",
+  "title": "Back Sleeping Cut SIDS, Yet Thousands Of Sleep Deaths Remain",
+  "hook": "One sleep position changed infant survival, but the danger never vanished.",
+  "closing": "Safe sleep still matters because campaign success did not make sleep-related infant deaths disappear.",
+  "question": "Do new parents know this rule?",
+  "segments": [
+    {
+      "topic": "Sleep SIDS Rate",
+      "say": "The SIDS rate fell to 0.64 per thousand births, showing the safe-sleep campaign worked."
+    },
+    {
+      "topic": "Sleep SIDS Position",
+      "say": "Stomach-down placement appeared in 85.4 percent of SIDS cases, explaining why back sleeping became the prevention target."
+    },
+    {
+      "topic": "Sleep SIDS Deaths",
+      "say": "About 3,400 sleep-related infant deaths still occur yearly, so safer positioning remains necessary after the rate fell."
+    }
+  ]
+}
