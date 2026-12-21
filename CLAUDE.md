@@ -1119,7 +1119,8 @@ Compilation dedupe rides `story_key` (member-set hash), never member
   (operator, 2026-12-14: *"We need to change from a clip channel to an
   edit channel"*; 2026-12-16, of one clip tightened and punched up
   (`third_capture/hard_edit.py`): *"How is that different"*).
-  `third_capture/roundup.py`: a brain reads the week's clips and proposes
+  `third_capture/roundup.py`: a brain reads the week's clips (title,
+  category, and what `clip_memory` saw in them) and proposes
   EVENTS, code keeps one only with clips from `MIN_STREAMERS` streamers
   inside `WINDOW_H`, brings in what the same streamers clipped in the same
   hours (`widen`: titles are junk) and has a viewer read twelve timed frames of every

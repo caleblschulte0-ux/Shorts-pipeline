@@ -3975,6 +3975,16 @@ def _roundup_sample(pkg: dict, date: str, log: dict) -> dict | None:
         posted = {_clip_key(v.get("source_url") or "")
                   for v in log.get("posted", {}).values()}
         now = _time.time()
+        try:
+            names = clip_edit.helix_game_names(
+                [c.get("game_id") for c in pool])
+        except Exception:  # noqa: BLE001
+            names = {}
+        try:
+            from third_capture import clip_memory
+            mem = clip_memory.load()
+        except Exception:  # noqa: BLE001
+            clip_memory, mem = None, {}
         seen, rows = set(), []
         for c in sorted(pool, key=lambda c: -int(c.get("views") or 0)):
             key = _clip_key(c["url"])
@@ -3983,6 +3993,9 @@ def _roundup_sample(pkg: dict, date: str, log: dict) -> dict | None:
             seen.add(key)
             rows.append({"url": c["url"], "streamer": c.get("channel"),
                          "title": c.get("title"), "views": c.get("views"),
+                         "game": names.get(str(c.get("game_id") or ""), ""),
+                         "evidence": (clip_memory.evidence(mem, c["url"])
+                                      if clip_memory else ""),
                          "created": now - float(c.get("age_h") or 0) * 3600})
         rows = rows[:roundup.CATALOGUE_MAX]
         events = roundup.find(rows, now)

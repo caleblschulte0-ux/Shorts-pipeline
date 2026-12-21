@@ -63,13 +63,18 @@ def _shown(streamer: str) -> str:
 # ---- which clips are one event -------------------------------------------
 FIND_SYSTEM = """You find ROUNDUPS for a streamer edit channel. You get \
 this week's clips, one per line: index, streamer, when it was clipped \
-(hours ago), views, title. A roundup is ONE thing that happened, seen \
+(hours ago), views, the category it was streamed under in brackets when \
+known, title, and after a bar what the clip was seen to show and say \
+when somebody has watched it (trust that over the title). A roundup is ONE thing that happened, seen \
 from several streamers' channels: streamers on the same trip or at the \
 same event or in the same lobby whose clips show the same moment or the \
 same day going the same way for each of them; or several streamers each \
 reacting to the same thing. Titles are written by viewers and are often \
 junk ("a", "LMAO"): go by names that appear in each other's titles, by \
-clips made within minutes of each other, and by the same words.
+clips made within minutes of each other, by the same words, and by the \
+category: streamers out in the world together are under an IRL or travel \
+category in the same hours, and a clip under a game's category in those \
+hours is that streamer at a desk, not on the trip.
 
 Return JSON: {"events": [{"what": "<what happened, one plain sentence>", \
 "clips": [<index>, ...]}]} with at most 3 events, best first. An event \
@@ -84,8 +89,13 @@ def catalogue(pool: list[dict], now: float) -> str:
     rows = []
     for i, c in enumerate(pool):
         hrs = max(0.0, (now - float(c.get("created") or now)) / 3600.0)
+        game = str(c.get("game") or "").strip()
+        seen = str(c.get("evidence") or "").strip()
         rows.append(f"{i} {_shown(c.get('streamer', '?'))} {hrs:.0f}h "
-                    f"{int(c.get('views') or 0)}v {str(c.get('title') or '')[:90]}")
+                    f"{int(c.get('views') or 0)}v "
+                    + (f"[{game[:30]}] " if game else "")
+                    + str(c.get('title') or '')[:90]
+                    + (f" | {seen[:160]}" if seen else ""))
     return "\n".join(rows)
 
 

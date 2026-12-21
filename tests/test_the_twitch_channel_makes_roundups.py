@@ -355,6 +355,31 @@ class ThePlannerIsToldWhereItGetsLoud(unittest.TestCase):
         self.assertIn("loudest at 7s, 20s", seen[0])
 
 
+class TheFinderReadsMoreThanTitles(unittest.TestCase):
+    """Five dry runs on 12-20: every event proposed from titles alone
+    ("a", "LMAO") carried desk streams and game clips as a ski trip."""
+
+    def test_the_category_and_what_was_seen_are_on_the_line(self):
+        line = ru.catalogue([{"streamer": "adapt", "created": 0.0,
+                              "views": 5, "title": "a", "game": "IRL",
+                              "evidence": "saw: a man falls off a board"}],
+                            3600.0)
+        self.assertIn("[IRL] a | saw: a man falls off a board", line)
+
+    def test_a_clip_nobody_knows_more_about_reads_as_before(self):
+        line = ru.catalogue([{"streamer": "adapt", "created": 0.0,
+                              "views": 5, "title": "LMAO"}], 3600.0)
+        self.assertTrue(line.endswith("5v LMAO"))
+
+    def test_the_run_hands_both_over(self):
+        src = (Path(__file__).resolve().parent.parent / "scripts"
+               / "run_third.py").read_text()
+        src = src[src.index("def _roundup_sample("):]
+        src = src[:src.index("\ndef ", 10)]
+        self.assertIn('"game":', src)
+        self.assertIn('"evidence":', src)
+
+
 class TwoStreamsOfOneCameraAreOneSeat(unittest.TestCase):
     """Sample 12-20: two streamers on the same trip carried the SAME
     camera feed, so a "third streamer" was the second one again."""
