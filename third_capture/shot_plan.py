@@ -301,6 +301,21 @@ def _column_frame(video: Path, t: float, sw: int, sh: int,
         return None
 
 
+ONE_HEAD_COLS = 5     # a "head" wider than this many columns is no head
+
+
+def tall_on(sw: int, sh: int, a: int, b: int) -> tuple | None:
+    """The 9:16 crop centred on columns a..b, whatever they span; None
+    when the source is no wider than that."""
+    w = int(round(sh * 9 / 16))
+    w -= w % 2
+    if w >= sw:
+        return None
+    cx = (a + b + 1) / 2 * sw / COLS
+    x = int(min(max(cx - w / 2, 0), sw - w))
+    return (w, sh - sh % 2, x - x % 2, 0)
+
+
 def framed(an: dict, video: Path, work: Path, title: str = "") -> list | None:
     """Per-shot crops a BRAIN chose by looking — [{"t0","t1","crop","why"}]
     — or None (no brain, no answer, too many shots): then the face and
@@ -334,6 +349,24 @@ def framed(an: dict, video: Path, work: Path, title: str = "") -> list | None:
         # in columns 3-6, and the shot went out as a square of the frame
         # with a blurred band over and under it. When the columns it names
         # fit a tall window, that window is the shot.
+        # ONE PERSON TALKING FILLS THE PHONE (the judge, 2026-12-21: 49 of
+        # a week's 125 verdicts named a band on a blur; D.J. Moore in a
+        # hood "sits between blurred bands", Bucky Irving "runs as a
+        # letterboxed band on a blur", both held at 62-79). A hood or a
+        # leaning head a little wider than a tall window bought the 3:4
+        # window, or a widening, and with it two blurred bands. The framer
+        # says when a shot is one person and where their HEAD is; that
+        # shot is the tall window on the head, and nothing widens it.
+        one = bool(g.get("one")) and bool(g.get("cols")) and (
+            g["cols"][1] - g["cols"][0] + 1 <= ONE_HEAD_COLS)
+        if one:
+            head = tall_on(sw, sh, *g["cols"])
+            if head:
+                g = dict(g, whole=False, why=(g.get("why") or "") + (
+                    " — one person talking: the tall window on their head"))
+                crop = head
+            else:
+                one = False
         if g.get("whole") and g.get("cols"):
             fits = crop_from_cols(sw, sh, *g["cols"])
             if fits:
@@ -358,6 +391,8 @@ def framed(an: dict, video: Path, work: Path, title: str = "") -> list | None:
                 crop[2] <= f["cx"] <= crop[2] + crop[0])):
             f = None                     # a band only for a face it shows
         out.append({"t0": t0, "t1": t1, "crop": crop, "face": f,
+                    "one": bool(one and crop and abs(
+                        crop[0] / crop[1] - 9 / 16) < 0.01),
                     "why": "the framer: " + (g.get("why") or "")
                     + (" (whole frame)" if crop is None else "")})
     return out
@@ -750,6 +785,18 @@ PICTURE_MAX = 0.88        # crop only when the picture is under this share
 SIDES_EVEN = 0.4          # the smaller pad is at least this share of the larger
 PICTURE_WIDE = 1.2        # a padded-in picture is at least this wide for tall
 BLACK_MAX = 18            # mean grey level under which a side band is black
+# A DARK ROOM IS NOT PADDING (the judge, 2026-12-21, of Erik Spoelstra in
+# close-up at a podium: "a band on a blur that cuts Spoelstra's eyes off").
+# A dark backdrop over his head and a black shirt under his chin were soft
+# on both sides, so a 1280x720 presser was "padded" and cut to a 1280x232
+# strip of his nose and mouth. Padding is laid in with a ruler: where it
+# meets the picture there is one straight seam across the frame in every
+# sample, or the band is flat black. And no broadcast is a ribbon.
+SEAM_STEP = 10            # a grey step this big between two lines is an edge
+SEAM_SHARE = 0.45         # ...across this share of the width, every sample
+SEAM_REACH = 0.06         # look this far (share of height) round a band's end
+PAD_FLAT_STD = 3.0        # a black band this even has no picture in it
+RIBBON = 2.7              # a picture wider than this for its height is not one
 
 
 def _bands(prof, frac: float = FILL_DETAIL) -> tuple[int, int] | None:
@@ -773,6 +820,46 @@ def _bands(prof, frac: float = FILL_DETAIL) -> tuple[int, int] | None:
     return best if best[1] > best[0] else None
 
 
+def _seam(frames: list, y: int, x0: int, x1: int) -> float:
+    """How straight an edge runs near line `y`: the best share of columns
+    x0..x1, averaged over every sample, that step by SEAM_STEP there."""
+    import numpy as np
+    if not frames:
+        return 0.0
+    sh = frames[0].shape[0]
+    reach = max(2, int(sh * SEAM_REACH))
+    best = 0.0
+    for r in range(max(1, y - reach), min(sh - 1, y + reach + 1)):
+        share = float(np.mean([
+            (np.abs(g[r + 1 if r + 1 < sh else r, x0:x1]
+                    - g[r - 1, x0:x1]) >= SEAM_STEP).mean()
+            for g in frames]))
+        best = max(best, share)
+    return best
+
+
+def _flat_black(frames: list, ya: int, yb: int) -> bool:
+    """Lines ya..yb are the same flat black in every sample."""
+    import numpy as np
+    if yb <= ya or not frames:
+        return False
+    return all(float(g[ya:yb].mean()) <= BLACK_MAX
+               and float(g[ya:yb].std()) <= PAD_FLAT_STD for g in frames)
+
+
+def laid_in(frames: list, y0: int, y1: int, x0: int, x1: int) -> bool:
+    """The bands over line y0 and under line y1 were laid in round a
+    picture: each meets it at a straight seam, or is flat black."""
+    if not frames:
+        return False
+    sh = frames[0].shape[0]
+    top = _flat_black(frames, 0, max(0, y0 - 1)) \
+        or _seam(frames, y0, x0, x1) >= SEAM_SHARE
+    bot = _flat_black(frames, min(sh, y1 + 1), sh) \
+        or _seam(frames, y1, x0, x1) >= SEAM_SHARE
+    return top and bot
+
+
 def picture_area(video: Path, samples: int = 8) -> tuple | None:
     """(w, h, x, y) of the sharp picture inside a padded post, or None when
     the post is its own picture. Never raises."""
@@ -786,6 +873,7 @@ def picture_area(video: Path, samples: int = 8) -> tuple | None:
         rows = np.zeros(sh)
         cols = np.zeros(sw)
         lum = np.zeros(sw)
+        frames = []
         for k in range(samples):
             t = dur * (k + 0.5) / samples
             raw = subprocess.run(
@@ -797,6 +885,7 @@ def picture_area(video: Path, samples: int = 8) -> tuple | None:
                 continue
             g = np.frombuffer(raw, dtype=np.uint8).reshape(sh, sw)
             g = g.astype(np.int16)
+            frames.append(g)
             dx = np.abs(np.diff(g, axis=1))
             dy = np.abs(np.diff(g, axis=0))
             rows += dx.mean(axis=1)
@@ -830,6 +919,9 @@ def picture_area(video: Path, samples: int = 8) -> tuple | None:
             x0, x1 = 0, sw
         vert = even(top, bot) and (x1 - x0) * w0 / sw >= \
             PICTURE_WIDE * (y1 - y0) * h0 / sh
+        if vert:
+            pic = (x1 - x0) * w0 / sw / max(1.0, (y1 - y0) * h0 / sh)
+            vert = pic <= RIBBON and laid_in(frames, y0, y1, x0, x1)
         if not vert:
             y0, y1 = 0, sh
         if not (vert or horiz):
@@ -951,7 +1043,7 @@ def clipped(crop: tuple, faces: list) -> list:
 
 def keep_faces(an: dict, crop: tuple | None, t0: float = 0.0,
                t1: float | None = None, must: list | None = None,
-               ) -> tuple | None:
+               widen: bool = True) -> tuple | None:
     """`crop` moved, or widened, until its edges cut through no face seen
     in [t0, t1) and it holds every extent in `must`. A window that is no
     longer 9:16 is laid full width on a blur (taller than the whole frame
@@ -970,6 +1062,8 @@ def keep_faces(an: dict, crop: tuple | None, t0: float = 0.0,
             break
         hold = cut + out + [f for f in faces if x <= f[0] and f[1] <= x + w]
         lo, hi = min(f[0] for f in hold), max(f[1] for f in hold)
+        if hi - lo > w and not widen:
+            break                 # one person: the window stays tall
         if hi - lo > w:
             # WIDEN: first to the action window, then to what they span
             w = w34 if (w < w34 - 2 and hi - lo <= w34) \
@@ -1569,7 +1663,8 @@ def whole_faces(an: dict, cams: list, aspect: tuple) -> list:
     out = []
     for c in cams:
         crop = c.get("crop")
-        new = keep_faces(an, crop, c["t0"], c["t1"]) if crop \
+        new = keep_faces(an, crop, c["t0"], c["t1"],
+                         widen=not c.get("one")) if crop \
             else wide_window(an, c["t0"], c["t1"], aspect)
         if new and (not crop or tuple(new) != tuple(crop)):
             c = dict(c, crop=new, why=(c.get("why") or "") + (

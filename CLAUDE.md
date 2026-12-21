@@ -1034,6 +1034,19 @@ Compilation dedupe rides `story_key` (member-set hash), never member
   never widens a crop, and the editor tells the framer when the words on
   screen are not what is said (`build(captioned=False)`).
   `tests/test_what_is_behind_the_person_is_not_the_shot.py`.
+  And ONE PERSON TALKING FILLS THE PHONE, AND A DARK ROOM IS NOT PADDING
+  (the judge, sports dry run 50742415191, 2026-12-21: Spoelstra's 720p
+  presser was "padded" and cut to a 1280x232 strip of his mouth because a
+  dark backdrop and a black shirt were soft on both sides; D.J. Moore's
+  hood bought the 3:4 window and Bucky Irving's leaning head a widening,
+  each between two blurred bands). `shot_plan.picture_area` takes padding
+  only where it meets the picture at a straight seam in every sample or
+  is flat black (`laid_in`), and never leaves a ribbon (`RIBBON`). The
+  framer says `one` when a shot is one person talking and names their
+  HEAD's columns; that shot is the tall window on the head
+  (`shot_plan.tall_on`) and `keep_faces(widen=False)` only moves it.
+  `tests/test_a_dark_room_is_not_padding.py`,
+  `tests/test_one_person_talking_fills_the_phone.py`.
   And a face BESIDE what it shows gets both (operator, 2026-10-13, of a
   commentator next to the texts he was reading: one crop "split the
   difference and ended up catching nothing"): `shot_plan.face_and_content`
