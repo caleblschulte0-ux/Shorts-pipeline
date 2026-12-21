@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r23",
+  "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
+  "by": "chatgpt",
+  "written_at": "2026-12-21T12:25:00Z",
+  "title": "Four Health Numbers Show Progress Can Hide Unequal Risk",
+  "hook": "Belarus records the lowest listed maternal death risk—below Norway and Poland.",
+  "closing": "Health rankings depend on the measure, so one winning number never describes an entire system.",
+  "question": "Which health measure matters most?",
+  "segments": [
+    {
+      "topic": "Health Tuberculosis",
+      "say": "Tuberculosis fell to 131 cases per hundred-thousand people, reducing one long-standing health threat."
+    },
+    {
+      "topic": "Health Infant Survival",
+      "say": "Infant mortality fell to 27.7 per thousand births, showing far more babies now survive."
+    },
+    {
+      "topic": "Health Maternal Risk",
+      "say": "Belarus records one maternal death risk in 96,213, beating Norway and Poland on this measure."
+    },
+    {
+      "topic": "Health Tobacco Use",
+      "say": "Tobacco use fell to 20.3 percent of adults, extending progress from survival into prevention."
+    }
+  ]
+}
