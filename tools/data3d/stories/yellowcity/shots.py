@@ -438,7 +438,7 @@ def shot2():
     s.sky("day", sun_az=-140, strength=1.0)
     s.hero(u=0.45, height=0.32, face_v=0.72, cam_h=1.9, yaw=30)
     rt, fh, yc = basis(s)
-    s.enter((-0.3, 0.12), t1=0.12)
+    s.enter((-0.3, 0.12), t1=0.18)
     suburb(s, rt, fh, yc, seed=3)
     cars(s, rt, fh, yc, ((2.6, 4.6, 1), (-3.0, 5.0, 2)))
     t0, t1 = 0.34, 0.62
@@ -485,7 +485,7 @@ def shot3():
     s.sky("day", sun_az=-150, strength=1.0)
     s.hero(u=0.3, height=0.22, face_v=0.3, cam_h=0.45, yaw=72)
     rt, fh, yc = basis(s)
-    s.enter((-0.45, 0.0), t1=0.24)
+    s.enter((-0.45, 0.0), t1=0.16)
     suburb(s, rt, fh, yc, seed=5)
     cars(s, rt, fh, yc, ((2.4, 2.4, 0), (-2.6, 5.0, 1), (5.4, 5.0, 3)))
     coat(s)
@@ -518,7 +518,7 @@ def shot4():
     s.sky("day", sun_az=-140, strength=1.0)
     s.hero(u=0.2, height=0.42, face_v=0.36, cam_h=0.3, yaw=84)
     rt, fh, yc = basis(s)
-    s.enter((-0.4, 0.0), t1=0.24)
+    s.enter((-0.4, 0.0), t1=0.16)
     FX.ground("grass", area=(-30, 30, -30, 30), relief=0.04, seed=4, name="garden lawn", tint=GREEN)
     for k in range(4):
         s.real("house", at=tuple(W(rt, fh, -9.0 + 6.5 * k, 11.0)), yaw=math.degrees(yc), pick=(k + 1) % 4, name=f"house {k}")
