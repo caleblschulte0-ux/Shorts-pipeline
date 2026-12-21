@@ -1,15 +1,16 @@
 {
   "deliver": false,
-  "why": "70 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "why": "65 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
   "fixes": [
-    "Re-stage seg1 from a different angle and draw last record's pollen level as a ghost mark that the new cloud swells to 1.5x past.",
-    "Reframe seg2 so the snowman stays whole, or melt it on purpose, and have Data cause the bloom (for example, pulling a winter blanket off the trees).",
-    "In the closing, have the exhaust reach the pine and visibly swell its pollen cones or cloud compared with a ghost of its old size.",
-    "Give the pollen a finer, dusty texture instead of solid spheres and flat slabs."
+    "Hook: open on a wide aerial of Atlanta's streets, roofs and cars all coated yellow, with Data in frame from the first moment.",
+    "seg1: put an old-record mark on the subject (a car hood or a gauge) and have the pollen rise half again past it as Data shakes the pines. Use a new set.",
+    "Replace the ball clusters with a volumetric haze or smoke of pollen.",
+    "seg2: have Data cause the turn, for example pulling the snowman's scarf off or switching on a sun lamp.",
+    "Payoff: have Data pump the exhaust into the tree and show the tree's cones swelling as more pollen pours out, so the cause lands visually."
   ],
   "best_take": {
-    "run": "50755853484",
-    "verdict": "ship",
-    "score": 70
+    "run": "50816659458",
+    "verdict": "block",
+    "score": 65
   }
 }
