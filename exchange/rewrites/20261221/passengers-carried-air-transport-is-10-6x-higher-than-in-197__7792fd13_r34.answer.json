@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r34",
+  "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+  "by": "chatgpt",
+  "written_at": "2026-12-21T12:29:00Z",
+  "title": "The World Moved More People And Goods, Yet Tourism Lost Export Share",
+  "hook": "People and goods moved more, but tourism captured less export value.",
+  "closing": "Movement alone does not guarantee tourism keeps more of the value crossing borders.",
+  "question": "Why did tourism lose share?",
+  "segments": [
+    {
+      "topic": "World Air Movement",
+      "say": "Air passengers reached 4,269 million, proving the world’s movement boom began with people."
+    },
+    {
+      "topic": "World Rail Movement",
+      "say": "That movement extended beyond airports: China’s railways carried 946,499 million passenger-kilometers."
+    },
+    {
+      "topic": "World Goods Movement",
+      "say": "The same expansion reached freight as container port traffic climbed to 913.3 million units."
+    },
+    {
+      "topic": "World Tourism Share",
+      "say": "Yet tourism receipts slipped to 7.39 percent of exports, so greater movement did not deliver a larger share."
+    }
+  ]
+}
