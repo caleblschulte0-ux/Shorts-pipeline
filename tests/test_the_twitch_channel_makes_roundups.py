@@ -63,6 +63,49 @@ class AnEventIsSeveralStreamersAtOnce(unittest.TestCase):
         self.assertEqual(len(got[0]["clips"]), 3)
 
 
+class AnEventKeepsItsDayAndIsWidenedFromMore(unittest.TestCase):
+    def test_a_stray_clip_from_another_day_is_dropped_not_the_event(self):
+        h = 3600.0
+        clips = [{"streamer": w, "url": w, "created": t * h}
+                 for w, t in (("a", 0), ("b", 1), ("c", 3), ("d", 200))]
+        self.assertTrue(ru.event_problems(clips))
+        kept = ru.densest(clips)
+        self.assertEqual([c["url"] for c in kept], ["a", "b", "c"])
+        self.assertEqual(ru.event_problems(kept), [])
+        self.assertEqual(ru.densest(clips[:3]), clips[:3])
+        self.assertEqual(ru.densest([{"url": "x"}]), [{"url": "x"}])
+
+    def test_an_event_is_widened_from_the_deeper_list(self):
+        from third_capture import author
+        h = 3600.0
+        pool = [{"streamer": w, "url": w, "title": "t", "views": 9,
+                 "created": 1000 * h} for w in "abc"]
+        deep = pool + [{"streamer": "a", "url": "a2", "title": "",
+                        "views": 1, "created": 1000.5 * h},
+                       {"streamer": "z", "url": "z1", "title": "",
+                        "views": 99, "created": 1000 * h}]
+        old = (author._call_claude, author._call_text_fallback)
+        author._call_claude = lambda *a, **k: {"events": [
+            {"what": "It happened to all three", "clips": [0, 1, 2]}]}
+        author._call_text_fallback = lambda *a, **k: None
+        try:
+            got = ru.find(pool, 1001 * h, deep)
+            shallow = ru.find(pool, 1001 * h)
+        finally:
+            author._call_claude, author._call_text_fallback = old
+        self.assertEqual([c["url"] for c in got[0]["clips"]],
+                         ["a", "b", "c", "a2"])
+        self.assertEqual(len(shallow[0]["clips"]), 3)
+
+    def test_the_sample_widens_from_more_than_the_finder_reads(self):
+        src = (Path(ru.__file__).parent.parent / "scripts"
+               / "run_third.py").read_text()
+        src = src[src.index("def _roundup_sample("):]
+        src = src[:src.index("\ndef main(")]
+        self.assertIn("roundup.DEEP_TOP", src)
+        self.assertIn("roundup.find(rows, now, deep)", src)
+
+
 class ThePlanIsChecked(unittest.TestCase):
     def test_a_good_plan_can_be_cut(self):
         self.assertEqual(ru.problems(GOOD, CLIPS), [])

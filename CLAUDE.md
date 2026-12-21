@@ -1123,7 +1123,8 @@ Compilation dedupe rides `story_key` (member-set hash), never member
   category, and what `clip_memory` saw in them) and proposes
   EVENTS, code keeps one only with clips from `MIN_STREAMERS` streamers
   inside `WINDOW_H`, brings in what the same streamers clipped in the same
-  hours (`widen`: titles are junk) and has a viewer read twelve timed frames of every
+  hours (`widen`: titles are junk; from `DEEP_TOP` clips a streamer, and
+  an event keeps its densest `WINDOW_H`, `densest`) and has a viewer read twelve timed frames of every
   fetched clip before any is listened to (`screen`): a clip that is not
   the event or shows no moment is left out, and a kept clip carries the
   second its moment is SEEN at, which its part must hold; a brain picks each clip's few seconds and the order

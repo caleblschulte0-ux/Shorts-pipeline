@@ -3998,7 +3998,19 @@ def _roundup_sample(pkg: dict, date: str, log: dict) -> dict | None:
                                       if clip_memory else ""),
                          "created": now - float(c.get("age_h") or 0) * 3600})
         rows = rows[:roundup.CATALOGUE_MAX]
-        events = roundup.find(rows, now)
+        deep = None
+        if clip_edit._helix_creds():
+            have = {r["url"] for r in rows}
+            deep = list(rows) + [
+                {"url": c["url"], "streamer": c.get("channel"),
+                 "title": c.get("title"), "views": c.get("views"),
+                 "created": now - float(c.get("age_h") or 0) * 3600}
+                for c in _sweep(clip_edit, sources, "7d", roundup.DEEP_TOP)
+                if c["url"] not in have
+                and _clip_key(c["url"]) not in posted]
+            print(f"[roundup] {len(deep)} clips to widen an event from",
+                  flush=True)
+        events = roundup.find(rows, now, deep)
         print(f"[roundup] {len(rows)} clips read, {len(events)} event(s) "
               f"proposed", flush=True)
         work = OUTPUT_DIR / "third" / "_roundup"
