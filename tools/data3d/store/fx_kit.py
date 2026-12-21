@@ -1964,6 +1964,71 @@ def lava_fountain(base=(0, 0, 0), h=12.0, w=1.6, length=0.0, yaw=0.0, clots=900,
 
 
 # ================================================================ WATER
+def cutaway(protos, rt, fh, f0=-0.45, H=5.0, width=14.0, n=260, cover=0.4, seed=0, name="cutaway", rise=False):
+    """WHAT IS UNDERGROUND IS SHOWN BY CUTTING THE GROUND OPEN (the look, twice, 2026-12-21, of a landfill cooking
+    from the inside: "the inside of the hill is never shown, so 'deep' and 'from the inside' have no picture"). He
+    stands at the lip of a face cut straight down H metres, `f0` in front of him along the lens's own axes (rt across
+    the picture, fh into it), and the face is packed with copies of the scanned things in `protos` below a `cover` of
+    plain soil: a cross-section, life size. Give the returned `zfn` to FX.ground (wrap your own height in it:
+    zfn(x, y, top=your_z)). `P(r, z)` is the point on the face r metres across and z up (negative: down).
+    rise=True turns it round: the face stands UP behind him from f0 (a quarry wall H high, he at its foot), z 0..H."""
+    rnd = random.Random(seed)
+    def zfn(x, y, top=0.0):
+        f = x * fh.x + y * fh.y
+        if rise: return top + H * max(0.0, min(1.0, (f - f0) / 0.12))
+        k = max(0.0, min(1.0, (f0 - f) / 0.12))
+        return top * (1 - k) - H * k
+    def P(r, z, out=0.0):
+        q = rt * r + fh * (f0 - 0.06 - out); return Vector((q.x, q.y, z))
+    def dup(o, parent=None):
+        c = o.copy(); _link(c); c.parent = parent
+        if parent is not None: c.matrix_parent_inverse = o.matrix_parent_inverse.copy()
+        for ch in o.children: dup(ch, c)
+        return c
+    out = []
+    for k in range(n):
+        c = dup(protos[k % len(protos)]); c.name = f"{name} fill {k}"
+        r = rnd.uniform(-width / 2, width / 2); z = -cover - (H - cover) * rnd.random() ** 0.85
+        if rise: z += H
+        q = P(r, z, out=rnd.uniform(-0.05, 0.16)); c.location = q              # half in the face, half proud of it
+        kk = rnd.uniform(0.8, 1.3); c.scale = tuple(v * kk for v in c.scale)
+        c.rotation_mode = 'XYZ'; c.rotation_euler = (rnd.uniform(0, 6.28), rnd.uniform(0, 6.28), rnd.uniform(0, 6.28)); out.append(c)
+    return dict(zfn=zfn, P=P, fill=out)
+
+
+def ember(name, centre, r=1.0, cols=((0.25, 0.01, 0.0), (1.0, 0.16, 0.02), (1.0, 0.75, 0.25)), strength=6.0, seed=0, normal=None, yaw=0.0):
+    """HEAT SEEN THROUGH A THING IS A GLOW WITH A HEART, NOT A COLOURED SHAPE (a flat emissive puddle on a cut face read
+    as a salmon cutout, 2026-12-21). A patch of radius r that burns brightest at its middle, breaks up in a slow
+    noise, and fades to nothing at its rim (it has no edge), in `cols` from rim to heart. Lies flat at `centre`, or
+    stands on a wall when normal="wall" (turned `yaw` radians about z to face the lens). Key its scale to spread it."""
+    me = bpy.data.meshes.new(name); n = 48
+    me.from_pydata([(0, 0, 0)] + [(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n), 0) for i in range(n)], [],
+                   [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)]); me.update()
+    m = bpy.data.materials.new(name + " glow"); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes["Principled BSDF"]
+    N = nt.nodes.new; L = nt.links.new
+    tc = N("ShaderNodeTexCoord"); ln = N("ShaderNodeVectorMath"); ln.operation = 'LENGTH'; L(tc.outputs["Object"], ln.inputs[0])
+    fo = N("ShaderNodeMapRange"); fo.interpolation_type = 'SMOOTHSTEP'; L(ln.outputs["Value"], fo.inputs["Value"])
+    fo.inputs["From Min"].default_value = 0.08 * r; fo.inputs["From Max"].default_value = 0.98 * r; fo.inputs["To Min"].default_value = 1.0; fo.inputs["To Max"].default_value = 0.0
+    nz = N("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.6 / r; nz.inputs["Detail"].default_value = 7.0; nz.inputs["Roughness"].default_value = 0.65
+    mp = N("ShaderNodeMapping"); mp.inputs["Location"].default_value = (seed * 3.1, seed * 1.7, 0); L(tc.outputs["Object"], mp.inputs["Vector"]); L(mp.outputs["Vector"], nz.inputs["Vector"])
+    nr = N("ShaderNodeMapRange"); L(nz.outputs["Fac"], nr.inputs["Value"]); nr.inputs["From Min"].default_value = 0.3; nr.inputs["From Max"].default_value = 0.7
+    nr.inputs["To Min"].default_value = 0.35; nr.inputs["To Max"].default_value = 1.0
+    heat = N("ShaderNodeMath"); heat.operation = 'MULTIPLY'; L(fo.outputs["Result"], heat.inputs[0]); L(nr.outputs["Result"], heat.inputs[1])
+    cr = N("ShaderNodeValToRGB"); e = cr.color_ramp.elements; e[0].position = 0.05; e[0].color = (*cols[0], 1); e[1].position = 0.9; e[1].color = (*cols[2], 1)
+    mid = e.new(0.45); mid.color = (*cols[1], 1); L(heat.outputs[0], cr.inputs["Fac"])
+    em = bs.inputs.get("Emission Color") or bs.inputs.get("Emission"); L(cr.outputs["Color"], em)
+    st = N("ShaderNodeMath"); st.operation = 'MULTIPLY'; L(heat.outputs[0], st.inputs[0]); st.inputs[1].default_value = strength; L(st.outputs[0], bs.inputs["Emission Strength"])
+    bs.inputs["Base Color"].default_value = (0.02, 0.01, 0.01, 1); bs.inputs["Roughness"].default_value = 1.0
+    al = N("ShaderNodeMapRange"); al.interpolation_type = 'SMOOTHSTEP'; L(fo.outputs["Result"], al.inputs["Value"]); al.inputs["From Max"].default_value = 0.35
+    L(al.outputs["Result"], bs.inputs["Alpha"])
+    try: m.blend_method = 'BLEND'
+    except Exception: pass
+    me.materials.append(m); o = bpy.data.objects.new(name, me); o.location = tuple(centre); _link(o)
+    if normal == "wall": o.rotation_euler = (math.radians(90), 0, yaw)
+    o.visible_shadow = False
+    return o
+
+
 def membrane(name, centre, r=1.2, h=1.0, tint="#1E2420", seed=0):
     """A SHEET OVER SOMETHING THAT PUSHES BACK: a liner, a tarp or a cover swollen into a dome of radius r and height h
     at `centre`, in scanned rubber with creases running down to a rim that lies on the ground. Key its z scale from

@@ -395,3 +395,21 @@ fixed it"*, then *"what did we fix in the system to make stuff like this never h
 What still fails EMPTY after all that is usually the event itself (a white steam cloud is a smooth region): make the
 burst smaller or thinner (`FX.billow(dense=)`), never raise the limit. trashgeyser is the story built this way with
 no per-shot camera number; copy its `dump()` for how a place is dressed.
+
+## What is underground is cut open; heat is a glow with a heart; a blast throws things (2026-12-21)
+
+The stranger's look failed the landfill story twice for the same reasons: *"the inside of the hill is never shown"*,
+*"smooth featureless blob ... no trash in it"*, *"Data stands calmly beside all of it in the same dirt yard"*.
+
+- **`FX.cutaway(protos, rt, fh, f0, H, rise=True)`**: the ground cut open as a wall of buried scanned things behind
+  him (or, without `rise`, a face dropping away at his feet). Wrap the set's own height function in its `zfn`.
+  `P(r, z)` is a point on the face. A cold-open shot keeps his face low in the frame, so put the wall BEHIND him.
+- **`FX.ember(..., normal="wall", yaw=yc)`**: heat or gas seen in a face or on the ground. It has a hot heart and no
+  edge. Never an emissive flat shape (it reads as a coloured cutout).
+- **`FX.fling(protos, origin, f0, f1)`**: what an eruption throws. A cloud alone is a smudge; give the blast a light
+  colour against a dark set, and aim it into the frame.
+- **`FX.membrane`**: a cover or liner that swells. **`FX.spill`**: a liquid on the ground.
+- **He reacts**: `s.act([(t, "look", point), (t + 0.08, "alarmed")])` at the event, the whole-body emotion, not only
+  `"face"`. Every shot needs him to travel or turn (BODY), so keep a walk-in from the side.
+- **`s.far_clear = [(x, y, r)]`** keeps the director's far trees off the story's own far landmark;
+  **`s.foreground = False`** for a shot with no ground in front of him.

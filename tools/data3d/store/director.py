@@ -240,6 +240,7 @@ class Shot:
         and him, clear of everywhere he stands or walks; a story says "foreground": false to keep its ground clean
         (a road, a floor, a rink)."""
         if (self.G.get("SCRIPT") or {}).get("foreground", True) is False or getattr(self, "_env", None) is not None: return
+        if getattr(self, "foreground", True) is False: return                              # s.foreground = False: a shot with no ground in front of him (a cutaway)
         if any(o.name.startswith("foreground") or any(w in o.name.lower() for w in ("street", "road", "pavement", "floor", "runway", "deck", "ice"))
                for o in bpy.data.objects): return                                         # made ground is kept clean
         try:

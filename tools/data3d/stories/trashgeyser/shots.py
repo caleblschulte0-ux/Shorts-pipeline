@@ -361,7 +361,7 @@ STEAM = (0.86, 0.87, 0.88)
 DUMP = "#8A8174"                 # the soil cover over the garbage
 
 
-def dump(s, rt, fh, yc, seed=0, bags=(), things=(), name="dump cover", pit=None, n=18):
+def dump(s, rt, fh, yc, seed=0, bags=(), things=(), name="dump cover", pit=None, n=18, cut=None):
     """the top of the covered garbage hill: a grey-brown soil cover that heaves into mounds away from where he stands,
     garbage bags breaking through it everywhere, and the crew's own machines (each a scanned model). pit: a world
     point where the cover is dug open."""
@@ -369,8 +369,8 @@ def dump(s, rt, fh, yc, seed=0, bags=(), things=(), name="dump cover", pit=None,
         d = math.hypot(x, y); k = max(0.0, min(1.0, (d - 1.6) / 6.0)); k = k * k * (3 - 2 * k)
         h = 0.05 * FX.fbm(x * 0.5, y * 0.5, seed) + k * (0.15 + 0.7 * FX.fbm(x * 0.13 + 3.0, y * 0.13 - 5.0, seed + 1))
         if pit is not None: h -= 0.55 * math.exp(-((x - pit.x) ** 2 + (y - pit.y) ** 2) / (2 * 0.3 ** 2))
-        return h
-    FX.ground("mud", area=(-34, 34, -34, 34), zfn=z, seed=seed, step=0.16 if pit is not None else 0.22, name=name, tint=DUMP)
+        return cut(x, y, top=h) if cut is not None else h
+    FX.ground("mud", area=(-34, 34, -34, 34), zfn=z, seed=seed, step=0.16 if (pit is not None or cut is not None) else 0.22, name=name, tint=DUMP)
     rnd = random.Random(seed * 31 + 7); spots = list(bags)
     for _ in range(6):
         spots.append((rnd.uniform(-7.0, 9.0), rnd.uniform(1.6, 13.0), rnd.uniform(0.5, 0.9), rnd.uniform(0, 360)))
@@ -438,7 +438,7 @@ def shot1():
     s.haul(bag, (0.9, 0.0), 0.2, 0.62)
     s.follow(0.6, 0.2, 0.62)
     s.subject(top, 2.0)
-    s.act([(0.05, "face", "alarmed")])
+    s.act([(0.05, "face", "worried"), (0.66, "look", top), (0.74, "alarmed")])
     nm = ["street", "pavement", "lawn", "house", "street tree", "dump hill", "dump gas smoke", "debris", "trash", "hill", "his pickup", "packed sack", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("on a street of houses under a garbage hill, Data carries a full sack in both hands to a pickup truck while a brown geyser of gas blasts from the top of the hill behind the houses",
@@ -464,7 +464,7 @@ def shot2():
     FX.billow("ground steam smoke", [tuple(foot + rt * a + fh * b) for a, b in ((0.0, 0.0), (0.18, 0.1), (-0.15, 0.12), (0.3, -0.05))],
               tuple(rt * 0.25 + Vector((0, 0, 0.9))), D._F(s.T(0.42)), D._F(s.T(0.99)), n=16, size=0.075, life=50, col=STEAM, rise=0.6, spread=0.1, seed=2, grow=2.0, dense=0.55)
     caused(s, th)
-    s.act([(0.05, "face", "determined"), (0.5, "face", "alarmed", 1.0)])
+    s.act([(0.05, "face", "determined"), (0.5, "look", foot + Vector((0, 0, 0.8))), (0.58, "surprised")])
     nm = ["dump cover", "dump bag", "dump", "heap", "probe thermometer", "ground steam smoke", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("on the flat top of a covered garbage hill, Data drives a tall thermometer down into the ground with his hand and white steam bursts out of the ground around it",
@@ -481,17 +481,18 @@ def shot3():
     s.hero(u=0.5, height=0.22, yaw=62)
     rt, fh, yc = basis(s)
     pit = W(rt, fh, -0.82, 0.2)
-    zf = dump(s, rt, fh, yc, seed=5, bags=((-1.9, 1.6, 0.6, 30), (-2.6, 2.6, 0.7, 140), (-0.2, 3.6, 0.6, 80), (2.8, 2.4, 0.5, 220)),
-              things=(("drill_rig", 5.5, 7.5, 4.2, 0),))
-    # the heat is INSIDE: a heap of bags beside him lit red from within, smoke pouring out of its top
-    FX.heap(trash(s, rt, fh, h=0.42, tag="hot"), (pit.x, pit.y), n=34, radius=0.62, height=0.75, seed=8, name="dump hot heap")
-    for k, (dx, dz, pw) in enumerate(((0.0, 0.32, 900.0), (0.25, 0.5, 500.0), (-0.25, 0.22, 500.0))):
-        s.glow(Vector((pit.x - rt.x * dx, pit.y - rt.y * dx, dz)), power=pw, col=(1.0, 0.25, 0.04), r=0.12, name=f"pit glow {k}")
-    core = FX.spill("pit glow core", (pit.x, pit.y, 0.02), r=0.85, col="#FF5A12", seed=2, z=0.03)
-    cb = core.data.materials[0].node_tree.nodes["Principled BSDF"]
-    (cb.inputs.get("Emission Color") or cb.inputs.get("Emission")).default_value = (1.0, 0.25, 0.03, 1); cb.inputs["Emission Strength"].default_value = 3.0
-    FX.billow("pit smoke", [(pit.x, pit.y, 0.75), (pit.x + rt.x * 0.2, pit.y + rt.y * 0.2, 0.6)], tuple(-rt * 0.35 + Vector((0, 0, 1.3))), 1, D._F(s.T(0.99)), n=54, size=0.08, life=60,
-              col=(0.24, 0.23, 0.22), rise=1.1, spread=0.07, seed=4, grow=2.0)
+    # the heat is INSIDE: the hill is cut open behind him and its core glows red-hot through the buried garbage
+    H = 3.4
+    cut = FX.cutaway(trash(s, rt, fh, h=0.5, tag="buried"), rt, fh, f0=1.15, H=H, width=12.0, n=300, cover=0.4, seed=11, name="dump buried", rise=True)
+    dump(s, rt, fh, yc, seed=5, bags=(), things=(), cut=cut["zfn"])
+    ck = cut["P"](-0.9, 1.3, out=0.14)
+    core = FX.ember("pit glow core", ck, r=1.7, strength=3.5, seed=2, normal="wall", yaw=yc)
+    for t_, k in ((0.0, 0.55), (0.5, 0.8), (1.0, 1.1)):                # and it is spreading
+        core.scale = (k, k, 1); core.keyframe_insert("scale", frame=D._F(s.T(t_)))
+    for k, (dx, dz, pw) in enumerate(((0.0, 0.0, 160.0), (0.5, 0.4, 80.0), (-0.5, -0.3, 80.0))):
+        s.glow(ck + rt * dx + Vector((0, 0, dz)) - fh * 0.9, power=pw, col=(1.0, 0.25, 0.04), r=0.2, name=f"pit glow {k}")
+    FX.billow("pit smoke", [tuple(ck + Vector((0, 0, 0.6)) - fh * 0.1), tuple(ck + rt * 0.5 + Vector((0, 0, 0.8)) - fh * 0.1)], (0.0, 0.0, 1.5), 1, D._F(s.T(0.99)), n=50, size=0.08, life=60,
+              col=(0.8, 0.8, 0.8), rise=1.1, spread=0.07, seed=4, grow=2.0, dense=0.6)
     bag = s.real("garbage_bag", at=(0, 0, 0.3), yaw=20, height=0.3, name="smoking bag")
     s.haul(bag, (0.7, 0.0), 0.2, 0.66)
     bpy.context.view_layer.update(); s.sc.frame_set(1)
@@ -499,10 +500,11 @@ def shot3():
                    n=30, size=0.06, life=40, col=(0.3, 0.29, 0.28), rise=0.5, spread=0.07, seed=6, grow=2.6)
     tr["root"].parent = bag; tr["root"].matrix_parent_inverse = bag.matrix_world.inverted()
     caused(s, bag)
-    s.act([(0.05, "face", "worried"), (0.7, "face", "alarmed", 1.0)])
-    nm = ["dump cover", "dump bag", "dump", "heap", "hot", "pit glow", "pit smoke", "smoking bag", "bag smoke", "debris"]
+    s.subject(ck, 3.0)
+    s.act([(0.05, "face", "worried"), (0.72, "look", ck), (0.8, "alarmed")])
+    nm = ["dump cover", "dump bag", "dump", "heap", "hot", "buried", "cutaway", "pit glow", "pit smoke", "smoking bag", "bag smoke", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("beside a heap of garbage bags that glows red-hot from inside and pours smoke, Data carries a black garbage bag away from the heap in both hands and smoke pours off the bag the whole way",
+    s.happens("at the foot of a garbage hill cut open in cross-section, whose buried core glows red-hot and steams, Data carries a smoking black garbage bag away from the wall in both hands, then looks back at the spreading glow",
               [bag], 0.1, 0.95, moves=[bag])
     return s.done()
 
@@ -540,7 +542,7 @@ def shot4():
         ooze.scale = (k * 1.6, k, 1); ooze.keyframe_insert("scale", frame=D._F(s.T(t_)))
     caused(s, wheel, dome, ooze)
     s.subject(Vector((dq.x, dq.y, 1.0)), 2.0)
-    s.act([(0.05, "face", "determined"), (0.6, "face", "worried", 1.0)])
+    s.act([(0.05, "face", "determined"), (0.78, "look", Vector((dq.x, dq.y, 1.2))), (0.86, "alarmed")])
     nm = ["dump cover", "dump", "heap", "pipe valve wheel", "valve pipe", "black liquid", "dump liner cover", "debris", "ground", "Data"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("at the foot of a garbage hill Data winds a valve wheel on a steel pipe that comes out of the hill, and the rubber cover over the garbage behind him swells up into a tight dome with black liquid oozing from under its rim",
@@ -550,40 +552,45 @@ def shot4():
 
 # ============================================================ 5: the drill hits a pocket and the hill lets go
 def shot5():
-    """FEELING: dread. TECHNIQUE: MEDIUM (0.26), then the lens cranes UP the column. Blocking: the drill rig on the
-    hilltop, its lever on its flank. Performance: he pulls the lever down; brown gas and garbage blast out of the hole."""
+    """FEELING: dread. TECHNIQUE: MEDIUM-WIDE (0.2) against a CROSS-SECTION: the hill is cut open behind him, a wall of
+    buried garbage. Blocking: the drill string comes down the face from the rig above to a glowing gas pocket beside
+    him. Performance: he pulls the lever, the drill goes down, hits the pocket, and the blast bursts out of the wall."""
     s = D.Shot(globals(), "dump_drill_rig_lever_geyser")
     s.sky("day", sun_az=-150, strength=1.0)
-    s.hero(u=0.3, height=0.2, yaw=62)
+    s.hero(u=0.3, height=0.2, yaw=70)
     rt, fh, yc = basis(s)
     s.enter((-0.45, 0.35), t1=0.14)
-    dump(s, rt, fh, yc, seed=9, bags=((-1.8, 2.4, 0.6, 20), (2.6, 3.4, 0.7, 110), (-0.8, 4.6, 0.6, 60)),
-         things=())
+    H = 3.4
+    cut = FX.cutaway(trash(s, rt, fh, h=0.5, tag="buried"), rt, fh, f0=1.15, H=H, width=12.0, n=320, cover=0.4, seed=3, name="dump buried", rise=True)
+    dump(s, rt, fh, yc, seed=9, bags=(), things=(), cut=cut["zfn"])
     lev = K.cyl("drill rig lever", (0, 0, 0.5), 0.02, 0.16, _mat("lever red", "#F0281C", rough=0.4), rot=(0, RAD(90), yc), v=14)
-    s.lever(lev, 0.34)
+    s.lever(lev, 0.3)
     K.cyl("drill rig lever stand", (lev.location.x + fh.x * 0.05, lev.location.y + fh.y * 0.05, lev.location.z / 2 - 0.04), 0.022, lev.location.z + 0.06, steel("lever stand steel"), v=14)
-    c = Vector(lev.location); cr, cf = Vector((c.x, c.y, 0)).dot(rt), Vector((c.x, c.y, 0)).dot(fh)
-    rig = s.real("drill_rig", at=tuple(W(rt, fh, cr + 0.75, cf + 0.75)), yaw=math.degrees(yc), height=3.2, name="drill rig")
-    hole = W(rt, fh, cr + 0.75, cf + 0.1, 0.02)
-    geyser(s, "drill hole gas smoke geyser", hole, 0.4, 0.99, rt * 0.3, size=0.22, n=70, up=3.4, seed=3)
-    rnd = random.Random(5); flung = []
-    for k in range(6):
-        b = s.real("garbage_bag", at=tuple(hole), yaw=60.0 * k, height=0.22, name=f"flung bag {k}")
-        a = rnd.uniform(0, 6.28); d = rnd.uniform(0.5, 1.4); tk = 0.42 + 0.05 * k; pk = hole + Vector((math.cos(a) * d * 0.5, math.sin(a) * d * 0.5, rnd.uniform(1.8, 3.0)))
-        ld = Vector((hole.x + math.cos(a) * d, hole.y + abs(math.sin(a)) * d + 0.3, 0.08))
-        s.appear(b, 0.0, show=False); s.appear(b, tk)
-        s.move(b, [(tk, Vector(hole), None), (tk + 0.14, pk, None), (min(0.98, tk + 0.3), ld, None), (1.0, ld, None)], by="wind")
-        flung.append(b)
-    FX.fling(trash(s, rt, fh, h=0.34, tag="geyser"), hole, D._F(s.T(0.41)), D._F(s.T(0.97)), n=44, up=(1.6, 3.6), out=(0.5, 2.6), flight=(26, 44), seed=6,
-             lean=(rt.x * 0.6 + fh.x * 0.5, rt.y * 0.6 + fh.y * 0.5), name="debris geyser trash")
-    caused(s, lev, *flung)
-    top = hole + Vector((0, 0, 2.4))
-    s.crane(0.44, 0.9, 0.45, look=hole + Vector((0, 0, 1.5)), to=hole, k=0.0)
-    s.act([(0.05, "face", "determined"), (0.46, "face", "alarmed", 1.0)])
-    nm = ["dump cover", "dump bag", "dump", "heap", "drill rig", "drill hole gas smoke", "flung bag", "debris", "geyser", "lever"]
+    c = Vector(lev.location); cr = Vector((c.x, c.y, 0)).dot(rt)
+    hr_ = cr + 1.15                                                    # the drill line: frame right of him
+    s.real("drill_rig", at=tuple(W(rt, fh, hr_ + 0.3, 2.6, H)), yaw=math.degrees(yc), height=3.2, name="drill rig")
+    deep = 1.25
+    pk = cut["P"](hr_, deep, out=0.14)
+    pocket = FX.ember("gas pocket glow", pk, r=1.0, cols=((0.02, 0.12, 0.0), (0.45, 0.9, 0.05), (0.95, 1.0, 0.5)), strength=3.2, seed=5, normal="wall", yaw=yc)
+    for t_, k in ((0.0, 0.8), (0.3, 0.9), (0.46, 1.15), (0.56, 0.25), (1.0, 0.2)):
+        pocket.scale = (k, k, 1); pocket.keyframe_insert("scale", frame=D._F(s.T(t_)))
+    s.glow(pk - fh * 0.9, power=110.0, col=(0.8, 1.0, 0.2), r=0.3, name="gas pocket glow lamp")
+    L = H - deep + 1.5; top = cut["P"](hr_, H, out=0.1)
+    bit = K.cyl("drill string", (top.x, top.y, H + L / 2), 0.06, L, steel("drill string steel"), v=18)
+    s.move(bit, [(0.0, Vector((top.x, top.y, H + L / 2 - 0.2)), None), (0.3, Vector((top.x, top.y, H + L / 2 - 0.2)), None),
+                 (0.46, Vector((top.x, top.y, deep + L / 2)), None), (1.0, Vector((top.x, top.y, deep + L / 2)), None)], by="machine")
+    out = -rt * 0.7 - fh * 0.7
+    FX.billow("drill hole gas smoke geyser", [tuple(pk - fh * 0.1)], tuple(out + Vector((0, 0, 1.3))), D._F(s.T(0.46)), D._F(s.T(0.99)), n=70, size=0.17, life=50,
+              col=(0.78, 0.7, 0.5), rise=0.9, spread=0.14, seed=3, grow=2.4)
+    FX.fling(trash(s, rt, fh, h=0.34, tag="geyser"), pk - fh * 0.15, D._F(s.T(0.47)), D._F(s.T(0.97)), n=44, up=(0.6, 1.9), out=(0.2, 0.9), flight=(22, 38), seed=6,
+             lean=(rt.x * 0.9 - fh.x * 1.1, rt.y * 0.9 - fh.y * 1.1), name="debris geyser trash")
+    caused(s, lev, bit)
+    s.subject(pk, 3.0)
+    s.act([(0.05, "face", "determined"), (0.4, "look", pk), (0.52, "alarmed")])
+    nm = ["dump cover", "dump bag", "dump", "heap", "drill rig", "drill hole gas smoke", "drill string", "gas pocket", "debris", "geyser", "lever", "buried", "cutaway"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("on top of a garbage hill Data pulls down the red lever on the side of a drill rig, and a brown geyser of gas blasts out of the hole beside the rig, flinging garbage bags high into the air",
-              [lev] + flung, 0.1, 0.95, moves=[lev] + flung)
+    s.happens("at the foot of a garbage hill cut open in cross-section, Data pulls down a red lever, a drill string comes down through the buried garbage into a glowing gas pocket in the wall beside him, and a brown blast bursts out of the wall flinging garbage bags",
+              [lev, bit], 0.1, 0.95, moves=[lev, bit])
     return s.done()
 
 
