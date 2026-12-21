@@ -408,6 +408,98 @@ def powder_cut(layer, cutter):
     return md
 
 
+_COAT = {}
+
+
+def coating(name, obj, thick=0.008, col=None, up=0.5, step=0.012, fine=None, fine_step=0.004, seed=0):
+    """A COAT GROWN FROM THE THING'S OWN SURFACE (operator, 2026-12-21, of a flat powder slab on a car: "flat sheets
+    sitting on a car that wasn't necessarily flat ... glitching into the walls"). Every face of `obj` that looks up
+    (normal z over `up`) is copied, refined to `step`, and lifted along its own normal by a noisy `thick` that thins
+    to nothing at the coat's border: it follows every curve, cannot float and cannot cut through. fine=(world point,
+    radius) refines that patch to `fine_step` for writing (coating_write). Rides with `obj`. Name it with "dust"."""
+    import bmesh
+    from mathutils import Vector as V, noise
+    bpy.context.view_layer.update(); bm = bmesh.new()
+    for o in [obj] + list(obj.children_recursive):
+        if o.type != 'MESH' or o.hide_render: continue
+        M = o.matrix_world; N = M.to_3x3().inverted().transposed(); vm = {}
+        for f in o.data.polygons:
+            if (N @ f.normal).normalized().z < up: continue
+            vs = []
+            for vi in f.vertices:
+                if vi not in vm: vm[vi] = bm.verts.new(M @ o.data.vertices[vi].co)
+                vs.append(vm[vi])
+            try: bm.faces.new(vs)
+            except ValueError: pass
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0008)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    fc, fr = (V(fine[0]), fine[1]) if fine else (None, 0.0)
+    for _ in range(9):
+        es = [e for e in bm.edges if e.calc_length() > (fine_step if fc is not None and ((e.verts[0].co + e.verts[1].co) / 2 - fc).length < fr else step) * 1.5]
+        if not es: break
+        bmesh.ops.subdivide_edges(bm, edges=es, cuts=1); bmesh.ops.triangulate(bm, faces=bm.faces)
+    bm.normal_update(); bm.verts.ensure_lookup_table()
+    surf = [v.co.copy() for v in bm.verts]; nrm = [v.normal.copy() for v in bm.verts]
+    edge = [v.is_boundary for v in bm.verts]; near = {}
+    bv = [v.co for v in bm.verts if v.is_boundary]
+    from mathutils import kdtree
+    kd = kdtree.KDTree(max(1, len(bv)))
+    for i, c in enumerate(bv): kd.insert(c, i)
+    kd.balance()
+    for i, v in enumerate(bm.verts):
+        d = kd.find(v.co)[2] if bv else 1.0; fall = min(1.0, d / (thick * 6.0))
+        fall = fall * fall * (3 - 2 * fall)
+        h = thick * (0.55 + 0.75 * noise.noise(v.co * 38.0 + V((seed, 0, 0))) * 0.5 + 0.45 * noise.noise(v.co * 140.0)) * fall
+        v.co = surf[i] + nrm[i] * (max(0.0, h) - (0.0015 if edge[i] else 0.0))
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for pl in me.polygons: pl.use_smooth = True
+    me.materials.append(powder_mat(col)); o = bpy.data.objects.new(name, me); _link(o)
+    o.parent = obj; o.matrix_parent_inverse = obj.matrix_world.inverted()
+    _COAT[o.name] = (surf, nrm)
+    return o
+
+
+def coating_trace(layer, pts, width, f0, f1, chunks=None):
+    """a finger drawn through a coating(): along the world line `pts` the coat is pressed away to BELOW the surface it
+    grew from, so the thing's own paint shows in the furrow, with what it moved heaped in a low rim. Progressive."""
+    from mathutils import Vector as V
+    me = layer.data; surf, nrm = _COAT[layer.name]; P = [V(q) for q in pts]
+    segs = [(P[i], P[i + 1]) for i in range(len(P) - 1)]; ls = [(b - a).length for a, b in segs]; tot = sum(ls) or 1e-6
+    n = chunks or max(1, min(24, int(tot / (width * 1.5)))); cum = [0.0]
+    for l_ in ls: cum.append(cum[-1] + l_)
+    if not me.shape_keys: layer.shape_key_add(name="Basis")
+    keys = [layer.shape_key_add(name=f"trace {len(me.shape_keys.key_blocks)}", from_mix=False) for _ in range(n)]
+    lo = V((min(q.x for q in P) - width, min(q.y for q in P) - width)); hi = V((max(q.x for q in P) + width, max(q.y for q in P) + width))
+    for vi, sp in enumerate(surf):
+        if not (lo.x <= sp.x <= hi.x and lo.y <= sp.y <= hi.y): continue
+        best = None
+        for (a, b), c0, l_ in zip(segs, cum, ls):
+            ab = V((b.x - a.x, b.y - a.y)); t = 0.0 if l_ < 1e-9 else max(0.0, min(1.0, V((sp.x - a.x, sp.y - a.y)).dot(ab) / max(1e-12, ab.length_squared)))
+            d = (V((sp.x, sp.y)) - V((a.x + ab.x * t, a.y + ab.y * t))).length
+            if best is None or d < best[0]: best = (d, (c0 + l_ * t) / tot)
+        d, u = best
+        if d > width: continue
+        k = keys[min(n - 1, int(u * n))]; co = me.vertices[vi].co
+        if d < width * 0.5: k.data[vi].co = co + (surf[vi] - nrm[vi] * 0.004 - (co))
+        else: k.data[vi].co = co + (co - surf[vi]) * (0.7 * (1.0 - (d - width * 0.5) / (width * 0.5)))
+    for i, k in enumerate(keys):
+        fa = f0 + (f1 - f0) * i / n; fb = f0 + (f1 - f0) * (i + 1) / n
+        k.value = 0.0; k.keyframe_insert("value", frame=int(fa)); k.value = 1.0; k.keyframe_insert("value", frame=max(int(fa) + 1, int(fb))); k.value = 0.0
+    return keys
+
+
+def coating_write(layer, word, origin, across, up, size, width, f0, f1, gap=0.3):
+    """a word finger-written in a coating(), letter by letter and stroke by stroke (letters from STROKES)"""
+    from mathutils import Vector as V
+    strokes = []
+    for i, ch in enumerate(word):
+        for st in STROKES[ch]:
+            strokes.append([V(origin) + V(across) * ((x + i * (0.7 + gap)) * size) + V(up) * (y * size) for x, y in st])
+    L = [sum((b - a).length for a, b in zip(st, st[1:])) for st in strokes]; tot = sum(L) or 1e-6; f = float(f0)
+    for st, l_ in zip(strokes, L):
+        fe = f + (f1 - f0) * l_ / tot; coating_trace(layer, st, width, f, fe); f = fe
+
+
 def billow_mat(col=None, name=None, soft=0.55):
     """a puff of powder or smoke you can SEE: a lit, matt body whose rim thins away, so a heap of them reads as one cloud"""
     col = col or POLLEN; name = name or "fx billow dust %02x%02x%02x" % tuple(int(255 * c) for c in col)

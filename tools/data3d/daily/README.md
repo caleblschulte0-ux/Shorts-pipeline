@@ -243,6 +243,23 @@ Six videos in a row were held for the same reason (`decorative_mascot`): Data be
    with `FX.powder_trace`. Leave the thing UNDER the layer its own colour (skip it in the coat) so the cut shows
    red paint or dark road, not more yellow. Name the layer with "dust". A word on a surface has to be shot from
    above (cam_h about 1.9 over a bonnet) and stretched into the depth (`up` times 2) or it reads as a scuff.
+   **What lies ON a thing is grown FROM that thing** (operator, 2026-12-21, of a powder slab laid on a car: "flat
+   sheets sitting on a car that wasn't necessarily flat ... glitching into the walls ... when Data wrote his name
+   into it, it was unreadable ... you could tell he's going to touch this thing because it looks completely
+   different than everything else"). `FX.coating(name, obj, thick, fine=(point, radius))` copies every face of the
+   scan that looks up and lifts it along its own normal, thinning to nothing at the border: pollen, snow, ash, dust,
+   frost on a car, a bin, a roof. It cannot float or cut through. `FX.coating_write(layer, "WORD", ...)` /
+   `coating_trace` press a line to BELOW the surface, so the thing's own paint shows in the furrow and the word
+   reads. `FX.powder` (a flat heaped layer) is for flat ground only, never for an object. And the thing he works is a
+   scanned model (a wheelie bin, not a blue board): a hand-built slab among scans is the tell.
+
+   **The lens is chosen, not locked** (same message: "we frame stuff like a kid copy and pasting assets onto a blank
+   page"). `s.hero(lens=50, fstop=2.8)` stands the camera back: the houses and trees behind him are big and close and
+   fall soft, the sky is a strip. 24 mm at f/11 is a small figure on a wide flat ground under half a frame of sky.
+   After changing the lens re-check EMPTY and FLOOR and set `cam_h` between them (about 0.65 to 0.8 at 50 mm). A
+   shot that has something to reveal starts level and cranes up onto it: `s.crane(t0, t1, rise, look=point, to=point,
+   k=0.35)` (without `look` the frame drifts off him). Park real things behind the reveal frame, not bare ground.
+
    **A gas does not read at phone size; a billow does.** Four looks called `smoke_column` and `dust_puff` "a faint
    haze behind the tree", "weather", "a camera filter". `FX.billow(name, sources, drift, f0, f1, n, size, life, col)`
    is lit puffs born one after another AT the source points, swelling as they drift: pollen off a tree, exhaust off a

@@ -286,7 +286,7 @@ def coat(s, lo=0.55, ground=1.36, only=None, skip=()):
     for o in list(bpy.data.objects):
         if o.type != 'MESH' or o in mine or any(m.type == 'ARMATURE' for m in o.modifiers): continue
         if only and not any(k in o.name for k in only): continue
-        if any(k in o.name for k in skip): continue
+        if any(k in o.name for k in skip) or 'dust' in o.name or 'parked car' in o.name: continue
         for sl in o.material_slots:
             m0 = sl.material
             if m0 is None or not m0.use_nodes or " coated " in m0.name or m0.name.startswith("pollen"): continue
@@ -349,7 +349,8 @@ def frames(s):
 def cars(s, rt, fh, yc, spots, name="parked car"):
     out = []
     for k, (r, f, pk) in enumerate(spots):
-        out.append(s.real("car", at=tuple(W(rt, fh, r, f)), yaw=math.degrees(yc), pick=pk, name=f"{name} {k}"))
+        c = s.real("car", at=tuple(W(rt, fh, r, f)), yaw=math.degrees(yc), pick=pk, name=f"{name} {k}"); out.append(c)
+        FX.coating(f"{name} pollen dust coat {k}", c, thick=0.03, step=0.05, seed=k)
     return out
 
 
@@ -360,7 +361,7 @@ def shot1():
     hands on it and shoves it down the pavement; a clean dark strip opens behind it and a yellow drift builds in front."""
     s = D.Shot(globals(), "yellow_street_pusher_drift")
     s.sky("day", sun_az=-150, strength=1.0)
-    s.hero(u=0.3, height=0.16, face_v=0.4, cam_h=0.3, yaw=84)
+    s.hero(u=0.3, height=0.16, face_v=0.3, cam_h=0.3, yaw=84, lens=50, fstop=2.8)
     rt, fh, yc = basis(s)
     s.enter((-0.4, 0.0), t1=0.16)
     suburb(s, rt, fh, yc, seed=1)
@@ -369,8 +370,9 @@ def shot1():
         s.real("pine" if k % 2 else "oak", at=tuple(W(rt, fh, r, 7.9)), yaw=70.0 * k, height=12.0, name=f"street tree tall {k}")
     coat(s)
     GR = (0.82, 0.2, -0.1); t0, t1 = 0.34, 0.64; PUSH = 0.85
-    blade = slab("yard pusher blade", rt, fh, yc, 0.0, 0.06, -0.42, 0.42, 0.012, 0.42, _mat("pusher blue", "#2F6FD0", rough=0.45, metal=0.2))
+    blade = s.real("trash_bin", at=(0, 0, 0), yaw=math.degrees(yc) + 90, height=1.0, name="yard pusher bin")
     s.shove(blade, (PUSH, 0.0), t0, t1, grip=GR)
+    FX.coating("bin pollen dust coat", blade, thick=0.012, step=0.02, seed=4)
     bpy.context.view_layer.update()
     s.sc.frame_set(1); b0 = blade.matrix_world.translation.copy(); pm = pollm()
     heap = _E("pollen drift"); heap.location = (b0.x + rt.x * 0.2, b0.y + rt.y * 0.2, 0.0); heap.rotation_euler.z = yc
@@ -435,12 +437,12 @@ def shot2():
     Performance: he reaches onto the bonnet and writes DATA in the pollen with his hand; the dark paint shows in the
     furrows and a yellow puff comes up into his face."""
     s = D.Shot(globals(), "yellow_car_written_name")
-    s.sky("day", sun_az=-140, strength=1.0)
-    s.hero(u=0.45, height=0.32, face_v=0.72, cam_h=1.9, yaw=30)
+    s.sky("afternoon", sun_az=-140, strength=1.0)
+    s.hero(u=0.4, height=0.3, face_v=0.56, cam_h=1.05, yaw=30, lens=50, fstop=2.8)
     rt, fh, yc = basis(s)
     s.enter((-0.3, 0.12), t1=0.18)
     suburb(s, rt, fh, yc, seed=3)
-    cars(s, rt, fh, yc, ((2.6, 4.6, 1), (-3.0, 5.0, 2)))
+    cars(s, rt, fh, yc, ((1.0, 2.7, 1), (-1.5, 3.3, 2), (3.4, 5.0, 0)))
     t0, t1 = 0.34, 0.62
     car = s.real("car", at=(0, 0, 0), yaw=math.degrees(yc) + 90, pick=3, height=1.05, name="his car")
     ra, rb, f0, f1, zd = deck(car, rt, fh)
@@ -452,16 +454,13 @@ def shot2():
     mv = rt * (Vector((mid.x, mid.y, 0)).dot(rt) + 0.08 - (ra + rb) / 2) + fh * (min(Vector((pa.x, pa.y, 0)).dot(fh), Vector((pb.x, pb.y, 0)).dot(fh)) + 0.03 - f1)
     car.location = Vector(car.location) + Vector((mv.x, mv.y, 0)); bpy.context.view_layer.update()
     ra, rb, f0, f1, zd = deck(car, rt, fh)
-    coat(s, ground=1.2, skip=("his car",))
-    for k_, en in enumerate((0, -1)):
-        a_, b_, c_, d_, z_ = deck(car, rt, fh, end=en)
-        FX.powder(f"car pollen dust layer {k_}", W(rt, fh, (a_ + b_) / 2, (c_ + d_) / 2, z_ + 0.004), (b_ - a_, d_ - c_), yaw=yc, thick=0.022, step=0.02, seed=7 + k_, edge=0.05)
-    st = FX.powder("bonnet pollen dust layer", W(rt, fh, (ra + rb) / 2, (f0 + f1) / 2, zd + 0.004), (rb - ra, f1 - f0), yaw=yc, thick=0.026, step=0.008, seed=5, edge=0.04)
+    coat(s, skip=("his car",))
+    st = FX.coating("car pollen dust coat", car, thick=0.009, step=0.012, fine=(tuple(W(rt, fh, (ra + rb) / 2, (f0 + f1) / 2, zd)), max(rb - ra, f1 - f0) * 0.62), fine_step=0.0035, seed=5)
     e = _E("write grip")
     s.handle(e, rel([(0.2, A), (t0, A), (t1, B), (1.0, B)], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
     sz = min(0.3, (f1 - f0) * 0.31, (rb - ra - 0.05) / 3.4 * 0.72); wd = sz * 3.4
     org = W(rt, fh, ra + 0.05, max(f0 + 0.06, f1 - 0.2 - sz * 2.0), zd + 0.004)
-    FX.powder_write(st, "DATA", org, rt, fh * 2.0, sz, max(0.02, sz * 0.2), D._F(s.T(t0)), D._F(s.T(t1)), gap=0.2)
+    FX.coating_write(st, "DATA", org, rt, fh * 2.0, sz, max(0.012, sz * 0.2), D._F(s.T(t0)), D._F(s.T(t1)), gap=0.25)
     puff(s, (pb.x, pb.y, zd), t1 - 0.04, w=0.5, h=0.7, dur=2.2, dens=4.0, seed=3.0, name="bonnet pollen dust")
     caused(s, st)
     s.act([(0.05, "face", "worried"), (t1 + 0.02, "face", "surprised", 0.8)])
@@ -469,7 +468,7 @@ def shot2():
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("on a yellow street Data stands at his parked car, whose bonnet is buried in thick yellow powder, and writes the letters D A T A in it with his hand; the dark paint shows in the furrows and a yellow puff comes up into his face",
               [st], 0.1, 0.95, moves=[])
-    s.push(0.0, 1.0, to=Vector((mid.x, mid.y, zd)), k=0.08)
+    s.crane(0.28, 0.8, 0.75, look=Vector((mid.x, mid.y, zd + 0.12)), to=Vector((mid.x, mid.y, zd)), k=0.35)
     return s.done()
 
 
@@ -483,7 +482,7 @@ def shot3():
     out of the branches and rolls down the street like smoke."""
     s = D.Shot(globals(), "pine_shove_pollen_cloud")
     s.sky("day", sun_az=-150, strength=1.0)
-    s.hero(u=0.3, height=0.22, face_v=0.3, cam_h=0.45, yaw=72)
+    s.hero(u=0.3, height=0.22, face_v=0.34, cam_h=0.64, yaw=72, lens=50, fstop=2.8)
     rt, fh, yc = basis(s)
     s.enter((-0.45, 0.0), t1=0.16)
     suburb(s, rt, fh, yc, seed=5)
@@ -516,7 +515,7 @@ def shot4():
     the ice away across the garden, and behind him every bare tree bursts into leaf in a yellow puff, one after another."""
     s = D.Shot(globals(), "garden_last_snowman_trees_burst")
     s.sky("day", sun_az=-140, strength=1.0)
-    s.hero(u=0.2, height=0.42, face_v=0.36, cam_h=0.3, yaw=84)
+    s.hero(u=0.2, height=0.42, face_v=0.4, cam_h=0.8, yaw=84, lens=50, fstop=2.8)
     rt, fh, yc = basis(s)
     s.enter((-0.4, 0.0), t1=0.16)
     FX.ground("grass", area=(-30, 30, -30, 30), relief=0.04, seed=4, name="garden lawn", tint=GREEN)
@@ -570,7 +569,7 @@ def shot5():
     tailpipe onto the little pine, which swells to three times its size and bursts yellow."""
     s = D.Shot(globals(), "car_shoved_exhaust_pine")
     s.sky("day", sun_az=-150, strength=1.0)
-    s.hero(u=0.42, height=0.26, face_v=0.38, cam_h=0.4, yaw=84)
+    s.hero(u=0.46, height=0.26, face_v=0.4, cam_h=0.72, yaw=84, lens=50, fstop=2.8)
     rt, fh, yc = basis(s)
     s.enter((-0.4, 0.0), t1=0.16)
     FX.ground("grass", area=(-30, 30, -30, 30), relief=0.03, seed=6, name="garden lawn", tint=GREEN)
@@ -587,7 +586,7 @@ def shot5():
     ex = FX.billow("exhaust smoke cloud", [tuple(tail)], tuple(-rt * 0.7 + fh * 0.45), D._F(s.T(0.2)), D._F(s.T(0.99)), n=70, size=0.13, life=70,
                    col=(0.42, 0.42, 0.44), rise=0.25, spread=0.12, seed=5, grow=2.0)
     ex["root"].parent = car; ex["root"].matrix_parent_inverse = car.matrix_world.inverted()
-    pq = W(rt, fh, Vector((hm.x, hm.y, 0)).dot(rt) - 0.5, Vector((hm.x, hm.y, 0)).dot(fh) + 0.45)
+    pq = W(rt, fh, Vector((hm.x, hm.y, 0)).dot(rt) - 0.4, Vector((hm.x, hm.y, 0)).dot(fh) + 0.45)
     small = s.real("spruce", at=(pq.x, pq.y, 0.0), yaw=10, height=1.3, name="exhaust pine")
     sc = tuple(small.scale)
     _keyscale(s, small, [(0.0, sc), (0.36, sc), (0.6, tuple(v * 1.6 for v in sc)), (0.85, tuple(v * 2.3 for v in sc)), (1.0, tuple(v * 2.4 for v in sc))])

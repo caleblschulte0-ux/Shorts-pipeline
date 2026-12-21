@@ -177,11 +177,17 @@ class Shot:
         return FX.ground(kind, area=area, **kw)
 
     # ------------------------------------------------------------------------------------------------ the hero and the lens
-    def hero(self, u=0.3, height=0.42, yaw=None, face_v=0.56, cam_h=None, costume=None):
+    lens = LENS; tanv = TANV; tanh = TANH
+
+    def hero(self, u=0.3, height=0.42, yaw=None, face_v=0.56, cam_h=None, costume=None, lens=None, fstop=None):
         """Data at the origin, three-quarter to the lens, his face at (u, face_v) of the frame and `height` of it
-        tall, on a LOCKED 24 mm lens. yaw: degrees he is turned toward frame right (+) or left (-); default: turned
+        tall. lens: 24 mm unless given; a LONG lens (50-85) stands further back, so the world behind him is big and
+        close and the sky is a strip, and fstop 2.0-4.0 lets it fall soft behind him (the film look; 24 mm at f/11
+        is a phone snapshot: a small figure on a wide flat ground under half a frame of sky). yaw: degrees he is turned toward frame right (+) or left (-); default: turned
         a little toward the far side of the frame, where the event is."""
         d = self.data = self.G["load_data"]()
+        if lens: self.lens = float(lens); self.tanv = 18.0 / self.lens; self.tanh = self.tanv * 9.0 / 16.0
+        LENS = self.lens
         if yaw is None: yaw = 24 if u < 0.5 else -24
         d.place(0.0, 0.0, yaw); self.yaw = yaw
         d._own = {o.name for o in bpy.data.objects if o.type == 'MESH' and o.parent == d.arm}   # HIM; anything later is worn (store/fit.py)
@@ -191,7 +197,7 @@ class Shot:
         c0 = Vector((0.35 * side, -2.2, h)); l0 = Vector((0.0, 0.0, 0.55))
         C, L = compose.frame_data(d, c0, l0, LENS, face_at=(u, face_v), height=height, t=0.0, fps=FPS)
         C.z = max(0.12, C.z)
-        self.cam = K.camera(tuple(C), tuple(L), lens=LENS, fstop=11.0)
+        self.cam = K.camera(tuple(C), tuple(L), lens=LENS, fstop=fstop or 11.0)
         self._basis()
         fv = face_v
         for _ in range(4):                  # the title would sit on his face: the same shot, his face lower, measured again
@@ -235,20 +241,20 @@ class Shot:
 
     def air(self, u, v, depth):
         """the point in the air at (u, v) of the frame, `depth` metres along the lens's axis"""
-        return self.C + (self.fw + self.rt * ((u - 0.5) * 2 * TANH) + self.up * ((v - 0.5) * 2 * TANV)) * depth
+        return self.C + (self.fw + self.rt * ((u - 0.5) * 2 * self.tanh) + self.up * ((v - 0.5) * 2 * self.tanv)) * depth
 
     def spot(self, u, v, z=0.0):
         """the point of the GROUND (height z) whose picture is at (u, v) of the frame: how a thing is stood in a
         photographed place. Read (u, v) off the scout sheet (daily/scout.py): a spot on the open floor, in front of the
         photograph's own walls and furniture (v under about 0.4; the floor ends where the wall starts)"""
-        d = self.fw + self.rt * ((u - 0.5) * 2 * TANH) + self.up * ((v - 0.5) * 2 * TANV)
+        d = self.fw + self.rt * ((u - 0.5) * 2 * self.tanh) + self.up * ((v - 0.5) * 2 * self.tanv)
         if d.z >= -1e-4: raise SystemExit(f"director: ({u}, {v}) is above the horizon, there is no ground there")
         return self.C + d * ((z - self.C.z) / d.z)
 
     def see(self, p):
         """(u, v, depth) of a world point"""
         r = Vector(p) - self.C; d = r.dot(self.fw)
-        return (0.5 + r.dot(self.rt) / (2 * TANH * d), 0.5 + r.dot(self.up) / (2 * TANV * d), d)
+        return (0.5 + r.dot(self.rt) / (2 * self.tanh * d), 0.5 + r.dot(self.up) / (2 * self.tanv * d), d)
 
     # ------------------------------------------------------------------------------------------------ props
     def model(self, aid, u=0.7, depth=3.0, yaw=0.0, scale=1.0, z=0.0, name=None, at=None, only=None, v=None):
@@ -429,7 +435,7 @@ class Shot:
         shares t0 and t1 pulls way back to the hero framing, revealing what he was standing next to"""
         d = self.data
         c0 = self.C + (Vector((0, 0, 0.55)) - self.C) * 0.6
-        C, L = compose.frame_data(d, c0, Vector((0.0, 0.0, 0.55)), LENS, face_at=face, height=tight, t=0.0, fps=FPS)
+        C, L = compose.frame_data(d, c0, Vector((0.0, 0.0, 0.55)), self.lens, face_at=face, height=tight, t=0.0, fps=FPS)
         C.z = max(0.12, C.z)
         self._open = (self.T(t0), self.T(t1), Vector(C), (Vector(L) - Vector(C)).normalized())
 
