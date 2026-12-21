@@ -884,6 +884,8 @@ STILL_NEAR = 0.12         # a detection this near a still (share of width) is it
 FLAT_STD = 2.5            # a line this even, in every sample, is a flat bar
 FLAT_DRIFT = 4.0          # ...whose level never moves
 BORDER_MIN = 0.04         # a bar at least this share of the frame is trimmed
+BACKGROUND_SHARE = 0.4    # a face under this share of the biggest one's height
+                          # is behind it: a wall logo, a fan, a photographer
 
 
 def _even_crop(w: float, h: float, x: float, y: float) -> tuple:
@@ -915,11 +917,24 @@ def face_extents(an: dict, t0: float = 0.0, t1: float | None = None) -> list:
         g["los"].append(cx - h * HEAD_HALF)
         g["his"].append(cx + h * HEAD_HALF)
         g["times"].add(t)
-    out = []
+    kept = []
     for g in groups:
         hs = sorted(g["hs"])
-        if len(g["times"]) / n < KEEP_PRESENCE \
-                or hs[len(hs) // 2] < KEEP_FACE_H * sh:
+        g["h"] = hs[len(hs) // 2]
+        if len(g["times"]) / n < KEEP_PRESENCE or g["h"] < KEEP_FACE_H * sh:
+            continue
+        kept.append(g)
+    # WHAT IS BEHIND THE PERSON IS NOT A PARTY TO THE SHOT (the judge,
+    # 2026-12-21, four times of Bucky Irving in a close-up between two
+    # team logos: "a thin band over a dark blur ... crop tighter on his
+    # face"). `live_subjects` drops a logo only when it never moves, and a
+    # hand-held camera moves everything; the tall crop the framer chose was
+    # widened to 1020 of 1280 columns to keep a logo "whole". A face well
+    # under the size of the biggest one in the same span sits behind it.
+    top = max((g["h"] for g in kept), default=0.0)
+    out = []
+    for g in kept:
+        if g["h"] < BACKGROUND_SHARE * top:
             continue
         los, his = sorted(g["los"]), sorted(g["his"])
         k = len(los) // 10                    # drop a stray tenth each side
@@ -1652,7 +1667,8 @@ LAST_SPANS: list = []     # the last burned_subtitles() read, for the ledger
 def build(video: Path, work: Path,
           analyze_on: Path | None = None,
           an: dict | None = None, title: str = "",
-          broadcast: bool = False) -> tuple[Path | None, dict]:
+          broadcast: bool = False,
+          captioned: bool | None = None) -> tuple[Path | None, dict]:
     """Analyze → classify → plan → render. (path|None, summary). NEVER
     raises; None → caller's blur-fill whole-frame fallback.
 
@@ -1670,7 +1686,13 @@ def build(video: Path, work: Path,
     channel): no facecam-over-gameplay or face-beside-content layout, a
     still "face" frames nothing, no crop cuts through a face, and a shot
     no tall crop serves is a taller window, never the whole frame shrunk
-    to a band (see `keep_faces`)."""
+    to a band (see `keep_faces`).
+
+    `captioned` is what a caller that READ the screen against what is said
+    knows: False, the words on screen are not what is being said (a name
+    bar, a ticker, a headline strap), so they are no reason to show the
+    whole frame; None, nobody read it and wide words in the bottom band
+    are taken for subtitles as before."""
     summary = {"layout": "wide", "reason": "analysis unavailable",
                "shots": []}
     try:
@@ -1687,6 +1709,15 @@ def build(video: Path, work: Path,
             analyze_on or video, _probe_wh_dur(analyze_on or video)[2])
         if an["sw"] > an["sh"]:
             summary["subtitle_spans"] = list(LAST_SPANS)
+        if subbed and captioned is False:
+            # A TICKER IS NOT A SUBTITLE (the judge, 2026-12-21, of Paul
+            # Skenes on a talk show with a name bar and a scrolling ticker
+            # under him: "a small letterboxed strip"). Words ran across
+            # the bottom band, so the whole frame went out in a band on a
+            # blur, while the read of those words against the transcript
+            # had already said they were not what he was saying.
+            summary["graphics_not_subtitles"] = True
+            subbed = False
         if subbed:
             summary["reason"] = ("the footage has its own subtitles across "
                                  "the frame — shown whole, not cropped")
