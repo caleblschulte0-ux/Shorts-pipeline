@@ -2065,12 +2065,14 @@ def _story_attempt(pkg: dict, log: dict, work: Path, out_mp4: Path,
             # answer. A candidate holding a clip the refused one did not is
             # a new hypothesis and goes ahead (already_tried says so).
             _was = clip_memory.already_tried(_memory(), urls)
-            if _was and cluster.get("proven_edl") \
-                    and not clip_memory.settles_approved(_was):
+            if _was and cluster.get("proven_edl"):
                 # the operator watched THIS edit and said post it; an older
                 # refusal of its footage does not outrank them (2026-10-30:
-                # xQc vs the NoPixel cops was skipped on a 10-16 refusal)
-                _was = None
+                # xQc vs the NoPixel cops was skipped on a 10-16 refusal).
+                # A mechanical refusal of the approved edit itself does:
+                # the same cut renders to the same 21s every run.
+                if not clip_memory.settles_approved(_was):
+                    _was = None
             if _was:
                 print(f"[story] {who}: refused on {_was.get('d', '?')} — "
                       f"{_was.get('why', '')[:80]} — skipped", flush=True)

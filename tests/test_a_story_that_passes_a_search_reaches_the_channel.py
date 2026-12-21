@@ -165,9 +165,9 @@ class AnApprovedEditThatCannotPassIsNotRenderedEveryRun(unittest.TestCase):
         from pathlib import Path
         src = (Path(__file__).resolve().parent.parent / "scripts"
                / "run_third.py").read_text()
-        self.assertRegex(
-            src, r'cluster\.get\("proven_edl"\)\s*\\\s*\n\s*and not '
-                 r'clip_memory\.settles_approved\(_was\)')
+        at = src.index('if _was and cluster.get("proven_edl"):')
+        self.assertIn("if not clip_memory.settles_approved(_was):",
+                      src[at:at + 700])
         at = src.index('_story_verdict(elbl, "duration"')
         self.assertIn("clip_memory.MECHANICAL if _approved",
                       src[at:at + 1200])
