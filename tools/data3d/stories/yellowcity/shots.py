@@ -187,7 +187,7 @@ def asphalt(name="street asphalt", tint="#55575B"):
 def suburb(s, rt, fh, yc, night=False, houses=4, seed=0):
     """a suburban street in the lens frame: he stands on the near pavement (f < 0.9), the road runs across behind
     him, then the far pavement, lawns and a row of real houses"""
-    quad("street", rt, fh, -40, 40, 0.9, 6.2, 0.0, asphalt())
+    quad("street", rt, fh, -40, 40, 0.88, 6.22, -0.07, asphalt())   # BELOW the kerbs: a street laid above its pavement left an open black seam
     cm = conc("pavement concrete", scale=1.2)
     slab("near pavement", rt, fh, yc, -40, 40, -9, 0.9, -0.3, -0.02, cm)
     slab("far pavement", rt, fh, yc, -40, 40, 6.2, 7.4, -0.3, 0.05, cm)
@@ -280,7 +280,7 @@ def pollm(name="pollen yellow"):
 GROUNDS = ("street", "pavement", "lawn", "garden lawn")
 
 
-def coat(s, lo=0.55, ground=1.36, only=None, skip=()):
+def coat(s, lo=0.55, ground=1.12, only=None, skip=()):
     """pollen lies on everything that faces up: every mesh in the scene but Data wears it (lo: higher coats less)"""
     arm = s.data.arm; mine = {arm} | set(arm.children_recursive)
     for o in list(bpy.data.objects):
@@ -459,7 +459,7 @@ def shot2():
     e = _E("write grip")
     s.handle(e, rel([(0.2, A), (t0, A), (t1, B), (1.0, B)], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
     sz = min(0.3, (f1 - f0) * 0.31, (rb - ra - 0.05) / 3.4 * 0.72); wd = sz * 3.4
-    org = W(rt, fh, ra + 0.05, max(f0 + 0.06, f1 - 0.2 - sz * 2.0), zd + 0.004)
+    org = W(rt, fh, (ra + rb) / 2 - sz * 3.55 / 2, max(f0 + 0.06, f1 - 0.2 - sz * 2.0), zd + 0.004)
     FX.coating_write(st, "DATA", org, rt, fh * 2.0, sz, max(0.012, sz * 0.2), D._F(s.T(t0)), D._F(s.T(t1)), gap=0.25)
     puff(s, (pb.x, pb.y, zd), t1 - 0.04, w=0.5, h=0.7, dur=2.2, dens=4.0, seed=3.0, name="bonnet pollen dust")
     caused(s, st)
@@ -535,17 +535,17 @@ def shot4():
     nose = K.cyl("snowman carrot", (-fh.x * 0.13, -fh.y * 0.13, 0.72), 0.018, 0.1, _mat("carrot", "#E8731A", rough=0.6), rot=(math.pi / 2, 0, yc)); nose.parent = man
     for k, dr in enumerate((-0.04, 0.04)):
         e_ = K.sph(f"snowman eye {k}", (rt.x * dr - fh.x * 0.085, rt.y * dr - fh.y * 0.085, 0.76), 0.016, _mat("coal", "#101010", rough=0.6)); e_.parent = man
-    t0, t1 = 0.34, 0.6
-    s.shove(man, (0.5, 0.0), t0, t1)
+    t0, t1 = 0.34, 0.74      # HE is what ends the winter: the snowman melts under his hands as he drives it across the
+    s.shove(man, (1.2, 0.0), t0, t1)   # garden, and each tree bursts as it passes (judge 2026-12-21: "Data stands and watches")
     ice = man
-    _keyscale(s, man, [(0.0, (1, 1, 1)), (t0, (1, 1, 1)), (t1, (1.1, 1.1, 0.8)), (0.74, (1.35, 1.35, 0.42)), (0.9, (1.6, 1.6, 0.2)), (1.0, (1.7, 1.7, 0.16))])
+    _keyscale(s, man, [(0.0, (1, 1, 1)), (t0, (1, 1, 1)), (0.54, (1.08, 1.08, 0.86)), (t1, (1.2, 1.2, 0.68)), (0.86, (1.5, 1.5, 0.3)), (1.0, (1.7, 1.7, 0.16))])
     spots = ((-0.5, 2.6), (0.5, 3.1), (1.5, 2.6), (2.5, 3.1))
     woke = []
     for k, (r, f) in enumerate(spots):
         q = W(rt, fh, r, f)
         bare = s.real("bare_tree", at=tuple(q), yaw=50.0 * k, height=4.2, name=f"bare tree {k}")
         leaf = s.real("oak", at=tuple(q), yaw=50.0 * k, height=4.4, name=f"woken tree {k}")
-        tk = 0.4 + 0.1 * k
+        tk = 0.38 + 0.11 * k
         s.appear(bare, tk, show=False); s.appear(leaf, 0.0, show=False); s.appear(leaf, tk)
         sc = tuple(leaf.scale)
         _keyscale(s, leaf, [(0.0, tuple(v * 0.7 for v in sc)), (tk, tuple(v * 0.7 for v in sc)), (tk + 0.06, tuple(v * 1.05 for v in sc)), (tk + 0.1, sc), (1.0, sc)])
@@ -554,7 +554,7 @@ def shot4():
                   tuple(rt * 0.25 - fh * 0.3), D._F(s.T(tk)), D._F(s.T(min(0.99, tk + 0.45))), n=12, size=0.16, life=70, rise=0.3, spread=0.25, seed=20 + k, grow=1.9)
     caused(s, ice, *woke)
     s.follow(1.0, t0, t1)
-    s.act([(0.05, "face", "determined"), (0.78, "face", "surprised", 1.0)])
+    s.act([(0.05, "face", "determined"), (0.82, "face", "surprised", 1.0)])
     nm = ["garden lawn", "garden", "house", "hedge spruce", "old snow", "snowman", "bare tree", "woken tree", "tree pollen dust", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("in a late-winter garden with patches of old snow, Data shoves the last snowman out of the garden with both hands; as it goes, the row of four bare trees behind him bursts into green leaf one after another, each in a cloud of yellow pollen, while the snowman slumps and melts",

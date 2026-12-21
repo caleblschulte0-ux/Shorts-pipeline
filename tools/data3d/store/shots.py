@@ -429,6 +429,33 @@ SOURCE_MTIME = max(os.path.getmtime(f) for f in [os.path.join(STORY_DIR, "shots.
 print(f"SHOT {SHOT} T0={T0:.2f} T1={T1:.2f} NF={NF} G0={G0}")
 json.dump([G0 + f for f in INBETWEEN], open(os.path.join(OUT, "inbetween.json"), "w"))
 from bpy_extras.object_utils import world_to_camera_view as _w2c
+# THE CAPTION NEVER COVERS WHAT THE SHOT IS ABOUT (store/director.py SUBJECTS; caaleb 2026-12-21). Where his head and
+# the shot's subjects sit on screen is measured over the shot; of the bands story/assemble.py can use, the one they
+# touch least is stamped into every frame's metadata ("caps=low" / "caps=high"), and the assembler reads it there.
+CAP_BANDS = {"low": (0.275, 0.385), "high": (0.75, 0.85)}   # share of the frame's height, from the BOTTOM
+def _caption_band():
+    _dir = sys.modules.get("director"); subj = list(getattr(_dir, "SUBJECTS", [])) if _dir else []
+    hb = data.arm.pose.bones.get("head"); score = {k: 0.0 for k in CAP_BANDS}; _f0 = sc.frame_current
+    for f in sorted({1 + round((NF - 1) * i / 9) for i in range(10)}):
+        sc.frame_set(f); bpy.context.view_layer.update(); spans = []
+        if hb is not None:
+            ys = [_w2c(sc, sc.camera, data.arm.matrix_world @ v) for v in (hb.head, hb.tail)]
+            if all(q.z > 0 for q in ys):
+                lo_, hi_ = min(q.y for q in ys), max(q.y for q in ys); pad = (hi_ - lo_) * 0.35
+                if 0.1 < (ys[0].x + ys[1].x) / 2 < 0.9: spans.append((lo_ - pad, hi_ + pad, 1.0))
+        for what, w in subj:
+            try: q = _w2c(sc, sc.camera, what.matrix_world.translation if hasattr(what, "matrix_world") else what)
+            except ReferenceError: continue
+            if q.z > 0 and 0.05 < q.x < 0.95 and 0 < q.y < 1: spans.append((q.y - 0.05, q.y + 0.05, w))
+        for k, (b0, b1) in CAP_BANDS.items():
+            score[k] += sum(w * max(0.0, min(b1, hi_) - max(b0, lo_)) / (b1 - b0) for lo_, hi_, w in spans)
+    sc.frame_set(_f0)
+    band = "high" if score["low"] > score["high"] + 0.5 else "low"   # the usual band unless it is clearly the busier one
+    print(f"CAPTIONS shot {SHOT}: {band} (covered: low {score['low']:.1f}, high {score['high']:.1f}; {len(subj)} subject(s))", flush=True)
+    return band
+try:
+    sc.render.use_stamp_note = True; sc.render.stamp_note_text = "caps=" + _caption_band(); sc.render.use_stamp = False
+except Exception as _e: print(f"CAPTIONS shot {SHOT}: not measured ({_e}); the usual band", flush=True)
 _seen = []       # (frame png, Data's box on screen) for the EMPTY check (store/empty.py)
 import floor     # the frame is mostly dirt (caaleb 2026-12-12: "90% of this frame is dirt"), store/floor.py
 _floor = []

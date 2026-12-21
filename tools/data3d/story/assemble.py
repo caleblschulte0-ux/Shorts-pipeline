@@ -76,11 +76,13 @@ def ts(t):
 SAFE_L, SAFE_R = 100, 190          # px from the left / right edge
 HOOK_TOP = 270                     # px from the top to the hook's first line
 CAP_BOTTOM = 560                   # px from the bottom to the caption's baseline: the caption ends at y ~1360
+CAP_HIGH_TOP = 300                 # px from the top to the caption when a shot's subject sits in the usual band
 ass = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "", "[V4+ Styles]",
        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
        f"Style: Title,DejaVu Sans,112,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,9,3,8,{SAFE_L},{SAFE_R},{HOOK_TOP},1",
        f"Style: Hook,DejaVu Sans,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,8,{SAFE_L},{SAFE_R},{HOOK_TOP},1",
        f"Style: Cap,DejaVu Sans,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,2,{SAFE_L},{SAFE_R},{CAP_BOTTOM},1",
+       f"Style: CapHi,DejaVu Sans,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,8,{SAFE_L},{SAFE_R},{CAP_HIGH_TOP},1",
        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 # THE OPENING (operator 2026-12-02, "everyone swipes away"; daily/opening.py). A story with `hook_text` puts THOSE
 # words on screen from frame one, big, for the hook line's whole window, and the first line is captioned below like
@@ -122,19 +124,31 @@ for i, w in enumerate(hw):
     a = h0 + speak * acc / tot; acc += syl(w); b = h0 + speak * acc / tot if i < len(hw) - 1 else win[0][1]
     txt = " ".join(("{\\c&H00D7FF&}" + x + "{\\c&HFFFFFF&}") if j == i else x for j, x in enumerate(hw))
     ass.append(f"Dialogue: 0,{ts(a)},{ts(b)},Hook,,0,0,0,,{txt}")
+# THE CAPTION NEVER COVERS WHAT THE SHOT IS ABOUT (caaleb 2026-12-21: the name Data wrote was "unreadable", and the
+# rebuilt cut put a caption across it). store/shots.py measures where his face and the shot's subjects sit and stamps
+# "caps=low" or "caps=high" into every frame it renders; a line is captioned in the band its own shot's frames name.
+# The first line stays low under the hook title. A frame with no stamp (an older render) gets the usual band.
+_frames_sorted = sorted(frames.glob("f*.png"))
+def cap_style(a0, a1):
+    if HOOK_TEXT and (a0, a1) == tuple(win[0]): return "Cap"
+    try:
+        note = Image.open(_frames_sorted[min(len(_frames_sorted) - 1, int((a0 + a1) / 2 * FPS))]).text.get("Note", "")
+    except Exception: note = ""
+    return "CapHi" if "caps=high" in note else "Cap"
 # every other line: chunks of up to three words, timed by their length
 _k = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 _HOOKW = {_k(w) for w in (HOOK_TEXT or "").split()}
 for (a0, a1), line in list(zip(win, lines))[0 if HOOK_TEXT else 1:]:
     ws = line.split(); chunks = [ws[i:i + 3] for i in range(0, len(ws), 3)]
     s0, s1 = spoken(a0, a1); speak = s1 - s0; tot = sum(syl(w) for c in chunks for w in c); acc = 0
+    _style = cap_style(a0, a1); print(f"CAPTIONS line at {a0:.1f}s: {_style}", flush=True)
     for c in chunks:
         a = s0 + speak * acc / tot; acc += sum(syl(w) for w in c); b = s0 + speak * acc / tot
         # the hook title is on screen through the first line: a caption chunk that only repeats its words is the same
         # words stacked twice over him (judge 2026-12-11, jellyfish: "the title ... and the caption 'JELLYFISH SHUT
         # DOWN' are stacked over Data, the same words twice")
-        if HOOK_TEXT and (a0, a1) == win[0] and all(_k(w) in _HOOKW for w in c): continue
-        ass.append(f"Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{' '.join(c).upper()}")
+        if HOOK_TEXT and (a0, a1) == tuple(win[0]) and all(_k(w) in _HOOKW for w in c): continue
+        ass.append(f"Dialogue: 0,{ts(a)},{ts(b)},{_style},,0,0,0,,{' '.join(c).upper()}")
 (work / "caps.ass").write_text("\n".join(ass) + "\n")
 # atadenoise: a temporal average that follows motion, the last guard against frame-to-frame grain ("the Dr. Katz
 # effect", caaleb 2026-11-11); the shots carry their own camera moves, so there is no global zoom over the cuts

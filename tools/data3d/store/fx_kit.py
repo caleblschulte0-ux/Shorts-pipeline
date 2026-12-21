@@ -350,6 +350,13 @@ def powder(name, centre, size, yaw=0.0, thick=0.03, col=None, step=0.03, seed=0,
     return o
 
 
+def _about(point, weight=3.0):
+    """what is written or drawn is what the shot is ABOUT: no caption goes over it (store/director.py SUBJECTS)"""
+    import sys as _s
+    d = _s.modules.get("director")
+    if d is not None and hasattr(d, "SUBJECTS"): d.SUBJECTS.append((Vector(point), float(weight)))
+
+
 def powder_trace(layer, pts, width, f0, f1, chunks=None, depth=1.0):
     """A FINGER (a stick, a wheel) DRAWN THROUGH A POWDER LAYER: the line `pts` (world x, y points) is pressed out of
     it down to the surface, progressively from frame f0 to f1, the way the line is drawn, with the powder it moved
@@ -357,6 +364,7 @@ def powder_trace(layer, pts, width, f0, f1, chunks=None, depth=1.0):
     (one shape key per piece of the line), so it needs the layer's `step` well under `width`."""
     me = layer.data; Mi = layer.matrix_world.inverted()
     P = [Mi @ Vector((q[0], q[1], layer.matrix_world.translation.z)) for q in pts]
+    _about((sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts), layer.matrix_world.translation.z))
     segs = [(P[i], P[i + 1]) for i in range(len(P) - 1)]; ls = [(b - a).length for a, b in segs]; tot = sum(ls) or 1e-6
     n = chunks or max(1, min(24, int(tot / (width * 1.5)))); cum = [0.0]
     for l_ in ls: cum.append(cum[-1] + l_)
@@ -466,6 +474,7 @@ def coating_trace(layer, pts, width, f0, f1, chunks=None):
     grew from, so the thing's own paint shows in the furrow, with what it moved heaped in a low rim. Progressive."""
     from mathutils import Vector as V
     me = layer.data; surf, nrm = _COAT[layer.name]; P = [V(q) for q in pts]
+    _about(sum(P, V((0, 0, 0))) / len(P))
     segs = [(P[i], P[i + 1]) for i in range(len(P) - 1)]; ls = [(b - a).length for a, b in segs]; tot = sum(ls) or 1e-6
     n = chunks or max(1, min(24, int(tot / (width * 1.5)))); cum = [0.0]
     for l_ in ls: cum.append(cum[-1] + l_)
@@ -502,26 +511,35 @@ def coating_write(layer, word, origin, across, up, size, width, f0, f1, gap=0.3)
         fe = f + (f1 - f0) * l_ / tot; coating_trace(layer, st, width, f, fe); f = fe
 
 
-def billow_mat(col=None, name=None, soft=0.55):
-    """a puff of powder or smoke you can SEE: a lit, matt body whose rim thins away, so a heap of them reads as one cloud"""
-    col = col or POLLEN; name = name or "fx billow dust %02x%02x%02x" % tuple(int(255 * c) for c in col)
+def billow_mat(col=None, name=None, soft=0.55, dense=1.0):
+    """A PUFF OF REAL SMOKE: a volume, thick at its heart and thinning to nothing well inside its own outline, broken
+    by a noise that rides with it. No surface at all, so there is no ball to see (judge 2026-12-21, yellowcity: "round
+    yellow cartoon balls, which look cheap next to the realistic set"; the posting judge: "yellow pom-poms"; caaleb the
+    same day: what we build "looks completely different than everything else"). Overlapping puffs add up to one
+    cloud that the sun lights and shades like the rest of the world."""
+    col = col or POLLEN; name = name or "fx billow dust volume2 %02x%02x%02x %d" % (*[int(255 * c) for c in col], int(dense * 10))
     if name in bpy.data.materials: return bpy.data.materials[name]
-    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
-    bs = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
-    bs.inputs["Roughness"].default_value = 1.0; bs.inputs["Base Color"].default_value = (*[c ** 2.2 for c in col], 1)
-    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (*[c ** 2.2 for c in col], 1); em.inputs["Strength"].default_value = 0.08
-    add = nt.nodes.new("ShaderNodeAddShader"); tr = nt.nodes.new("ShaderNodeBsdfTransparent"); mix = nt.nodes.new("ShaderNodeMixShader")
-    lw = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = soft
-    rp = nt.nodes.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].position = 0.02; rp.color_ramp.elements[1].position = 0.5
-    rp.color_ramp.elements[0].color = (0.3, 0.3, 0.3, 1)
-    nt.links.new(bs.outputs[0], add.inputs[0]); nt.links.new(em.outputs[0], add.inputs[1])
-    nt.links.new(lw.outputs["Facing"], rp.inputs["Fac"]); nt.links.new(rp.outputs["Color"], mix.inputs["Fac"])
-    nt.links.new(add.outputs[0], mix.inputs[1]); nt.links.new(tr.outputs[0], mix.inputs[2]); nt.links.new(mix.outputs[0], out.inputs["Surface"])
-    for k, v in (("blend_method", 'BLEND'), ("surface_render_method", 'BLENDED'), ("shadow_method", 'NONE')):
-        try: setattr(m, k, v)
-        except Exception: pass
-    for k in ("Specular IOR Level", "Specular"):
-        if k in bs.inputs: bs.inputs[k].default_value = 0.0
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; L = nt.links.new
+    for n_ in list(nt.nodes):
+        if n_.type != 'OUTPUT_MATERIAL': nt.nodes.remove(n_)
+    out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
+    vol = nt.nodes.new("ShaderNodeVolumePrincipled"); vol.inputs["Color"].default_value = (*[c ** 2.2 for c in col], 1)
+    vol.inputs["Anisotropy"].default_value = 0.25
+    if "Emission Strength" in vol.inputs:      # a little of its own colour, so the shaded side is dusk yellow, not black
+        vol.inputs["Emission Strength"].default_value = 0.6; vol.inputs["Emission Color"].default_value = (*[c ** 2.2 for c in col], 1)
+    tc = nt.nodes.new("ShaderNodeTexCoord"); ln = nt.nodes.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'
+    fall = nt.nodes.new("ShaderNodeMapRange"); fall.interpolation_type = 'SMOOTHSTEP'      # 1 at the heart, 0 at 0.42 of 0.5
+    fall.inputs["From Min"].default_value = 0.42; fall.inputs["From Max"].default_value = 0.08
+    fall.inputs["To Min"].default_value = 0.0; fall.inputs["To Max"].default_value = 1.0
+    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.2; nz.inputs["Detail"].default_value = 5.0
+    nz.inputs["Roughness"].default_value = 0.6
+    cut = nt.nodes.new("ShaderNodeMapRange"); cut.inputs["From Min"].default_value = 0.3; cut.inputs["From Max"].default_value = 0.75
+    cut.inputs["To Min"].default_value = 0.0; cut.inputs["To Max"].default_value = 1.0
+    mul = nt.nodes.new("ShaderNodeMath"); mul.operation = 'MULTIPLY'; den = nt.nodes.new("ShaderNodeMath"); den.operation = 'MULTIPLY'
+    den.inputs[1].default_value = 24.0 * dense
+    L(tc.outputs["Object"], ln.inputs[0]); L(ln.outputs["Value"], fall.inputs["Value"]); L(tc.outputs["Object"], nz.inputs["Vector"])
+    L(nz.outputs["Fac"], cut.inputs["Value"]); L(fall.outputs["Result"], mul.inputs[0]); L(cut.outputs["Result"], mul.inputs[1])
+    L(mul.outputs[0], den.inputs[0]); L(den.outputs[0], vol.inputs["Density"]); L(vol.outputs[0], out.inputs["Volume"])
     return m
 
 
@@ -531,6 +549,9 @@ def billow(name, sources, drift, f0, f1, n=14, size=0.3, life=46, col=None, rise
     thinning away. Lit bodies, not a gas: it reads at phone size and in a still. Put "dust" or "smoke" in the name."""
     import bmesh
     from mathutils import Vector as V
+    n = n * 2; size = size * 2.0
+    try: bpy.context.scene.cycles.volume_bounces = max(bpy.context.scene.cycles.volume_bounces, 1)
+    except Exception: pass
     rnd = random.Random(seed); mat = billow_mat(col); root = bpy.data.objects.new(name, None); _link(root)
     tex = bpy.data.textures.get("fx billow lumps") or bpy.data.textures.new("fx billow lumps", 'CLOUDS'); tex.noise_scale = 0.22
     base = None; objs = [root]; drift = V(drift)
@@ -542,7 +563,6 @@ def billow(name, sources, drift, f0, f1, n=14, size=0.3, life=46, col=None, rise
                 for pl in me.polygons: pl.use_smooth = True
                 me.materials.append(mat); base = me
             o = bpy.data.objects.new(f"{name} puff {si}-{k}", base); _link(o); o.parent = root
-            md = o.modifiers.new("lumps", 'DISPLACE'); md.texture = tex; md.strength = 0.18; md.texture_coords = 'LOCAL'
             o.visible_shadow = False
             fb = f0 + (f1 - f0) * (k + rnd.random() * 0.8) / n; fd = fb + life * rnd.uniform(0.8, 1.25)
             p0 = V(src) + V((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))) * 0.04

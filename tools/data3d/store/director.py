@@ -46,6 +46,12 @@ LENS = 24.0
 # as the stories written for the old wide lens do). At 50 mm a lens about 0.7 high keeps the sky and the ground both
 # to a strip (measured on the yellow city shots: 0.64-0.8 passed EMPTY and FLOOR, 0.45 was half sky, 1.1 was dirt).
 FILM_LENS = 50.0; FILM_FSTOP = 2.8; FILM_CAM_H = 0.7
+# WHAT THE SHOT IS ABOUT (caaleb 2026-12-21, of the name Data wrote in the pollen: "unreadable"; the judge of the cut
+# rebuilt that day: a caption sat across the written name). Every shot keeps a list of the things a viewer has to SEE:
+# what the lens cranes or racks to, what his hands work, anything a story names with s.subject(). store/shots.py
+# measures where they and his face sit on screen and stamps the caption band that covers them least into every frame;
+# story/assemble.py reads it. Nobody places a caption by hand.
+SUBJECTS = []
 TANV = 18.0 / LENS                 # half the frame's height at 1 m (scene_kit.camera: a 36 mm vertical sensor)
 TANH = TANV * 9.0 / 16.0           # half its width
 U = K.U
@@ -70,6 +76,7 @@ class Shot:
         self.G = G; self.DUR = G["DUR"]; self.NF = G["NF"]; self.sc = bpy.context.scene
         self.name = place; self.data = None; self.cam = None; self.conseq = []; self.grips = (); self._light = None
         self._env = None; self._shakes = []; self._acts = []; self._n = 0; self.things = {}
+        del SUBJECTS[:]
         self.sc.render.resolution_x, self.sc.render.resolution_y = 1080, 1920
 
     # ------------------------------------------------------------------------------------------------ time
@@ -474,10 +481,15 @@ class Shot:
         C.z = max(0.12, C.z)
         self._open = (self.T(t0), self.T(t1), Vector(C), (Vector(L) - Vector(C)).normalized())
 
+    def subject(self, what, weight=2.0):
+        """a thing this shot is ABOUT (a world point or an object): no caption is laid over it"""
+        if what is not None: SUBJECTS.append((what if hasattr(what, "matrix_world") else Vector(what), float(weight)))
+
     def crane(self, t0, t1, rise, look=None, k=0.0, to=None):
         """CAUSE TO EFFECT: the lens rises `rise` metres (and dollies k toward `to`) while its aim turns up to `look`,
         from his hands to what they set off"""
         base = self.C if to is None else Vector(to)
+        self.subject(look, 3.0); self.subject(to, 3.0)
         tgt = self.C + (base - self.C) * k + Vector((0, 0, rise))
         self._pushes = getattr(self, "_pushes", []) + [(self.T(t0), self.T(t1), tgt, 1.0, None if look is None else Vector(look))]
 
@@ -495,6 +507,7 @@ class Shot:
     def rack(self, t0, t1, to, back=None):
         """DISCOVERY: a shallow lens, focus on him, then between t0 and t1 the focus pulls to `to` (a world point or an
         object) so what he has seen sharpens as he goes soft; back=(t2, t3) pulls it back to him"""
+        self.subject(to, 3.0)
         self._racks = getattr(self, "_racks", []) + [(self.T(t0), self.T(t1), to, None if back is None else (self.T(back[0]), self.T(back[1])))]
         self.cam.data.dof.use_dof = True; self.cam.data.dof.aperture_fstop = 2.0
 
@@ -691,7 +704,7 @@ class Shot:
         yaw, or enter(yaw=)), and enter() has to end about 0.18 of the shot before t0 so his arms have time. His hands
         stay on it until `hold` (a share; default: the end of the shot). A lens that follows him fully cancels the push
         on screen: s.follow(0.5..0.75, t0, t1). Call BEFORE s.act()."""
-        o = self._real_for(o)
+        o = self._real_for(o); self.subject(o, 1.0)
         d = self.data; T0, T1 = self.T(t0), self.T(t1)
         p0 = d._obj_loc(T0)[0].copy(); v = self._lens_xy(by)
         if place: self.bring(o, grip, max(0.0, t0 - 0.01), toward=by)
@@ -711,7 +724,7 @@ class Shot:
         does to it (the sway, the cloud, the fruit falling) from t1. place=True stands its ORIGIN `r` (its radius: a
         trunk's, a post's) plus a palm's gap beyond where his hands END, so a tree is placed by its trunk and not by
         its crown. He has to face it (hero yaw). Call BEFORE s.act()."""
-        o = self._real_for(o)
+        o = self._real_for(o); self.subject(o, 1.0)
         d = self.data; T0, T1 = self.T(t0), self.T(t1)
         p0 = d._obj_loc(T0)[0].copy(); f = Vector(d.forward()); f = Vector((f[0], f[1], 0)).normalized()
         if place:
@@ -764,7 +777,7 @@ class Shot:
         pile). It moves rigidly with his body, so his arms do not stutter the way a palm-carried prop does through a
         walk. place=True centres it on his palms first; it is in his hands from the first frame, so open the shot on
         him already holding it (or s.appear it). Keep it lighter-looking than he is tall. Call BEFORE s.act()."""
-        o = self._real_for(o)
+        o = self._real_for(o); self.subject(o, 1.0)
         d = self.data; T0, T1 = self.T(t0), self.T(t1)
         p0 = d._obj_loc(T0)[0].copy(); v = self._lens_xy(by)
         back = self._fit_carry(o, grip, max(0.0, t0 - 0.01)) if place else 0.0

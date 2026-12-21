@@ -350,3 +350,26 @@ Data is the approved model, never rebuilt. The world is BUILT in 3D, never a pho
 no set, prop gag or background is reused across videos. Props he is near match the place's look (no "Scooby-Doo
 effect"): scanned models or plain real materials, never toy boxes. No hold on a still picture: give him something to
 do every second or so (`s.act`). Always look at stills before a full render. Posting waits for the operator.
+
+## The caption never covers what the shot is about (2026-12-21)
+
+caaleb, of the name Data wrote in the pollen: "unreadable"; the rebuilt cut then laid a caption across it. Nobody
+places a caption by hand. Every shot keeps a list of what a viewer has to SEE (`director.SUBJECTS`): what the lens
+cranes or racks to, what his hands shove, lean on or carry, anything written with `FX.coating_write` /
+`FX.powder_write`, and anything a story names with `s.subject(point_or_object)`. `store/shots.py` measures where
+those and his face sit on screen over the shot and stamps `caps=low` or `caps=high` into every frame's metadata;
+`story/assemble.py` captions each line in the band its own frames name (the first line stays low, under the hook).
+The log line is `CAPTIONS shot N: ...`.
+
+## Smoke is a volume, never a ball (2026-12-21)
+
+Two judges and caaleb named the pollen clouds as "cartoon balls" / "pom-poms". `FX.billow` puffs are now volumes
+(`billow_mat`): thick at the heart, gone well inside their own outline, broken by noise, lit and shaded by the sun.
+Same call, same arguments; grey `col` is exhaust. They cost about four times a surface puff to render, so give a
+cloud the sources it needs and no more.
+
+## A street is below its kerbs
+
+A road laid above its pavement leaves an open seam the lens reads as a black line across the frame. The road deck
+sits under the pavement top, and the pavement block's own side is the kerb. Ground pollen (`coat(ground=1.12)`) is
+one blanket, not blotches that show the asphalt.
