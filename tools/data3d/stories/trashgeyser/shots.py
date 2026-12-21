@@ -438,7 +438,7 @@ def shot1():
     s.haul(bag, (0.9, 0.0), 0.2, 0.62)
     s.follow(0.6, 0.2, 0.62)
     s.subject(top, 2.0)
-    s.act([(0.05, "face", "worried"), (0.66, "look", top), (0.74, "alarmed")])
+    s.act([(0.05, "face", "worried"), (0.66, "look", top), (0.74, "face", "alarmed", 1.0)])
     nm = ["street", "pavement", "lawn", "house", "street tree", "dump hill", "dump gas smoke", "debris", "trash", "hill", "his pickup", "packed sack", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("on a street of houses under a garbage hill, Data carries a full sack in both hands to a pickup truck while a brown geyser of gas blasts from the top of the hill behind the houses",
@@ -464,7 +464,7 @@ def shot2():
     FX.billow("ground steam smoke", [tuple(foot + rt * a + fh * b) for a, b in ((0.0, 0.0), (0.18, 0.1), (-0.15, 0.12), (0.3, -0.05))],
               tuple(rt * 0.25 + Vector((0, 0, 0.9))), D._F(s.T(0.42)), D._F(s.T(0.99)), n=16, size=0.075, life=50, col=STEAM, rise=0.6, spread=0.1, seed=2, grow=2.0, dense=0.55)
     caused(s, th)
-    s.act([(0.05, "face", "determined"), (0.5, "look", foot + Vector((0, 0, 0.8))), (0.58, "surprised")])
+    s.act([(0.05, "face", "determined"), (0.5, "look", foot + Vector((0, 0, 0.8))), (0.58, "face", "surprised", 1.0)])
     nm = ["dump cover", "dump bag", "dump", "heap", "probe thermometer", "ground steam smoke", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("on the flat top of a covered garbage hill, Data drives a tall thermometer down into the ground with his hand and white steam bursts out of the ground around it",
@@ -582,11 +582,11 @@ def shot5():
     out = -rt * 0.7 - fh * 0.7
     FX.billow("drill hole gas smoke geyser", [tuple(pk - fh * 0.1)], tuple(out + Vector((0, 0, 1.3))), D._F(s.T(0.46)), D._F(s.T(0.99)), n=70, size=0.17, life=50,
               col=(0.78, 0.7, 0.5), rise=0.9, spread=0.14, seed=3, grow=2.4)
-    FX.fling(trash(s, rt, fh, h=0.34, tag="geyser"), pk - fh * 0.15, D._F(s.T(0.47)), D._F(s.T(0.97)), n=44, up=(0.6, 1.9), out=(0.2, 0.9), flight=(22, 38), seed=6,
-             lean=(rt.x * 0.9 - fh.x * 1.1, rt.y * 0.9 - fh.y * 1.1), name="debris geyser trash")
+    FX.fling(trash(s, rt, fh, h=0.34, tag="geyser"), pk - fh * 0.15, D._F(s.T(0.47)), D._F(s.T(0.97)), n=44, up=(0.6, 1.9), out=(0.2, 0.7), flight=(22, 38), seed=6,
+             lean=(rt.x * 0.9 - fh.x * 0.3, rt.y * 0.9 - fh.y * 0.3), name="debris geyser trash")
     caused(s, lev, bit)
     s.subject(pk, 3.0)
-    s.act([(0.05, "face", "determined"), (0.4, "look", pk), (0.52, "alarmed")])
+    s.act([(0.05, "face", "determined"), (0.4, "look", pk), (0.52, "face", "alarmed", 1.0)])
     nm = ["dump cover", "dump bag", "dump", "heap", "drill rig", "drill hole gas smoke", "drill string", "gas pocket", "debris", "geyser", "lever", "buried", "cutaway"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("at the foot of a garbage hill cut open in cross-section, Data pulls down a red lever, a drill string comes down through the buried garbage into a glowing gas pocket in the wall beside him, and a brown blast bursts out of the wall flinging garbage bags",
