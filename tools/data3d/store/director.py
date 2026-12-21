@@ -1131,7 +1131,8 @@ class Shot:
                 back = self.C - self.fw * 400.0
                 protos = [self.real(w, at=(back.x, back.y, -60.0), name=f"far land {w} proto") for w in ("oak", "spruce")]
                 bpy.context.view_layer.update()
-                n = len(_FX.far_trees(self._far, protos, self.C, Vector((self.fw.x, self.fw.y, 0)).normalized(), seed=len(self.name)))
+                n = len(_FX.far_trees(self._far, protos, self.C, Vector((self.fw.x, self.fw.y, 0)).normalized(), seed=len(self.name),
+                                          clear=getattr(self, "far_clear", ())))        # s.far_clear = [(x, y, r)]: where the story's own far thing stands
                 print(f"FAR LAND {self.name}: {n} trees on the hills", flush=True)
             except Exception as _e: print(f"FAR LAND {self.name}: no trees ({_e})", flush=True)
         self._foreground()

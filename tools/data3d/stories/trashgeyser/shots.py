@@ -396,6 +396,13 @@ def dump(s, rt, fh, yc, seed=0, bags=(), things=(), name="dump cover", pit=None,
     return z
 
 
+def trash(s, rt, fh, h=0.7, tag="trash"):
+    """scanned garbage to copy (FX.heap, FX.fling): parked out of sight behind the lens"""
+    return [s.real("garbage_bag", at=tuple(W(rt, fh, 0.0, -60.0, -8.0)), yaw=0, height=h, name=f"{tag} bag proto"),
+            s.real("sack", at=tuple(W(rt, fh, 3.0, -60.0, -8.0)), yaw=0, height=h * 0.9, name=f"{tag} sack proto"),
+            s.real("garbage_bag", at=tuple(W(rt, fh, 6.0, -60.0, -8.0)), yaw=90, height=h * 0.8, name=f"{tag} bag proto b")]
+
+
 def hill(rt, fh, r, f, h=11.0, w=9.0, name="dump hill"):
     """the garbage hill seen from below: a real mound of covered ground behind the houses"""
     c = W(rt, fh, r, f)
@@ -416,18 +423,23 @@ def shot1():
     pickup at the kerb. Performance: he carries a full sack to the pickup while the hill blows behind the houses."""
     s = D.Shot(globals(), "street_below_dump_sack_to_pickup")
     s.sky("day", sun_az=-140, strength=1.0)
-    s.hero(u=0.25, height=0.16, yaw=84)
+    s.hero(u=0.25, height=0.16, yaw=70)
     rt, fh, yc = basis(s)
     suburb(s, rt, fh, yc, houses=4, seed=2)
     top = hill(rt, fh, 2.0, 30.0, h=6.5, w=8.0)
-    geyser(s, "dump gas smoke geyser", top, 0.0, 0.99, rt * 1.5, size=1.1, n=110, up=8.0, seed=1)
+    s.far_clear = [(top.x, top.y, 20.0)]
+    big = trash(s, rt, fh, h=2.6, tag="hill")
+    hz = lambda x, y: 6.5 * math.exp(-((x - top.x) ** 2 + (y - top.y) ** 2) / (2 * 8.0 * 8.0)) - 0.4
+    FX.heap(big, (top.x, top.y), n=240, radius=13.0, height=1.5, seed=4, name="dump hill garbage heap", zfn=hz)
+    geyser(s, "dump gas smoke geyser", top, 0.0, 0.99, rt * 1.5, size=0.7, n=80, up=8.0, seed=1)
+    FX.fling(big, top, 1, D._F(s.T(0.95)), n=46, up=(5.0, 11.0), out=(1.5, 4.5), size=(0.5, 1.0), flight=(40, 64), seed=2, name="debris hill trash")
     s.real("pickup", at=tuple(W(rt, fh, 2.2, 0.2)), yaw=math.degrees(yc) + 90, height=1.5, name="his pickup")
     bag = s.real("sack", at=(0, 0, 0.3), yaw=20, height=0.3, name="packed sack")
     s.haul(bag, (0.9, 0.0), 0.2, 0.62)
     s.follow(0.6, 0.2, 0.62)
     s.subject(top, 2.0)
     s.act([(0.05, "face", "alarmed")])
-    nm = ["street", "pavement", "lawn", "house", "street tree", "dump hill", "dump gas smoke", "his pickup", "packed sack", "debris"]
+    nm = ["street", "pavement", "lawn", "house", "street tree", "dump hill", "dump gas smoke", "debris", "trash", "hill", "his pickup", "packed sack", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("on a street of houses under a garbage hill, Data carries a full sack in both hands to a pickup truck while a brown geyser of gas blasts from the top of the hill behind the houses",
               [bag], 0.1, 0.95, moves=[bag])
@@ -440,12 +452,12 @@ def shot2():
     truck behind. Performance: he drives a tall thermometer into the cover and steam bursts out of the ground."""
     s = D.Shot(globals(), "dump_hilltop_thermometer_steam")
     s.sky("day", sun_az=-150, strength=1.0)
-    s.hero(u=0.35, height=0.42, yaw=80)
+    s.hero(u=0.35, height=0.42, yaw=35)
     rt, fh, yc = basis(s)
-    s.enter((-0.5, -0.1), t1=0.14)
+    s.enter((0.15, 0.6), t1=0.16)                       # he comes up out of the depth of the shot, toward the lens
     dump(s, rt, fh, yc, seed=1, bags=((-1.6, 2.2, 0.6, 20), (1.9, 3.0, 0.7, 110), (-0.6, 4.4, 0.6, 60), (3.2, 1.8, 0.5, 200)),
-         things=(("drill_rig", 2.6, 4.6, 4.2, 0),))
-    th = s.real("thermometer", at=(0, 0, 0.3), yaw=math.degrees(yc), height=0.7, name="probe thermometer")
+         things=(("drill_rig", 1.9, 3.4, 4.4, -20),))
+    th = s.real("thermometer", at=(0, 0, 0.3), yaw=math.degrees(yc), height=1.0, name="probe thermometer")
     s.lever(th, 0.36, throw=0.16)
     bpy.context.view_layer.update(); s.sc.frame_set(1)
     foot = Vector((th.matrix_world.translation.x, th.matrix_world.translation.y, 0.02))
@@ -466,26 +478,31 @@ def shot3():
     glow in it. Performance: he carries a garbage bag out of the pit and it pours smoke the whole way."""
     s = D.Shot(globals(), "dump_pit_smoking_bag_lifted")
     s.sky("day", sun_az=-120, strength=0.9)
-    s.hero(u=0.25, height=0.22, yaw=84)
+    s.hero(u=0.5, height=0.22, yaw=62)
     rt, fh, yc = basis(s)
-    pit = W(rt, fh, -0.75, 0.35)
-    dump(s, rt, fh, yc, seed=5, pit=pit, bags=((-1.5, 1.6, 0.6, 30), (1.6, 2.6, 0.7, 140), (-0.2, 3.6, 0.6, 80), (2.8, 1.4, 0.5, 220)),
-         things=(("drill_rig", 5.5, 7.5, 4.2, 0),))
-    s.glow(Vector((pit.x, pit.y, -0.3)), power=60.0, col=(1.0, 0.32, 0.06), r=0.2, name="pit glow")
-    FX.billow("pit smoke", [(pit.x, pit.y, -0.2)], tuple(-rt * 0.3 + Vector((0, 0, 1.2))), 1, D._F(s.T(0.99)), n=46, size=0.07, life=60,
-              col=(0.3, 0.29, 0.28), rise=1.1, spread=0.06, seed=4, grow=1.9)
+    pit = W(rt, fh, -0.82, 0.2)
+    zf = dump(s, rt, fh, yc, seed=5, bags=((-1.9, 1.6, 0.6, 30), (-2.6, 2.6, 0.7, 140), (-0.2, 3.6, 0.6, 80), (2.8, 2.4, 0.5, 220)),
+              things=(("drill_rig", 5.5, 7.5, 4.2, 0),))
+    # the heat is INSIDE: a heap of bags beside him lit red from within, smoke pouring out of its top
+    FX.heap(trash(s, rt, fh, h=0.42, tag="hot"), (pit.x, pit.y), n=34, radius=0.62, height=0.75, seed=8, name="dump hot heap")
+    for k, (dx, dz, pw) in enumerate(((0.0, 0.32, 900.0), (0.25, 0.5, 500.0), (-0.25, 0.22, 500.0))):
+        s.glow(Vector((pit.x - rt.x * dx, pit.y - rt.y * dx, dz)), power=pw, col=(1.0, 0.25, 0.04), r=0.12, name=f"pit glow {k}")
+    core = FX.spill("pit glow core", (pit.x, pit.y, 0.02), r=0.85, col="#FF5A12", seed=2, z=0.03)
+    cb = core.data.materials[0].node_tree.nodes["Principled BSDF"]
+    (cb.inputs.get("Emission Color") or cb.inputs.get("Emission")).default_value = (1.0, 0.25, 0.03, 1); cb.inputs["Emission Strength"].default_value = 3.0
+    FX.billow("pit smoke", [(pit.x, pit.y, 0.75), (pit.x + rt.x * 0.2, pit.y + rt.y * 0.2, 0.6)], tuple(-rt * 0.35 + Vector((0, 0, 1.3))), 1, D._F(s.T(0.99)), n=54, size=0.08, life=60,
+              col=(0.24, 0.23, 0.22), rise=1.1, spread=0.07, seed=4, grow=2.0)
     bag = s.real("garbage_bag", at=(0, 0, 0.3), yaw=20, height=0.3, name="smoking bag")
-    s.haul(bag, (0.9, 0.0), 0.2, 0.62)
+    s.haul(bag, (0.7, 0.0), 0.2, 0.66)
     bpy.context.view_layer.update(); s.sc.frame_set(1)
     tr = FX.billow("bag smoke trail", [tuple(bag.matrix_world.translation + Vector((0, 0, 0.12)))], tuple(-rt * 0.5 + Vector((0, 0, 0.7))), 1, D._F(s.T(0.99)),
-                   n=44, size=0.11, life=55, col=(0.36, 0.35, 0.34), rise=0.5, spread=0.07, seed=6, grow=2.6)
+                   n=30, size=0.06, life=40, col=(0.3, 0.29, 0.28), rise=0.5, spread=0.07, seed=6, grow=2.6)
     tr["root"].parent = bag; tr["root"].matrix_parent_inverse = bag.matrix_world.inverted()
-    s.follow(0.6, 0.2, 0.62)
     caused(s, bag)
     s.act([(0.05, "face", "worried"), (0.7, "face", "alarmed", 1.0)])
-    nm = ["dump cover", "dump bag", "dump", "heap", "pit glow", "pit smoke", "smoking bag", "bag smoke", "debris"]
+    nm = ["dump cover", "dump bag", "dump", "heap", "hot", "pit glow", "pit smoke", "smoking bag", "bag smoke", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("beside a pit in a garbage hill that glows red and smokes, Data carries a black garbage bag away from the pit in both hands and smoke pours off the bag the whole way",
+    s.happens("beside a heap of garbage bags that glows red-hot from inside and pours smoke, Data carries a black garbage bag away from the heap in both hands and smoke pours off the bag the whole way",
               [bag], 0.1, 0.95, moves=[bag])
     return s.done()
 
@@ -493,7 +510,7 @@ def shot3():
 # ============================================================ 4: gas and black liquid with nowhere to go
 def shot4():
     """FEELING: unease. TECHNIQUE: CLOSE (0.42). Blocking: the foot of the hill, a pipe out of the slope into an open
-    the open. Performance: he winds the valve wheel on the pipe and black liquid pours out and floods the yard."""
+    the open, the rubber cover behind it. Performance: he winds the valve shut and the cover swells into a dome."""
     s = D.Shot(globals(), "tank_yard_valve_black_liquid")
     s.sky("day", sun_az=-150, strength=1.0)
     s.hero(u=0.22, height=0.3, yaw=40)
@@ -506,25 +523,28 @@ def shot4():
     wheel = s.real("valve_wheel", at=(hp.x + fh.x * 0.03, hp.y + fh.y * 0.03, hp.z - 0.09), yaw=math.degrees(yc), height=0.18, name="pipe valve wheel")
     st = steel("pipe steel")
     # a standpipe out of the ground BEHIND the wheel (his arm reaches the wheel from in front and never crosses a pipe), its spout off to frame right
-    ps = W(rt, fh, hr, hf + 0.15); pm = W(rt, fh, hr + 0.3, hf + 0.15)
+    # a standpipe out of the ground BEHIND the wheel, and its line running off along the ground under the cover
+    ps = W(rt, fh, hr, hf + 0.15); pm = W(rt, fh, hr + 0.75, hf + 0.9)
     K.cyl("valve pipe stand", (ps.x, ps.y, (hp.z + 0.05) / 2 - 0.03), 0.05, hp.z + 0.11, st, v=20)
-    K.cyl("valve pipe spout", (pm.x, pm.y, hp.z), 0.05, 0.64, st, rot=(0, RAD(90), yc), v=20)
+    run = (W(rt, fh, hr + 1.5, hf + 1.65) - ps); run.z = 0
+    K.cyl("valve pipe run", (ps.x + run.x / 2, ps.y + run.y / 2, 0.05), 0.05, run.length, st, rot=(0, RAD(90), math.atan2(run.y, run.x)), v=20)
     turns = s.crank(wheel, 0.3, 0.75, turns=1.0, r=0.06)
-    mouth = W(rt, fh, hr + 0.6, hf + 0.15, hp.z - 0.04)
-    strm = stream(s, mouth, hp.z - 0.05, [(0.0, 0.0), (0.36, 0.0), (0.44, 1.0), (1.0, 1.0)], name="black liquid stream", r=0.028, col="#0B0A09")
     # it has nowhere to go: it floods the yard, out across the ground toward the lens and round his feet
-    pq = W(rt, fh, hr + 0.5, hf - 0.1)
-    pool = FX.spill("black liquid pool", (pq.x, pq.y, 0.0), r=1.0, seed=3)
-    pool.rotation_euler.z = yc
-    for t_, k in ((0.0, 0.01), (0.43, 0.01), (0.6, 0.55), (0.8, 1.15), (1.0, 1.7)):
-        pool.scale = (k * 1.5, k, 1); pool.keyframe_insert("scale", frame=D._F(s.T(t_)))
-    caused(s, wheel, pool, strm)
-    s.subject(mouth, 2.0)
+    # he shuts it off, and what was draining has nowhere to go: the liner behind the pipe swells into a dome
+    dq = W(rt, fh, hr + 1.5, hf + 1.7)
+    dome = FX.membrane("dump liner cover", (dq.x, dq.y, -0.02), r=1.5, h=1.7, seed=2, tint="#5A6A60")
+    for t_, k in ((0.0, 0.07), (0.46, 0.09), (0.7, 0.55), (0.9, 0.92), (1.0, 1.0)):
+        dome.scale = (1, 1, k); dome.keyframe_insert("scale", frame=D._F(s.T(t_)))
+    ooze = FX.spill("black liquid ooze", (dq.x - fh.x * 1.3, dq.y - fh.y * 1.3, 0.0), r=0.8, seed=7)
+    for t_, k in ((0.0, 0.01), (0.5, 0.01), (1.0, 1.25)):
+        ooze.scale = (k * 1.6, k, 1); ooze.keyframe_insert("scale", frame=D._F(s.T(t_)))
+    caused(s, wheel, dome, ooze)
+    s.subject(Vector((dq.x, dq.y, 1.0)), 2.0)
     s.act([(0.05, "face", "determined"), (0.6, "face", "worried", 1.0)])
-    nm = ["dump cover", "dump", "heap", "pipe valve wheel", "valve pipe", "black liquid", "debris", "ground", "Data"]
+    nm = ["dump cover", "dump", "heap", "pipe valve wheel", "valve pipe", "black liquid", "dump liner cover", "debris", "ground", "Data"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("at the foot of a garbage hill Data winds a valve wheel on a steel pipe that comes out of the hill, and black liquid pours from the pipe and floods out across the ground around his feet",
-              [wheel, pool], 0.1, 0.95, moves=[wheel, pool])
+    s.happens("at the foot of a garbage hill Data winds a valve wheel on a steel pipe that comes out of the hill, and the rubber cover over the garbage behind him swells up into a tight dome with black liquid oozing from under its rim",
+              [wheel, dome], 0.1, 0.95, moves=[wheel, dome])
     return s.done()
 
 
@@ -534,13 +554,14 @@ def shot5():
     hilltop, its lever on its flank. Performance: he pulls the lever down; brown gas and garbage blast out of the hole."""
     s = D.Shot(globals(), "dump_drill_rig_lever_geyser")
     s.sky("day", sun_az=-150, strength=1.0)
-    s.hero(u=0.3, height=0.2, yaw=80)
+    s.hero(u=0.3, height=0.2, yaw=62)
     rt, fh, yc = basis(s)
-    s.enter((-0.5, -0.1), t1=0.14)
+    s.enter((-0.45, 0.35), t1=0.14)
     dump(s, rt, fh, yc, seed=9, bags=((-1.8, 2.4, 0.6, 20), (2.6, 3.4, 0.7, 110), (-0.8, 4.6, 0.6, 60)),
          things=())
     lev = K.cyl("drill rig lever", (0, 0, 0.5), 0.02, 0.16, _mat("lever red", "#F0281C", rough=0.4), rot=(0, RAD(90), yc), v=14)
     s.lever(lev, 0.34)
+    K.cyl("drill rig lever stand", (lev.location.x + fh.x * 0.05, lev.location.y + fh.y * 0.05, lev.location.z / 2 - 0.04), 0.022, lev.location.z + 0.06, steel("lever stand steel"), v=14)
     c = Vector(lev.location); cr, cf = Vector((c.x, c.y, 0)).dot(rt), Vector((c.x, c.y, 0)).dot(fh)
     rig = s.real("drill_rig", at=tuple(W(rt, fh, cr + 0.75, cf + 0.75)), yaw=math.degrees(yc), height=3.2, name="drill rig")
     hole = W(rt, fh, cr + 0.75, cf + 0.1, 0.02)
@@ -553,11 +574,13 @@ def shot5():
         s.appear(b, 0.0, show=False); s.appear(b, tk)
         s.move(b, [(tk, Vector(hole), None), (tk + 0.14, pk, None), (min(0.98, tk + 0.3), ld, None), (1.0, ld, None)], by="wind")
         flung.append(b)
+    FX.fling(trash(s, rt, fh, h=0.34, tag="geyser"), hole, D._F(s.T(0.41)), D._F(s.T(0.97)), n=44, up=(1.6, 3.6), out=(0.5, 2.6), flight=(26, 44), seed=6,
+             lean=(rt.x * 0.6 + fh.x * 0.5, rt.y * 0.6 + fh.y * 0.5), name="debris geyser trash")
     caused(s, lev, *flung)
     top = hole + Vector((0, 0, 2.4))
     s.crane(0.44, 0.9, 0.45, look=hole + Vector((0, 0, 1.5)), to=hole, k=0.0)
     s.act([(0.05, "face", "determined"), (0.46, "face", "alarmed", 1.0)])
-    nm = ["dump cover", "dump bag", "dump", "heap", "drill rig", "drill hole gas smoke", "flung bag", "debris"]
+    nm = ["dump cover", "dump bag", "dump", "heap", "drill rig", "drill hole gas smoke", "flung bag", "debris", "geyser", "lever"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("on top of a garbage hill Data pulls down the red lever on the side of a drill rig, and a brown geyser of gas blasts out of the hole beside the rig, flinging garbage bags high into the air",
               [lev] + flung, 0.1, 0.95, moves=[lev] + flung)

@@ -811,10 +811,38 @@ def heap(protos, centre, n=40, radius=1.6, height=1.2, seed=0, size=(0.8, 1.25),
     return out
 
 
+def fling(protos, origin, f0, f1, n=30, up=(2.0, 4.5), out=(0.6, 2.6), size=(0.8, 1.3), flight=(30, 46), seed=0, lean=(0.0, 0.0), name="debris flung"):
+    """AN ERUPTION THROWS THINGS, IT IS NOT A CLOUD (the look, 2026-12-21, of a garbage geyser: "smooth orange-brown
+    blob ... like a hot-air balloon; no bags or debris in the plume"). n copies of the scanned things in `protos` are
+    thrown out of `origin` between frames f0 and f1, each on its own arc (apex `up` metres, landing `out` metres away,
+    pushed by `lean`), tumbling, and lie where they land. They share the scans' meshes. Returns the copies."""
+    rnd = random.Random(seed); outl = []; O = Vector(origin)
+    def dup(o, parent=None):
+        c = o.copy(); _link(c); c.parent = parent
+        if parent is not None: c.matrix_parent_inverse = o.matrix_parent_inverse.copy()
+        for ch in o.children: dup(ch, c)
+        return c
+    for k in range(n):
+        c = dup(protos[k % len(protos)]); c.name = f"{name} {k}"; s0 = Vector(c.scale) * rnd.uniform(*size)
+        fa = int(f0 + (f1 - f0) * (k / max(1, n - 1)) ** 1.3 * 0.75); T = rnd.randint(*flight)
+        a = rnd.uniform(0, 2 * math.pi); d = rnd.uniform(*out); ap = rnd.uniform(*up)
+        land = Vector((O.x + math.cos(a) * d + lean[0], O.y + math.sin(a) * d + lean[1], 0.06))
+        c.rotation_mode = 'XYZ'; r0 = Vector((rnd.uniform(0, 6), rnd.uniform(0, 6), rnd.uniform(0, 6))); r1 = r0 + Vector((rnd.uniform(-9, 9), rnd.uniform(-9, 9), rnd.uniform(-5, 5)))
+        c.scale = (0, 0, 0); c.location = O; c.keyframe_insert("scale", frame=max(1, fa - 1)); c.keyframe_insert("location", frame=max(1, fa - 1))
+        steps = 8
+        for i in range(steps + 1):
+            u = i / steps; f = fa + int(T * u)
+            c.location = (O.x + (land.x - O.x) * u, O.y + (land.y - O.y) * u, O.z + (land.z - O.z) * u + ap * 4 * u * (1 - u))
+            c.scale = s0; c.rotation_euler = tuple(r0 + (r1 - r0) * u)
+            c.keyframe_insert("location", frame=f); c.keyframe_insert("scale", frame=f); c.keyframe_insert("rotation_euler", frame=f)
+        outl.append(c)
+    return outl
+
+
 FAR_AS = {"mud": "meadow", "gravel": "meadow", "lawn": "meadow", "trail": "meadow", "burned": "meadow"}
 
 
-def far_trees(land, protos, eye, fw, n=260, spread=0.8, near=35.0, far=100.0, size=(0.55, 1.15), seed=0, name="far land tree"):
+def far_trees(land, protos, eye, fw, n=260, spread=0.8, near=35.0, far=100.0, size=(0.55, 1.15), seed=0, name="far land tree", clear=()):
     """A HILL WITH NOTHING ON IT IS A WALL. n copies of the scanned trees in `protos` stand on the far land inside the
     lens's view (within `spread` radians of `fw` from `eye`), sharing the scans' meshes; each is set on the hill's own
     surface, so they climb it and break its skyline. The director does this for every outdoor shot (Shot.done)."""
@@ -832,6 +860,7 @@ def far_trees(land, protos, eye, fw, n=260, spread=0.8, near=35.0, far=100.0, si
         x, y = eye.x + r * math.cos(a), eye.y + r * math.sin(a)
         inv = land.matrix_world.inverted()
         hit, lc, ln, _i = land.ray_cast(inv @ Vector((x, y, 300.0)), Vector((0, 0, -1)))   # the hill's own surface (a scene ray meets the sky's clouds first)
+        if any((x - cx) ** 2 + (y - cy) ** 2 < cr * cr for cx, cy, cr in clear): continue     # the story's own far thing stands here
         if not hit: miss += 1; continue
         loc = land.matrix_world @ lc; nor = (inv.transposed().to_3x3() @ ln).normalized()
         if abs(nor.z) < 0.3: steep += 1; continue                                          # not on a cliff face
@@ -1935,6 +1964,30 @@ def lava_fountain(base=(0, 0, 0), h=12.0, w=1.6, length=0.0, yaw=0.0, clots=900,
 
 
 # ================================================================ WATER
+def membrane(name, centre, r=1.2, h=1.0, tint="#1E2420", seed=0):
+    """A SHEET OVER SOMETHING THAT PUSHES BACK: a liner, a tarp or a cover swollen into a dome of radius r and height h
+    at `centre`, in scanned rubber with creases running down to a rim that lies on the ground. Key its z scale from
+    ~0.06 (lying slack) to 1 to swell it. Returns the object."""
+    bm = bmesh.new(); na, nr = 64, 14; rings = []; mid = bm.verts.new((0, 0, h))
+    for j in range(1, nr + 1):
+        u = j / nr; ring = []
+        for i in range(na):
+            a = 2 * math.pi * i / na
+            crease = 1.0 + 0.07 * u * math.sin(a * 9 + seed) * fbm(math.cos(a) * 2 + 5, math.sin(a) * 2, seed)
+            rr = r * u * (1.0 + 0.1 * u * (fbm(1.5 * math.cos(a) + 2, 1.5 * math.sin(a), seed + 1) - 0.5)) * crease
+            ring.append(bm.verts.new((rr * math.cos(a), rr * math.sin(a), h * max(0.0, 1 - u * u) ** 0.7)))
+        rings.append(ring)
+    for i in range(na): bm.faces.new((mid, rings[0][i], rings[0][(i + 1) % na]))
+    for j in range(nr - 1):
+        for i in range(na): bm.faces.new((rings[j][i], rings[j + 1][i], rings[j + 1][(i + 1) % na], rings[j][(i + 1) % na]))
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for pl in me.polygons: pl.use_smooth = True
+    aid = first("rubberized_track", "denim_fabric")[0]
+    me.materials.append(ph_mat(aid, scale=0.9, tint=tint, name=f"fx membrane {tint}", bump=1.4))
+    o = bpy.data.objects.new(name, me); o.location = (centre[0], centre[1], centre[2] if len(centre) > 2 else 0.0); _link(o)
+    return o
+
+
 def spill(name, centre, r=1.0, col="#0B0A09", rough=0.05, seed=0, z=0.03):
     """A LIQUID ON THE GROUND IS A SPILL, NOT A DISC (caaleb 2026-12-21, of pollen: "flat sheets"; a black cylinder laid
     on a yard read as a slab with a ruled edge). A puddle with a wandering outline, lobes and inlets, thinning to
