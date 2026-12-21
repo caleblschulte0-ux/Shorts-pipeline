@@ -1,8 +1,789 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "format": "sports_moment",
  "want": 3,
  "dry_run": false,
- "slots": [],
- "already_today": 3
+ "slots": [
+  {
+   "sub": "nfl",
+   "who": "Eli Manning and Peyton Manning",
+   "why": "The Manning brothers crack dirty jokes while breaking down plays, and the rhyme bit lands live.",
+   "post_title": "[Highlight] Eli and Peyton make dick and ball jokes while breaking down play calls on the Manningcast: \"Does it rhyme with rock?\"",
+   "upvotes": 2825,
+   "url": "https://www.reddit.com/r/nfl/comments/1yl55ao/highlight_eli_and_peyton_make_dick_and_ball_jokes/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yl55ao/highlight_eli_and_peyton_make_dick_and_ball_jokes",
+   "title": "Eli And Peyton Manning Reveal Their Secret Snap Count Code Words On The Manningcast",
+   "hook": "Peyton explains what 'balls' meant on a call sheet \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@4.09",
+     "zoom@29.05",
+     "line2@16.07"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 32.7,
+       "reason": "the framer: Peyton stands in the tan jacket in columns 2-4, the speaker explaining the call sheet. The call sheet is behind him and the 'ON BALLS' line begins at column 4.",
+       "crop": [
+        404,
+        720,
+        246,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.476,
+      0.554,
+      0.183,
+      0.344,
+      0.182
+     ],
+     "n_subjects": 2,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Peyton Manning Denver Broncos@8.53",
+     "Eli Manning New York Giants@18.59"
+    ],
+    "cut_in_s": 8.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "skipped": "same story: repeats 'Peyton Manning Explains His Snap Count Code Words To Eli On ManningCast' (2026-12-19, https://youtube.com/shorts/S1utPLX_qHk)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Chris Simms",
+   "why": "Simms tells Mike Florio to shut up on air, and you wait to see how Florio answers.",
+   "post_title": "[Highlight] Chris Simms tells Mike Florio to shut up.",
+   "upvotes": 1172,
+   "url": "https://www.reddit.com/r/nfl/comments/1ymkq33/highlight_chris_simms_tells_mike_florio_to_shut_up/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ymkq33/highlight_chris_simms_tells_mike_florio_to_shut_up",
+   "title": "Chris Simms Tells Mike Florio To Shut Up In Heated On-Air Spat",
+   "hook": "Simms snaps at Florio mid-rant \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "zoom@23.59"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.292,
+      0.235,
+      0.238,
+      0.292,
+      0.289
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.0,
+       0.32
+      ],
+      [
+       0.503,
+       0.838
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "NFL game clock@13.01"
+    ],
+    "cut_in_s": 4.37,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 74,
+     "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": ""
+    },
+    {
+     "score": 79,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
+  },
+  {
+   "sub": "soccer",
+   "who": "Jamie O'Hara",
+   "why": "A radio host sees the player celebrating in a mask of his own face and his reaction is priceless.",
+   "post_title": "Jamie O'Hara's reaction on TALKSport Radio when he sees Hull's Oli McBurnie celebrating the goal with a mask with his face.",
+   "upvotes": 9178,
+   "url": "https://www.reddit.com/r/soccer/comments/1ykxtc0/jamie_oharas_reaction_on_talksport_radio_when_he/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ykxtc0/jamie_oharas_reaction_on_talksport_radio_when_he",
+   "skipped": "same story (brain): repeats \"Matt Crooks And McBurnie Wear Jamie O'Hara Mask After Hull Goals\" (2026-12-16, https://youtube.com/shorts/U4lhLW7NbNw)"
+  },
+  {
+   "sub": "sports",
+   "who": "Cristiano Ronaldo",
+   "why": "Ronaldo shakes a young steward's hand and cracks a joke at his expense.",
+   "post_title": "Cristiano Ronaldo shakes hands with a young steward before joking: \u201cHe\u2019s small and fat.\u201d",
+   "upvotes": 571,
+   "url": "https://www.reddit.com/r/sports/comments/1ymvkx6/cristiano_ronaldo_shakes_hands_with_a_young/",
+   "topic": "https://www.reddit.com/r/sports/comments/1ymvkx6/cristiano_ronaldo_shakes_hands_with_a_young",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "nfl",
+   "who": "Caleb Williams",
+   "why": "You see Williams's real-time reaction to an unlikely touchdown.",
+   "post_title": "[Highlight] Caleb Williams reaction to Burden's improbable touchdown",
+   "upvotes": 1441,
+   "url": "https://www.reddit.com/r/nfl/comments/1ykz4rj/highlight_caleb_williams_reaction_to_burdens/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ykz4rj/highlight_caleb_williams_reaction_to_burdens",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "soccer",
+   "who": "Dulwich Hamlet Women",
+   "why": "A fourth-tier team goes wild when the draw sends them to Manchester United.",
+   "post_title": "Fourth-Tier club Dulwich Hamlet Women\u2019s reaction to drawing Manchester United Women away in the Fourth Round of the Women\u2019s FA Cup.",
+   "upvotes": 2313,
+   "url": "https://www.reddit.com/r/soccer/comments/1yldjgr/fourthtier_club_dulwich_hamlet_womens_reaction_to/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1yldjgr/fourthtier_club_dulwich_hamlet_womens_reaction_to",
+   "skipped": "not English (English p=0.39, 22% English words)"
+  },
+  {
+   "sub": "soccer",
+   "who": "Juventus commentator",
+   "why": "A commentator has a very audible gastric moment live on air.",
+   "post_title": "Juventus\u2013Monza commentator has a gastric moment",
+   "upvotes": 1737,
+   "url": "https://www.reddit.com/r/soccer/comments/1ylus36/juventusmonza_commentator_has_a_gastric_moment/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ylus36/juventusmonza_commentator_has_a_gastric_moment",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "hockey",
+   "who": "Semyon Varlamov",
+   "why": "Varlamov loses it on Kadri and the whole ice gets involved.",
+   "post_title": "[COL - NYI] Varlamov loses it on Kadri and everyone gets involved",
+   "upvotes": 560,
+   "url": "https://www.reddit.com/r/hockey/comments/1ymtn08/col_nyi_varlamov_loses_it_on_kadri_and_everyone/",
+   "topic": "https://www.reddit.com/r/hockey/comments/1ymtn08/col_nyi_varlamov_loses_it_on_kadri_and_everyone",
+   "title": "Semyon Varlamov Fights Nathan Kadri As Avalanche And Islanders Brawl",
+   "hook": "Varlamov loses it on Kadri \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@10.81",
+     "zoom@42.35"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "action",
+     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "crop": [
+      810,
+      1080,
+      554,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/SnxS6iwuGEA",
+   "ok": true,
+   "publish_at": "2026-12-21T14:00:00Z",
+   "seconds": 295,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261221-semyon-varlamov-fights-nathan-kadri-as-avalanche-9bb19cec",
+    "tiktok": "queued for 2026-12-21T14:00:00Z"
+   }
+  },
+  {
+   "sub": "baseball",
+   "who": "Bartolo Colon",
+   "why": "A famously unathletic pitcher hits a home run and the dugout and crowd lose it.",
+   "post_title": "Day 10 of posting the most iconic home runs in baseball history: Bartolo Colon hits a home run",
+   "upvotes": 3149,
+   "url": "https://www.reddit.com/r/baseball/comments/1ym9q0q/day_10_of_posting_the_most_iconic_home_runs_in/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1ym9q0q/day_10_of_posting_the_most_iconic_home_runs_in",
+   "title": "Bartolo Colon Hits First Career Home Run After 226 At Bats",
+   "hook": "Bartolo Colon finally goes deep \ud83e\udd79",
+   "ledger": {
+    "moves": [
+     "whoa@4.0"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "6 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 5.0,
+       "reason": "the framer: Outfield wall and fans in the stands. The ball and play are not clearly visible, so this is a centred crop on the wall action and the fan with raised arms.",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.0,
+       "t1": 9.07,
+       "reason": "the framer: The Mets player in the centre, arms raised and celebrating, with his full face in view. \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        540,
+        720,
+        94,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 9.07,
+       "t1": 15.97,
+       "reason": "the framer: Cheering fans in red. The masked face above and the bearded fan below sit in the middle columns. \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        404,
+        720,
+        576,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 15.97,
+       "t1": 24.57,
+       "reason": "the framer: Bartolo Colon in a Mets uniform running the bases, full body in the centre columns.",
+       "crop": [
+        404,
+        720,
+        502,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 24.57,
+       "t1": 30.17,
+       "reason": "the framer: Colon jogging and smiling in the Mets uniform with the bat, face whole in columns 5-7.",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 30.17,
+       "t1": 40.17,
+       "reason": "the framer: The Mets teammates greeting each other at the plate (Plawecki #26) and the player holding the bat (#5), who are what the moment is about.",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/GKNnGbORYIo",
+   "ok": true,
+   "publish_at": "2026-12-21T19:00:00Z",
+   "seconds": 272,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261221-bartolo-colon-hits-first-career-home-run-after-2-4f881b3c",
+    "tiktok": "queued for 2026-12-21T19:00:00Z"
+   }
+  },
+  {
+   "sub": "soccer",
+   "who": "Luciano Nakis",
+   "why": "One football president dries the neck of another in public, which is hard to look away from.",
+   "post_title": "The new president of Club Atl\u00e9tico Independiente, Luciano Nakis, drying the back of the neck of AFA president Claudio \"Chiqui\" Tapia during the 2024 Copa Am\u00e9rica",
+   "upvotes": 2683,
+   "url": "https://www.reddit.com/r/soccer/comments/1ykpxid/the_new_president_of_club_atl\u00e9tico_independiente/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ykpxid/the_new_president_of_club_atl\u00e9tico_independiente",
+   "title": "Luciano Nakis Dries The Back Of Claudio Tapia's Neck At Copa Am\u00e9rica",
+   "hook": "Nakis dries Tapia's neck \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@3.0",
+     "zoom@8.0"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 75,
+     "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 75, the bar is 80"
+  },
+  {
+   "sub": "nfl",
+   "who": "Devonta Freeman",
+   "why": "Phone footage shows a former Pro Bowl running back in a physical fight after a road rage incident.",
+   "post_title": "[Highlight] Former NFL running back and two-time Pro Bowler Devonta Freeman is recorded getting into a physical altercation after a road rage incident in Miami",
+   "upvotes": 3788,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylsccq/highlight_former_nfl_running_back_and_twotime_pro/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylsccq/highlight_former_nfl_running_back_and_twotime_pro",
+   "title": "Devonta Freeman Caught In Physical Altercation After Miami Road Rage Incident",
+   "hook": "Devonta Freeman road rage fight caught on video",
+   "ledger": {
+    "moves": [
+     "whoa@4.0",
+     "zoom@10.0"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "action",
+     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "n_subjects": 0,
+     "crop": [
+      540,
+      720,
+      180,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: This is another creator's split-screen repost: a stock Falcons photo beside far-off footage where the fight is barely visible and Freeman is never identifiable, so the promised fight is never shown.",
+    "score": 49
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: This is another creator's split-screen repost: a stock Falcons photo beside far-off footage where the fight is barely visible and Freeman is never identifiable, so the promised fight is never shown."
+  },
+  {
+   "sub": "nba",
+   "who": "Victor Wembanyama",
+   "why": "Wemby stonewalls James Harden in a one-on-one stop that the crowd and bench react to.",
+   "post_title": "[Highlight] Wembanyama Hardens James Harden",
+   "upvotes": 6250,
+   "url": "https://streamable.com/f2xl08",
+   "topic": "https://www.reddit.com/r/nba/comments/1ylzats/highlight_wembanyama_hardens_james_harden",
+   "title": "Victor Wembanyama Hardens James Harden To Draw Contact",
+   "hook": "Wemby plays Harden's own game \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@7.85",
+     "zoom@13.37"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "4 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 0.7,
+       "reason": "the framer: Wembanyama (Spurs #1) face and torso in columns 3-5, with the arm reaching toward the Cavs players \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        810,
+        1080,
+        242,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 0.7,
+       "t1": 5.93,
+       "reason": "the framer: Harden's face and upper body fill columns 4-7, and the empty court is on either side \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        810,
+        1080,
+        646,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.93,
+       "t1": 13.08,
+       "reason": "the framer: Wide court shot: Harden and the referee at columns 6-7, Wembanyama at column 8, and the other players spread across columns 1-8 \u2014 overruled: what it names fits a tall window",
+       "crop": [
+        810,
+        1080,
+        938,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 13.08,
+       "t1": 15.07,
+       "reason": "the framer: Wembanyama (#1) at columns 3-5 with the referee and the Harden group at columns 5-7 \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        810,
+        1080,
+        530,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.353,
+      0.299,
+      0.044,
+      0.277,
+      0.303
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 74,
+     "reason": "showrunner BLOCK: The real moment is here and the right players are in frame, but the opening is a weak wide shot with our line printed over the NBC logo, and the clip ends on a walk-off instead of a punchline."
+    },
+    {
+     "score": 74,
+     "reason": "showrunner BLOCK: The key contact frame (mid4) delivers the promise, but the opening is a distant wide shot and the ending cuts Wembanyama half out of frame on the replay."
+    },
+    {
+     "score": 74,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
+  },
+  {
+   "sub": "nfl",
+   "who": "Dave Canales",
+   "why": "The coach is overjoyed for a running back scoring his first career touchdown after years of injuries.",
+   "post_title": "[Mic'd Up] Dave Canales was so happy for Panthers RB Jonathon Brooks after he scored his first career touchdown",
+   "upvotes": 1231,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylkg4f/micd_up_dave_canales_was_so_happy_for_panthers_rb/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylkg4f/micd_up_dave_canales_was_so_happy_for_panthers_rb",
+   "skipped": "same story (brain): repeats 'Jonathan Brooks scores first NFL touchdown three years after injuries' (2026-12-15, https://youtube.com/shorts/H_R2lHmzXzQ)"
+  },
+  {
+   "sub": "nba",
+   "who": "John Ukomadu",
+   "why": "He paid $250 for an open tryout and made his NBA debut, and the grind pays off on screen.",
+   "post_title": "John Ukomadu went from paying $250 for an open G League tryout with the Motor City Cruise (Detroit Pistons' G League team) to making his NBA DEBUT last night for the Washington WizardsHe grinded three",
+   "upvotes": 5302,
+   "url": "https://streamable.com/cfmdt1",
+   "topic": "https://www.reddit.com/r/nba/comments/1yltk3v/john_ukomadu_went_from_paying_250_for_an_open_g",
+   "title": "John Ukomadu Goes From $250 Open G League Tryout To NBA Debut",
+   "hook": "He paid $250 to try out \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@19.96",
+     "zoom@23.37"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [
+     "John Ukomadu@11.52"
+    ],
+    "cut_in_s": 4.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: This is a reupload of another account's finished edit, with their caption box burned into every frame, and it never shows Ukomadu doing anything in his debut."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: This is a reupload of another account's finished edit, with their caption box burned into every frame, and it never shows Ukomadu doing anything in his debut.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: This is a reupload of another account's finished edit, with their caption box burned into every frame, and it never shows Ukomadu doing anything in his debut."
+  },
+  {
+   "sub": "MMA",
+   "who": "Ilia Topuria",
+   "why": "Topuria candidly describes not being able to see or breathe against Gaethje.",
+   "post_title": "Ilia Topuria says he couldn't see or breathe against Justin Gaethje: \"That was the best training camp I've ever had, and it ended worse than ever. I got to see a side of the game I'd never seen before",
+   "upvotes": 954,
+   "url": "https://streamable.com/9ua51r",
+   "topic": "https://www.reddit.com/r/MMA/comments/1ymqa6e/ilia_topuria_says_he_couldnt_see_or_breathe",
+   "skipped": "not English (English p=0.04, 54% English words)"
+  },
+  {
+   "sub": "MMA",
+   "who": "Charles Oliveira",
+   "why": "He admits he was crying during the weight cut and apologizes for the loss, which is raw and personal.",
+   "post_title": "Charles Oliveira on his loss to Diego Lopes - \"You guys saw me crying during the weight cut. It was because of what we were going through without Allan Nascimento. I'm sorry about the loss. I'll come ",
+   "upvotes": 572,
+   "url": "https://streamable.com/dktwql",
+   "topic": "https://www.reddit.com/r/MMA/comments/1ym6pbv/charles_oliveira_on_his_loss_to_diego_lopes_you",
+   "skipped": "not English (English p=0.00, 50% English words)"
+  },
+  {
+   "sub": "MMA",
+   "who": "Brian Stann",
+   "why": "He goes out swinging against Wanderlei Silva in a wild brawl.",
+   "post_title": "Brian Stann goes out swinging against Wanderlei Silva in Japan",
+   "upvotes": 1413,
+   "url": "https://streamable.com/kz4ryt",
+   "topic": "https://www.reddit.com/r/MMA/comments/1ymdnir/brian_stann_goes_out_swinging_against_wanderlei",
+   "title": "Brian Stann Goes Down Then Fires Back At Wanderlei Silva",
+   "hook": "Stann goes down, then fires back",
+   "ledger": {
+    "moves": [
+     "whoa@10.99",
+     "zoom@16.77"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "6 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 0.6,
+       "reason": "the framer: Both fighters, the red-trunks fighter in columns 3-5 and the blue-trunks fighter in columns 7-8, are about five columns apart, so a tall crop can't keep both. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        720,
+        720,
+        280,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 0.6,
+       "t1": 1.7,
+       "reason": "the framer: The red fighter's punch (cols 3-6) lands on the blue fighter (cols 6-8). The two are too wide for a tall crop. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        720,
+        720,
+        280,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 1.7,
+       "t1": 3.3,
+       "reason": "the framer: The two fighters collide in columns 4-6. The red fighter is partly hidden behind the blue one, and the action spans about four columns. \u2014 overruled: what it names fits a tall window \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        540,
+        720,
+        454,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.3,
+       "t1": 4.67,
+       "reason": "the framer: The blue fighter's back fills columns 2-5 as he clinches the red fighter, who is half hidden behind him (cols 2-3). The clinch is wider than three columns. \u2014 overruled: what it names fits a tall window",
+       "crop": [
+        540,
+        720,
+        242,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 4.67,
+       "t1": 6.13,
+       "reason": "the framer: The blue fighter in columns 3-5 and the red fighter in columns 5-7 are locked in a knee exchange. Together they run wider than four columns. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        720,
+        720,
+        280,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 6.13,
+       "t1": 19.6,
+       "reason": "the framer: The blue fighter is down on his knees in columns 4-5 and the red fighter stands over him in columns 5-7. Together they span about four columns. \u2014 overruled: what it names fits a tall window",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.013,
+      0.036,
+      0.0,
+      0.016
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: Real Stann vs Wanderlei footage, but the opening crop cuts Stann off and the clip ends in a clinch without showing the knockdowns the line promises."
+    },
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The line promises a double knockdown, but no sampled frame shows either man down, and a static crop keeps cutting a fighter out of frame."
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/amV9_sMVAyc",
+   "ok": true,
+   "publish_at": "2026-12-22T00:00:00Z",
+   "seconds": 579,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261221-brian-stann-goes-down-then-fires-back-at-wanderl-e3f8d68f",
+    "tiktok": "queued for 2026-12-22T00:00:00Z"
+   }
+  }
+ ],
+ "already_today": 0,
+ "pool": 230,
+ "already_posted": 13,
+ "refused_before": 32,
+ "shipped": 3
 }

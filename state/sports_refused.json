@@ -235,9 +235,17 @@
   "n": 2,
   "why": "not English (English p=0.03, 54% English words)"
  },
+ "https://www.reddit.com/r/MMA/comments/1ym6pbv/charles_oliveira_on_his_loss_to_diego_lopes_you": {
+  "n": 2,
+  "why": "not English (English p=0.00, 50% English words)"
+ },
  "https://www.reddit.com/r/MMA/comments/1ymp0ar/israel_adesanya_fought_back_tears_backstage": {
   "n": 2,
   "why": "showrunner_block: showrunner BLOCK: The emotional promise is real and present in the middle, but the hook crops Adesanya to the edge, our line collides with bur"
+ },
+ "https://www.reddit.com/r/MMA/comments/1ymqa6e/ilia_topuria_says_he_couldnt_see_or_breathe": {
+  "n": 2,
+  "why": "not English (English p=0.04, 54% English words)"
  },
  "https://www.reddit.com/r/NBATalk/comments/1yg11vh/nba_head_coach_mike_brown_defends_lebron_against": {
   "n": 2,
@@ -760,8 +768,8 @@
   "why": "author: no setup or no payoff in the clip"
  },
  "https://www.reddit.com/r/nba/comments/1yltk3v/john_ukomadu_went_from_paying_250_for_an_open_g": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: This is a re-uploaded edit with its own caption box doubling our line. It opens on the back of a head and never shows a debu"
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: This is a reupload of another account's finished edit, with their caption box burned into every frame, and it never shows Uk"
  },
  "https://www.reddit.com/r/nba/comments/1ylx6kd/highlight_bears_qb_caleb_williams_names_steph": {
   "n": 2,
@@ -999,6 +1007,10 @@
   "n": 1,
   "why": "showrunner_block: showrunner BLOCK: A real comeback arc, from ACL hospital beds to the first-TD jumbotron and the game ball, that lands emotionally. But our lin"
  },
+ "https://www.reddit.com/r/nfl/comments/1ykz4rj/highlight_caleb_williams_reaction_to_burdens": {
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
+ },
  "https://www.reddit.com/r/nfl/comments/1yl1cxm/highlight_the_last_time_the_jaguars_played_on": {
   "n": 1,
   "why": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
@@ -1026,6 +1038,10 @@
  "https://www.reddit.com/r/nfl/comments/1ylkr9h/highlight_bucky_irving_two_weeks_ago_on_what": {
   "n": 1,
   "why": "showrunner_block: showrunner BLOCK: A clean, well-framed Irving interview carrying a sincere quote is undercut by an archival stock photo of tenements that pret"
+ },
+ "https://www.reddit.com/r/nfl/comments/1ylsccq/highlight_former_nfl_running_back_and_twotime_pro": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: This is another creator's split-screen repost: a stock Falcons photo beside far-off footage where the fight is barely visibl"
  },
  "https://www.reddit.com/r/nfl/comments/1ylv65f/highlight_bryce_youngs_dad_praises_his_sons": {
   "n": 2,
@@ -1215,9 +1231,17 @@
   "n": 1,
   "why": "download failed"
  },
+ "https://www.reddit.com/r/soccer/comments/1yldjgr/fourthtier_club_dulwich_hamlet_womens_reaction_to": {
+  "n": 2,
+  "why": "not English (English p=0.39, 22% English words)"
+ },
  "https://www.reddit.com/r/soccer/comments/1ylizqv/hull_manager_sergej_jakirovic_how_will_we_stop": {
   "n": 2,
   "why": "not English (English p=0.20, 43% English words)"
+ },
+ "https://www.reddit.com/r/soccer/comments/1ylus36/juventusmonza_commentator_has_a_gastric_moment": {
+  "n": 1,
+  "why": "download failed"
  },
  "https://www.reddit.com/r/soccer/comments/1ymkdi8/the_organiser_kid_response_video_after_ronaldo": {
   "n": 2,
@@ -1248,7 +1272,7 @@
   "why": "not English (English p=0.01, 51% English words)"
  },
  "https://www.reddit.com/r/sports/comments/1ymvkx6/cristiano_ronaldo_shakes_hands_with_a_young": {
-  "n": 1,
+  "n": 2,
   "why": "download failed"
  }
 }
