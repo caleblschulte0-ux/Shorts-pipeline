@@ -6174,12 +6174,18 @@
       "duration_s": 29.3
     },
     "atlanta-city-turned-yellow-pollen-3d": {
-      "claimed_at": "2026-12-21T18:31:39.395396+00:00",
+      "url": "https://youtube.com/shorts/LZyAzed9qc0",
       "title": "Why a Whole City Turned Yellow",
+      "at": "2026-12-21T18:31:49.734781+00:00",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
-      "style_arm": "3d"
+      "state": "posted",
+      "style_arm": "3d",
+      "duration_s": 28.8,
+      "operator_overruled_showrunner": {
+        "operator_said": "Post it but this shit still Sucks (caaleb 2026-12-21)",
+        "score": 61,
+        "reason": "showrunner BLOCK: Writing your name in the pollen is a great bit, but the record-breaking claim never shows up, the pollen looks like yellow pom-poms instead of smoke, and the cutout seams make it look cheap."
+      }
     }
   },
   "uploads": [
@@ -8072,10 +8078,11 @@
       "claimed_at": "2026-12-21T18:31:39.395396+00:00",
       "title": "Why a Whole City Turned Yellow",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
+      "url": "https://youtube.com/shorts/LZyAzed9qc0",
+      "state": "posted",
       "style_arm": "3d",
-      "slug": "atlanta-city-turned-yellow-pollen-3d"
+      "slug": "atlanta-city-turned-yellow-pollen-3d",
+      "at": "2026-12-21T18:31:49.734781+00:00"
     }
   ]
 }
