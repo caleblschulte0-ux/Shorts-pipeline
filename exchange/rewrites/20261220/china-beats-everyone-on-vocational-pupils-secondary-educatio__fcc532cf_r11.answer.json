@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r11",
+  "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
+  "by": "chatgpt",
+  "written_at": "2026-12-21T12:25:00Z",
+  "title": "Four Development Numbers Put China’s Vocational Lead In Context",
+  "hook": "China’s vocational classrooms dwarf India’s while other development systems move differently.",
+  "closing": "Development is uneven: education scale, security spending, and health capacity never rise together automatically.",
+  "question": "Which development gap matters most?",
+  "segments": [
+    {
+      "topic": "Development Access",
+      "say": "Nigeria has 9.1 million primary-age children out of school, showing access still breaks before training begins."
+    },
+    {
+      "topic": "Development Vocational",
+      "say": "China has 15.9 million vocational secondary pupils, making its training system the clear scale leader."
+    },
+    {
+      "topic": "Development Security",
+      "say": "Arms imports reached 33,327 million, showing national resources also flow outside education."
+    },
+    {
+      "topic": "Development Health",
+      "say": "Tuberculosis detection reached 78 percent, showing public systems can expand alongside education."
+    }
+  ]
+}
