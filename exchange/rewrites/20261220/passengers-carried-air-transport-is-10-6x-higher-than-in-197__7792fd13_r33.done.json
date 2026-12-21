@@ -1,0 +1,10 @@
+{
+ "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r33",
+ "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+ "settled": "2026-12-21T12:25:13Z",
+ "decision": "rejected",
+ "problems": [
+  "still held by the gate: thesis: seg1 ('Transport Rail') does not continue the story of the headline ('Four Transport Numbers Show Global Growth Is Uneven') — brain: Adds a new transport fact without causal link to air travel; breaks sequential flow.",
+  "still held by the gate: thesis: seg2 ('Transport Ports') does not continue the story of the headline ('Four Transport Numbers Show Global Growth Is Uneven') — brain: Introduces another independent statistic; does not follow from rail beat."
+ ]
+}
