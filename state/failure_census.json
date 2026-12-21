@@ -1,81 +1,54 @@
 {
  "n_verdicts": 20,
  "classes": {
-  "junk_imagery": {
-   "count": 7,
-   "stories": {
-    "sports_michkov_and_marchand_kov_chirping": 1,
-    "sports_john_ukomadu_or_an_open_g": 1,
-    "sports_shedeur_sanders__sundaythats": 2,
-    "sports_matt_lafleur_d_field_goal": 1,
-    "sports_michael_jordan_lebron_ranks": 1,
-    "sports_dan_hurley_ruling_these": 1
-   },
-   "timestamps": [
-    "2026-12-20T02:10:56+00:00",
-    "2026-12-20T02:21:55+00:00",
-    "2026-12-20T02:37:17+00:00",
-    "2026-12-20T02:41:14+00:00",
-    "2026-12-20T02:46:26+00:00",
-    "2026-12-20T11:41:14+00:00",
-    "2026-12-20T11:54:07+00:00"
-   ],
-   "examples": [
-    "junk_imagery: mid3 (t=9.56s): the player the title says 'yaps back', with a nameplate ending '...AND' (Marchand), is a cropped helmet cut off at the bottom-left edge while the frame stays on the Flori",
-    "junk_imagery: hook@0.3 and hook@1.5 are cropped onto the back of a player's head and shoulder plus a referee. The player the line is about is not shown in the opening seconds. Every frame also carries",
-    "junk_imagery: From mid3 to the end the crop leaves the speaker behind. mid4 shows the back of his head and an empty stadium. mid5, payoff@-1.8 and payoff@-0.4 show only his ear and cheek at the left e"
-   ],
-   "recurred_after_fix": false
-  },
   "empty_void": {
    "count": 4,
    "stories": {
-    "sports_matt_lafleur_d_field_goal": 1,
-    "sports_curt_cignetti_would_be_the": 1,
-    "sports_michael_jordan_lebron_ranks": 1,
-    "sports_dan_hurley_ruling_these": 1
+    "sports_bucky_irving__ago_on_what": 1,
+    "sports_d_j__moore_ntentionally": 2,
+    "sports_michkov_and_marchand_kov_chirping": 1
    },
    "timestamps": [
-    "2026-12-20T02:46:26+00:00",
-    "2026-12-20T03:33:08+00:00",
-    "2026-12-20T11:41:14+00:00",
-    "2026-12-20T11:54:07+00:00"
+    "2026-12-21T07:41:21+00:00",
+    "2026-12-21T07:49:15+00:00",
+    "2026-12-21T07:59:23+00:00",
+    "2026-12-21T09:21:23+00:00"
    ],
    "examples": [
-    "empty_void: In mid0 through mid5 the top and bottom thirds are blurred, enlarged copies of the same low-res footage. Roughly 45% of the frame is reddish smear that carries nothing.",
-    "empty_void: In hook@0.3, mid0 and mid2 the 16:9 broadcast sits as a small band in the middle with about 55-60% of the 9:16 frame given to a blurred copy of itself; in the split-screen frames mid4/mid5",
-    "empty_void: mid0, mid2, mid4: the real footage is a 16:9 strip about 27% of the frame tall. The rest of the frame is a heavily blurred copy of the same shot, so about 70% of the screen is wasted fille"
+    "empty_void: In every interview frame (hook@0.3, mid0, mid4, payoff@-0.4) the footage is a band in the middle, with roughly the top 20% black and the bottom 20% a dark blurred copy. About 40% of the fr",
+    "empty_void: In hook@0.3, mid1, mid3, mid5 and payoff@-0.4, the top quarter of the frame is a dark, blurred band with a blue stripe, and the bottom strip is a blur, so the talking head sits in a box on",
+    "empty_void: hook@0.3 through payoff@-0.4: the top ~27% of the frame is a dark blurred band with a blue stripe, and the bottom ~12% is another blur. Only the middle ~60% holds the picture, so the band-"
    ],
    "recurred_after_fix": false
   },
-  "temporal_gate": {
+  "junk_imagery": {
    "count": 3,
    "stories": {
-    "sports_dan_hurley_ruling_these": 1,
-    "longform:foreign-aid-never-broke-0-32-of-health-spending": 2
+    "sports_d_j__moore_ntentionally": 2,
+    "sports_michkov_and_marchand_kov_chirping": 1
    },
    "timestamps": [
-    "2026-12-20T02:53:10+00:00",
-    "2026-12-20T17:25:13+00:00",
-    "2026-12-20T20:36:47+00:00"
+    "2026-12-21T07:49:15+00:00",
+    "2026-12-21T07:53:28+00:00",
+    "2026-12-21T09:21:23+00:00"
    ],
    "examples": [
-    "temporal_gate: duplicate_ratio 0.453 > 0.45 (phase-1 ceiling) \u2014 too many held frames",
-    "temporal_gate: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master",
-    "temporal_gate: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
+    "junk_imagery: mid0 (t=2.50s) cuts to a Bears-vs-Saints play at 6:00 in the 2ND quarter, while the clip is about a late fourth-quarter Sunday-night catch and Moore is in Bills gear in every interview f",
+    "junk_imagery: mid1 (t=6.99s): the crop has slid off the speaker. Only a sliver of D.J. Moore's smiling face is visible at the left edge, and most of the frame is empty wall and hoodie while he is talk",
+    "junk_imagery: mid3/mid4 show a wide shot of the whole Florida bench in which Marchand cannot be picked out, so the 'he yaps back' half of the line is never clearly shown; the frame is on the bench, no"
    ],
    "recurred_after_fix": false
   },
   "other": {
    "count": 1,
    "stories": {
-    "sports_michael_jordan_lebron_ranks": 1
+    "sports_bucky_irving__ago_on_what": 1
    },
    "timestamps": [
-    "2026-12-20T11:41:14+00:00"
+    "2026-12-21T07:32:40+00:00"
    ],
    "examples": [
-    "unreadable: mid2/mid4: the answer ('Would I rank LeBron over Kobe... No... There's something about five that beats three') appears only as the source's tiny quote card, which can't be read on a phone "
+    "unreadable: mid3 (t=9.64s): our line 'Bucky Irving on what would make him quit' sits right on the TV scorebug ('TB 13 ... 9:23 ... 40'), so the two sets of text collide and neither reads cleanly on a "
    ],
    "recurred_after_fix": false
   }
@@ -83,60 +56,60 @@
  "weak_dims": {
   "hook": {
    "median": 2,
-   "min": 0,
+   "min": 1,
    "max": 3
   },
   "data_demo": {
-   "median": 2,
-   "min": 0,
+   "median": 3,
+   "min": 2,
    "max": 4
   },
   "mascot": {
    "median": 4,
-   "min": 0,
+   "min": 4,
    "max": 4
   },
   "craft": {
-   "median": 1,
-   "min": 0,
+   "median": 2,
+   "min": 1,
    "max": 2
   },
   "pace": {
-   "median": 1,
-   "min": 0,
+   "median": 2,
+   "min": 1,
    "max": 2
   },
   "payoff": {
    "median": 1,
-   "min": 0,
+   "min": 1,
    "max": 2
   },
   "temporal_craft": {
    "median": 3,
-   "min": 2,
+   "min": 3,
    "max": 3
   }
  },
  "scores": [
   70,
-  70,
   66,
-  57,
-  87,
-  74,
-  75,
-  62,
-  53,
-  9,
-  70,
-  62,
+  79,
+  66,
+  66,
   66,
   62,
-  57,
-  75,
-  75,
+  79,
+  70,
   83,
-  14,
-  14
+  79,
+  70,
+  61,
+  66,
+  74,
+  70,
+  78,
+  66,
+  74,
+  83
  ]
 }
