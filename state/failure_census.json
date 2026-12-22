@@ -1,67 +1,15 @@
 {
  "n_verdicts": 20,
- "classes": {
-  "empty_void": {
-   "count": 4,
-   "stories": {
-    "sports_bucky_irving__ago_on_what": 1,
-    "sports_d_j__moore_ntentionally": 2,
-    "sports_michkov_and_marchand_kov_chirping": 1
-   },
-   "timestamps": [
-    "2026-12-21T07:41:21+00:00",
-    "2026-12-21T07:49:15+00:00",
-    "2026-12-21T07:59:23+00:00",
-    "2026-12-21T09:21:23+00:00"
-   ],
-   "examples": [
-    "empty_void: In every interview frame (hook@0.3, mid0, mid4, payoff@-0.4) the footage is a band in the middle, with roughly the top 20% black and the bottom 20% a dark blurred copy. About 40% of the fr",
-    "empty_void: In hook@0.3, mid1, mid3, mid5 and payoff@-0.4, the top quarter of the frame is a dark, blurred band with a blue stripe, and the bottom strip is a blur, so the talking head sits in a box on",
-    "empty_void: hook@0.3 through payoff@-0.4: the top ~27% of the frame is a dark blurred band with a blue stripe, and the bottom ~12% is another blur. Only the middle ~60% holds the picture, so the band-"
-   ],
-   "recurred_after_fix": false
-  },
-  "junk_imagery": {
-   "count": 3,
-   "stories": {
-    "sports_d_j__moore_ntentionally": 2,
-    "sports_michkov_and_marchand_kov_chirping": 1
-   },
-   "timestamps": [
-    "2026-12-21T07:49:15+00:00",
-    "2026-12-21T07:53:28+00:00",
-    "2026-12-21T09:21:23+00:00"
-   ],
-   "examples": [
-    "junk_imagery: mid0 (t=2.50s) cuts to a Bears-vs-Saints play at 6:00 in the 2ND quarter, while the clip is about a late fourth-quarter Sunday-night catch and Moore is in Bills gear in every interview f",
-    "junk_imagery: mid1 (t=6.99s): the crop has slid off the speaker. Only a sliver of D.J. Moore's smiling face is visible at the left edge, and most of the frame is empty wall and hoodie while he is talk",
-    "junk_imagery: mid3/mid4 show a wide shot of the whole Florida bench in which Marchand cannot be picked out, so the 'he yaps back' half of the line is never clearly shown; the frame is on the bench, no"
-   ],
-   "recurred_after_fix": false
-  },
-  "other": {
-   "count": 1,
-   "stories": {
-    "sports_bucky_irving__ago_on_what": 1
-   },
-   "timestamps": [
-    "2026-12-21T07:32:40+00:00"
-   ],
-   "examples": [
-    "unreadable: mid3 (t=9.64s): our line 'Bucky Irving on what would make him quit' sits right on the TV scorebug ('TB 13 ... 9:23 ... 40'), so the two sets of text collide and neither reads cleanly on a "
-   ],
-   "recurred_after_fix": false
-  }
- },
+ "classes": {},
  "weak_dims": {
   "hook": {
    "median": 2,
-   "min": 1,
+   "min": 2,
    "max": 3
   },
   "data_demo": {
    "median": 3,
-   "min": 2,
+   "min": 3,
    "max": 4
   },
   "mascot": {
@@ -75,7 +23,7 @@
    "max": 2
   },
   "pace": {
-   "median": 2,
+   "median": 1,
    "min": 1,
    "max": 2
   },
@@ -92,24 +40,24 @@
  },
  "scores": [
   70,
-  66,
-  79,
-  66,
-  66,
-  66,
-  62,
+  75,
+  70,
+  70,
+  70,
   79,
   70,
-  83,
+  70,
+  75,
+  75,
+  70,
+  70,
+  87,
+  75,
+  70,
+  70,
+  75,
   79,
   70,
-  61,
-  66,
-  74,
-  70,
-  78,
-  66,
-  74,
   83
  ]
 }
