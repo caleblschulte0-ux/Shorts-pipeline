@@ -7,6 +7,12 @@
     "ok": false,
     "alarms": [
       {
+        "code": "chatgpt_task_failed_doctor",
+        "severity": "critical",
+        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261221 (the doctor is a daily read).",
+        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261221.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
+      },
+      {
         "code": "short_slate_third",
         "severity": "warning",
         "detail": "third: 5/6 posted for 20261221.",
@@ -4399,8 +4405,8 @@
     }
   },
   "recent_commits": [
-    "13f29f9 2026-12-22 sports: 2026-12-22 posted log + verdicts [skip ci]",
-    "c8f00a2 2026-12-22 trending: posted knicks_nuggets_brawl__mardy_collins__har [skip ci]"
+    "29e1c11 2026-12-22 claim: mailbox verdicts 2026-12-22T12:32Z [skip ci]",
+    "b3f2528 2026-12-22 watchdog: chatgpt task verdicts 20261222 [skip ci]"
   ],
   "channel_performance": {
     "trending": {
@@ -4501,32 +4507,32 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 174,
+      "videos": 172,
       "top_by_vph": [
         {
           "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-          "vph": 1.49,
-          "views": 3
+          "vph": 8.38,
+          "views": 94
         },
         {
           "title": "IShowSpeed Drives A Busted Car To Unserly's House In GTA 6",
-          "vph": 0.5,
-          "views": 22
+          "vph": 0.43,
+          "views": 23
         },
         {
           "title": "Jynxzi Reacts To Mbappe Goal After He Breaks Defender's Ankles",
-          "vph": 0.43,
-          "views": 42
-        },
-        {
-          "title": "Kai Cenat Explains Twitch Chat To Letitia Wright, Wyatt Russell And Ka",
-          "vph": 0.43,
-          "views": 29
+          "vph": 0.4,
+          "views": 43
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.4,
+          "vph": 0.39,
           "views": 175
+        },
+        {
+          "title": "Kai Cenat Explains Twitch Chat To Letitia Wright, Wyatt Russell And Ka",
+          "vph": 0.38,
+          "views": 29
         }
       ],
       "full_data": "state/analytics_third/latest.json"
