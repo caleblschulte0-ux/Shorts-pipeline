@@ -51,6 +51,11 @@ def problems(script):
     cs = script.get("cold_open_shot")
     if not isinstance(cs, int) or not 2 <= cs <= len(script.get("lines") or []):
         out.append(f"{slug}: no `cold_open_shot`, the shot (2 to {len(script.get('lines') or [])}) whose most violent three seconds open the video")
+    elif cs == 2 and str((script.get("pick") or {}).get("date", "")) >= "2026-12-22":
+        # the preview judge, 2026-12-22, of yellowcity (cold open cut from shot 2): "the opening shot plays twice in a
+        # row ... the first 8.6s is one action shown twice". The cold open is followed at once by line one and then
+        # shot 2 itself, so a cold open cut from shot 2 is the same picture twice inside nine seconds.
+        out.append(f"{slug}: `cold_open_shot` is 2, the shot the viewer sees again seconds later; open on shot 3 to {len(script.get('lines') or [])}")
     say = words((script.get("lines") or [""])[0])
     if len(say) > HOOK_SAY_WORDS and str(script["pick"].get("date", "")) >= SAY_SINCE:
         out.append(f"{slug}: the first line is {len(say)} spoken words; at most {HOOK_SAY_WORDS}, the most extreme true thing first")
