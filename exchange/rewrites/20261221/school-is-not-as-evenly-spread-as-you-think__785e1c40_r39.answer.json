@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r39",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-22T12:23:00Z",
+  "title": "School Enrollment Expanded From Preprimary Through Tertiary Education",
+  "hook": "India alone holds 133 million secondary students—the ladder’s most concentrated rung.",
+  "closing": "Access matters only when every school level can carry the students reaching it.",
+  "question": "Which school level needs attention?",
+  "segments": [
+    {
+      "topic": "Primary Education",
+      "say": "Primary school now serves about 780 million pupils, creating the wide base for later education."
+    },
+    {
+      "topic": "Secondary Education",
+      "say": "India alone has about 133 million secondary students, concentrating the ladder’s middle rung in one country."
+    },
+    {
+      "topic": "Tertiary School Enrollment",
+      "say": "From that larger middle, tertiary enrollment reached 43.6 percent, making advanced study far more common."
+    },
+    {
+      "topic": "Youth Literacy Rate",
+      "say": "Wider education helped youth literacy reach 93.1 percent, showing access became a basic skill."
+    },
+    {
+      "topic": "Preprimary School Enrollment",
+      "say": "The ladder also extended downward as preprimary enrollment reached 60.9 percent, bringing children in before first grade."
+    }
+  ]
+}
