@@ -1,7 +1,19 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-22T12:26:50Z",
+ "updated": "2026-12-22T12:29:39Z",
  "open": [
+  {
+   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r37",
+   "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+   "filed": "2026-12-22T12:29:39Z",
+   "why": [
+    "narration: beat 1 reads off 3 numbers: say one, and what it means",
+    "narration: beat 2 reads off 2 numbers: say one, and what it means",
+    "narration: beat 3 reads off 3 numbers: say one, and what it means"
+   ],
+   "request": "exchange/rewrites/20261222/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r37.request.json",
+   "answer_path": "exchange/rewrites/20261222/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r37.answer.json"
+  },
   {
    "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r25",
    "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
@@ -22,18 +34,6 @@
    ],
    "request": "exchange/rewrites/20261222/school-is-not-as-evenly-spread-as-you-think__785e1c40_r40.request.json",
    "answer_path": "exchange/rewrites/20261222/school-is-not-as-evenly-spread-as-you-think__785e1c40_r40.answer.json"
-  },
-  {
-   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r36",
-   "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
-   "filed": "2026-12-22T12:26:49Z",
-   "why": [
-    "narration: beat 1 reads off 3 numbers: say one, and what it means",
-    "narration: beat 2 reads off 2 numbers: say one, and what it means",
-    "narration: beat 3 reads off 3 numbers: say one, and what it means"
-   ],
-   "request": "exchange/rewrites/20261222/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r36.request.json",
-   "answer_path": "exchange/rewrites/20261222/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r36.answer.json"
   },
   {
    "id": "pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r2",
