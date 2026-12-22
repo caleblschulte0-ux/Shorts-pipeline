@@ -1,0 +1,123 @@
+{
+  "score": 74,
+  "verdict": "ship",
+  "dimensions": {
+    "hook": 3,
+    "data_demo": 4,
+    "mascot": 2,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All frames are one consistent 3D world (landfill, rig, trash, cover). The 'DRY GARBAGE' dumpster in seg2:start is odd but on topic."
+    },
+    "decorative_mascot": {
+      "present": false,
+      "evidence": "Borderline. He has a prop tied to each beat: a thermometer in the ground and a reaction to steam (seg0:start to seg0:end), carrying a can away from the growing heat (seg1:start to seg1:end), and a hand on the pipe as the cover swells (seg2:end). He is mostly passive in the hook and payoff."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No number cards. Every beat is a physical scene, e.g. the heat mass spreading through buried trash in seg1:mid."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest static stretch is 0.0s. Steam builds in seg0, the fire grows in seg1, and the dome and black liquid arrive by seg2:end."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Dark fraction is 0.0 and frames are filled with trash, hills, rig or plume. The lower ground in hook@0.3 is plain but fills with fallen garbage by hook@2.2."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "The title and captions are large white text with a black outline and read clearly in every frame, e.g. hook@0.3 and seg1:end. Only incidental prop markings on the thermometer in seg0:mid are too small to read."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 85
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.164,
+    "effective_fps": 20.1,
+    "max_dup_run": 16,
+    "measured": true,
+    "frozen_ratio": 0.024,
+    "frozen_fps": 23.4,
+    "max_frozen_run": 6,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 2.75,
+    "max_dup_at_s": 21.92,
+    "duration_s": 28.25
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg0",
+    "index": 0,
+    "failure_class": "weak_demonstration",
+    "visible_evidence": "From seg0:start to seg0:end Data stands in the same spot beside a tilted thermometer while the drill rig sits idle at the right edge. The only visible development is drifting steam.",
+    "root_cause": "The line is about a drill crew sent to cool the dump, but no crew appears, the drill does not visibly work, and the thermometer's rise is too small and pale to read as the problem.",
+    "repair_goal": "Show the drill turning and biting into the ground with Data operating it, and make the thermometer large and clearly climbing so the viewer sees why the hill needs cooling."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "A real landfill set with a drill rig and ground thermometer, but the rig is idle and the heat is only hinted at by steam."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "A glowing heat mass spreads through the buried trash in cross-section. It clearly shows cooking from inside, though it reads as a fireball rather than boiling-water heat."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "The black cover swells into a huge dome while dark liquid pools at Data's feet, so trapped gas and liquid are clear without the words."
+    },
+    {
+      "id": "seg3",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "Cutaway of the pipe reaching a glowing gas pocket, with trash blasting up and raining down. The fifteen-storey depth is not conveyed."
+    }
+  ],
+  "one_line": "A strong, subject-made eruption and a clear swelling-cover beat carry the video, but Data mostly watches and the opening drill beat barely demonstrates anything.",
+  "problems": [
+    "seg0: the drill rig is idle and Data stands in one spot, so the drill crew cooling the dump is told rather than shown.",
+    "hook and payoff: Data is small, stands rigid in profile and hardly reacts while garbage rains around him.",
+    "payoff@-1.8 and payoff@-0.4 use the same shot and framing as the hook, so the ending adds little new.",
+    "The eruption plume is a flat, blurry brown column that looks smeared beside the crisp trash (hook@2.2, payoff@-0.4).",
+    "Fifteen storeys of depth has no scale cue: the gas pocket looks only a little taller than Data below the surface.",
+    "seg1: the heat looks like an explosion, which overstates 'as hot as boiling water'."
+  ],
+  "fixes": [
+    "In seg0, have Data run the drill so it visibly spins and digs in, with a large thermometer climbing beside him.",
+    "Give Data a physical reaction in the eruption: thrown back, ducking, or clinging to the drill handle as it blows.",
+    "End on a different or wider angle of the eruption, such as the plume towering over the whole hill, so the payoff tops the hook.",
+    "Give the plume more texture, internal detail and light so it reads as gas and debris rather than a brown smear.",
+    "Add a depth cue to the shaft, such as a fifteen-storey building ghosted beside it or a long camera drop down the pipe.",
+    "In seg1, add bubbling and steaming liquid around the hot core so the heat reads as boiling."
+  ],
+  "run": "51108758923",
+  "best_take": {
+    "run": "51108758923",
+    "verdict": "ship",
+    "score": 74
+  }
+}

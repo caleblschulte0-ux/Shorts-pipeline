@@ -1,0 +1,39 @@
+{
+ "slug": "trashgeyser",
+ "lines": [
+  "This November, a hill of garbage outside Los Angeles erupted like a volcano.",
+  "A drill crew had been sent up the closed Chiquita Canyon dump to cool it down.",
+  "A chemical reaction deep in the buried trash was cooking the hill from the inside, as hot as boiling water.",
+  "It turned the garbage into gas and black liquid, trapped under the cover with nowhere to go.",
+  "They drilled fifteen storeys down to let it out. The drill hit a gas pocket, and trash shot into the sky. Should they have left it to cook?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.7852500000000004
+  ],
+  [
+   4.7852500000000004,
+   9.039750000000002
+  ],
+  [
+   9.039750000000002,
+   14.785146000000001
+  ],
+  [
+   14.785146000000001,
+   19.900792000000003
+  ],
+  [
+   19.900792000000003,
+   27.606417000000004
+  ]
+ ],
+ "tts": {
+  "engine": "speechify",
+  "voice": null,
+  "why_not_elevenlabs": "ELEVENLABS_API_KEY is not set",
+  "why_not_chatterbox": "not installed in this run",
+  "why_not_gemini": "a line came out at 4.9 words/s"
+ }
+}
