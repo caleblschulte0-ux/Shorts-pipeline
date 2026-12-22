@@ -1990,7 +1990,7 @@ def cutaway(protos, rt, fh, f0=-0.45, H=5.0, width=14.0, n=260, cover=0.4, seed=
         c = dup(protos[k % len(protos)]); c.name = f"{name} fill {k}"
         r = rnd.uniform(-width / 2, width / 2); z = -cover - (H - cover) * rnd.random() ** 0.85
         if rise: z += H
-        q = P(r, z, out=rnd.uniform(-0.05, 0.16)); c.location = q              # half in the face, half proud of it
+        q = P(r, z, out=rnd.uniform(-0.16, 0.03)); c.location = q              # BEDDED in the face (proud of it, a wall of things read as "bags hanging in the air in front of the wall")
         kk = rnd.uniform(0.8, 1.3); c.scale = tuple(v * kk for v in c.scale)
         c.rotation_mode = 'XYZ'; c.rotation_euler = (rnd.uniform(0, 6.28), rnd.uniform(0, 6.28), rnd.uniform(0, 6.28)); out.append(c)
     return dict(zfn=zfn, P=P, fill=out)

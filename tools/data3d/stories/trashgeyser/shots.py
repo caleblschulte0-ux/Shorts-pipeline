@@ -377,9 +377,7 @@ def dump(s, rt, fh, yc, seed=0, bags=(), things=(), name="dump cover", pit=None,
     for k, (r, f, h, yw) in enumerate(spots):
         q = W(rt, fh, r, f)
         s.real("garbage_bag", at=(q.x, q.y, z(q.x, q.y) - h * 0.25), yaw=yw, height=h, name=f"dump bag {k}")
-    protos = [s.real("garbage_bag", at=tuple(W(rt, fh, 0.0, 40.0, -3.0)), yaw=0, height=0.75, name="heap bag proto"),
-              s.real("sack", at=tuple(W(rt, fh, 1.0, 40.0, -3.0)), yaw=0, height=0.7, name="heap sack proto"),
-              s.real("garbage_bag", at=tuple(W(rt, fh, 2.0, 40.0, -3.0)), yaw=90, height=0.6, name="heap bag proto b")]
+    protos = trash(s, rt, fh, h=0.75, tag="heap")
     mm = -1 if seed % 2 else 1
     for k, (r, f, rad, hh, cnt) in enumerate(((-3.0 * mm, 4.6, 1.5, 1.3, 46), (2.6 * mm, 5.4, 1.9, 1.7, 60), (-6.5 * mm, 7.5, 2.4, 2.4, 80),
                                              (7.0 * mm, 8.0, 2.6, 2.6, 80), (0.0, 9.5, 3.0, 2.8, 90))):
@@ -396,11 +394,21 @@ def dump(s, rt, fh, yc, seed=0, bags=(), things=(), name="dump cover", pit=None,
     return z
 
 
+JUNK = (("garbage_bag", 1.0), ("sack", 0.9), ("trash_bin", 1.25), ("bucket", 0.6), ("garbage_bag", 0.8), ("pedestal_fan", 1.3),
+        ("watering_can", 0.6), ("pail", 0.55), ("glass_bottle", 0.5), ("kettle", 0.5))
+
+
 def trash(s, rt, fh, h=0.7, tag="trash"):
-    """scanned garbage to copy (FX.heap, FX.fling): parked out of sight behind the lens"""
-    return [s.real("garbage_bag", at=tuple(W(rt, fh, 0.0, -60.0, -8.0)), yaw=0, height=h, name=f"{tag} bag proto"),
-            s.real("sack", at=tuple(W(rt, fh, 3.0, -60.0, -8.0)), yaw=0, height=h * 0.9, name=f"{tag} sack proto"),
-            s.real("garbage_bag", at=tuple(W(rt, fh, 6.0, -60.0, -8.0)), yaw=90, height=h * 0.8, name=f"{tag} bag proto b")]
+    """scanned garbage to copy (FX.heap, FX.fling, FX.cutaway): bags, bins, buckets, a fan, bottles... parked out of
+    sight behind the lens (the look, 2026-12-21: "the same black and tan bin bags are the only garbage in every shot")"""
+    out = []
+    for k, (kind, kh) in enumerate(JUNK):
+        o = s.real(kind, at=tuple(W(rt, fh, 3.0 * k, -60.0, -8.0)), yaw=37 * k, height=h * kh, name=f"{tag} {kind} proto {k}")
+        bpy.context.view_layer.update(); w = max(span(o, rt), span(o, fh))
+        if w > 2.2 * h * kh:                                 # a scan that is flat and wide came in huge when sized by its height
+            o.scale = tuple(v * 2.2 * h * kh / w for v in o.scale)
+        out.append(o)
+    return out
 
 
 def hill(rt, fh, r, f, h=11.0, w=9.0, name="dump hill"):
@@ -425,14 +433,17 @@ def shot1():
     s.sky("day", sun_az=-140, strength=1.0)
     s.hero(u=0.25, height=0.16, yaw=70)
     rt, fh, yc = basis(s)
-    suburb(s, rt, fh, yc, houses=4, seed=2)
-    top = hill(rt, fh, 2.0, 30.0, h=6.5, w=8.0)
-    s.far_clear = [(top.x, top.y, 20.0)]
-    big = trash(s, rt, fh, h=2.6, tag="hill")
-    hz = lambda x, y: 6.5 * math.exp(-((x - top.x) ** 2 + (y - top.y) ** 2) / (2 * 8.0 * 8.0)) - 0.4
-    FX.heap(big, (top.x, top.y), n=240, radius=13.0, height=1.5, seed=4, name="dump hill garbage heap", zfn=hz)
-    geyser(s, "dump gas smoke geyser", top, 0.0, 0.99, rt * 1.5, size=0.7, n=80, up=8.0, seed=1)
-    FX.fling(big, top, 1, D._F(s.T(0.95)), n=46, up=(5.0, 11.0), out=(1.5, 4.5), size=(0.5, 1.0), flight=(40, 64), seed=2, name="debris hill trash")
+    suburb(s, rt, fh, yc, houses=0, seed=2)
+    for k, (r_, pk) in enumerate(((-9.0, 0), (11.0, 2))):               # the houses stand ASIDE: the hill is the picture
+        s.real("house", at=tuple(W(rt, fh, r_, 13.0, 0.0)), yaw=math.degrees(yc), pick=pk, name=f"house {k}")
+    HH, HW = 6.0, 5.0
+    top = hill(rt, fh, 1.0, 24.0, h=HH, w=HW)
+    s.far_clear = [(top.x, top.y, 22.0)]
+    big = trash(s, rt, fh, h=1.5, tag="hill")
+    hz = lambda x, y: HH * math.exp(-((x - top.x) ** 2 + (y - top.y) ** 2) / (2 * HW * HW)) - 0.4
+    FX.heap(big, (top.x, top.y), n=420, radius=9.0, height=0.8, seed=4, name="dump hill garbage heap", zfn=hz)
+    geyser(s, "dump gas smoke geyser", top, 0.0, 0.99, rt * 1.0, size=0.6, n=90, up=3.2, seed=1)
+    FX.fling(big, top, 1, D._F(s.T(0.95)), n=110, up=(3.0, 7.0), out=(1.0, 5.0), size=(1.4, 2.4), flight=(40, 64), seed=2, name="debris hill trash")
     s.real("pickup", at=tuple(W(rt, fh, 2.2, 0.2)), yaw=math.degrees(yc) + 90, height=1.5, name="his pickup")
     bag = s.real("sack", at=(0, 0, 0.3), yaw=20, height=0.3, name="packed sack")
     s.haul(bag, (0.9, 0.0), 0.2, 0.62)
@@ -456,7 +467,7 @@ def shot2():
     rt, fh, yc = basis(s)
     s.enter((0.15, 0.6), t1=0.16)                       # he comes up out of the depth of the shot, toward the lens
     dump(s, rt, fh, yc, seed=1, bags=((-1.6, 2.2, 0.6, 20), (1.9, 3.0, 0.7, 110), (-0.6, 4.4, 0.6, 60), (3.2, 1.8, 0.5, 200)),
-         things=(("drill_rig", 1.9, 3.4, 4.4, -20),))
+         things=(("drill_rig", 1.25, 3.0, 3.6, -20), ("firefighter", 0.75, 2.3, 1.0, 150), ("farmer", 1.9, 2.0, 1.0, 200), ("trap_gate", -1.9, 3.2, 1.3, 10)))
     th = s.real("thermometer", at=(0, 0, 0.3), yaw=math.degrees(yc), height=1.0, name="probe thermometer")
     s.lever(th, 0.36, throw=0.16)
     bpy.context.view_layer.update(); s.sc.frame_set(1)
@@ -483,7 +494,7 @@ def shot3():
     pit = W(rt, fh, -0.82, 0.2)
     # the heat is INSIDE: the hill is cut open behind him and its core glows red-hot through the buried garbage
     H = 3.4
-    cut = FX.cutaway(trash(s, rt, fh, h=0.5, tag="buried"), rt, fh, f0=1.15, H=H, width=12.0, n=300, cover=0.4, seed=11, name="dump buried", rise=True)
+    cut = FX.cutaway(trash(s, rt, fh, h=0.5, tag="buried"), rt, fh, f0=1.15, H=H, width=12.0, n=620, cover=0.4, seed=11, name="dump buried", rise=True)
     dump(s, rt, fh, yc, seed=5, bags=(), things=(), cut=cut["zfn"])
     ck = cut["P"](-0.9, 1.3, out=0.14)
     core = FX.ember("pit glow core", ck, r=1.7, strength=3.5, seed=2, normal="wall", yaw=yc)
@@ -493,18 +504,18 @@ def shot3():
         s.glow(ck + rt * dx + Vector((0, 0, dz)) - fh * 0.9, power=pw, col=(1.0, 0.25, 0.04), r=0.2, name=f"pit glow {k}")
     FX.billow("pit smoke", [tuple(ck + Vector((0, 0, 0.6)) - fh * 0.1), tuple(ck + rt * 0.5 + Vector((0, 0, 0.8)) - fh * 0.1)], (0.0, 0.0, 1.5), 1, D._F(s.T(0.99)), n=50, size=0.08, life=60,
               col=(0.8, 0.8, 0.8), rise=1.1, spread=0.07, seed=4, grow=2.0, dense=0.6)
-    bag = s.real("garbage_bag", at=(0, 0, 0.3), yaw=20, height=0.3, name="smoking bag")
+    bag = s.real("kettle", at=(0, 0, 0.3), yaw=20, height=0.26, name="boiling kettle")
     s.haul(bag, (0.7, 0.0), 0.2, 0.66)
     bpy.context.view_layer.update(); s.sc.frame_set(1)
     tr = FX.billow("bag smoke trail", [tuple(bag.matrix_world.translation + Vector((0, 0, 0.12)))], tuple(-rt * 0.5 + Vector((0, 0, 0.7))), 1, D._F(s.T(0.99)),
-                   n=30, size=0.06, life=40, col=(0.3, 0.29, 0.28), rise=0.5, spread=0.07, seed=6, grow=2.6)
+                   n=40, size=0.05, life=36, col=(0.95, 0.95, 0.96), rise=0.9, spread=0.04, seed=6, grow=2.4, dense=0.8)
     tr["root"].parent = bag; tr["root"].matrix_parent_inverse = bag.matrix_world.inverted()
     caused(s, bag)
     s.subject(ck, 3.0)
     s.act([(0.05, "face", "worried"), (0.72, "look", ck), (0.8, "alarmed")])
-    nm = ["dump cover", "dump bag", "dump", "heap", "hot", "buried", "cutaway", "pit glow", "pit smoke", "smoking bag", "bag smoke", "debris"]
+    nm = ["dump cover", "dump bag", "dump", "heap", "hot", "buried", "cutaway", "pit glow", "pit smoke", "boiling kettle", "bag smoke", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("at the foot of a garbage hill cut open in cross-section, whose buried core glows red-hot and steams, Data carries a smoking black garbage bag away from the wall in both hands, then looks back at the spreading glow",
+    s.happens("at the foot of a garbage hill cut open in cross-section, whose buried core glows red-hot and steams, Data carries a kettle away from the wall in both hands and it boils over, steam pouring from it, then looks back at the spreading glow",
               [bag], 0.1, 0.95, moves=[bag])
     return s.done()
 
@@ -534,16 +545,24 @@ def shot4():
     # it has nowhere to go: it floods the yard, out across the ground toward the lens and round his feet
     # he shuts it off, and what was draining has nowhere to go: the liner behind the pipe swells into a dome
     dq = W(rt, fh, hr + 1.5, hf + 1.7)
-    dome = FX.membrane("dump liner cover", (dq.x, dq.y, -0.02), r=1.5, h=1.7, seed=2, tint="#5A6A60")
+    dome = FX.membrane("dump liner cover", (dq.x, dq.y, -0.02), r=1.5, h=1.7, seed=2, tint="#17191B")
+    sk = trash(s, rt, fh, h=0.3, tag="anchor")[1]                       # the cover is pinned down by sandbags all round its rim
+    for k in range(11):
+        a = 2 * math.pi * k / 11 + 0.3
+        c = sk.copy(); bpy.context.collection.objects.link(c); c.location = (dq.x + 1.5 * math.cos(a), dq.y + 1.5 * math.sin(a), 0.1); c.rotation_euler = (0, 0, a)
+        for ch in sk.children:
+            cc = ch.copy(); bpy.context.collection.objects.link(cc); cc.parent = c; cc.matrix_parent_inverse = ch.matrix_parent_inverse.copy()
+        c.name = f"dump liner sandbag {k}"
     for t_, k in ((0.0, 0.07), (0.46, 0.09), (0.7, 0.55), (0.9, 0.92), (1.0, 1.0)):
         dome.scale = (1, 1, k); dome.keyframe_insert("scale", frame=D._F(s.T(t_)))
-    ooze = FX.spill("black liquid ooze", (dq.x - fh.x * 1.3, dq.y - fh.y * 1.3, 0.0), r=0.8, seed=7)
-    for t_, k in ((0.0, 0.01), (0.5, 0.01), (1.0, 1.25)):
+    oq = W(rt, fh, hr + 0.75, hf - 0.35)                                # it runs out from under the rim toward the lens, in front of him
+    ooze = FX.spill("black liquid ooze", (oq.x, oq.y, 0.0), r=0.75, seed=7, z=0.05)
+    for t_, k in ((0.0, 0.01), (0.42, 0.01), (1.0, 1.3)):
         ooze.scale = (k * 1.6, k, 1); ooze.keyframe_insert("scale", frame=D._F(s.T(t_)))
     caused(s, wheel, dome, ooze)
     s.subject(Vector((dq.x, dq.y, 1.0)), 2.0)
     s.act([(0.05, "face", "determined"), (0.78, "look", Vector((dq.x, dq.y, 1.2))), (0.86, "alarmed")])
-    nm = ["dump cover", "dump", "heap", "pipe valve wheel", "valve pipe", "black liquid", "dump liner cover", "debris", "ground", "Data"]
+    nm = ["dump cover", "dump", "heap", "pipe valve wheel", "valve pipe", "black liquid", "dump liner cover", "dump liner sandbag", "anchor", "debris", "ground", "Data"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("at the foot of a garbage hill Data winds a valve wheel on a steel pipe that comes out of the hill, and the rubber cover over the garbage behind him swells up into a tight dome with black liquid oozing from under its rim",
               [wheel, dome], 0.1, 0.95, moves=[wheel, dome])
@@ -560,16 +579,16 @@ def shot5():
     s.hero(u=0.3, height=0.2, yaw=70)
     rt, fh, yc = basis(s)
     s.enter((-0.45, 0.35), t1=0.14)
-    H = 3.4
-    cut = FX.cutaway(trash(s, rt, fh, h=0.5, tag="buried"), rt, fh, f0=1.15, H=H, width=12.0, n=320, cover=0.4, seed=3, name="dump buried", rise=True)
+    H = 1.7
+    cut = FX.cutaway(trash(s, rt, fh, h=0.5, tag="buried"), rt, fh, f0=1.15, H=H, width=12.0, n=460, cover=0.4, seed=3, name="dump buried", rise=True)
     dump(s, rt, fh, yc, seed=9, bags=(), things=(), cut=cut["zfn"])
     lev = K.cyl("drill rig lever", (0, 0, 0.5), 0.02, 0.16, _mat("lever red", "#F0281C", rough=0.4), rot=(0, RAD(90), yc), v=14)
     s.lever(lev, 0.3)
     K.cyl("drill rig lever stand", (lev.location.x + fh.x * 0.05, lev.location.y + fh.y * 0.05, lev.location.z / 2 - 0.04), 0.022, lev.location.z + 0.06, steel("lever stand steel"), v=14)
     c = Vector(lev.location); cr = Vector((c.x, c.y, 0)).dot(rt)
     hr_ = cr + 1.15                                                    # the drill line: frame right of him
-    s.real("drill_rig", at=tuple(W(rt, fh, hr_ + 0.3, 2.6, H)), yaw=math.degrees(yc), height=3.2, name="drill rig")
-    deep = 1.25
+    s.real("drill_rig", at=tuple(W(rt, fh, hr_ + 0.3, 2.6, H)), yaw=math.degrees(yc), height=2.2, name="drill rig")
+    deep = 0.7
     pk = cut["P"](hr_, deep, out=0.14)
     pocket = FX.ember("gas pocket glow", pk, r=1.0, cols=((0.02, 0.12, 0.0), (0.45, 0.9, 0.05), (0.95, 1.0, 0.5)), strength=3.2, seed=5, normal="wall", yaw=yc)
     for t_, k in ((0.0, 0.8), (0.3, 0.9), (0.46, 1.15), (0.56, 0.25), (1.0, 0.2)):
@@ -580,10 +599,11 @@ def shot5():
     s.move(bit, [(0.0, Vector((top.x, top.y, H + L / 2 - 0.2)), None), (0.3, Vector((top.x, top.y, H + L / 2 - 0.2)), None),
                  (0.46, Vector((top.x, top.y, deep + L / 2)), None), (1.0, Vector((top.x, top.y, deep + L / 2)), None)], by="machine")
     out = -rt * 0.7 - fh * 0.7
-    FX.billow("drill hole gas smoke geyser", [tuple(pk - fh * 0.1)], tuple(out + Vector((0, 0, 1.3))), D._F(s.T(0.46)), D._F(s.T(0.99)), n=70, size=0.17, life=50,
-              col=(0.78, 0.7, 0.5), rise=0.9, spread=0.14, seed=3, grow=2.4)
-    FX.fling(trash(s, rt, fh, h=0.34, tag="geyser"), pk - fh * 0.15, D._F(s.T(0.47)), D._F(s.T(0.97)), n=44, up=(0.6, 1.9), out=(0.2, 0.7), flight=(22, 38), seed=6,
-             lean=(rt.x * 0.9 - fh.x * 0.3, rt.y * 0.9 - fh.y * 0.3), name="debris geyser trash")
+    mouth = cut["P"](hr_, H + 0.1, out=0.25)                           # the blast leaves by the hole the drill made, up into the open sky
+    FX.billow("drill hole gas smoke geyser", [tuple(mouth), tuple(pk - fh * 0.1)], tuple(out * 0.3 + Vector((0, 0, 1.6))), D._F(s.T(0.46)), D._F(s.T(0.99)), n=110, size=0.24, life=46,
+              col=BROWN, rise=0.8, spread=0.22, seed=3, grow=2.4)
+    FX.fling(trash(s, rt, fh, h=0.34, tag="geyser"), mouth, D._F(s.T(0.47)), D._F(s.T(0.97)), n=120, up=(1.0, 2.6), out=(0.3, 1.6), size=(1.0, 1.7), flight=(26, 46), seed=6,
+             lean=(-rt.x * 0.7 - fh.x * 0.5, -rt.y * 0.7 - fh.y * 0.5), name="debris geyser trash")
     caused(s, lev, bit)
     s.subject(pk, 3.0)
     s.act([(0.05, "face", "determined"), (0.4, "look", pk), (0.52, "face", "alarmed", 1.0)])
