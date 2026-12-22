@@ -2,8 +2,8 @@
   "mature_hours": 72.0,
   "content_series": {
     "chaos": {
-      "n": 81,
-      "median_vph": 0.0
+      "n": 80,
+      "median_vph": 0.005
     },
     "fail": {
       "n": 26,
@@ -15,7 +15,7 @@
     },
     "wholesome": {
       "n": 7,
-      "median_vph": 0.03
+      "median_vph": 0.02
     },
     "drama": {
       "n": 7,
