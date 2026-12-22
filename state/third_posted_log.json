@@ -29143,6 +29143,52 @@
         "end": 21.8
       },
       "director_cut": true
+    },
+    "rejected-trappedcultureddelicatasmorc-dhb2n_b1wzozjqw5": {
+      "source_url": "https://www.twitch.tv/dragonboba_vt/clip/TrappedCulturedDelicataSMOrc-Dhb2N_b1wZOzJQw5",
+      "streamer": "dragonboba_vt",
+      "title": "best car ever",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (routine GTA 6 driving, no payoff)",
+      "ts": "2026-12-22T01:26:27.889201+00:00"
+    },
+    "rejected-ephemeralblightedendiveritzmitz-vmm-saxcm-1jgwbs": {
+      "source_url": "https://www.twitch.tv/emiru/clip/EphemeralBlightedEndiveRitzMitz-vMm-SAxCm-1JgWbs",
+      "streamer": "emiru",
+      "title": "Emiru Goes Off On An AI Robocaller Until It Says Sorry \ud83d\ude2d",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Framing failed: the sharp picture is the whole 16:9 stream in a strip filling only about a third of the canvas, not abou; vision: Emiru's facecam and the game characters are tiny and hard to read on a phone; no crop toward the action; vision: The blurred lower band is a large zoomed view of ",
+      "ts": "2026-12-22T01:34:13.253853+00:00"
+    },
+    "rejected-softthoughtfulclintmullinsdaesuppy-6pfvjxlhc1vhrg8t": {
+      "source_url": "https://www.twitch.tv/rubius/clip/SoftThoughtfulClintmullinsDAESuppy-6pfVjxLHc1vHrG8t",
+      "streamer": "rubius",
+      "title": "\ud83d\udd25\ud83e\udd75",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.05 < 0.35 (nude lap dance, age-restriction risk)",
+      "ts": "2026-12-22T02:16:05.490912+00:00"
+    },
+    "rejected-darlingentertainingtaroarsonnosexy-mxoafitz6mc8ahbk": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/DarlingEntertainingTaroArsonNoSexy-MXOAFITZ6Mc8ahbK",
+      "streamer": "jynxzi",
+      "title": "CANCELLED",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.25 < 0.35 (Routine chess talk, no payoff)",
+      "ts": "2026-12-22T02:16:29.054517+00:00"
+    },
+    "clip-20261222-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/caseoh_/clip/ColdChillyCrowThisIsSparta-bWJ0G5_IWy--msdr",
+      "story_key": null,
+      "streamer": "caseoh_",
+      "title": "CaseOh Yells \"What Are You Doing\" At Goo Goo Gaga Baby Talk \ud83d\ude2d",
+      "kind": "twitch_clip",
+      "ts": "2026-12-22T02:19:01.535161+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
