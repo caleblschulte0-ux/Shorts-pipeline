@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r23",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "by": "chatgpt",
+  "written_at": "2026-12-22T12:23:00Z",
+  "title": "Congo’s Malaria Burden Persists Despite Major Health Gains",
+  "hook": "Congo leads malaria cases even as tuberculosis cures and longevity improve.",
+  "closing": "Progress against one disease does not erase another disease’s overwhelming burden.",
+  "question": "Which disease needs priority?",
+  "segments": [
+    {
+      "topic": "Malaria Cases Reported",
+      "say": "Congo, Dem. Rep. reported 29.4 million malaria cases, making malaria the largest remaining burden in this health story."
+    },
+    {
+      "topic": "Tuberculosis Cases Cured",
+      "say": "Yet 88 percent of new tuberculosis cases were cured, proving major health gains can happen beside the malaria crisis."
+    },
+    {
+      "topic": "Life Expectancy",
+      "say": "Life expectancy gained nearly 15 years, but longer lives still coexist with Congo’s enormous malaria count."
+    }
+  ]
+}
