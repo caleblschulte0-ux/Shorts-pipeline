@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r25",
+  "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
+  "by": "chatgpt",
+  "written_at": "2026-12-22T12:29:00Z",
+  "title": "Health Progress Looks Different Under Four National Measures",
+  "hook": "Belarus tops maternal safety while worldwide health burdens keep falling.",
+  "closing": "Health progress is real, but the leader changes with the measure you choose.",
+  "question": "Which health measure matters most?",
+  "segments": [
+    {
+      "topic": "Health Tuberculosis Burden",
+      "say": "Tuberculosis incidence fell to 131 per hundred-thousand people, showing one worldwide health burden retreating."
+    },
+    {
+      "topic": "Health Infant Survival",
+      "say": "Infant mortality fell to 27.7 per thousand births, extending health progress to newborn survival."
+    },
+    {
+      "topic": "Health Maternal Safety",
+      "say": "Belarus reached one maternal death risk in 96,213, leading this national health ranking."
+    },
+    {
+      "topic": "Health Tobacco Burden",
+      "say": "Tobacco use fell to 20.3 percent of adults, adding another measure of worldwide health progress."
+    }
+  ]
+}
