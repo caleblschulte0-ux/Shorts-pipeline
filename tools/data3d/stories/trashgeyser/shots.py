@@ -541,7 +541,7 @@ def shot4():
     K.cyl("valve pipe stand", (ps.x, ps.y, (hp.z + 0.05) / 2 - 0.03), 0.05, hp.z + 0.11, st, v=20)
     run = (W(rt, fh, hr + 1.5, hf + 1.65) - ps); run.z = 0
     K.cyl("valve pipe run", (ps.x + run.x / 2, ps.y + run.y / 2, 0.05), 0.05, run.length, st, rot=(0, RAD(90), math.atan2(run.y, run.x)), v=20)
-    turns = s.crank(wheel, 0.3, 0.75, turns=1.0, r=0.06)
+    turns = s.crank(wheel, 0.3, 0.75, turns=1.0, r=0.045)
     # it has nowhere to go: it floods the yard, out across the ground toward the lens and round his feet
     # he shuts it off, and what was draining has nowhere to go: the liner behind the pipe swells into a dome
     dq = W(rt, fh, hr + 1.5, hf + 1.7)
@@ -561,7 +561,7 @@ def shot4():
         ooze.scale = (k * 1.6, k, 1); ooze.keyframe_insert("scale", frame=D._F(s.T(t_)))
     caused(s, wheel, dome, ooze)
     s.subject(Vector((dq.x, dq.y, 1.0)), 2.0)
-    s.act([(0.05, "face", "determined"), (0.78, "look", Vector((dq.x, dq.y, 1.2))), (0.86, "alarmed")])
+    s.act([(0.05, "face", "determined"), (0.86, "face", "alarmed", 1.0)])
     nm = ["dump cover", "dump", "heap", "pipe valve wheel", "valve pipe", "black liquid", "dump liner cover", "dump liner sandbag", "anchor", "debris", "ground", "Data"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("at the foot of a garbage hill Data winds a valve wheel on a steel pipe that comes out of the hill, and the rubber cover over the garbage behind him swells up into a tight dome with black liquid oozing from under its rim",
@@ -582,7 +582,7 @@ def shot5():
     H = 1.7
     cut = FX.cutaway(trash(s, rt, fh, h=0.5, tag="buried"), rt, fh, f0=1.15, H=H, width=12.0, n=460, cover=0.4, seed=3, name="dump buried", rise=True)
     dump(s, rt, fh, yc, seed=9, bags=(), things=(), cut=cut["zfn"])
-    lev = K.cyl("drill rig lever", (0, 0, 0.5), 0.02, 0.16, _mat("lever red", "#F0281C", rough=0.4), rot=(0, RAD(90), yc), v=14)
+    lev = K.cyl("drill rig lever", (0, 0, 0.5), 0.013, 0.12, _mat("lever red", "#F0281C", rough=0.4), rot=(0, RAD(90), yc), v=14)
     s.lever(lev, 0.3)
     K.cyl("drill rig lever stand", (lev.location.x + fh.x * 0.05, lev.location.y + fh.y * 0.05, lev.location.z / 2 - 0.04), 0.022, lev.location.z + 0.06, steel("lever stand steel"), v=14)
     c = Vector(lev.location); cr = Vector((c.x, c.y, 0)).dot(rt)
