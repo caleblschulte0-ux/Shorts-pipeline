@@ -1,7 +1,7 @@
 {
   "schema": "chatgpt-production-blocker/v1",
   "date": "20261222",
-  "written_at": "2026-12-22T12:31:00Z",
+  "written_at": "2026-12-22T12:33:00Z",
   "step": "verify_actual_channel_output",
   "status": "blocked",
   "attempts": [
@@ -49,14 +49,19 @@
       "step": "mailbox_round_followup",
       "result": "completed",
       "detail": "Reviews 0. The capped 20 Ask keys were reused and 36 were skipped by the per-round cap. The top 10 Rewrites contained 9 newly filed 2026-12-22 revisions and 1 valid existing answer; all 9 new revisions were answered at their exact paths and read back, while 69 were skipped by the per-round cap."
+    },
+    {
+      "step": "mailbox_round_late_followup",
+      "result": "answered",
+      "detail": "A Congo r25 rewrite was filed after the second-round claim result. It was answered at its exact path in commit 9ef6717fd7c87d13d83356cf08418bbde078f769 and read back; no unrelated files were changed."
     }
   ],
   "pending_requests": {
     "reviews": 0,
     "ask_keys": 56,
     "rewrites": 79,
-    "new_after_downstream": 9,
-    "new_after_downstream_answered": 9
+    "new_after_downstream": 10,
+    "new_after_downstream_answered": 10
   },
   "remaining_shortfall": {
     "trending": {
