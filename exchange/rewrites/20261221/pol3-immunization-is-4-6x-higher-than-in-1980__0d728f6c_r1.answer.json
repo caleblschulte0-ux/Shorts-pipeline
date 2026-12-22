@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r1",
+  "slug": "pol3-immunization-is-4-6x-higher-than-in-1980",
+  "by": "chatgpt",
+  "written_at": "2026-12-22T12:23:00Z",
+  "title": "Pol3 Immunization Rose 4.6x As Other Health Burdens Fell",
+  "hook": "Vaccination surged while death, anemia, and maternal loss all fell.",
+  "closing": "Health gains compound when vaccination, nutrition, and maternal care improve together.",
+  "question": "Which health gain mattered most?",
+  "segments": [
+    {
+      "topic": "Crude Death Rate",
+      "say": "The crude death rate fell to 7.55 per thousand people, establishing a broad improvement in survival."
+    },
+    {
+      "topic": "Anemia Among Children",
+      "say": "Alongside survival, anemia among children fell to 40.5, extending progress into childhood health."
+    },
+    {
+      "topic": "Pol3 Immunization",
+      "say": "Pol3 immunization reached 84.2, making vaccine coverage another major part of the health advance."
+    },
+    {
+      "topic": "Number Maternal Deaths",
+      "say": "Maternal deaths fell to 260,000, carrying the same health progress into pregnancy and childbirth."
+    }
+  ]
+}
