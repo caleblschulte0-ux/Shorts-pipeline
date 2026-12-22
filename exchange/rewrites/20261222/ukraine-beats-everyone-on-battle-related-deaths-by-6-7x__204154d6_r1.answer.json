@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x__204154d6_r1",
+  "slug": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x",
+  "by": "chatgpt",
+  "written_at": "2026-12-22T12:29:00Z",
+  "title": "National Risk Rankings Crown Different Countries, With Ukraine Deadliest",
+  "hook": "Ukraine’s war toll overwhelms every country in that danger ranking.",
+  "closing": "National danger changes with the measure, but Ukraine’s battle toll is the deadliest here.",
+  "question": "Which national risk worries you?",
+  "segments": [
+    {
+      "topic": "National Homicide Risk",
+      "say": "The homicide rate fell to 5.2 per hundred-thousand people, showing everyday national violence slowly easing."
+    },
+    {
+      "topic": "National Battle Risk",
+      "say": "Ukraine recorded 68,097 battle deaths, making war the deadliest national risk in this comparison."
+    },
+    {
+      "topic": "National Heating Risk",
+      "say": "Greece led with 23,795 heating degree days, proving a different national risk crowns a different country."
+    }
+  ]
+}
