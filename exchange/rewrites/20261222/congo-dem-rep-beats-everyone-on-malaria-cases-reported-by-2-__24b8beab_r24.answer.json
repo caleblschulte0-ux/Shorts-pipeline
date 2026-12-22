@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r24",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "by": "chatgpt",
+  "written_at": "2026-12-22T12:24:00Z",
+  "title": "Congo’s Malaria Crisis Outlasts Major Health Gains",
+  "hook": "Congo’s malaria crisis towers over a country making major health gains.",
+  "closing": "Congo’s gains matter, but malaria remains the health crisis they have not overcome.",
+  "question": "Which gain matters most?",
+  "segments": [
+    {
+      "topic": "Malaria Cases",
+      "say": "Congo reported 29.4 million malaria cases, the highest total listed and the clearest sign its crisis still dominates."
+    },
+    {
+      "topic": "Health Cure Gains",
+      "say": "Then tuberculosis treatment success reached 88 percent, showing Congo can deliver major health gains despite that malaria burden."
+    },
+    {
+      "topic": "Health Longevity Gains",
+      "say": "Life expectancy gained nearly 15 years, deepening the contrast between broad health progress and the malaria crisis."
+    }
+  ]
+}
