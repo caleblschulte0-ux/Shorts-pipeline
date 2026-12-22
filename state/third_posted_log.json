@@ -29492,14 +29492,32 @@
       "ts": "2026-12-22T20:52:44.729919+00:00"
     },
     "clip-20261222-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/jynxzi/clip/PeacefulGrossCheesecakeYee-J5l321SD8xbOTo1R",
-      "story_key": null,
-      "streamer": "jynxzi",
+      "url": "https://youtube.com/shorts/ExSbCY0Gr7k",
       "title": "Jynxzi Sees 4 Kills From Outside The Building In R6 Siege \ud83d\udc80",
       "kind": "twitch_clip",
-      "ts": "2026-12-22T20:56:53.586475+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-22T20:57:05.107427+00:00",
+      "uploaded_at": "2026-12-22T20:57:05.107441+00:00",
+      "publish_at": "2026-12-23T05:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261222-jynxzi-sees-4-kills-from-outside-the-building-in-1a005311",
+        "tiktok": "queued for 2026-12-23T05:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/jynxzi/clip/PeacefulGrossCheesecakeYee-J5l321SD8xbOTo1R",
+      "streamer": "jynxzi",
+      "series": "fail",
+      "hook": "Jynxzi can't believe these Siege players \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3656,
+      "banger": 0.5,
+      "cut": {
+        "start": 29.7,
+        "end": 59.9
+      },
+      "director_cut": true
     }
   }
 }
