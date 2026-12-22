@@ -29181,13 +29181,77 @@
       "ts": "2026-12-22T02:16:29.054517+00:00"
     },
     "clip-20261222-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/caseoh_/clip/ColdChillyCrowThisIsSparta-bWJ0G5_IWy--msdr",
-      "story_key": null,
-      "streamer": "caseoh_",
+      "url": "https://youtube.com/shorts/LcKFIr7cdgo",
       "title": "CaseOh Yells \"What Are You Doing\" At Goo Goo Gaga Baby Talk \ud83d\ude2d",
       "kind": "twitch_clip",
-      "ts": "2026-12-22T02:19:01.535161+00:00",
+      "ts": "2026-12-22T02:19:12.547249+00:00",
+      "uploaded_at": "2026-12-22T02:19:12.547266+00:00",
+      "publish_at": "2026-12-22T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261222-caseoh-yells-what-are-you-doing-at-goo-goo-gaga--18f4185b",
+        "tiktok": "queued for 2026-12-22T18:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/caseoh_/clip/ColdChillyCrowThisIsSparta-bWJ0G5_IWy--msdr",
+      "streamer": "caseoh_",
+      "series": "chaos",
+      "hook": "CaseOh can't escape the goo goo gaga \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 6336,
+      "banger": 0.5,
+      "cut": {
+        "start": 11.0,
+        "end": 37.0
+      },
+      "director_cut": true
+    },
+    "rejected-speedyglorioussalamandertwitchrpg-eyn2vd0x_mc4fneg": {
+      "source_url": "https://www.twitch.tv/lospollostv/clip/SpeedyGloriousSalamanderTwitchRPG-eYn2vD0x_mc4FNeG",
+      "streamer": "lospollostv",
+      "title": "obese",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.22 < 0.35 (Seated DoorDash story, nothing happens)",
+      "ts": "2026-12-22T02:20:24.895163+00:00"
+    },
+    "rejected-kawaiitriangulartigerjoncarnage-bfm9swirhpkheryd": {
+      "source_url": "https://www.twitch.tv/persephanii/clip/KawaiiTriangularTigerJonCarnage-BFM9swiRHPkHeRYd",
+      "streamer": "persephanii",
+      "title": "PERSEPHANII Screams Oh My God At Rockstar's Horrible Moment \ud83d\ude2d",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Sharp picture is a thin 16:9 strip filling only about a third of the canvas instead of about three quarters; it looks li; vision: Action is tiny and dark on a phone, especially the people around the red car from about 4s to 10s; vision: Streamer's facecam is a tiny corner box, so her reactio",
+      "ts": "2026-12-22T02:23:22.025545+00:00"
+    },
+    "rejected-suspiciousresilientbutterripepperonis-yhfmnl9kaatqe-rb": {
+      "source_url": "https://www.twitch.tv/jinnytty/clip/SuspiciousResilientButterRiPepperonis-YhFmnL9KAatQE-Rb",
+      "streamer": "jinnytty",
+      "title": "LOL THE TIMING",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.22 < 0.35 (walk-and-talk, routine sub alert)",
+      "ts": "2026-12-22T02:24:02.220656+00:00"
+    },
+    "rejected-elegantdistinctravensquadgoals-utetwi4vfr35qomq": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/ElegantDistinctRavenSquadGoals-UtEtWi4VfR35qOmq",
+      "streamer": "jynxzi",
+      "title": "holy rare one",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (routine chess chatter, no payoff)",
+      "ts": "2026-12-22T02:24:23.884726+00:00"
+    },
+    "clip-20261222-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/jasontheween/clip/UnusualPricklyAppleShazBotstix-YfazsAqyocaSaePz",
+      "story_key": null,
+      "streamer": "jasontheween",
+      "title": "JasonTheWeen And Stableronaldo Roast Friends Over Tower Radio \ud83d\ude2d",
+      "kind": "twitch_clip",
+      "ts": "2026-12-22T02:27:00.829959+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
