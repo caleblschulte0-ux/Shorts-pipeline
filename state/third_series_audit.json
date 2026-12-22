@@ -2,8 +2,8 @@
   "mature_hours": 72.0,
   "content_series": {
     "chaos": {
-      "n": 80,
-      "median_vph": 0.005
+      "n": 81,
+      "median_vph": 0.01
     },
     "fail": {
       "n": 26,
@@ -31,11 +31,11 @@
     },
     "clutch": {
       "n": 2,
-      "median_vph": 0.2
+      "median_vph": 0.195
     },
     "jumpscare": {
       "n": 2,
-      "median_vph": 0.02
+      "median_vph": 0.015
     },
     "win": {
       "n": 1,
