@@ -1,7 +1,7 @@
 {
   "schema": "chatgpt-production-blocker/v1",
   "date": "20261222",
-  "written_at": "2026-12-22T12:26:00Z",
+  "written_at": "2026-12-22T12:31:00Z",
   "step": "verify_actual_channel_output",
   "status": "blocked",
   "attempts": [
@@ -41,22 +41,22 @@
       "detail": "3 accepted 2026-12-22 YouTube URLs are verified. Third run 51046456919 explicitly deferred slots 1, 3, and 6 to the next wave; it then failed only at a health check for an unrelated historical duration refusal."
     },
     {
-      "step": "mailbox_round_followup",
-      "result": "completed",
-      "detail": "Reviews remain 0; the capped 20 Ask keys were reused; 1 newly filed Congo rewrite revision r24 was answered in commit d2de87b7abc0a60b4bcdf3064db4990c6a112bad and read back, while 9 already answered top-cap rewrites were reused."
-    },
-    {
       "step": "downstream_workers",
       "result": "left_enabled",
       "detail": "Sports run 51046508659 remains active and Daily Shorts run 51056202165 remains queued; active handoffs are not counted as completed uploads."
+    },
+    {
+      "step": "mailbox_round_followup",
+      "result": "completed",
+      "detail": "Reviews 0. The capped 20 Ask keys were reused and 36 were skipped by the per-round cap. The top 10 Rewrites contained 9 newly filed 2026-12-22 revisions and 1 valid existing answer; all 9 new revisions were answered at their exact paths and read back, while 69 were skipped by the per-round cap."
     }
   ],
   "pending_requests": {
     "reviews": 0,
     "ask_keys": 56,
-    "rewrites": 80,
-    "new_after_downstream": 1,
-    "new_after_downstream_answered": 1
+    "rewrites": 79,
+    "new_after_downstream": 9,
+    "new_after_downstream_answered": 9
   },
   "remaining_shortfall": {
     "trending": {
