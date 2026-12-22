@@ -1,16 +1,16 @@
 {
   "deliver": false,
-  "why": "65 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "why": "70 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
   "fixes": [
-    "Hook: open on a wide aerial of Atlanta's streets, roofs and cars all coated yellow, with Data in frame from the first moment.",
-    "seg1: put an old-record mark on the subject (a car hood or a gauge) and have the pollen rise half again past it as Data shakes the pines. Use a new set.",
-    "Replace the ball clusters with a volumetric haze or smoke of pollen.",
-    "seg2: have Data cause the turn, for example pulling the snowman's scarf off or switching on a sun lamp.",
-    "Payoff: have Data pump the exhaust into the tree and show the tree's cones swelling as more pollen pours out, so the cause lands visually."
+    "Render a separate hook shot, such as a wide street or skyline being coated yellow, and leave the name-writing to seg0",
+    "In seg1 mark the old record inside the scene, for example a line on the wall or tree that the pollen cloud climbs well past",
+    "In the closing, show the exhaust leaving the car's tailpipe, reaching the tree, and the tree visibly putting out more pollen, with Data facing the camera for the question",
+    "Give the pollen clouds finer grain and drifting particles instead of large blurred spheres",
+    "Make the snowman white and have it slump and melt into a puddle"
   ],
   "best_take": {
-    "run": "50816659458",
+    "run": "50875955269",
     "verdict": "block",
-    "score": 65
+    "score": 70
   }
 }

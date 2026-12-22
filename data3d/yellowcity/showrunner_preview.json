@@ -1,40 +1,42 @@
 {
-  "score": 65,
+  "score": 70,
   "verdict": "block",
   "dimensions": {
-    "hook": 2,
-    "data_demo": 2,
+    "hook": 3,
+    "data_demo": 3,
     "mascot": 3,
     "craft": 2,
-    "pace": 2,
+    "pace": 1,
     "payoff": 1,
     "temporal_craft": 3
   },
-  "auto_fails": [],
+  "auto_fails": [
+    "dead_air: Two beats are identical: seg0:start, seg0:mid and seg0:end replay the same shot as hook@0.3, hook@1.5 and hook@2.2 (same red car, same camera move, same DATA writing), so the first 8.6s is one action shown twice"
+  ],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "Every frame is one consistent 3D world (pines, cars under pollen, a snowman, an exhaust pipe), all on-topic; nothing is stock or AI-pasted."
+      "evidence": "Cars, pine, snowman and exhaust all belong to the pollen story; nothing stray in any sampled frame"
     },
     "decorative_mascot": {
       "present": false,
-      "evidence": "seg0:mid/end: Data writes 'DATA' in the pollen on the car hood, which acts out the narration's 'write your name in'. In seg1:end he shakes the pine. He is only passive in seg2 and the payoff, so he is not decoration for the whole video."
+      "evidence": "hook@1.5 to seg0:end he writes DATA in the pollen on the hood; seg1:mid to seg1:end he grips the pine and the pollen pours off"
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No beat is a number on a background; every beat is a staged 3D scene."
+      "evidence": "No number cards; every beat is a staged 3D scene"
     },
     "dead_air": {
-      "present": false,
-      "evidence": "Measured longest_static_s is 0.0, and every segment has new action: pollen writing, a pollen cloud, the snowman melting, trees bursting."
+      "present": true,
+      "evidence": "Two beats are identical: seg0:start, seg0:mid and seg0:end replay the same shot as hook@0.3, hook@1.5 and hook@2.2 (same red car, same camera move, same DATA writing), so the first 8.6s is one action shown twice"
     },
     "empty_void": {
       "present": false,
-      "evidence": "dark_fraction is 0.0; every frame is filled with sky, buildings, ground and props."
+      "evidence": "Frames are filled with set, cars, trees and sky; measured dark_fraction is 0.0"
     },
     "unreadable": {
       "present": false,
-      "evidence": "The hook title 'A WHOLE CITY TURNED YELLOW' and the word captions are white with a black outline and readable at phone size. In seg1:start the caption crosses the tree trunk but is still legible."
+      "evidence": "Captions are large white text with a black outline and read in every frame; at hook@2.2 the caption touches the bottom of the DATA lettering but both can be made out"
     }
   },
   "motion": {
@@ -45,70 +47,77 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.104,
-    "effective_fps": 21.5,
-    "max_dup_run": 12,
+    "duplicate_ratio": 0.182,
+    "effective_fps": 19.6,
+    "max_dup_run": 14,
     "measured": true,
-    "frozen_ratio": 0.01,
-    "frozen_fps": 23.8,
+    "frozen_ratio": 0.012,
+    "frozen_fps": 23.7,
     "max_frozen_run": 3,
-    "judder_ratio": 0.003,
+    "judder_ratio": 0.006,
     "judder_fps": 23.9,
-    "held_s": 0.67,
+    "held_s": 2.67,
     "max_dup_at_s": 21.25,
     "duration_s": 28.83
   },
   "judge": "headless-claude",
   "weakest_scene": {
-    "id": "seg1",
-    "index": 1,
-    "failure_class": "claim_not_demonstrated",
-    "visible_evidence": "seg1:start is the same pine-and-house set as hook@0.3\u20132.2. By seg1:end the tree puffs a cluster of round yellow blobs, with no record level, no earlier year to compare against, and no sense of 'half again more'.",
-    "root_cause": "The beat's claim is 'smashed the old record by half', but the scene draws only a puffing tree. It reuses the hook's set, so the record comparison has no picture and the shot repeats one the viewer just saw.",
-    "repair_goal": "Draw the record ON the subject: a ghost or then-mark of the old-record pollen depth (on a car hood or a measuring post) with this year's pollen rising half again past it, poured by Data shaking the pines. Use a different set from the hook, and make the pollen read as a dense smoke plume, not cartoon balls."
+    "id": "seg0",
+    "index": 0,
+    "failure_class": "repeated_shot",
+    "visible_evidence": "seg0:start matches hook@0.3 and seg0:end matches hook@2.2: same car, same framing, same pose, and the DATA letters are wiped and written again",
+    "root_cause": "The hook reuses the first beat's render instead of having its own shot, so the name-writing gag is spent before the line about it is spoken",
+    "repair_goal": "Give the hook its own shot, such as a wide view of the whole street or skyline turning yellow, and keep the name-writing on the hood for seg0 only"
   },
   "depictions": [
     {
       "id": "seg0",
       "kind": "bespoke",
       "bespoke": 3,
-      "proves_claim": 2,
-      "note": "Pollen thick enough to write in is shown literally: Data traces his name in the coat on a red car. Made of the subject."
+      "proves_claim": 3,
+      "note": "Pollen thick enough to write in, shown by Data writing his name in it on a car hood; made entirely of the subject"
     },
     {
       "id": "seg1",
       "kind": "bespoke",
-      "bespoke": 2,
-      "proves_claim": 0,
-      "note": "The pine puffing pollen is on-subject, but nothing shows the 'record by half' comparison, and the set repeats the hook."
+      "bespoke": 3,
+      "proves_claim": 1,
+      "note": "Data shakes a pine and a yellow cloud pours off, which shows the smoke line, but nothing shows the old record or that it was beaten by half"
     },
     {
       "id": "seg2",
       "kind": "bespoke",
-      "bespoke": 2,
+      "bespoke": 3,
       "proves_claim": 2,
-      "note": "A melting snowman beside trees bursting yellow reads as an early end to winter and simultaneous bloom. Data only watches."
+      "note": "The snowman collapses to a flat stack as the trees burst yellow; early winter exit reads clearly, though the snowman looks like grey stone and flattens instead of melting"
+    },
+    {
+      "id": "closing",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "Dark exhaust sits under a pine giving off pollen while Data stands at a car; the cause is implied, but the smoke does not visibly come from the car or make the tree produce more"
     }
   ],
-  "one_line": "A good 3D world with a great name-in-the-pollen bit, but the hook shows one tree instead of a yellow city, the record beat proves nothing, and the closing has Data standing beside a car.",
+  "one_line": "The pollen world and the name-in-the-pollen gag are strong, but the opening shot plays twice in a row and the record-breaking claim is never shown.",
   "problems": [
-    "hook@0.3\u20132.2: the line promises a whole city turned yellow, but the picture is one pine on a yellow lawn with Data half hidden behind its trunk. There is no city-scale shock.",
-    "seg1: the 'smashed the record by half' claim has no visual comparison, and the set is the same one used for the hook.",
-    "seg1:end and payoff: the pollen is drawn as round yellow cartoon balls, which look cheap next to the realistic set.",
-    "seg2: Data stands and watches the snowman melt; he does not cause the early spring.",
-    "payoff@-1.8/-0.4: Data stands beside a car while exhaust puffs at a tree. The CO2-feeds-pollen idea is not shown growing, and the final question lands on a near-static frame."
+    "hook and seg0 are the same shot replayed, so a viewer sees the same car and the same DATA writing twice in the first 8.6s",
+    "seg1 says the old record was smashed by half, but the picture has no old level to compare against",
+    "payoff@-1.8 and payoff@-0.4 are nearly the same frame: Data has his back turned at the edge of a cropped car, and the smoke is a grey blob not connected to a tailpipe",
+    "The pollen clouds at seg1:end, seg2:end and payoff@-0.4 are soft yellow blobs that look unfinished beside the detailed sets",
+    "The snowman in seg2:start looks like cracked grey stone rather than snow"
   ],
   "fixes": [
-    "Hook: open on a wide aerial of Atlanta's streets, roofs and cars all coated yellow, with Data in frame from the first moment.",
-    "seg1: put an old-record mark on the subject (a car hood or a gauge) and have the pollen rise half again past it as Data shakes the pines. Use a new set.",
-    "Replace the ball clusters with a volumetric haze or smoke of pollen.",
-    "seg2: have Data cause the turn, for example pulling the snowman's scarf off or switching on a sun lamp.",
-    "Payoff: have Data pump the exhaust into the tree and show the tree's cones swelling as more pollen pours out, so the cause lands visually."
+    "Render a separate hook shot, such as a wide street or skyline being coated yellow, and leave the name-writing to seg0",
+    "In seg1 mark the old record inside the scene, for example a line on the wall or tree that the pollen cloud climbs well past",
+    "In the closing, show the exhaust leaving the car's tailpipe, reaching the tree, and the tree visibly putting out more pollen, with Data facing the camera for the question",
+    "Give the pollen clouds finer grain and drifting particles instead of large blurred spheres",
+    "Make the snowman white and have it slump and melt into a puddle"
   ],
-  "run": "50816659458",
+  "run": "50875955269",
   "best_take": {
-    "run": "50816659458",
+    "run": "50875955269",
     "verdict": "block",
-    "score": 65
+    "score": 70
   }
 }
