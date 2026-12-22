@@ -29390,6 +29390,52 @@
       "rejected_by": "qa",
       "rejected_why": "vision: The sharp picture is a thin strip, only about a third of the frame height instead of about three quarters; the rest is b; vision: The whole desktop screen is shown (two browser windows, chat, sidebars), so the car chase and the streamers are tiny and; vision: The streamers' reaction is a ver",
       "ts": "2026-12-22T19:50:16.899132+00:00"
+    },
+    "rejected-comfortabletenuousclintmullinsarsonnosexy-y70q_4bwsi-f2mbn": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/ComfortableTenuousClintmullinsArsonNoSexy-Y70q_4BWSi-F2mbn",
+      "streamer": "jynxzi",
+      "title": "Jynxzi's 27-Year-Old Mod Says He Got Bullied At School Over Merch \ud83d\udc80",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Sharp picture is a thin strip, about one third of the canvas instead of about three quarters; the rest is blurred or dar; vision: The speaking streamer's webcam is tiny in the lower-left corner and hard to read on a phone; vision: Full desktop and browser view is shown uncropped, including t",
+      "ts": "2026-12-22T19:57:23.846055+00:00"
+    },
+    "rejected-vainoriginaltortoiseoskomodo-k1fz1tludzos-ejy": {
+      "source_url": "https://www.twitch.tv/fuslie/clip/VainOriginalTortoiseOSkomodo-K1Fz1tlUDZos-Ejy",
+      "streamer": "fuslie",
+      "title": "Fuslie Reacts To Ludwig Hitting 16K: \"He Did It\" \ud83d\ude2d",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Sharp picture is a thin strip filling only about a third of the 9:16 canvas, not about three quarters; blur takes up the; vision: The whole stream screen (game, chat, sidebars) is shown uncropped, so Fuslie's facecam is tiny and her reaction can't be; vision: The 16K milestone the hook promi",
+      "ts": "2026-12-22T20:01:27.352359+00:00"
+    },
+    "rejected-heartlessgiantcrabtoospicy-v6vjtm4hxandchdg": {
+      "source_url": "https://www.twitch.tv/lacy/clip/HeartlessGiantCrabTooSpicy-v6vJtM4hXAndCHDG",
+      "streamer": "lacy",
+      "title": "a",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (polite courtside chat, no payoff)",
+      "ts": "2026-12-22T20:02:30.497015+00:00"
+    },
+    "rejected-cogentprotectivealmondmikehogu-kupym8dp8bq6gnce": {
+      "source_url": "https://www.twitch.tv/caseoh_/clip/CogentProtectiveAlmondMikeHogu-kUPYM8dP8bQ6GnCe",
+      "streamer": "caseoh_",
+      "title": "unexpected",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.25 < 0.35 (paused menu, nothing visibly happens)",
+      "ts": "2026-12-22T20:03:00.214613+00:00"
+    },
+    "clip-20261222-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/SplendidSucculentAnacondaFUNgineer-3cTyaapquj_B3wCB",
+      "story_key": null,
+      "streamer": "stableronaldo",
+      "title": "Stable Ronaldo Fortnite Icon Confirmed While Talking To Epic Worker",
+      "kind": "twitch_clip",
+      "ts": "2026-12-22T20:06:06.844724+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
