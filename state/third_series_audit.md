@@ -2,7 +2,7 @@
 
 | series | n | median VPH |
 |---|---|---|
-| chaos | 81 | 0.01 |
+| chaos | 80 | 0.01 |
 | fail | 26 | 0.01 |
 | extended | 13 | 0.0 |
 | wholesome | 7 | 0.02 |
