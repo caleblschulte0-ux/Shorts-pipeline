@@ -3,58 +3,6 @@
     {
       "date": "20261217",
       "dry_run": false,
-      "ts": "2026-12-17T17:12:58+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 14,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 166,
-        "with_retention": 99,
-        "with_curve": 10,
-        "fetched_at": "2026-12-17T15:17:26.694252+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261217-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261217-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261217-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261217-4",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261217-5",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261217-6",
-          "ok": false,
-          "skipped": "next wave"
-        }
-      ]
-    },
-    {
-      "date": "20261217",
-      "dry_run": false,
       "ts": "2026-12-17T20:30:09+00:00",
       "feedback": {
         "snapshot": true,
@@ -5244,6 +5192,233 @@
           "slug": "clip-20261222-6",
           "ok": false,
           "skipped": "next wave"
+        }
+      ]
+    },
+    {
+      "date": "20261222",
+      "dry_run": false,
+      "ts": "2026-12-22T19:50:16+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 15,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 171,
+        "with_retention": 105,
+        "with_curve": 7,
+        "fetched_at": "2026-12-22T17:58:45.174574+00:00"
+      },
+      "brain": {
+        "ok": 22,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261222-1",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.83,
+              "why": "searched crew pulled over, stakes",
+              "blind": false
+            },
+            "content": {
+              "score": 0.66,
+              "why": "Police lights, Kai explains stop",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Kai Cenat and AMP Get Pulled Over Mid Stream \ud83d\udc80"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.65,
+              "problems": [
+                "2.4s: frame is mostly empty yard and tree, with people cut off at the right edge",
+                "6.2s: a person's back fills the frame and no face is visible",
+                "Later captions look like mis-transcriptions ('the dug dug', 'has got rugs rocked')",
+                "Faint source watermark digits sit at the top edge"
+              ]
+            }
+          },
+          "took_s": 214.1
+        },
+        {
+          "slug": "clip-20261222-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261222-3",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: Framing failed: the sharp picture is an uncropped 16:9 strip filling only about one third of the canvas instead of about; vision: Game characters and action are tiny and dark, and hard to read",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "title too vague to judge",
+              "blind": false
+            },
+            "content": {
+              "score": 0.76,
+              "why": "GTA 6 truck hit, shocked reaction",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Stormfall33 \"Move\" Clip: \"Oh God, Are You Good?\""
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.8,
+              "problems": [
+                "Framing failed: the sharp picture is an uncropped 16:9 strip filling only about one third of the canvas instead of about",
+                "Game characters and action are tiny and dark, and hard to read on a phone (especially 7.9s-20.1s)",
+                "Big captions collide with the small subtitles already in the picture, leaving garbled overlapping text at 6.1s ('OH GOD'",
+                "The small 'Jesus Christ are' subtitle stays unchanged across frames from 7.9s to 14.9s and looks stuck, doubling the big"
+              ]
+            },
+            "first_render": {
+              "reframe": "facecam_gameplay",
+              "layout": "facecam_gameplay",
+              "problems": [
+                "vision: Word captions sit in the bottom-right corner and run off the right edge: 'Jesus Christ are' is clipped mid-word from abo",
+                "vision: The same caption 'Jesus Christ are' stays on screen for about 9s (6.1s to 14.9s), so it looks frozen and out of sync"
+              ]
+            }
+          },
+          "took_s": 298.1
+        },
+        {
+          "slug": "clip-20261222-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261222-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261222-6",
+          "ok": false,
+          "render_level": "full",
+          "layout": "wide",
+          "self_healed": false,
+          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, only about a third of the frame height instead of about three quarters; the rest is b; vision: The whole desktop screen is shown (two browser windows, chat, ",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, unknown moment",
+              "blind": false
+            },
+            "content": {
+              "score": 0.74,
+              "why": "Police chase car spewing huge sparks",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "LosPollosTV Car Clip Ends With \"My God\""
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.88,
+              "problems": [
+                "The sharp picture is a thin strip, only about a third of the frame height instead of about three quarters; the rest is b",
+                "The whole desktop screen is shown (two browser windows, chat, sidebars), so the car chase and the streamers are tiny and",
+                "The streamers' reaction is a very small box in the corner of the screen capture, so their faces and the 'My God' moment ",
+                "No crop toward the action: the burning car, the main subject, is never framed large"
+              ]
+            },
+            "self_heal": {
+              "verdict": "skipped",
+              "why": "the first render was already the blur fill; the simple render is the same picture"
+            }
+          },
+          "took_s": 191.5
         }
       ]
     }

@@ -29310,14 +29310,86 @@
       "ts": "2026-12-22T19:34:06.505405+00:00"
     },
     "clip-20261222-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/kaicenat/clip/DeadYummyKleeEleGiggle-Gzx9Y0AJfpdWq4Ic",
-      "story_key": null,
-      "streamer": "kaicenat",
+      "url": "https://youtube.com/shorts/g1RFG5wNTrE",
       "title": "Kai Cenat and AMP Get Pulled Over Mid Stream \ud83d\udc80",
       "kind": "twitch_clip",
-      "ts": "2026-12-22T19:37:29.566344+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-22T19:37:40.643362+00:00",
+      "uploaded_at": "2026-12-22T19:37:40.643376+00:00",
+      "publish_at": "2026-12-23T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261222-kai-cenat-and-amp-get-pulled-over-mid-stream-ab436991",
+        "tiktok": "queued for 2026-12-23T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/kaicenat/clip/DeadYummyKleeEleGiggle-Gzx9Y0AJfpdWq4Ic",
+      "streamer": "kaicenat",
+      "series": "chaos",
+      "hook": "AMP got pulled over \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 4173,
+      "banger": 0.83,
+      "cut": {
+        "start": 0.0,
+        "end": 11.48
+      },
+      "director_cut": true
+    },
+    "rejected-tenuousprotectivetigerswiftrage-y9jy9j5ot2isp0o0": {
+      "source_url": "https://www.twitch.tv/fuslie/clip/TenuousProtectiveTigerSwiftRage-Y9jY9J5OT2Isp0O0",
+      "streamer": "fuslie",
+      "title": "fuslie finds out lenny can't be BOUGHT!!",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.34 < 0.35 (static game timeout, insider bribe)",
+      "ts": "2026-12-22T19:38:54.030460+00:00"
+    },
+    "rejected-deafphilanthropicpartridgestonelightning-bruv2pkmbvllpsrl": {
+      "source_url": "https://www.twitch.tv/xqc/clip/DeafPhilanthropicPartridgeStoneLightning-brUv2pKMBvLLPSRl",
+      "streamer": "xqc",
+      "title": "frogan legal fund",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.22 < 0.35 (Just talking over Reddit page)",
+      "ts": "2026-12-22T19:39:42.154270+00:00"
+    },
+    "rejected-proudhomelypuddingthunbeast-tlz0y_17qjqsjjst": {
+      "source_url": "https://www.twitch.tv/stormfall33/clip/ProudHomelyPuddingThunBeast-Tlz0y_17QJqsjJSt",
+      "streamer": "stormfall33",
+      "title": "Stormfall33 \"Move\" Clip: \"Oh God, Are You Good?\"",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Framing failed: the sharp picture is an uncropped 16:9 strip filling only about one third of the canvas instead of about; vision: Game characters and action are tiny and dark, and hard to read on a phone (especially 7.9s-20.1s); vision: Big captions collide with the small subtitles already i",
+      "ts": "2026-12-22T19:44:40.267621+00:00"
+    },
+    "rejected-renownedsourlocustfailfish-ciyjwnf2mur6qxoy": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/RenownedSourLocustFailFish-CIYJWnf2mur6Qxoy",
+      "streamer": "jynxzi",
+      "title": "thats my what???",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Replay, menus, no clear payoff)",
+      "ts": "2026-12-22T19:45:15.037175+00:00"
+    },
+    "rejected-artistictangentialnuggetssoonerlater-3bbz9sbeqaqkd7dw": {
+      "source_url": "https://www.twitch.tv/shylily/clip/ArtisticTangentialNuggetsSoonerLater-3BbZ9SbEQAqkD7dw",
+      "streamer": "shylily",
+      "title": "Shylily's \"Hold Neck\" Line Came Out So Wrong \ud83d\ude2d",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, far short of the ; vision: The streamer avatar, game action, chat and in-game subtitles are all too small to read comfortably on a phone; vision: The blurred lower area takes up more of the",
+      "ts": "2026-12-22T19:47:05.362285+00:00"
+    },
+    "rejected-bumblinglighttoothpanicbasket-eapvzbe8_7_ikrbf": {
+      "source_url": "https://www.twitch.tv/lospollostv/clip/BumblingLightToothPanicBasket-EapVZbE8_7_ikrBF",
+      "streamer": "lospollostv",
+      "title": "LosPollosTV Car Clip Ends With \"My God\"",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin strip, only about a third of the frame height instead of about three quarters; the rest is b; vision: The whole desktop screen is shown (two browser windows, chat, sidebars), so the car chase and the streamers are tiny and; vision: The streamers' reaction is a ver",
+      "ts": "2026-12-22T19:50:16.899132+00:00"
     }
   }
 }
