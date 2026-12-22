@@ -583,7 +583,7 @@ def shot5():
     cut = FX.cutaway(trash(s, rt, fh, h=0.5, tag="buried"), rt, fh, f0=1.15, H=H, width=12.0, n=460, cover=0.4, seed=3, name="dump buried", rise=True)
     dump(s, rt, fh, yc, seed=9, bags=(), things=(), cut=cut["zfn"])
     lev = K.cyl("drill rig lever", (0, 0, 0.5), 0.013, 0.12, _mat("lever red", "#F0281C", rough=0.4), rot=(0, RAD(90), yc), v=14)
-    s.lever(lev, 0.3)
+    s.lever(lev, 0.3, until=0.44)
     K.cyl("drill rig lever stand", (lev.location.x + fh.x * 0.05, lev.location.y + fh.y * 0.05, lev.location.z / 2 - 0.04), 0.022, lev.location.z + 0.06, steel("lever stand steel"), v=14)
     c = Vector(lev.location); cr = Vector((c.x, c.y, 0)).dot(rt)
     hr_ = cr + 1.15                                                    # the drill line: frame right of him
@@ -606,7 +606,7 @@ def shot5():
              lean=(-rt.x * 0.7 - fh.x * 0.5, -rt.y * 0.7 - fh.y * 0.5), name="debris geyser trash")
     caused(s, lev, bit)
     s.subject(pk, 3.0)
-    s.act([(0.05, "face", "determined"), (0.4, "look", pk), (0.52, "face", "alarmed", 1.0)])
+    s.act([(0.05, "face", "determined"), (0.4, "look", pk), (0.62, "recoil", (-0.4, -0.1))])
     nm = ["dump cover", "dump bag", "dump", "heap", "drill rig", "drill hole gas smoke", "drill string", "gas pocket", "debris", "geyser", "lever", "buried", "cutaway"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("at the foot of a garbage hill cut open in cross-section, Data pulls down a red lever, a drill string comes down through the buried garbage into a glowing gas pocket in the wall beside him, and a brown blast bursts out of the wall flinging garbage bags",

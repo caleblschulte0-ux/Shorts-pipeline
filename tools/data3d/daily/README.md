@@ -413,3 +413,14 @@ The stranger's look failed the landfill story twice for the same reasons: *"the 
   `"face"`. Every shot needs him to travel or turn (BODY), so keep a walk-in from the side.
 - **`s.far_clear = [(x, y, r)]`** keeps the director's far trees off the story's own far landmark;
   **`s.foreground = False`** for a shot with no ground in front of him.
+
+## The event moves him: `"recoil"` (2026-12-22)
+
+Every look and the preview judge of trashgeyser said the same thing of the blast: "Data stands rigid in profile and
+hardly reacts while garbage rains around him ... give him a physical reaction". `s.act([(t, "recoil", (dx, dy))])`
+knocks him back that far on his heels (lens frame: +x right, +y away), body alarmed and held to the cut, never
+turning away from what hit him. His hands must be free first: `s.lever(o, t0, until=share)` lets go of the handle
+(without `until` he holds it down to the end), and a haul or shove has to have ended. Arms-up is opt-in (a fifth
+item, `(t, "recoil", (dx, dy), None, True)`): from the lever stance the raise brushed his coat for a frame. What
+measured as a twitch on the way here: a walk (it turned him and whipped his head), the emote let go inside the shot,
+and the arms at full pace.

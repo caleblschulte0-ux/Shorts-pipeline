@@ -683,6 +683,7 @@ class Shot:
           an emotion          happy surprised alarmed sad worried determined wry angry: the whole body plays it
           a gesture           shrug whoa wave thumbs_up
           "step", (dx, dy)    he walks that far (metres; +x frame right, +y away from the lens) over about a second
+          "recoil", (dx, dy)  the event drives him back that far, fast, arms up (lens frame: +x right, +y away); free his hands first
           "walk", point       he walks to a point (s.at(u, depth))
           "turn", degrees     he turns on the spot to that yaw
           "face", name        only his face changes (neutral happy pleased surprised worried alarmed sad wry ...)
@@ -704,6 +705,19 @@ class Shot:
                 p0 = d._obj_loc(t)[0]; tgt = (p0.x + arg[0], p0.y + arg[1]); yaw_keep = d._obj_loc(t)[1]
                 t1 = t + (hold if hold is not None else max(0.7, 1.6 * math.hypot(*arg)))
                 d.walk_to(tgt, t, t1); d.turn_to(math.degrees(yaw_keep), t1, t1 + 0.35)
+            elif what == "recoil":
+                # THE EVENT MOVES HIM (every look and judge of trashgeyser, 2026-12-21/22: "Data stands rigid in profile
+                # and hardly reacts while garbage rains around him ... give him a physical reaction: thrown back,
+                # ducking"). He is driven back (dx, dy) fast, arms up, still facing what hit him. His hands must be
+                # free by then (s.lever(until=), a haul or shove that has ended): a hand on a job cannot fly up.
+                hold_arms = len(b) > 4 and b[4]            # arms up too: only from a stance where the raise clears his coat (it brushed it by 3 cm from the lever stance)
+                p0, yaw_keep = d._obj_loc(t)[0], d._obj_loc(t)[1]
+                t1 = t + (hold if hold is not None else max(0.45, 0.9 * math.hypot(*self._lens_xy(arg)[:2])))
+                q = self._lens_xy(arg); n = 8                       # knocked back on his heels: he never turns away (a walk turned him and whipped his head)
+                for k in range(n + 1):
+                    u = k / n; e = 1.0 - (1.0 - u) ** 2.2
+                    d._kobj(t + (t1 - t) * u, loc=(p0.x + q.x * e, p0.y + q.y * e), rot=yaw_keep)
+                d.perform("alarmed", t, hold=max(1.6, self.DUR - t + 1.0), arms=bool(hold_arms) and not self._busy(t - 0.6, t + 2.0), pace=0.5)   # held to the cut: letting it go inside the shot measured as a twitch
             elif what == "walk":
                 p = self._point(arg); t1 = t + (hold if hold is not None else 1.4)
                 d.walk_to((p[0], p[1]), t, t1)
@@ -714,7 +728,7 @@ class Shot:
             elif what == "talk":
                 d.talk(t, t + float(arg or 1.2))
             else:
-                raise SystemExit(f"director: no act {what!r} (look, step, walk, turn, face, talk, {', '.join(EMOTES + GESTURES)})")
+                raise SystemExit(f"director: no act {what!r} (look, step, recoil, walk, turn, face, talk, {', '.join(EMOTES + GESTURES)})")
             last_t = max(last_t, t)
         self._acts = beats
 
@@ -883,7 +897,7 @@ class Shot:
         self._settle = T1
         return o
 
-    def lever(self, o, t0, throw=0.14, dur=0.05, side="R", where=(0.32, 0.5, -0.05), place=True, first=None):
+    def lever(self, o, t0, throw=0.14, dur=0.05, side="R", where=(0.32, 0.5, -0.05), place=True, first=None, until=None):
         """HE THROWS THE HANDLE THAT IS ON THE THING ITSELF: `o` is the handle (build it on the machine's own flank,
         never on a post beside it). His `side` hand takes it as he arrives and at share t0 pulls it down `throw`; it
         stays down in his hand. place=True moves the handle to his palm (s.hand_point(side, where)); move the machine
@@ -900,9 +914,10 @@ class Shot:
         ts = first if first is not None else max(0.02, min(t0 - 0.06, (getattr(self, "_settle", 0.0) / self.DUR) + 0.08))
         n = 40; keys = []
         for k in range(n + 1):
-            t = ts + (1.0 - ts) * k / n; u = min(1.0, max(0.0, (t - t0) / dur)); u = u * u * (3 - 2 * u)
+            t = ts + ((until or 1.0) - ts) * k / n; u = min(1.0, max(0.0, (t - t0) / dur)); u = u * u * (3 - 2 * u)
             keys.append((t, tuple(where[i] + (down[i] - where[i]) * u for i in range(3))))
-        self.handle(g, keys, side=side, back=None, both=False, under=0.0, lead=0.9)
+        # until=share: he LETS GO then, so what the lever sets off can move him (s.act "recoil"); else he holds it down
+        self.handle(g, keys, side=side, back=None if until is None else 0.45, both=False, under=0.0, lead=0.9)
         self.move(o, [(0.0, p, None), (t0, p, None), (t0 + dur, dn, None), (1.0, dn, None)], by="hand")
         return sh
 
