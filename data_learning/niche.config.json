@@ -41775,9 +41775,9 @@
   },
   {
    "slug": "brazil-s-forest-loss-is-heating-the-planet-again",
-   "title": "Brazil's Forest Loss Is Heating The Planet Again",
-   "hook": "Brazil's forest loss is heating your planet, and it's getting worse again.",
-   "closing": "Cutting down forests releases carbon that warms everyone's future, and Brazil's loss is growing again.",
+   "title": "Brazil Reversed Its Deforestation Carbon Progress While Global Emissions Barely Moved",
+   "hook": "Brazil’s deforestation carbon emissions nearly doubled from their low.",
+   "closing": "Forest gains can vanish quickly unless lower deforestation emissions last.",
    "hashtags": [
     "deforestation",
     "brazil",
@@ -41785,7 +41785,7 @@
     "forests",
     "datashorts"
    ],
-   "question": "",
+   "question": "Can Brazil reverse the rebound?",
    "segments": [
     {
      "source": "offline",
@@ -41795,8 +41795,8 @@
      },
      "insight_type": "trend",
      "role": "1 · DEFORESTATION CARB",
-     "topic": "Deforestation carbon emissions: worldwid",
-     "say": "Forest clearing still pumps out 3878 megatonnes a year, barely less than in 1990. Decades of promises, almost no progress."
+     "topic": "Deforestation Carbon Emissions",
+     "say": "Deforestation still emits 3,878 megatonnes yearly, showing the global total barely changed."
     },
     {
      "source": "offline",
@@ -41806,8 +41806,8 @@
      },
      "insight_type": "rank",
      "role": "2 · DEFORESTATION CARB",
-     "topic": "Deforestation carbon: top five",
-     "say": "One country leads the pack: Brazil, at 1025 megatonnes, nearly double the next worst, Congo. That's the gap nobody talks about."
+     "topic": "Deforestation Carbon Top",
+     "say": "Within that total, Brazil emits 1,025 megatonnes, making it the largest listed national source."
     },
     {
      "source": "offline",
@@ -41817,8 +41817,8 @@
      },
      "insight_type": "trend",
      "role": "3 · DEFORESTATION CARB",
-     "topic": "Deforestation carbon emissions: Brazil",
-     "say": "Brazil once cut its clearing down to 555.4 megatonnes. Now it has nearly doubled, and that's carbon your kids inherit."
+     "topic": "Deforestation Carbon Brazil",
+     "say": "Brazil had cut emissions to 555.4 megatonnes before they nearly doubled, reversing much of that progress."
     }
    ],
    "brief": {
@@ -41853,9 +41853,9 @@
      }
     ]
    },
-   "words_by": "brain(attempt 1)",
+   "words_by": "chatgpt-rewrite",
    "editorial": {
-    "fp": "e0bc14fd0fcf",
+    "fp": "db7433d84990",
     "judged": "editorial/v1",
     "ok": true,
     "reasons": [],
@@ -41871,7 +41871,7 @@
       "judge": "llm"
      }
     },
-    "at": "2026-12-02T09:37:06Z"
+    "at": "2026-12-22T12:24:42Z"
    },
    "scorecard": {
     "scores": {
@@ -41892,7 +41892,8 @@
     "weakest": "payoff",
     "note": "Add a clear payoff that offers a solution or actionable takeaway rather than just restating the problem.",
     "fp": "feeb183f93d75bc5"
-   }
+   },
+   "rewritten_at": "2026-12-22T12:24:42Z"
   },
   {
    "slug": "america-is-flying-less-while-the-world-flies-more",
