@@ -29428,14 +29428,32 @@
       "ts": "2026-12-22T20:03:00.214613+00:00"
     },
     "clip-20261222-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/stableronaldo/clip/SplendidSucculentAnacondaFUNgineer-3cTyaapquj_B3wCB",
-      "story_key": null,
-      "streamer": "stableronaldo",
+      "url": "https://youtube.com/shorts/-BxAewJDVug",
       "title": "Stable Ronaldo Fortnite Icon Confirmed While Talking To Epic Worker",
       "kind": "twitch_clip",
-      "ts": "2026-12-22T20:06:06.844724+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-22T20:06:19.521171+00:00",
+      "uploaded_at": "2026-12-22T20:06:19.521187+00:00",
+      "publish_at": "2026-12-23T03:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261222-stable-ronaldo-fortnite-icon-confirmed-while-tal-9e9810f4",
+        "tiktok": "queued for 2026-12-23T03:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/SplendidSucculentAnacondaFUNgineer-3cTyaapquj_B3wCB",
+      "streamer": "stableronaldo",
+      "series": "win",
+      "hook": "Ronaldo finds someone who works for Epic \ud83d\ude33",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "simple_fallback",
+      "actual_structure": "simple_fallback",
+      "self_healed": true,
+      "source_views": 5534,
+      "banger": 0.52,
+      "cut": {
+        "start": 0.0,
+        "end": 22.97
+      },
+      "director_cut": true
     }
   }
 }
