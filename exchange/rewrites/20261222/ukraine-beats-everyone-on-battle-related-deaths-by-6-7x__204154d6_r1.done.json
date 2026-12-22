@@ -1,0 +1,11 @@
+{
+ "id": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x__204154d6_r1",
+ "slug": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x",
+ "settled": "2026-12-22T12:32:11Z",
+ "decision": "rejected",
+ "problems": [
+  "still held by the gate: thesis: seg0 ('National Homicide Risk') does not continue the story of the headline ('National Risk Rankings Crown Different Countries, With Ukraine Deadliest') — brain: Does not support the headline about different countries ranking and Ukraine being deadliest.",
+  "still held by the gate: thesis: seg1 ('National Battle Risk') does not continue the story of the headline ('National Risk Rankings Crown Different Countries, With Ukraine Deadliest') — brain: Does not logically follow from beat 0; it's just another fact rather than a consequence.",
+  "still held by the gate: thesis: seg2 ('National Heating Risk') does not continue the story of the headline ('National Risk Rankings Crown Different Countries, With Ukraine Deadliest') — brain: Does not follow from beat 1; it introduces a new unrelated fact."
+ ]
+}
