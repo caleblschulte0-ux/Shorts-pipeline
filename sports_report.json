@@ -5,22 +5,29 @@
  "dry_run": false,
  "slots": [
   {
+   "sub": "soccer",
+   "who": "Jamie O'Hara",
+   "why": "A radio pundit reacts live to a player celebrating a goal in a mask of the pundit's own face.",
+   "post_title": "Jamie O'Hara's reaction on TALKSport Radio when he sees Hull's Oli McBurnie celebrating the goal with a mask with his face.",
+   "upvotes": 9178,
+   "url": "https://www.reddit.com/r/soccer/comments/1ykxtc0/jamie_oharas_reaction_on_talksport_radio_when_he/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ykxtc0/jamie_oharas_reaction_on_talksport_radio_when_he",
+   "skipped": "same story (brain): repeats \"Matt Crooks And McBurnie Wear Jamie O'Hara Mask After Hull Goals\" (2026-12-16, https://youtube.com/shorts/U4lhLW7NbNw)"
+  },
+  {
    "sub": "nfl",
    "who": "Chris Simms",
-   "why": "One TV analyst flatly tells Mike Florio to shut up, and a stranger stays to see how Florio takes it.",
+   "why": "Simms tells Mike Florio to shut up on air, and a stranger stays to see why and how Florio takes it.",
    "post_title": "[Highlight] Chris Simms tells Mike Florio to shut up.",
    "upvotes": 1172,
    "url": "https://www.reddit.com/r/nfl/comments/1ymkq33/highlight_chris_simms_tells_mike_florio_to_shut_up/",
    "topic": "https://www.reddit.com/r/nfl/comments/1ymkq33/highlight_chris_simms_tells_mike_florio_to_shut_up",
-   "title": "Chris Simms Tells Mike Florio To Shut Up Over The Game Clock",
-   "hook": "Chris Simms can't get a word in \ud83d\udc80",
+   "title": "Chris Simms Tells Mike Florio To Shut Up During Clock Review Argument",
+   "hook": "Simms has had enough of Florio \ud83d\udc80",
    "ledger": {
     "moves": [
      "push@0",
-     "zoom@18.73",
-     "whoa@24.09",
-     "zoom@26.31",
-     "line2@23.77"
+     "whoa@19.09"
     ],
     "mood": null,
     "shot_plan": {
@@ -35,9 +42,9 @@
      "subtitle_spans": [
       0.238,
       0.238,
-      0.289,
       0.292,
-      0.235
+      0.292,
+      0.238
      ],
      "n_subjects": 2,
      "face_bands": [
@@ -46,67 +53,14 @@
        0.32
       ],
       [
-       0.502,
-       0.84
+       0.501,
+       0.837
       ]
      ]
     },
     "outro": null,
-    "cut_in": [
-     "NFL game clock@3.47"
-    ],
-    "cut_in_s": 5.0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true,
-    "take": null
-   },
-   "repairs": [
-    {
-     "score": 70,
-     "reason": ""
-    },
-    {
-     "score": 79,
-     "reason": ""
-    },
-    {
-     "score": 70,
-     "reason": ""
-    }
-   ],
-   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
-  },
-  {
-   "sub": "CFB",
-   "who": "Justice Haynes",
-   "why": "A star running back surprises a walk-on lineman with a check for school, and the reaction is the payoff.",
-   "post_title": "[Quinlan] Georgia Tech RB Justice Haynes presents walk-on OL Jacob Benjamin with a check for $7500 to help pay for his education.",
-   "upvotes": 1284,
-   "url": "https://x.com/kelly_quinlan/status/2132509748176326704?a=1L_L0sfWC3v3Sfm9Olw&s=46",
-   "topic": "https://www.reddit.com/r/CFB/comments/1ykyvm0/quinlan_georgia_tech_rb_justice_haynes_presents",
-   "title": "Justice Haynes Gives Walk-On Jacob Benjamin A $7,500 Check For School",
-   "hook": "Justice Haynes surprises his walk-on teammate",
-   "ledger": {
-    "moves": [
-     "push@0",
-     "zoom@1.35",
-     "zoom@24.71"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "wide",
-     "reason": "no persistent subject \u2014 show the whole frame",
-     "shots": [],
-     "n_subjects": 0
-    },
-    "outro": null,
-    "cut_in": [
-     "Justice Haynes Georgia Tech@4.61",
-     "Georgia Tech Yellow Jackets@29.11"
-    ],
-    "cut_in_s": 7.0,
+    "cut_in": [],
+    "cut_in_s": 0,
     "shown": [],
     "music": [],
     "own_captions": false,
@@ -119,7 +73,7 @@
      "reason": ""
     },
     {
-     "score": 75,
+     "score": 70,
      "reason": ""
     },
     {
@@ -130,39 +84,26 @@
    "skipped": "below the channel bar: the judge shipped it at 75, the bar is 80"
   },
   {
-   "sub": "NBATalk",
-   "who": "Knicks Nuggets brawl",
-   "why": "An NBA game breaks into an all-out fight that ended in ten ejections.",
-   "post_title": "20 years ago - the Knicks-Nuggets brawl that led to 10 ejections.",
-   "upvotes": 41,
-   "url": "https://www.reddit.com/r/NBATalk/comments/1ym9r3s/20_years_ago_the_knicksnuggets_brawl_that_led_to/",
-   "topic": "https://www.reddit.com/r/NBATalk/comments/1ym9r3s/20_years_ago_the_knicksnuggets_brawl_that_led_to",
-   "title": "Knicks Nuggets Brawl: Mardy Collins' Hard Foul On J.R. Smith Erupts",
-   "hook": "One hard foul on J.R. Smith \ud83d\udc80",
+   "sub": "CFB",
+   "who": "Justice Haynes",
+   "why": "A star running back hands a walk-on teammate a $7500 check for school, and the teammate's reaction is the payoff.",
+   "post_title": "[Quinlan] Georgia Tech RB Justice Haynes presents walk-on OL Jacob Benjamin with a check for $7500 to help pay for his education.",
+   "upvotes": 1284,
+   "url": "https://x.com/kelly_quinlan/status/2132509748176326704?a=1L_L0sfWC3v3Sfm9Olw&s=46",
+   "topic": "https://www.reddit.com/r/CFB/comments/1ykyvm0/quinlan_georgia_tech_rb_justice_haynes_presents",
+   "title": "Justice Haynes Gives Walk-On Jacob Benjamin a $7,500 Check",
+   "hook": "A $7,500 check for this walk-on \ud83e\udd7a",
    "ledger": {
     "moves": [
-     "whoa@2.54",
-     "zoom@34.5",
-     "zoom@44.84",
-     "line2@44.8"
+     "push@0",
+     "zoom@42.31"
     ],
     "mood": null,
     "shot_plan": {
-     "layout": "action",
-     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
-     "shots": [
-      {
-       "mode": "action",
-       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
-      }
-     ],
-     "n_subjects": 0,
-     "crop": [
-      820,
-      1094,
-      130,
-      0
-     ]
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
     },
     "outro": null,
     "cut_in": [],
@@ -170,27 +111,37 @@
     "shown": [],
     "music": [],
     "own_captions": false,
-    "talking": false,
+    "talking": true,
     "take": null
    },
+   "repairs": [
+    {
+     "score": 79,
+     "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": ""
+    }
+   ],
    "showrunner": {
     "blocked": false,
     "reason": "",
-    "score": 87
+    "score": 83
    },
-   "video_url": "https://youtube.com/shorts/2woHut5VGpc",
+   "video_url": "https://youtube.com/shorts/XosFMvZM4y8",
    "ok": true,
-   "publish_at": "2026-12-22T19:00:00Z",
-   "seconds": 388,
+   "publish_at": "2026-12-23T00:00:00Z",
+   "seconds": 1765,
    "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261222-knicks-nuggets-brawl-mardy-collins-hard-foul-on--ae07fc05",
-    "tiktok": "queued for 2026-12-22T19:00:00Z"
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261222-justice-haynes-gives-walk-on-jacob-benjamin-a-7--1526bd81",
+    "tiktok": "queued for 2026-12-23T00:00:00Z"
    }
   }
  ],
- "already_today": 1,
+ "already_today": 2,
  "pool": 227,
- "already_posted": 15,
+ "already_posted": 16,
  "refused_before": 41,
  "shipped": 1
 }
