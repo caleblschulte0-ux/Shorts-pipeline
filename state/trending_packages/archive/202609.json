@@ -9034,5 +9034,647 @@
       "music_vibe": "deadpan",
       "_authored_by": "chatgpt-takeover"
     }
+  },
+  "20260922": {
+    "01_china-passed-japan-vehicle-exports.json": {
+      "format": "graph_race",
+      "slug": "china-passed-japan-vehicle-exports",
+      "title": "China Passed Japan In Vehicle Exports",
+      "hook": "China Out-Exported Japan",
+      "y_label": "Vehicles exported per year (millions)",
+      "duration": 13,
+      "source": "China Association of Automobile Manufacturers (CAAM) and Japan Automobile Manufacturers Association (JAMA) annual export data, 2015-2023; China overtook Japan as the world's top vehicle exporter in 2023 (CAAM: 4.91M vs JAMA: 4.42M).",
+      "years": [
+        2015,
+        2018,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "series": [
+        {
+          "name": "China",
+          "color": "#e74c3c",
+          "icon": "CN",
+          "values": [
+            0.72,
+            1.04,
+            1.06,
+            2.02,
+            3.11,
+            4.91
+          ]
+        },
+        {
+          "name": "Japan",
+          "color": "#4a90e2",
+          "icon": "JP",
+          "values": [
+            4.46,
+            4.82,
+            3.75,
+            3.82,
+            3.81,
+            4.42
+          ]
+        }
+      ],
+      "hashtags": [
+        "chinacars",
+        "vehicleexports",
+        "japanauto",
+        "caam",
+        "jama",
+        "chinamanufacturing",
+        "autoindustry",
+        "globaltrade",
+        "manufacturing",
+        "exports",
+        "china",
+        "japan",
+        "cars",
+        "economy",
+        "worldtrade"
+      ],
+      "music_vibe": "tense",
+      "bottom_theme": "auto"
+    },
+    "02_clean-energy-investment-passed-fossil-fuels.json": {
+      "format": "graph_race",
+      "slug": "clean-energy-investment-passed-fossil-fuels",
+      "title": "Clean Energy Investment Passed Fossil Fuels",
+      "hook": "The World's Money Moved",
+      "y_label": "Global annual energy investment ($ billions)",
+      "duration": 13,
+      "source": "IEA World Energy Investment reports (2016-2025 editions); approximate global annual investment in clean energy technologies (renewables, EVs, grids, nuclear, efficiency) vs. fossil fuel supply and power. Clean energy investment overtook fossil fuels for the first time in 2023 and the gap has widened since ($2.2T vs ~$1.05T in 2025).",
+      "years": [
+        2015,
+        2019,
+        2021,
+        2023,
+        2024,
+        2025
+      ],
+      "series": [
+        {
+          "name": "Clean energy",
+          "color": "#2ecc71",
+          "values": [
+            650,
+            900,
+            1300,
+            1700,
+            2000,
+            2200
+          ]
+        },
+        {
+          "name": "Fossil fuels",
+          "color": "#7f8c8d",
+          "values": [
+            1050,
+            950,
+            800,
+            1050,
+            1100,
+            1050
+          ]
+        }
+      ],
+      "hashtags": [
+        "cleanenergy",
+        "fossilfuels",
+        "energyinvestment",
+        "iea",
+        "renewableenergy",
+        "energytransition",
+        "climate",
+        "solar",
+        "wind",
+        "oilandgas",
+        "sustainability",
+        "energy",
+        "climatechange",
+        "globaleconomy",
+        "investing"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "03_tesla-passed-toyota-market-cap.json": {
+      "format": "graph_race",
+      "slug": "tesla-passed-toyota-market-cap",
+      "title": "Tesla Passed Toyota In Market Value",
+      "hook": "Tesla Out-Valued Toyota",
+      "y_label": "Market capitalization ($ billions)",
+      "duration": 13,
+      "source": "Public equity market capitalization, NASDAQ: TSLA vs NYSE: TM, year-end closes (approximate, compiled from Bloomberg/CNBC/Forbes reporting). Tesla passed Toyota to become the world's most valuable automaker on July 1, 2020 ($207.2B vs $201.9B) and has stayed ahead since.",
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2026
+      ],
+      "series": [
+        {
+          "name": "Tesla",
+          "color": "#e74c3c",
+          "icon": "Tesla",
+          "values": [
+            75,
+            668,
+            1100,
+            389,
+            800,
+            1300,
+            1480
+          ]
+        },
+        {
+          "name": "Toyota",
+          "color": "#4a90e2",
+          "icon": "Toyota",
+          "values": [
+            190,
+            210,
+            250,
+            220,
+            230,
+            230,
+            233
+          ]
+        }
+      ],
+      "hashtags": [
+        "tesla",
+        "toyota",
+        "marketcap",
+        "automaker",
+        "evs",
+        "stockmarket",
+        "wallstreet",
+        "automotive",
+        "electricvehicles",
+        "investing",
+        "teslastock",
+        "carindustry",
+        "business",
+        "finance",
+        "elonmusk"
+      ],
+      "music_vibe": "electronic",
+      "bottom_theme": "auto"
+    },
+    "04_africa-population-passed-europe.json": {
+      "format": "graph_race",
+      "slug": "africa-population-passed-europe",
+      "title": "Africa's Population Passed Europe's",
+      "hook": "Africa Passed Europe In People",
+      "y_label": "Population (millions)",
+      "duration": 13,
+      "source": "UN World Population Prospects (2024 revision); Africa's population overtook Europe's around 1995 (~720M vs ~728M) and has kept growing while Europe's has stayed roughly flat.",
+      "years": [
+        1950,
+        1970,
+        1990,
+        2000,
+        2010,
+        2020,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Africa",
+          "color": "#f5c518",
+          "values": [
+            225,
+            366,
+            630,
+            811,
+            1039,
+            1341,
+            1590
+          ]
+        },
+        {
+          "name": "Europe",
+          "color": "#4a90e2",
+          "values": [
+            546,
+            657,
+            721,
+            726,
+            735,
+            750,
+            745
+          ]
+        }
+      ],
+      "hashtags": [
+        "africa",
+        "europe",
+        "population",
+        "demographics",
+        "unitednations",
+        "worldpopulation",
+        "globalpopulation",
+        "geopolitics",
+        "worldnews",
+        "statistics",
+        "continent",
+        "economy",
+        "migration",
+        "future",
+        "globalgrowth"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "05_landlord-invented-deposit-damage.json": {
+      "subreddit": "ProRevenge",
+      "slug": "landlord-invented-deposit-damage",
+      "title": "My Landlord Invented Damage For My Deposit",
+      "hashtags": [
+        "prorevenge",
+        "landlord",
+        "securitydeposit",
+        "tenantrights",
+        "reddit",
+        "redditstories",
+        "renting",
+        "smallclaimscourt",
+        "justice",
+        "karma",
+        "tenant",
+        "apartment",
+        "storytime",
+        "satisfying",
+        "revenge"
+      ],
+      "script": "I moved out of that apartment convinced I'd never see my deposit again. The landlord had a reputation for finding damage that didn't exist, so before I left I walked every room on video, timestamp running, narrating each wall and outlet like a lunatic. Two weeks later his email landed: eleven hundred dollars in 'damage,' including a cracked bathroom mirror I had never even touched. I didn't argue. I replied with the walkthrough video, the move-in inspection report he'd signed himself, and the file metadata proving both were shot before I ever handed back the keys. He tried to claim my footage was doctored. Small claims court did not agree. The judge read the state's security deposit law out loud, the part about landlords who withhold in bad faith owing double, and he walked out owing me my deposit back twice over, for damage that had never existed.",
+      "shots": [
+        {
+          "phrase": "I moved out of that apartment",
+          "query": "moving boxes apartment",
+          "image_url": "https://pixabay.com/get/g74b87da72870770697b77dbdbc11bc32a0f7b419b549176e83ccd08943a857bf3f5ff52226969f1a3f524636eef435a7f17dc7b3315d2b000b4f16eb89043fd3_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g74b87da72870770697b77dbdbc11bc32a0f7b419b549176e83ccd08943a857bf3f5ff52226969f1a3f524636eef435a7f17dc7b3315d2b000b4f16eb89043fd3_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-22T23:29:47Z",
+            "resolved_by": "verify_shot_urls"
+          },
+          "pin_query": "Apartment",
+          "pin_context": "rental apartment interior hallway living room",
+          "news_query": "Apartment",
+          "news_angle": "The tenant moves out of the apartment fearing loss of the security deposit."
+        },
+        {
+          "phrase": "I walked every room on video, timestamp running",
+          "query": "phone recording apartment",
+          "image_url": "https://pixabay.com/get/gae4ad7aecb1db49e7cd0ceca1c7b77ffba541cb08bd25b5bd6273d97b696a6e24e68a074167f6ae18c0c1b0d3734845684036b79974c8d40844083b0d7f5e1d8_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gae4ad7aecb1db49e7cd0ceca1c7b77ffba541cb08bd25b5bd6273d97b696a6e24e68a074167f6ae18c0c1b0d3734845684036b79974c8d40844083b0d7f5e1d8_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-22T23:29:48Z",
+            "resolved_by": "verify_shot_urls"
+          },
+          "pin_query": "Walkthrough Video",
+          "pin_context": "video recording smartphone walkthrough apartment",
+          "news_query": "Walkthrough Video",
+          "news_angle": "The tenant records a video walkthrough of the apartment before moving out to document its condition."
+        },
+        {
+          "phrase": "his email landed: eleven hundred dollars in 'damage,'",
+          "query": "laptop email notification",
+          "image_url": "https://pixabay.com/get/g5bb05a60e5f95e23a5461d88830205ddc2d678fb6b225b8f86fc71a1235b611ce5a10aa3eadaeb560d8cde5dfea1a551400f5b6560ec2c7269c8886afe7e1fec_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g5bb05a60e5f95e23a5461d88830205ddc2d678fb6b225b8f86fc71a1235b611ce5a10aa3eadaeb560d8cde5dfea1a551400f5b6560ec2c7269c8886afe7e1fec_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-22T23:29:48Z",
+            "resolved_by": "verify_shot_urls"
+          },
+          "pin_query": "Email",
+          "pin_context": "email inbox screenshot digital message",
+          "news_query": "Email",
+          "news_angle": "The landlord sends an email alleging $1,100 in damage to the tenant."
+        },
+        {
+          "phrase": "a cracked bathroom mirror",
+          "query": "cracked bathroom mirror",
+          "image_url": "https://pixabay.com/get/g64b86905b387d32fa2114fcfff1f57fb7d7adfb4de3a74d7577af142940c792e9d59170577c4d95d09cedb13e1d3222539203d14ede7001b21d97b8b5376758c_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g64b86905b387d32fa2114fcfff1f57fb7d7adfb4de3a74d7577af142940c792e9d59170577c4d95d09cedb13e1d3222539203d14ede7001b21d97b8b5376758c_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-22T23:29:48Z",
+            "resolved_by": "verify_shot_urls"
+          },
+          "pin_query": "Cracked Bathroom Mirror",
+          "pin_context": "bathroom mirror cracked glass damage",
+          "news_query": "Cracked Bathroom Mirror",
+          "news_angle": "The landlord claims a cracked bathroom mirror that the tenant never touched as part of the damage."
+        },
+        {
+          "phrase": "the move-in inspection report he'd signed himself",
+          "query": "signed inspection paperwork",
+          "image_url": "https://pixabay.com/get/g13d6867f53661cf869ded0dea1107462fc716342b253e512ca3ea47dd6bd9e8d288f2bf48f677782536934a161e3c5fdba3385a0406fb320817654cbc6d12603_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g13d6867f53661cf869ded0dea1107462fc716342b253e512ca3ea47dd6bd9e8d288f2bf48f677782536934a161e3c5fdba3385a0406fb320817654cbc6d12603_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-22T23:29:48Z",
+            "resolved_by": "verify_shot_urls"
+          },
+          "pin_query": "Move-in Inspection Report",
+          "pin_context": "signed inspection report landlord tenant document",
+          "news_query": "Move-in Inspection Report",
+          "news_angle": "The tenant presents the original move\u2011in inspection report signed by the landlord as evidence."
+        },
+        {
+          "phrase": "He tried to claim my footage was doctored.",
+          "query": "video editing timeline",
+          "image_url": "https://pixabay.com/get/ga5a96f28e9cc6d8e4a14cfbd63806a4da5402717200801fc1cfa1b3ea9b009ba60c9bace6a9c12c8224172e996a37cab8dedf96324cf57289fb3154203bf902c_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/ga5a96f28e9cc6d8e4a14cfbd63806a4da5402717200801fc1cfa1b3ea9b009ba60c9bace6a9c12c8224172e996a37cab8dedf96324cf57289fb3154203bf902c_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-22T23:29:49Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "Small claims court did not agree.",
+          "query": "courtroom gavel bench",
+          "pin_query": "Small",
+          "pin_context": "My Landlord Invented Damage For My Deposit",
+          "news_query": "Small",
+          "news_angle": "My Landlord Invented Damage For My Deposit",
+          "image_url": "https://live.staticflickr.com/7329/27256508896_39abe606c0_b.jpg",
+          "media_evidence": {
+            "url": "https://live.staticflickr.com/7329/27256508896_39abe606c0_b.jpg",
+            "source_class": "unverified",
+            "provider": "live.staticflickr.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-22T23:29:49Z",
+            "resolved_by": "verify_shot_urls"
+          },
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "owing me my deposit back twice over",
+          "query": "stack of cash",
+          "image_url": "https://pixabay.com/get/g6fc43fc3b2c8da49bfcfc0d272323615505900cb335c8929c3f3291c46a83a3923839369430d0689ddee486ec61fe56fa4ee065de1944a94ec77303681bdb570_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g6fc43fc3b2c8da49bfcfc0d272323615505900cb335c8929c3f3291c46a83a3923839369430d0689ddee486ec61fe56fa4ee065de1944a94ec77303681bdb570_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-22T23:29:49Z",
+            "resolved_by": "verify_shot_urls"
+          },
+          "pin_query": "Deposit",
+          "pin_context": "security deposit money rental lease",
+          "news_query": "Deposit",
+          "news_angle": "The tenant fights to recover the security deposit withheld by the landlord."
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "The landlord had a reputation for finding damage that didn't exist",
+          "text": "SHADY LANDLORD",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "eleven hundred dollars in 'damage,'",
+          "text": "$1,100 'DAMAGE'",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "He tried to claim my footage was doctored.",
+          "text": "CALLED IT FAKE",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "owing double",
+          "text": "PAY DOUBLE",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "tense",
+      "bottom_theme": "auto"
+    },
+    "06_mistaken-for-staff-faucet-clearance.json": {
+      "subreddit": "IDontWorkHereLady",
+      "slug": "mistaken-for-staff-faucet-clearance",
+      "title": "She Mistook Me For Staff. I 'Helped' Her Anyway.",
+      "hashtags": [
+        "idontworkherelady",
+        "entitled",
+        "retailstory",
+        "hardwarestore",
+        "reddit",
+        "redditstories",
+        "karma",
+        "customerservice",
+        "pettyrevenge",
+        "storytime",
+        "funny",
+        "satisfying",
+        "truestory",
+        "shopping",
+        "retail"
+      ],
+      "script": "I was restocking my own cart at the hardware store when a woman grabbed my arm and demanded I find her a specific faucet in 'the employee discount color.' I don't work there. I've never worked there. But she was already mid-rant about customer service, so I decided to help. I walked her straight to the most expensive faucet in the store, told her with a completely straight face that it was on 'manager clearance' if she asked for it by name at the register, and wished her luck. She marched up, demanded the discount loudly, by name, in front of an actual employee, who had no idea what she was talking about. The manager got called. The real story came out fast, security footage of me in my own clothes included. She stormed out without her faucet, and I finished picking my paint samples in peace.",
+      "shots": [
+        {
+          "phrase": "restocking my own cart at the hardware store",
+          "query": "hardware store aisle",
+          "image_url": "https://pixabay.com/get/gfa8184bb589ccd706717ad76ce11b2fb52bbb3d9641807cec5b4ecf48d2f456877c8c390c07352b293c8ef2a86b001e05381e3c27429aa47db71c1aeb86e2451_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gfa8184bb589ccd706717ad76ce11b2fb52bbb3d9641807cec5b4ecf48d2f456877c8c390c07352b293c8ef2a86b001e05381e3c27429aa47db71c1aeb86e2451_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-22T23:29:50Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "grabbed my arm and demanded I find her a specific faucet",
+          "query": "bathroom faucet display",
+          "image_url": "https://live.staticflickr.com/3493/5833632186_f5d010ca82_b.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://live.staticflickr.com/3493/5833632186_f5d010ca82_b.jpg",
+            "source_class": "unverified",
+            "provider": "live.staticflickr.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-22T23:29:50Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "I don't work there.",
+          "query": "confused shrug person",
+          "image_url": "https://pixabay.com/get/gf9044c03afdbe2f790fd1465ad57d174732581c00ad3c1f1be368fd12cb869a15f7f2dbc4bab1c3710276bb132b07bdaaff36900f047ac677593e94357779625_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gf9044c03afdbe2f790fd1465ad57d174732581c00ad3c1f1be368fd12cb869a15f7f2dbc4bab1c3710276bb132b07bdaaff36900f047ac677593e94357779625_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-22T23:29:50Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "the most expensive faucet in the store",
+          "query": "expensive faucet fixture",
+          "image_url": "https://images.pexels.com/photos/36650049/pexels-photo-36650049.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://images.pexels.com/photos/36650049/pexels-photo-36650049.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+            "source_class": "unverified",
+            "provider": "images.pexels.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-22T23:29:52Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "manager clearance",
+          "query": "clearance sign discount",
+          "image_url": "https://pixabay.com/get/gc475e31b47970834692905df78d8a798000a0ce9d2e54de85075db7a431868aa6a64d73c0793abfc1538f34b3b25385bdd4f1a83863c9b174f4920c85b4b2599_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gc475e31b47970834692905df78d8a798000a0ce9d2e54de85075db7a431868aa6a64d73c0793abfc1538f34b3b25385bdd4f1a83863c9b174f4920c85b4b2599_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-22T23:29:52Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "She marched up, demanded the discount loudly",
+          "query": "customer arguing register",
+          "image_url": "https://pixabay.com/get/gfcc98115b69cc4f6665761b7605f9b1caff7f745139d301a3a1d29c425decf98fb480fc439a697fd200d781320f39e14f2d2eb64114cd3b50876dec5dc5a42c2_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gfcc98115b69cc4f6665761b7605f9b1caff7f745139d301a3a1d29c425decf98fb480fc439a697fd200d781320f39e14f2d2eb64114cd3b50876dec5dc5a42c2_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-22T23:29:53Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "The manager got called.",
+          "query": "store manager walking",
+          "image_url": "https://pixabay.com/get/g1caa6c368be6e42c5e8192c16dc0981f3dae715dc8512a32d1b35481af82a004dc288abb64a6ae9084942c366e808352be7ea86787ca9ba2e31c0b955ed50b7e_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g1caa6c368be6e42c5e8192c16dc0981f3dae715dc8512a32d1b35481af82a004dc288abb64a6ae9084942c366e808352be7ea86787ca9ba2e31c0b955ed50b7e_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-22T23:29:53Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "She stormed out without her faucet",
+          "query": "person storming out store",
+          "image_url": "https://pixabay.com/get/g5f70d72afccf32a1184b7624e546abfb3bdae40e1151c921a90f8434c5a5b5c49912e75210b32990af6362604113e89561518856a506207cb5aef7db25a8902d_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g5f70d72afccf32a1184b7624e546abfb3bdae40e1151c921a90f8434c5a5b5c49912e75210b32990af6362604113e89561518856a506207cb5aef7db25a8902d_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-22T23:29:53Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "I don't work there.",
+          "text": "NOT STAFF",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "manager clearance",
+          "text": "FAKE CLEARANCE",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "The manager got called.",
+          "text": "MANAGER CALLED",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "She stormed out without her faucet",
+          "text": "NO FAUCET",
+          "color": "#ff3030"
+        }
+      ],
+      "music_vibe": "dark",
+      "bottom_theme": "auto"
+    }
   }
 }
