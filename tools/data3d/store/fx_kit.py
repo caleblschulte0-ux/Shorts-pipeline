@@ -517,7 +517,7 @@ def billow_mat(col=None, name=None, soft=0.55, dense=1.0):
     yellow cartoon balls, which look cheap next to the realistic set"; the posting judge: "yellow pom-poms"; caaleb the
     same day: what we build "looks completely different than everything else"). Overlapping puffs add up to one
     cloud that the sun lights and shades like the rest of the world."""
-    col = col or POLLEN; name = name or "fx billow dust volume2 %02x%02x%02x %d" % (*[int(255 * c) for c in col], int(dense * 10))
+    col = col or POLLEN; name = name or "fx billow dust volume3 %02x%02x%02x %d" % (*[int(255 * c) for c in col], int(dense * 10))
     if name in bpy.data.materials: return bpy.data.materials[name]
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; L = nt.links.new
     for n_ in list(nt.nodes):
@@ -526,18 +526,25 @@ def billow_mat(col=None, name=None, soft=0.55, dense=1.0):
     vol = nt.nodes.new("ShaderNodeVolumePrincipled"); vol.inputs["Color"].default_value = (*[c ** 2.2 for c in col], 1)
     vol.inputs["Anisotropy"].default_value = 0.25
     if "Emission Strength" in vol.inputs:      # a little of its own colour, so the shaded side is dusk yellow, not black
-        vol.inputs["Emission Strength"].default_value = 0.6; vol.inputs["Emission Color"].default_value = (*[c ** 2.2 for c in col], 1)
+        vol.inputs["Emission Strength"].default_value = 0.18; vol.inputs["Emission Color"].default_value = (*[c ** 2.2 for c in col], 1)
     tc = nt.nodes.new("ShaderNodeTexCoord"); ln = nt.nodes.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'
     fall = nt.nodes.new("ShaderNodeMapRange"); fall.interpolation_type = 'SMOOTHSTEP'      # 1 at the heart, 0 at 0.42 of 0.5
     fall.inputs["From Min"].default_value = 0.42; fall.inputs["From Max"].default_value = 0.08
     fall.inputs["To Min"].default_value = 0.0; fall.inputs["To Max"].default_value = 1.0
-    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.2; nz.inputs["Detail"].default_value = 5.0
-    nz.inputs["Roughness"].default_value = 0.6
+    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 4.2; nz.inputs["Detail"].default_value = 9.0
+    nz.inputs["Roughness"].default_value = 0.72
+    # A RAGGED EDGE (four looks running, 2026-12-21: "a smooth orange balloon with a clear rim", "a blurred smear"): the
+    # outline itself is pushed in and out by a second noise, so a puff is torn, never a ball; and it barely glows, so
+    # the sun shades it like everything else in the picture
+    nz2 = nt.nodes.new("ShaderNodeTexNoise"); nz2.inputs["Scale"].default_value = 2.6; nz2.inputs["Detail"].default_value = 4.0
+    rag = nt.nodes.new("ShaderNodeMath"); rag.operation = 'MULTIPLY_ADD'; rag.inputs[1].default_value = 0.34; rag.inputs[2].default_value = -0.17
+    rad = nt.nodes.new("ShaderNodeMath"); rad.operation = 'ADD'
     cut = nt.nodes.new("ShaderNodeMapRange"); cut.inputs["From Min"].default_value = 0.3; cut.inputs["From Max"].default_value = 0.75
     cut.inputs["To Min"].default_value = 0.0; cut.inputs["To Max"].default_value = 1.0
     mul = nt.nodes.new("ShaderNodeMath"); mul.operation = 'MULTIPLY'; den = nt.nodes.new("ShaderNodeMath"); den.operation = 'MULTIPLY'
     den.inputs[1].default_value = 24.0 * dense
-    L(tc.outputs["Object"], ln.inputs[0]); L(ln.outputs["Value"], fall.inputs["Value"]); L(tc.outputs["Object"], nz.inputs["Vector"])
+    L(tc.outputs["Object"], ln.inputs[0]); L(tc.outputs["Object"], nz2.inputs["Vector"]); L(nz2.outputs["Fac"], rag.inputs[0])
+    L(ln.outputs["Value"], rad.inputs[0]); L(rag.outputs[0], rad.inputs[1]); L(rad.outputs[0], fall.inputs["Value"]); L(tc.outputs["Object"], nz.inputs["Vector"])
     L(nz.outputs["Fac"], cut.inputs["Value"]); L(fall.outputs["Result"], mul.inputs[0]); L(cut.outputs["Result"], mul.inputs[1])
     L(mul.outputs[0], den.inputs[0]); L(den.outputs[0], vol.inputs["Density"]); L(vol.outputs[0], out.inputs["Volume"])
     return m

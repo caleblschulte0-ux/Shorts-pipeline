@@ -3,280 +3,259 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "A small teal character carries a little bag to a red pickup in front of a white modern house, while a pile of black and tan bags behind the roof spits a few bags and an orange column.",
+   "sees": "A small teal figure walks up to a red pickup on a road while a heap of oversized bins and black bags on a hillside puffs out a smooth orange blob.",
    "props": [
     {
      "name": "hill of garbage",
      "visible": true,
-     "reads_as": "a heap of black and tan sacks or boulders sitting on the house roof, not a hill",
+     "reads_as": "pile of giant dark bins and black bags on a slope, half hidden by trees",
      "size_reads": false
     },
     {
      "name": "eruption",
      "visible": true,
-     "reads_as": "a translucent orange-brown blob column with a pale halo, like syrup or a flame sticker; absent in the first still",
-     "size_reads": false
+     "reads_as": "smooth orange balloon or jelly blob with a pale rim",
+     "size_reads": null
     },
     {
      "name": "flying trash",
      "visible": true,
-     "reads_as": "three or four dark and tan rocks floating above the pile",
+     "reads_as": "one or two dark bins and a black lump near the pile",
      "size_reads": null
     },
     {
-     "name": "Los Angeles setting",
+     "name": "Los Angeles",
      "visible": false,
-     "reads_as": "a generic modern house on a green wooded hillside",
+     "reads_as": "nothing; generic green hills with pine trees",
      "size_reads": null
     }
    ],
-   "he_does": "Walks to the pickup with a small bag and puts his hands on the tailgate, with his back or side to the camera, never reacting to the eruption.",
+   "he_does": "Walks to the pickup holding a small tan bag and stands at its tailgate, facing the truck, with no visible reaction to the eruption.",
    "problems": [
-    "The white house and pickup fill the middle of the frame, so the eruption is a background detail in the top quarter.",
-    "The garbage reads as a pile of boulders on the roof, not a hill of garbage.",
-    "The first still has no plume, only a few floating lumps, so it would not stop a thumb in the first second.",
-    "The base of the eruption and the flying bags sit in the 14% to 28% band, where the hook text will cover them.",
-    "The plume is a smooth orange blob with a glowing outline and has no smoke, debris or fire texture.",
-    "The plume is cut off by the top of the frame, so its height is never seen.",
-    "Data loads a truck and never reacts, so the eruption happens without him.",
-    "The bottom fifth of the frame is empty grey road.",
+    "The eruption reads as a smooth orange balloon with a clear rim, not a violent jet of gas and trash.",
+    "The blob barely changes from 1s to 3s and never climbs up the frame, so it does not look like a volcano.",
+    "The first still has no eruption at all, only a dark static pile, so it would not stop a thumb in the first second.",
+    "The top of the heap and the lower part of the eruption sit in the 14% to 28% band where the hook text will cover them.",
+    "Data is tiny, seen side-on, and does not react; the red pickup draws more attention than the event.",
+    "The bottom third of the frame is empty grey road.",
+    "The bins look as big as cars, so the hill reads as a small pile of bins and not a landfill.",
+    "Nothing in the picture suggests Los Angeles.",
     "hill of garbage: its size does not read",
-    "eruption: its size does not read",
-    "Los Angeles setting: not visible"
+    "Los Angeles: not visible"
    ],
-   "fix": "Remove the house and make a trash-covered hill fill the frame width from 35% to 75% down, with recognisable tyres, bottles, cartons and torn bags on it. Have it already blasting from the crater at 32% down on frame one, with dark smoke and dozens of bags flying toward the camera. Put Data large in the lower third, running at us as a bag slams into the pickup bed beside him.",
+   "fix": "Open on frame 1 with the eruption already under way: a narrow, ragged brown jet with bags, tyres and bins shooting from a crater at about 40% down the frame and out of the top, over a wide hill of small, dense trash. Put Data large in the lower third, facing camera, ducking as a bag slams into the pickup bed beside him, and keep his face and the crater below the 28% line.",
    "line": "This November, a hill of garbage outside Los Angeles erupted like a volcano."
   },
   {
    "shot": 2,
-   "sees": "The teal character stands in a dump beside a big leaning thermometer, with a sliver of a dark vehicle at the right edge, then gapes as white steam drifts in.",
+   "sees": "The teal scientist stands on dirt beside an orange drilling machine with a big clear tube leaning by his leg, and white steam drifts up behind him.",
    "props": [
     {
      "name": "drill rig",
-     "visible": false,
-     "reads_as": "the cropped back end of a dark truck or cart, with no mast or drill bit visible",
+     "visible": true,
+     "reads_as": "orange frame with a black auger, cropped by the right edge",
      "size_reads": null
     },
     {
      "name": "drill crew",
      "visible": false,
-     "reads_as": "nobody is there except Data",
+     "reads_as": "nobody there but Data",
      "size_reads": null
     },
     {
      "name": "closed Chiquita Canyon dump",
      "visible": true,
-     "reads_as": "a flat yard with bin bags and a green dumpster; nothing says closed or Chiquita Canyon",
+     "reads_as": "dirt lot with some dark bins at the left; no sign or gate says closed or names it",
      "size_reads": null
     },
     {
      "name": "thermometer",
      "visible": true,
-     "reads_as": "a clear plastic tube with a red line, like a giant thermometer or syringe, with no readable scale",
+     "reads_as": "clear plastic tube or giant syringe with a red line",
      "size_reads": false
     },
     {
-     "name": "cooling",
-     "visible": false,
-     "reads_as": "a white steam cloud with no visible source",
-     "size_reads": false
+     "name": "heat or steam",
+     "visible": true,
+     "reads_as": "white smoke cloud near the rig",
+     "size_reads": null
     }
    ],
-   "he_does": "Lets go of the thermometer, turns to look off to the right and gapes at the steam.",
+   "he_does": "Stands beside the leaning tube, turns to the rig and gapes at the steam; he never works the drill.",
    "problems": [
-    "The drill, the subject of the line, is cropped to an unreadable vehicle corner at the right edge.",
-    "There is no crew in the picture.",
-    "Nobody goes up anything: the ground is flat and no climb is shown.",
-    "Cooling the hill is not shown, and the steam has no visible source.",
-    "The thermometer has no readable numbers and its red column does not visibly rise.",
-    "The dumpster lettering is blocked by Data and the thermometer and is too low in contrast to read.",
-    "The blurred brown lumps in the foreground read as rocks and waste the bottom of the frame.",
-    "Data only stands and reacts.",
-    "drill rig: not visible",
+    "There is no crew; Data is alone.",
+    "The auger hangs above the ground in all four stills and never touches or cuts the dump.",
+    "The rig is cut off by the right edge.",
+    "The thermometer reads as a plastic tube or syringe, and its red line does not visibly rise.",
+    "Nothing shows the ground being hot at the start or any attempt to cool it.",
+    "Nothing says the dump is closed or that this is Chiquita Canyon.",
+    "Data only stands beside the event and reacts.",
+    "The ground is flat, so nothing shows they were sent up a hill.",
     "drill crew: not visible",
-    "thermometer: its size does not read",
-    "cooling: not visible",
-    "cooling: its size does not read"
+    "thermometer: its size does not read"
    ],
-   "fix": "Show a full drill rig with a tall mast and a spiral bit crawling up a trash slope from lower left to upper right, filling 60% of the frame height. Put two hard-hat workers on it and Data riding the front, pointing uphill. Pass a large high-contrast sign reading CHIQUITA CANYON - CLOSED, fully in frame, while steam leaks from cracks in the slope.",
+   "fix": "Put the whole rig in the centre right on top of the trash hill, with two hard-hat workers beside it and a high-contrast 'CHIQUITA CANYON - CLOSED' gate sign fully in frame at the left. Data pulls the lever, the auger bites into the trash and steam bursts from the hole, while a chunky dial thermometer in the ground swings into the red.",
    "line": "A drill crew had been sent up the closed Chiquita Canyon dump to cool it down."
   },
   {
    "shot": 3,
-   "sees": "The teal character walks past a dark wall studded with black and tan lumps while an orange fireball glow grows on the left.",
+   "sees": "In a dark underground space with trash stuck in the wall, a fiery orange cloud swells from the left as the teal figure walks away from it holding a metal mug.",
    "props": [
+    {
+     "name": "chemical reaction",
+     "visible": true,
+     "reads_as": "fireball or explosion",
+     "size_reads": null
+    },
     {
      "name": "buried trash",
      "visible": true,
-     "reads_as": "shiny black lumps and tan sacks floating in front of a wall, like coal and rocks in a cave",
+     "reads_as": "bins, pots and black bags floating on a brown wall",
      "size_reads": null
     },
     {
-     "name": "chemical reaction / heat",
-     "visible": true,
-     "reads_as": "an orange explosion or fire cloud",
-     "size_reads": true
-    },
-    {
-     "name": "hill seen from the inside",
+     "name": "hill cooking from the inside",
      "visible": false,
-     "reads_as": "a cave or a concrete wall, with no surface line above it",
+     "reads_as": "a cave or dirt room; no hill surface or outline shows that this is inside it",
      "size_reads": null
     },
     {
-     "name": "boiling water temperature",
+     "name": "boiling water",
      "visible": false,
-     "reads_as": "nothing: no thermometer, kettle or bubbling water",
+     "reads_as": "small grey metal mug with no visible water or bubbles",
      "size_reads": false
     }
    ],
-   "he_does": "Walks left to right away from the glow with his arms folded in, then stands at the right edge facing away.",
+   "he_does": "Walks from the centre to the right edge carrying a small metal mug, with his back to the fireball.",
    "problems": [
-    "As hot as boiling water is not shown by any thermometer, kettle or bubbling pot.",
-    "The glow reads as a fire or an explosion, not a slow chemical reaction cooking trash.",
-    "No ground surface is visible, so a stranger cannot tell this is deep inside a hill.",
-    "The bags hang in the air in front of the wall instead of being packed into it.",
-    "The trash does not change: nothing melts, sags, bubbles or chars as the glow reaches it.",
-    "Data's back is turned and he touches nothing.",
-    "Data ends against the right edge, small and disconnected from the glow.",
-    "hill seen from the inside: not visible",
-    "boiling water temperature: not visible",
-    "boiling water temperature: its size does not read"
+    "The heat reads as an explosion or open fire, not a slow chemical reaction cooking the trash.",
+    "The boiling water comparison is not visible: the mug is tiny, its contents cannot be seen, and there is no thermometer or number.",
+    "Data turns his back and walks to the edge, so his face is lost in the later stills.",
+    "No surface or hill outline is in frame, so a stranger cannot tell this is deep inside the hill.",
+    "The trash looks pasted on a wall, and most pieces do not melt, sag or char as the glow reaches them.",
+    "The pale round puffs read as out-of-focus dots, not steam.",
+    "hill cooking from the inside: not visible",
+    "boiling water: not visible",
+    "boiling water: its size does not read"
    ],
-   "fix": "Show a clear cutaway with grass and sky in the top 15% and packed, recognisable trash below, with a glowing core in the centre. Have Data push a big thermometer into the core, its red column climbing to a large 100\u00b0C / 212\u00b0F mark. Set a pot of water on the hot trash beside him that comes to a rolling boil as nearby bags sag and melt.",
+   "fix": "Show a cutaway of the hill with grass and sky across the top fifth and a glowing ember core in the packed trash at the centre. Data, large at the left and facing camera, holds a pot of water against the glowing trash; it bubbles over within two seconds beside a big gauge climbing to '212\u00b0F', while the bags around it sag and melt.",
    "line": "A chemical reaction deep in the buried trash was cooking the hill from the inside, as hot as boiling water."
   },
   {
    "shot": 4,
-   "sees": "The teal character rests his hand on a wooden post while a huge smooth brown dome swells out of the ground beside him.",
+   "sees": "The teal scientist rests his hand on a wooden post while a huge smooth black dome swells up on the right and a black puddle spreads at his feet.",
    "props": [
     {
-     "name": "cover",
-     "visible": true,
-     "reads_as": "a smooth brown dome, like a giant chocolate egg, a boulder or a bare buttock",
-     "size_reads": true
+     "name": "garbage turning into gas and liquid",
+     "visible": false,
+     "reads_as": "background bins that do not change",
+     "size_reads": null
     },
     {
      "name": "gas",
      "visible": false,
-     "reads_as": "nothing: only the swelling dome hints at it",
+     "reads_as": "nothing; only implied by the dome swelling",
      "size_reads": null
     },
     {
      "name": "black liquid",
-     "visible": false,
-     "reads_as": "nothing: no liquid in any still",
-     "size_reads": null
-    },
-    {
-     "name": "garbage turning into gas and liquid",
-     "visible": false,
-     "reads_as": "unchanged black and tan bags in the background",
-     "size_reads": null
-    },
-    {
-     "name": "pipe or gauge post",
      "visible": true,
-     "reads_as": "two wooden logs joined in an L shape",
+     "reads_as": "shiny black puddle, like oil",
+     "size_reads": null
+    },
+    {
+     "name": "cover",
+     "visible": true,
+     "reads_as": "smooth black dome, like a whale's back or a giant balloon",
+     "size_reads": true
+    },
+    {
+     "name": "pipe or post",
+     "visible": true,
+     "reads_as": "L-shaped wooden post or log",
      "size_reads": null
     }
    ],
-   "he_does": "Rests his hand on top of the post and watches the dome swell, looking worried by the last still.",
+   "he_does": "Rests one hand on the post and watches the dome grow; the hand causes nothing.",
    "problems": [
-    "The black liquid the line names never appears.",
-    "The gas is never seen, so the dome swells for no visible reason.",
-    "The garbage is not shown turning into anything.",
-    "The cover is a smooth, featureless brown lump with no seams, folds, sheen or anchors to read as a plastic sheet.",
-    "The bare rounded brown dome could be read as a buttock or a pile of dung.",
-    "The pipe reads as wooden logs, and Data's hand on it does nothing.",
-    "The dome hides the dumpster and its lettering as it grows.",
-    "gas: not visible",
-    "black liquid: not visible",
-    "garbage turning into gas and liquid: not visible"
+    "The cover is a smooth featureless black lump with no seams, folds, sandbags or anchors, so it does not read as a landfill tarp.",
+    "The garbage is never shown turning into gas or liquid.",
+    "The gas is not visible, so a stranger cannot tell what is lifting the dome.",
+    "The liquid spreads out in the open, which contradicts 'trapped with nowhere to go'.",
+    "The post Data holds looks like wood and does nothing.",
+    "The 'DRY GARBAGE' text on the dumpster is small and low contrast, and the dome cuts across it.",
+    "In the first two stills the cover is a flat dark patch, so the shot starts with nothing happening.",
+    "The dome runs off the right edge, so its full shape is never seen.",
+    "garbage turning into gas and liquid: not visible",
+    "gas: not visible"
    ],
-   "fix": "Make the cover a shiny black-green plastic sheet with welded seams, wrinkles and sandbags along its edge, stretched over a cutaway of trash. Show bags below collapsing into bubbling black liquid while yellowish gas pushes the sheet up. Have Data sprawl on top trying to hold it down as it lifts him off the ground and black liquid squirts from a seam at his feet.",
+   "fix": "Centre a seamed, wrinkled black tarp held down by sandbags and ropes, with a cut-open front showing trash bags dissolving into black liquid and yellow-green gas pushing up under the sheet. Data lies on top trying to hold it down and is lifted as it balloons, sandbags popping off one by one.",
    "line": "It turned the garbage into gas and black liquid, trapped under the cover with nowhere to go."
   },
   {
    "shot": 5,
-   "sees": "The teal character stands at a small red-handled post by a wall of bin bags as a rod comes down into a green glow and a beige cloud rises out of the top.",
+   "sees": "In a cutaway of the ground, a pole comes down into a glowing green cloud, then an orange-brown plume rises and bins fall around the teal figure, who holds a small red stick.",
    "props": [
     {
      "name": "drill",
      "visible": true,
-     "reads_as": "a plain thin brown pole hanging from a cropped orange machine, with no spiral or bit",
-     "size_reads": false
+     "reads_as": "plain brown pole or pipe with no cutting tip",
+     "size_reads": null
     },
     {
      "name": "fifteen storeys of depth",
      "visible": false,
-     "reads_as": "a wall about four or five times Data's height",
+     "reads_as": "a pit about three times Data's height",
      "size_reads": false
     },
     {
      "name": "gas pocket",
      "visible": true,
-     "reads_as": "a glowing green cloud, like magic or radiation",
+     "reads_as": "glowing green cloud, like toxic magic or slime",
      "size_reads": null
     },
     {
      "name": "trash shooting into the sky",
-     "visible": false,
-     "reads_as": "a smooth beige puff with no bags flying in it",
-     "size_reads": false
+     "visible": true,
+     "reads_as": "a few blurred bins beside a smooth orange-brown column",
+     "size_reads": null
     },
     {
-     "name": "lever",
+     "name": "red lever",
      "visible": true,
-     "reads_as": "a small red bar on a stick, floating off its post in the first still",
+     "reads_as": "small red stick",
      "size_reads": null
     }
    ],
-   "he_does": "Puts his hand on a small red lever and stands in profile watching.",
+   "he_does": "Puts his hand on a small red lever, then stands still in side profile as trash piles up around him.",
    "problems": [
-    "Trash shooting into the sky, the payoff of the whole video, is not shown: only a beige cloud rises.",
-    "The blast leaves through the top of the frame with only a sliver of sky, so there is no volcano moment.",
-    "Fifteen storeys is not visible: there are no floor marks, building or depth scale.",
-    "The drill is a smooth pole with no spiral bit, and the rig is cropped at the top edge.",
-    "The contact between the drill and the gas pocket is hidden behind the beige cloud.",
-    "The red lever bar floats unattached in the first still.",
-    "Data is small, in profile and unmoved by the blast.",
-    "The bottom fifth of the frame is empty dirt.",
-    "The last still is a fading puff, which neither answers the title nor poses the closing question.",
-    "drill: its size does not read",
+    "Fifteen storeys is not visible: the pit looks about one storey deep, with no building, ruler or number to judge it by.",
+    "The drill is a smooth pole with no bit or spiral, and it does not match the auger rig in shot 2.",
+    "The pole passes into a cloud with no wall, so it does not read as piercing a sealed pocket.",
+    "The plume is a smooth blurred orange-brown smear, and by the last still no trash is flying in it, only lying on the floor.",
+    "The red lever is tiny, floats beside its post in the first still and has no visible link to the drill.",
+    "Data stands stiffly in profile through the blast with no reaction to camera, so the closing question has no face behind it.",
+    "The last still does not pose the choice in the question; it ends on a littered pit.",
     "fifteen storeys of depth: not visible",
-    "fifteen storeys of depth: its size does not read",
-    "trash shooting into the sky: not visible",
-    "trash shooting into the sky: its size does not read"
+    "fifteen storeys of depth: its size does not read"
    ],
-   "fix": "Start on a cutaway with a 15-storey building silhouette beside the shaft, its floors numbered 1 to 15, as a spiral bit grinds down past them. Show the bit tip visibly puncture the gas pocket at centre frame. Then snap to the surface, where the rig bucks and a column of bags, tyres and bottles blasts up through a sky filling the top half, with Data riding it and one bag landing on his head as he looks at the camera.",
+   "fix": "Use a tall cutaway with a fifteen-floor building silhouette labelled '15 STOREYS' beside the shaft. A spiral drill bit punches through the crust of a sealed gas bubble in the lower third, then a jet packed with bags and bins blasts up the shaft and out of the top. Finish on Data, large and soot-covered, facing camera with a bin on his head and shrugging beside the smoking hole.",
    "line": "They drilled fifteen storeys down to let it out. The drill hit a gas pocket, and trash shot into the sky. Should they have left it to cook?"
   }
  ],
  "unjudged": [],
- "worst": 5,
+ "worst": 1,
  "repeats": [
   {
-   "what": "The same black and tan bin bags are the only garbage in every shot, never changing or showing any other kind of trash.",
+   "what": "A soft glowing cloud swells in the frame while Data stands or walks beside it (orange blob, orange fireball, green cloud then orange plume)",
    "shots": [
     1,
-    2,
-    3,
-    4,
-    5
-   ]
-  },
-  {
-   "what": "A soft coloured cloud swells or rises while Data stands to one side: orange plume, white steam, orange glow, green glow with a beige plume.",
-   "shots": [
-    1,
-    2,
     3,
     5
    ]
   },
   {
-   "what": "Data stands with a hand on or beside an upright stick-like prop and watches: thermometer, post, lever.",
+   "what": "Data stands side-on at the left or centre with a hand on or near a prop that has no clear effect while the event happens at the right",
    "shots": [
     2,
     4,
@@ -284,42 +263,30 @@
    ]
   },
   {
-   "what": "Near-identical pair: the same dark wall of floating bags with a glowing cloud, only the colour and side changed.",
+   "what": "The same dark bins and black bags scattered as background dressing, with no new kind of trash or change of state",
    "shots": [
-    3,
-    5
-   ]
-  },
-  {
-   "what": "Near-identical pair: the same dump yard with the green dumpster, bag pile and wooded hill behind Data.",
-   "shots": [
+    1,
     2,
-    4
+    3,
+    4,
+    5
    ]
   }
  ],
  "dull": [
   {
    "shot": 2,
-   "why": "Data stands in a yard while faint steam drifts in; the drill and crew the line promises are not there."
-  },
-  {
-   "shot": 3,
-   "why": "Data strolls past a glow that grows but affects nothing, with no sense of danger or temperature."
+   "why": "Data stands next to a parked drill that never drills, and the only change is some white steam."
   },
   {
    "shot": 4,
-   "why": "A plain brown dome inflates with no visible cause while Data leans on a post; nothing bursts, leaks or threatens him."
-  },
-  {
-   "shot": 5,
-   "why": "The climax is a soft beige puff with no flying trash, and Data does not react."
+   "why": "The first half is a flat patch and a post, and the swelling dome is a plain black shape with no danger or joke attached to it."
   }
  ],
- "repeat_fix": "Shot 2: make it a climb, with a full drill rig and hard-hat crew grinding up a steep trash slope past a CLOSED sign, and no cloud. Shot 3: keep the only underground glow here, but make the event a temperature test, with a thermometer hitting 100\u00b0C and a pot boiling on the trash. Shot 4: make it liquid and pressure, with bags dissolving into black goo and a seamed plastic cover lifting Data off his feet. Shot 5: drop the glowing wall after the drill punctures the pocket and spend the rest above ground on a huge blast of varied trash against open sky, with Data thrown by it. Vary the garbage across shots with tyres, bottles, cartons, a fridge and a sofa.",
- "one_line": "The eruption is a background blob in the hook and a beige puff in the finale, the drill, black liquid and flying trash are missing or unreadable, and Data mostly stands beside coloured clouds.",
- "shots_hash": "acb8c1fe15176f1a",
- "round": 3,
- "rev": "3",
- "sha": "698dad7107bab7ec251a07ad3726dedbc6acbdd7"
+ "repeat_fix": "Keep the full eruption for shots 1 and 5 only, with shot 5 seen from inside the shaft so it is a different picture. Shot 3 should drop the fireball and show water boiling over on hot trash as bags melt. Shot 2 should show the auger biting into the hill with a crew and a gauge hitting red. Shot 4 should show Data riding a ballooning, seamed tarp as its sandbags pop off.",
+ "one_line": "The story order is clear, but the eruption is a smooth orange blob, the drill never visibly cuts anything, the boiling heat and fifteen-storey depth cannot be seen, and Data mostly stands beside events.",
+ "shots_hash": "02b6bb7e2f8bce33",
+ "round": 4,
+ "rev": "4",
+ "sha": "8b4f6a957045933bfeb80bdfd8d56681628dcc27"
 }

@@ -512,7 +512,7 @@ def shot3():
     tr["root"].parent = bag; tr["root"].matrix_parent_inverse = bag.matrix_world.inverted()
     caused(s, bag)
     s.subject(ck, 3.0)
-    s.act([(0.05, "face", "worried"), (0.72, "look", ck), (0.8, "alarmed")])
+    s.act([(0.05, "face", "worried"), (0.72, "look", ck), (0.8, "face", "alarmed", 1.0)])
     nm = ["dump cover", "dump bag", "dump", "heap", "hot", "buried", "cutaway", "pit glow", "pit smoke", "boiling kettle", "bag smoke", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("at the foot of a garbage hill cut open in cross-section, whose buried core glows red-hot and steams, Data carries a kettle away from the wall in both hands and it boils over, steam pouring from it, then looks back at the spreading glow",
