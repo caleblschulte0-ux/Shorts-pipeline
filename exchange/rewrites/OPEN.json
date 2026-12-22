@@ -1,17 +1,17 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-21T12:30:19Z",
+ "updated": "2026-12-22T12:22:20Z",
  "open": [
   {
-   "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r23",
+   "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r24",
    "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
-   "filed": "2026-12-21T12:30:18Z",
+   "filed": "2026-12-22T12:22:20Z",
    "why": [
     "thesis: seg1 ('Tuberculosis cases cured') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Discusses tuberculosis cures, which does not support or explain the headline about Congo's malaria case numbers.",
     "thesis: seg2 ('Life expectancy despite malaria') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Focuses on life expectancy improvements, not directly proving the malaria case claim."
    ],
-   "request": "exchange/rewrites/20261221/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r23.request.json",
-   "answer_path": "exchange/rewrites/20261221/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r23.answer.json"
+   "request": "exchange/rewrites/20261222/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r24.request.json",
+   "answer_path": "exchange/rewrites/20261222/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r24.answer.json"
   },
   {
    "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r35",
