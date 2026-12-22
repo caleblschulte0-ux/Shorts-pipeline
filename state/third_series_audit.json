@@ -3,10 +3,10 @@
   "content_series": {
     "chaos": {
       "n": 82,
-      "median_vph": 0.0
+      "median_vph": 0.005
     },
     "fail": {
-      "n": 25,
+      "n": 26,
       "median_vph": 0.01
     },
     "extended": {
@@ -23,15 +23,15 @@
     },
     "rage": {
       "n": 6,
-      "median_vph": 0.02
+      "median_vph": 0.015
     },
     "argument": {
-      "n": 6,
-      "median_vph": 0.015
+      "n": 5,
+      "median_vph": 0.02
     },
     "clutch": {
       "n": 2,
-      "median_vph": 0.2
+      "median_vph": 0.215
     },
     "win": {
       "n": 1,
