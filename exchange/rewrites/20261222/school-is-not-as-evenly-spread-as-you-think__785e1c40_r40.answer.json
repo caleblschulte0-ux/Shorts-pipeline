@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r40",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-22T12:29:00Z",
+  "title": "School Now Reaches Children Earlier And Carries Them Further",
+  "hook": "India fills the middle while the whole school ladder expands.",
+  "closing": "School now begins earlier and carries more students toward advanced study and literacy.",
+  "question": "Which school stage matters most?",
+  "segments": [
+    {
+      "topic": "Primary School Pupils",
+      "say": "Primary school reached 780.9 million pupils, widening the first step of the education ladder."
+    },
+    {
+      "topic": "Secondary School Pupils",
+      "say": "India alone enrolled 133.2 million secondary pupils, concentrating the ladder’s middle in one country."
+    },
+    {
+      "topic": "Tertiary School Access",
+      "say": "Tertiary school enrollment reached 43.6 percent, carrying far more students beyond secondary education."
+    },
+    {
+      "topic": "School Youth Literacy",
+      "say": "Youth literacy reached 93.1 percent, showing wider school access translated into a basic skill."
+    },
+    {
+      "topic": "Preprimary School Access",
+      "say": "Preprimary school enrollment reached 60.9 percent, pushing the education ladder earlier into childhood."
+    }
+  ]
+}
