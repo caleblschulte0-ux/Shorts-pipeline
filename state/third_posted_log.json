@@ -29454,6 +29454,33 @@
         "end": 22.97
       },
       "director_cut": true
+    },
+    "rejected-differentminiatureheronssssss-qjt_cme4ywgx6iay": {
+      "source_url": "https://www.twitch.tv/alcapoutee/clip/DifferentMiniatureHeronSSSsss-qJT_Cme4YWgx6iAY",
+      "streamer": "alcapoutee",
+      "title": "WTF fermer les yeux MDRR",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.10 < 0.35 (full frontal nudity, age-restriction ris)",
+      "ts": "2026-12-22T20:10:36.802821+00:00"
+    },
+    "rejected-glutenfreedignifiedmacaroniralpherz-tgrfo8a9ximav4xd": {
+      "source_url": "https://www.twitch.tv/marlon/clip/GlutenFreeDignifiedMacaroniRalpherZ-TGrfO8a9XimaV4Xd",
+      "streamer": "marlon",
+      "title": "Marlon Loses Aura \ud83d\udc80",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Picture is a thin landscape strip filling only about a third of the canvas, not the intended three quarters; no crop tow; vision: Players are tiny, dark and far away, so on a phone you can't tell who Marlon is or what loses him aura; vision: Caption 'no no no' stays on screen from about 3.9s",
+      "ts": "2026-12-22T20:13:27.356035+00:00"
+    },
+    "rejected-tireddetermineddaikonargieb8-4htybr1-qxtidmsq": {
+      "source_url": "https://www.twitch.tv/emiru/clip/TiredDeterminedDaikonArgieB8-4htyBR1-QXTIDmsq",
+      "streamer": "emiru",
+      "title": "o",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.25 < 0.35 (Seated chat about cats, nothing happens)",
+      "ts": "2026-12-22T20:14:32.991597+00:00"
     }
   }
 }
