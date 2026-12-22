@@ -710,6 +710,9 @@ class Shot:
                 # and hardly reacts while garbage rains around him ... give him a physical reaction: thrown back,
                 # ducking"). He is driven back (dx, dy) fast, arms up, still facing what hit him. His hands must be
                 # free by then (s.lever(until=), a haul or shove that has ended): a hand on a job cannot fly up.
+                if self._busy(t - 0.1, t + 1.0):            # a hand still on a job (a haul carries to the end of the shot): the body cannot be thrown off it
+                    print(f"RECOIL {self.name if hasattr(self, 'name') else ''}: a hand is on a job at {t:.2f}s, so only his face reacts; end the job first (lever(until=))", flush=True)
+                    d.expression("alarmed", t, t + 1.5); last_t = max(last_t, t); continue
                 hold_arms = len(b) > 4 and b[4]            # arms up too: only from a stance where the raise clears his coat (it brushed it by 3 cm from the lever stance)
                 p0, yaw_keep = d._obj_loc(t)[0], d._obj_loc(t)[1]
                 t1 = t + (hold if hold is not None else max(0.45, 0.9 * math.hypot(*self._lens_xy(arg)[:2])))
