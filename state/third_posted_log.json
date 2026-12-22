@@ -29481,6 +29481,25 @@
       "rejected_by": "content gate",
       "rejected_why": "0.25 < 0.35 (Seated chat about cats, nothing happens)",
       "ts": "2026-12-22T20:14:32.991597+00:00"
+    },
+    "rejected-plausiblestrongchipmunklitfam-6w-5jlirzuiflzp7": {
+      "source_url": "https://www.twitch.tv/agent00/clip/PlausibleStrongChipmunkLitFam-6W-5jlIRzuIFlzp7",
+      "streamer": "agent00",
+      "title": "Isaiah Thomas",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.22 < 0.35 (Just talking to camera, no event)",
+      "ts": "2026-12-22T20:52:44.729919+00:00"
+    },
+    "clip-20261222-3": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/jynxzi/clip/PeacefulGrossCheesecakeYee-J5l321SD8xbOTo1R",
+      "story_key": null,
+      "streamer": "jynxzi",
+      "title": "Jynxzi Sees 4 Kills From Outside The Building In R6 Siege \ud83d\udc80",
+      "kind": "twitch_clip",
+      "ts": "2026-12-22T20:56:53.586475+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
