@@ -41786,41 +41786,6 @@
     "datashorts"
    ],
    "question": "Can Brazil reverse the rebound?",
-   "segments": [
-    {
-     "source": "offline",
-     "key": "en_ghg_co2_lu_df_mt_ce_ar5_trend",
-     "params": {
-      "file": "en_ghg_co2_lu_df_mt_ce_ar5_trend.json"
-     },
-     "insight_type": "trend",
-     "role": "1 · DEFORESTATION CARB",
-     "topic": "Deforestation Carbon Emissions",
-     "say": "Deforestation still emits 3,878 megatonnes yearly, showing the global total barely changed."
-    },
-    {
-     "source": "offline",
-     "key": "en_ghg_co2_lu_df_mt_ce_ar5_rank",
-     "params": {
-      "file": "en_ghg_co2_lu_df_mt_ce_ar5_rank.json"
-     },
-     "insight_type": "rank",
-     "role": "2 · DEFORESTATION CARB",
-     "topic": "Deforestation Carbon Top",
-     "say": "Within that total, Brazil emits 1,025 megatonnes, making it the largest listed national source."
-    },
-    {
-     "source": "offline",
-     "key": "en_ghg_co2_lu_df_mt_ce_ar5_trend_bra",
-     "params": {
-      "file": "en_ghg_co2_lu_df_mt_ce_ar5_trend_bra.json"
-     },
-     "insight_type": "trend",
-     "role": "3 · DEFORESTATION CARB",
-     "topic": "Deforestation Carbon Brazil",
-     "say": "Brazil had cut emissions to 555.4 megatonnes before they nearly doubled, reversing much of that progress."
-    }
-   ],
    "brief": {
     "belief": "Most people assume global deforestation emissions are steadily falling and that Brazil isn’t a major culprit today",
     "surprise": "Global deforestation emissions have bounced around and Brazil now tops the list, out‑emitting every other nation",
@@ -41871,7 +41836,7 @@
       "judge": "llm"
      }
     },
-    "at": "2026-12-22T12:24:42Z"
+    "at": "2026-12-22T12:26:48Z"
    },
    "scorecard": {
     "scores": {
@@ -41893,7 +41858,42 @@
     "note": "Add a clear payoff that offers a solution or actionable takeaway rather than just restating the problem.",
     "fp": "feeb183f93d75bc5"
    },
-   "rewritten_at": "2026-12-22T12:24:42Z"
+   "rewritten_at": "2026-12-22T12:26:48Z",
+   "segments": [
+    {
+     "source": "offline",
+     "key": "en_ghg_co2_lu_df_mt_ce_ar5_trend",
+     "params": {
+      "file": "en_ghg_co2_lu_df_mt_ce_ar5_trend.json"
+     },
+     "insight_type": "trend",
+     "role": "1 · DEFORESTATION CARB",
+     "topic": "Deforestation Carbon Emissions",
+     "say": "Deforestation still emits 3,878 megatonnes yearly, showing the global total barely changed."
+    },
+    {
+     "source": "offline",
+     "key": "en_ghg_co2_lu_df_mt_ce_ar5_rank",
+     "params": {
+      "file": "en_ghg_co2_lu_df_mt_ce_ar5_rank.json"
+     },
+     "insight_type": "rank",
+     "role": "2 · DEFORESTATION CARB",
+     "topic": "Deforestation Carbon Top",
+     "say": "Within that total, Brazil emits 1,025 megatonnes, making it the largest listed national source."
+    },
+    {
+     "source": "offline",
+     "key": "en_ghg_co2_lu_df_mt_ce_ar5_trend_bra",
+     "params": {
+      "file": "en_ghg_co2_lu_df_mt_ce_ar5_trend_bra.json"
+     },
+     "insight_type": "trend",
+     "role": "3 · DEFORESTATION CARB",
+     "topic": "Deforestation Carbon Brazil",
+     "say": "Brazil had cut emissions to 555.4 megatonnes before they nearly doubled, reversing much of that progress."
+    }
+   ]
   },
   {
    "slug": "america-is-flying-less-while-the-world-flies-more",

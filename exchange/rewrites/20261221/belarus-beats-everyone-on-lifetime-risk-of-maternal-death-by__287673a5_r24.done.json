@@ -1,11 +1,12 @@
 {
  "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r24",
  "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
- "settled": "2026-12-22T12:24:41Z",
+ "settled": "2026-12-22T12:26:46Z",
  "decision": "rejected",
  "problems": [
-  "still held by the gate: thesis: seg0 ('Health Tuberculosis') does not continue the story of the headline ('Four Health Measures Trace Risk From Infancy Through Adulthood') — brain: TB reduction is a general population health metric, not directly tracing risk from infancy through adulthood.",
-  "still held by the gate: thesis: seg1 ('Health Infant Survival') does not continue the story of the headline ('Four Health Measures Trace Risk From Infancy Through Adulthood') — brain: Infant mortality does not logically follow from the TB statistic; no causal or narrative link.",
-  "still held by the gate: thesis: seg3 ('Health Tobacco Use') does not continue the story of the headline ('Four Health Measures Trace Risk From Infancy Through Adulthood') — brain: Adult tobacco use is presented as a separate fact rather than a continuation of the maternal risk narrative."
+  "still held by the gate: thesis: seg0 ('Health Tuberculosis') does not continue the story of the headline ('Four Health Measures Trace Risk From Infancy Through Adulthood') — brain: TB reduction is a general health measure, not directly tracing risk from infancy to adulthood.",
+  "still held by the gate: thesis: seg1 ('Health Infant Survival') does not continue the story of the headline ('Four Health Measures Trace Risk From Infancy Through Adulthood') — brain: Infant mortality does not logically follow from TB reduction; the connection is missing.",
+  "still held by the gate: thesis: seg2 ('Health Maternal Risk') does not continue the story of the headline ('Four Health Measures Trace Risk From Infancy Through Adulthood') — brain: Maternal risk is not a direct continuation of infant mortality facts; the bridge is weak.",
+  "still held by the gate: thesis: seg3 ('Health Tobacco Use') does not continue the story of the headline ('Four Health Measures Trace Risk From Infancy Through Adulthood') — brain: Tobacco use in adulthood does not stem from the previous maternal risk point; no clear progression."
  ]
 }
