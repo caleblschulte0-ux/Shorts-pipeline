@@ -1,8 +1,371 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "format": "sports_moment",
  "want": 3,
  "dry_run": false,
- "slots": [],
- "already_today": 3
+ "slots": [
+  {
+   "sub": "nba",
+   "who": "Giannis Antetokounmpo",
+   "why": "Erik Spoelstra gushes about a superstar and coins the nickname 'Magic Antetokounmpo'.",
+   "post_title": "Erik Spoelstra on Giannis' playmaking: \"His passing was 'Magic Antetokounmpo' - I think he had 8 assists in that 2nd quarter. He's just a brilliant passer ... He could score 40 or 50 if he put his hea",
+   "upvotes": 1350,
+   "url": "https://streamable.com/hw30vk",
+   "topic": "https://www.reddit.com/r/nba/comments/1yln1bb/erik_spoelstra_on_giannis_playmaking_his_passing",
+   "title": "Giannis Antetokounmpo's Passing Has Erik Spoelstra Calling Him \"Magic\"",
+   "hook": "Spoelstra calls him Magic Antetokounmpo",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@2.1",
+     "line2@24.76"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 25.77,
+       "reason": "the framer: Erik Spoelstra's head, hair to chin, as he speaks alone at the press conference podium \u2014 one person talking: the tall window on their head",
+       "crop": [
+        404,
+        720,
+        438,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.815,
+      0.815,
+      0.815,
+      0.815,
+      0.815
+     ],
+     "graphics_not_subtitles": true,
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.029,
+       0.71
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: The Spoelstra quote is clear and well framed, but the one sampled game cutaway shows a headless Heat #2 instead of Giannis, so the passing being praised is never seen."
+    },
+    {
+     "score": 75,
+     "reason": ""
+    },
+    {
+     "score": 75,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 75, the bar is 80"
+  },
+  {
+   "sub": "nfl",
+   "who": "Chris Simms",
+   "why": "One TV host flatly telling another to shut up is instant conflict a stranger will stay to see play out.",
+   "post_title": "[Highlight] Chris Simms tells Mike Florio to shut up.",
+   "upvotes": 1172,
+   "url": "https://www.reddit.com/r/nfl/comments/1ymkq33/highlight_chris_simms_tells_mike_florio_to_shut_up/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ymkq33/highlight_chris_simms_tells_mike_florio_to_shut_up",
+   "title": "Chris Simms Tells Mike Florio To Shut Up During Clock Argument \ud83d\ude33",
+   "hook": "Chris Simms had enough of Florio \ud83d\udc80",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "zoom@23.59"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.292,
+      0.235,
+      0.238,
+      0.292,
+      0.289
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.0,
+       0.32
+      ],
+      [
+       0.503,
+       0.838
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 79,
+     "reason": ""
+    },
+    {
+     "score": 79,
+     "reason": ""
+    },
+    {
+     "score": 75,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
+  },
+  {
+   "sub": "soccer",
+   "who": "Jamie O'Hara",
+   "why": "A radio pundit reacts live to a player celebrating with a mask of the pundit's own face.",
+   "post_title": "Jamie O'Hara's reaction on TALKSport Radio when he sees Hull's Oli McBurnie celebrating the goal with a mask with his face.",
+   "upvotes": 9178,
+   "url": "https://www.reddit.com/r/soccer/comments/1ykxtc0/jamie_oharas_reaction_on_talksport_radio_when_he/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ykxtc0/jamie_oharas_reaction_on_talksport_radio_when_he",
+   "skipped": "same story (brain): repeats \"Matt Crooks And McBurnie Wear Jamie O'Hara Mask After Hull Goals\" (2026-12-16, https://youtube.com/shorts/U4lhLW7NbNw)"
+  },
+  {
+   "sub": "nba",
+   "who": "Toronto Raptors",
+   "why": "A timeout camera catches a candid bench moment that sums up a bad season without any context needed.",
+   "post_title": "[Lowlight] A camera during a timeout captures a moment summarizing Toronto's disappointing season so far",
+   "upvotes": 1313,
+   "url": "https://streamable.com/6cu9h7",
+   "topic": "https://www.reddit.com/r/nba/comments/1yl5xe6/lowlight_a_camera_during_a_timeout_captures_a",
+   "title": "Toronto Raptors Timeout Camera Sums Up Their Season With Scottie Barnes",
+   "hook": "One timeout shot sums up Toronto's season \ud83e\udd40",
+   "ledger": {
+    "moves": [
+     "zoom@9.21",
+     "sad@8.45(silent)"
+    ],
+    "mood": "sad",
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 14.65,
+       "reason": "the framer: The whole Raptors bench in the timeout is the moment, with slumped players from #77 on the far left to #19 on the far right, too wide for a tall crop \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        276,
+        490,
+        314,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.068,
+       0.456
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "skipped": "author: the title names 'Raptors', which the post never does"
+  },
+  {
+   "sub": "CFB",
+   "who": "Dante Moore",
+   "why": "A rival coach jokes about urging a star quarterback to leave for the NFL because they have to play each other.",
+   "post_title": "[Ari Wasserman] Jason Eck plans to send Dante Moore a note about what an awesome time it is to head to the NFL. TCU will play Oregon next year.",
+   "upvotes": 415,
+   "url": "https://x.com/AriWasserman/status/2133291583873437848?a=M_6pmAMFR6WmULPS5cM&s=20",
+   "topic": "https://www.reddit.com/r/CFB/comments/1ymk0px/ari_wasserman_jason_eck_plans_to_send_dante_moore",
+   "title": "Dante Moore Is Back And TCU Coach Jason Eck Jokes He Should Go Pro",
+   "hook": "One coach wanted Dante Moore in the NFL \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "zoom@9.19",
+     "whoa@11.67",
+     "line2@9.13"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong) \u2014 moved or widened so no face is cut by the frame edge",
+     "shots": [
+      {
+       "mode": "closeup",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong) \u2014 the two halves would show the same picture twice, so the frame is the one who leads"
+      }
+     ],
+     "subtitle_spans": [
+      0.969,
+      0.968,
+      0.968,
+      0.968,
+      0.968
+     ],
+     "graphics_not_subtitles": true,
+     "n_subjects": 3,
+     "crop": [
+      1108,
+      1080,
+      714,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Dante Moore@4.33"
+    ],
+    "cut_in_s": 3.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "skipped": "too short: the cut runs 14.5s (< 15s)"
+  },
+  {
+   "sub": "wnba",
+   "who": "Aliyah Boston",
+   "why": "Aliyah Boston and Candace Parker react on a podcast to the Fever parting ways with Stephanie White.",
+   "post_title": "Aliyah Boston and Candace Parker react to Stephanie White, Indiana Fever parting ways on the post moves podcast",
+   "upvotes": 232,
+   "url": "https://www.reddit.com/r/wnba/comments/1ylydzt/aliyah_boston_and_candace_parker_react_to/",
+   "topic": "https://www.reddit.com/r/wnba/comments/1ylydzt/aliyah_boston_and_candace_parker_react_to",
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "CFB",
+   "who": "Curt Cignetti",
+   "why": "A head coach says outright that the playoff rankings are rigged.",
+   "post_title": "[Wallace] Curt Cignetti says USC would be the second best team in the SEC. Along with emphatically saying the CFP rankings are rigged to help conferences associated with its media rights holder. It\u2019s ",
+   "upvotes": 4629,
+   "url": "https://x.com/treywallace/status/2132704285775282222?a=DQ6WbvsM6DFxOU3NwV8&s=46",
+   "topic": "https://www.reddit.com/r/CFB/comments/1yli2ez/wallace_curt_cignetti_says_usc_would_be_the",
+   "title": "Curt Cignetti Calls Out Disney And ESPN Over The CFP Rankings",
+   "hook": "Cignetti said the quiet part out loud \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "zoom@27.31",
+     "line2@22.08"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 34.27,
+       "reason": "the framer: Curt Cignetti's head, hair to chin, as he talks to camera \u2014 one person talking: the tall window on their head \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        404,
+        720,
+        316,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.523,
+      0.526,
+      0.674,
+      0.575,
+      0.523
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.114,
+       0.816
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Indiana Hoosiers football@3.41",
+     "USC Trojans football@24.57",
+     "Georgia Bulldogs football@28.57"
+    ],
+    "cut_in_s": 9.83,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: The opening promises Cignetti saying the quiet part out loud, but the crop cuts him out and shows blurry game b-roll for at least the first 8 seconds."
+    },
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: The coach calling out ESPN is not seen speaking in any sampled frame of the first 8 seconds, because the crop sits on blurry b-roll and cuts the interview window off the right edge."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The opening promises Cignetti saying the quiet part out loud, but the crop cuts him out and shows blurry game b-roll for at least the first 8 seconds.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The opening promises Cignetti saying the quiet part out loud, but the crop cuts him out and shows blurry game b-roll for at least the first 8 seconds."
+  }
+ ],
+ "already_today": 0,
+ "pool": 227,
+ "already_posted": 17,
+ "refused_before": 41,
+ "shipped": 0
 }

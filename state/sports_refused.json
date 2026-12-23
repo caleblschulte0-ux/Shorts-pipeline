@@ -72,8 +72,8 @@
   "why": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
  },
  "https://www.reddit.com/r/CFB/comments/1yli2ez/wallace_curt_cignetti_says_usc_would_be_the": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: The opening eight seconds or so crop out the man who is talking and show blurry b-roll from the wrong half of a split-screen"
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: The opening promises Cignetti saying the quiet part out loud, but the crop cuts him out and shows blurry game b-roll for at "
  },
  "https://www.reddit.com/r/CFB/comments/1ylneqd/wmu_football_brian_kelly_pulled_up_to_his_western": {
   "n": 2,
@@ -1322,5 +1322,9 @@
  "https://www.reddit.com/r/sports/comments/1ymvkx6/cristiano_ronaldo_shakes_hands_with_a_young": {
   "n": 2,
   "why": "download failed"
+ },
+ "https://www.reddit.com/r/wnba/comments/1ylydzt/aliyah_boston_and_candace_parker_react_to": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  }
 }
