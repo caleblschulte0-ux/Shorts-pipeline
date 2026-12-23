@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "feet-are-getting-bigger__2eff01d1_r1",
+  "slug": "feet-are-getting-bigger",
+  "by": "chatgpt",
+  "written_at": "2026-12-23T12:24:00Z",
+  "title": "British Feet Outgrew Standard Shoes in Three Different Ways",
+  "hook": "Today’s average British man needs a much larger shoe.",
+  "closing": "Shoe labels stayed simple while British feet changed in length, width, and load.",
+  "question": "Has your shoe size changed?",
+  "segments": [
+    {
+      "topic": "British Foot Length",
+      "say": "The average British men’s shoe reached size 10. Standard footwear now has to fit a longer foot."
+    },
+    {
+      "topic": "British Foot Width",
+      "say": "Sixty-seven percent of women report wider adult feet. Length alone cannot explain why familiar shoes feel wrong."
+    },
+    {
+      "topic": "British Foot Load",
+      "say": "Sixty-six percent of English adults are overweight or obese. Greater body weight adds fit pressure without proving what caused wider feet."
+    }
+  ]
+}
