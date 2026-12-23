@@ -1,0 +1,11 @@
+{
+ "id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r29",
+ "slug": "america-is-flying-less-while-the-world-flies-more",
+ "settled": "2026-12-23T12:23:45Z",
+ "decision": "rejected",
+ "problems": [
+  "segment 0: new named entity not in the data: Growth",
+  "segment 1: new named entity not in the data: American",
+  "segment 2: new named entity not in the data: American, Decline"
+ ]
+}
