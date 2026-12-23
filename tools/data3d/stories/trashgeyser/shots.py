@@ -606,7 +606,7 @@ def shot5():
              lean=(-rt.x * 0.7 - fh.x * 0.5, -rt.y * 0.7 - fh.y * 0.5), name="debris geyser trash")
     caused(s, lev, bit)
     s.subject(pk, 3.0)
-    s.act([(0.05, "face", "determined"), (0.4, "look", pk), (0.62, "recoil", (-0.4, -0.1))])
+    s.act([(0.05, "face", "determined"), (0.4, "look", pk), (0.62, "recoil", (-0.16, 0.0))])
     nm = ["dump cover", "dump bag", "dump", "heap", "drill rig", "drill hole gas smoke", "drill string", "gas pocket", "debris", "geyser", "lever", "buried", "cutaway"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("at the foot of a garbage hill cut open in cross-section, Data pulls down a red lever, a drill string comes down through the buried garbage into a glowing gas pocket in the wall beside him, and a brown blast bursts out of the wall flinging garbage bags",

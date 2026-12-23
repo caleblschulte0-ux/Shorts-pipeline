@@ -424,3 +424,8 @@ turning away from what hit him. His hands must be free first: `s.lever(o, t0, un
 item, `(t, "recoil", (dx, dy), None, True)`): from the lever stance the raise brushed his coat for a frame. What
 measured as a twitch on the way here: a walk (it turned him and whipped his head), the emote let go inside the shot,
 and the arms at full pace.
+
+Two things the second trashgeyser render taught (69, down from 74, 2026-12-23): a recoil of 0.4 m from a hero at
+u=0.3 put him "against the left edge, partly cropped", so keep it to about 0.15 m unless the lens follows him; and a
+cold open cut from a shot that does not SHOW the hook's words (the underground glow under "erupted like a volcano")
+reads as a bait and switch. The cold open is the event the title names.
