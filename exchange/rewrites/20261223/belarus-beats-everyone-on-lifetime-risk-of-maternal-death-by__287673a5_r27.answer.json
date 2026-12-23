@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r27",
+  "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
+  "by": "chatgpt",
+  "written_at": "2026-12-23T12:24:00Z",
+  "title": "Four Health Numbers Hide Four Different Kinds of Progress",
+  "hook": "Safer births can hide slower gains against tobacco and disease.",
+  "closing": "Health progress changes completely depending on the risk you choose to measure.",
+  "question": "Which health risk surprised you?",
+  "segments": [
+    {
+      "topic": "Health Tuberculosis Risk",
+      "say": "Tuberculosis incidence fell to 131 per hundred thousand people. The old killer is retreating, but remains widespread."
+    },
+    {
+      "topic": "Health Infant Risk",
+      "say": "Infant mortality fell to 27.7 per thousand births. Far more babies now survive their first year."
+    },
+    {
+      "topic": "Health Maternal Risk",
+      "say": "Belarus reports one maternal death risk in 96,213. That makes it the safest country in this ranking."
+    },
+    {
+      "topic": "Health Tobacco Risk",
+      "say": "Adult tobacco use fell to 20.3 percent. This preventable risk is shrinking, but still affects one adult in five."
+    }
+  ]
+}
