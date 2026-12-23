@@ -7666,6 +7666,116 @@
         "story-51e5ff75623df7f8"
       ],
       "last_updated": "2026-12-21"
+    },
+    "buster-backdrop-carpet-2026w51": {
+      "event_id": "buster-backdrop-carpet-2026w51",
+      "people": [
+        "buster"
+      ],
+      "actions": [
+        "backdrop",
+        "carpet",
+        "group",
+        "interview"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-23",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2960360634/6276-6516",
+        "https://www.twitch.tv/buster/clip/CredulousNimblePheasantVoHiYo-S5g0piORLy1niLv_",
+        "vodmine://2960360634/6535-6775"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-23"
+    },
+    "buster-black-near-2026w51": {
+      "event_id": "buster-black-near-2026w51",
+      "people": [
+        "buster"
+      ],
+      "actions": [
+        "black",
+        "near",
+        "person",
+        "stage"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-23",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2960360634/16824-17064",
+        "https://www.twitch.tv/buster/clip/EntertainingCrackyPorpoiseDxCat-Nc7_7pysHFygr21X",
+        "vodmine://2960360634/17076-17316"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-23"
+    },
+    "flie-helicopt-2026w51": {
+      "event_id": "flie-helicopt-2026w51",
+      "people": [
+        ""
+      ],
+      "actions": [
+        "flie",
+        "helicopt",
+        "orange",
+        "over"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-23",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2961978549/21757-21997",
+        "https://www.twitch.tv/crtopioxd/clip/AttractivePrettyCrocodileThisIsSparta-djoKfi5CSZ-66Gne",
+        "vodmine://2961978549/22019-22259"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-23"
+    },
+    "night-police-2026w51": {
+      "event_id": "night-police-2026w51",
+      "people": [
+        ""
+      ],
+      "actions": [
+        "night",
+        "police",
+        "water",
+        "while"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-23",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2962086475/6191-6431",
+        "https://www.twitch.tv/guilty1223/clip/SuccessfulSparklyEelTBCheesePull-YdSSgjnRbNMFqUb3",
+        "vodmine://2962086475/6462-6702"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-23"
+    },
+    "jynxzi-driv-jynxzi-2026w48": {
+      "event_id": "jynxzi-driv-jynxzi-2026w48",
+      "people": [
+        "jynxzi"
+      ],
+      "actions": [
+        "driv",
+        "jynxzi",
+        "kill",
+        "while"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-23",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2939550825/20595-20835",
+        "https://www.twitch.tv/jynxzi/clip/LittleBombasticPangolinDoubleRainbow-85e1yrxtRC0l2Gra",
+        "vodmine://2939550825/20846-21086"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-23"
     }
   }
 }

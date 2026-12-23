@@ -29529,13 +29529,41 @@
       "ts": "2026-12-23T11:33:49.952378+00:00"
     },
     "clip-20261223-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/ohnepixel/clip/DignifiedTameChickenJonCarnage-XHGrSoUL_Nn0Sew4",
-      "story_key": null,
-      "streamer": "ohnepixel",
+      "url": "https://youtube.com/shorts/ITKpTnlVijk",
       "title": "ohnePixel Thinks The Game Is Doing It On Purpose \ud83d\ude2d",
       "kind": "twitch_clip",
-      "ts": "2026-12-23T11:38:37.949606+00:00",
+      "ts": "2026-12-23T11:38:48.596525+00:00",
+      "uploaded_at": "2026-12-23T11:38:48.596539+00:00",
+      "publish_at": "2026-12-23T17:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261223-ohnepixel-thinks-the-game-is-doing-it-on-purpose-45f3a46b",
+        "tiktok": "queued for 2026-12-23T17:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/DignifiedTameChickenJonCarnage-XHGrSoUL_Nn0Sew4",
+      "streamer": "ohnepixel",
+      "series": "rage",
+      "hook": "ohnePixel thinks the game is trolling \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1804,
+      "banger": 0.5,
+      "cut": {
+        "start": 38.0,
+        "end": 60.0
+      },
+      "director_cut": true
+    },
+    "clip-20261223-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/jynxzi/clip/ThoughtfulSlickEagleVoHiYo-NB7iaz3X7YkBQdRw",
+      "story_key": null,
+      "streamer": "jynxzi",
+      "title": "Jynxzi Rages At Website For Saying \"Nit\" Isn't A Poker Term \ud83d\ude2d",
+      "kind": "twitch_clip",
+      "ts": "2026-12-23T12:31:59.284608+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
