@@ -4379,8 +4379,8 @@
     }
   },
   "recent_commits": [
-    "25e1513 2026-12-23 claim: mailbox verdicts 2026-12-23T04:48Z [skip ci]",
-    "5daa8ac 2026-12-23 sports: 2026-12-23 posted log + verdicts [skip ci]"
+    "5b57dfc 2026-12-23 exchange: start 20261223 daily producer",
+    "2db5644 2026-12-23 claim: mailbox verdicts 2026-12-23T11:48Z [skip ci]"
   ],
   "channel_performance": {
     "trending": {
@@ -4434,8 +4434,8 @@
         "2026-12-23": 3
       },
       "total_posted": 761,
-      "attempted": 1995,
-      "rejected_or_pending": 1234
+      "attempted": 1997,
+      "rejected_or_pending": 1236
     },
     "analytics_curiosity": {
       "videos": 1,
@@ -4484,27 +4484,27 @@
       "top_by_vph": [
         {
           "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-          "vph": 7.83,
-          "views": 183
+          "vph": 6.66,
+          "views": 215
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.38,
+          "vph": 0.37,
           "views": 175
         },
         {
           "title": "Jynxzi Reacts To Mbappe Goal After He Breaks Defender's Ankles",
-          "vph": 0.38,
-          "views": 45
+          "vph": 0.37,
+          "views": 47
         },
         {
           "title": "CaseOh Yells \"What Are You Doing\" At Goo Goo Gaga Baby Talk \ud83d\ude2d",
-          "vph": 0.37,
-          "views": 2
+          "vph": 0.35,
+          "views": 5
         },
         {
           "title": "IShowSpeed Drives A Busted Car To Unserly's House In GTA 6",
-          "vph": 0.35,
+          "vph": 0.31,
           "views": 23
         }
       ],
