@@ -3,58 +3,6 @@
     {
       "date": "20261218",
       "dry_run": false,
-      "ts": "2026-12-18T12:59:01+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 14,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 170,
-        "with_retention": 102,
-        "with_curve": 9,
-        "fetched_at": "2026-12-18T08:46:19.313509+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261218-1",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261218-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261218-3",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261218-4",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261218-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261218-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
-      "date": "20261218",
-      "dry_run": false,
       "ts": "2026-12-18T13:15:26+00:00",
       "feedback": {
         "snapshot": true,
@@ -5292,6 +5240,58 @@
             }
           },
           "took_s": 209.3
+        },
+        {
+          "slug": "clip-20261223-5",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261223-6",
+          "ok": false,
+          "skipped": "next wave"
+        }
+      ]
+    },
+    {
+      "date": "20261223",
+      "dry_run": false,
+      "ts": "2026-12-23T17:53:24+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 14,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 172,
+        "with_retention": 106,
+        "with_curve": 7,
+        "fetched_at": "2026-12-23T15:56:03.373049+00:00"
+      },
+      "brain": {
+        "ok": 0,
+        "fail": 0
+      },
+      "dead_sources": {},
+      "clips": [
+        {
+          "slug": "clip-20261223-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261223-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261223-3",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261223-4",
+          "ok": true,
+          "skipped": "already posted"
         },
         {
           "slug": "clip-20261223-5",
