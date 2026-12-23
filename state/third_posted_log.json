@@ -29518,6 +29518,25 @@
         "end": 59.9
       },
       "director_cut": true
+    },
+    "rejected-athleticcomfortablekangaroobrainslug-m03xxbnbuvh7evjs": {
+      "source_url": "https://www.twitch.tv/caseoh_/clip/AthleticComfortableKangarooBrainSlug-m03xXBnbuvh7EVJs",
+      "streamer": "caseoh_",
+      "title": "OH LAWWWWD Caseoh falling in the toilet \ud83d\ude02\ud83d\ude02\ud83e\udd23\ud83e\udd23",
+      "qa_rejected": true,
+      "rejected_by": "preflight",
+      "rejected_why": "source barely moves (avg frame delta 0.28) \u2014 static image/paused screen, not a clip",
+      "ts": "2026-12-23T11:33:49.952378+00:00"
+    },
+    "clip-20261223-1": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/DignifiedTameChickenJonCarnage-XHGrSoUL_Nn0Sew4",
+      "story_key": null,
+      "streamer": "ohnepixel",
+      "title": "ohnePixel Thinks The Game Is Doing It On Purpose \ud83d\ude2d",
+      "kind": "twitch_clip",
+      "ts": "2026-12-23T11:38:37.949606+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
