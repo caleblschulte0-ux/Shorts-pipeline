@@ -1,7 +1,7 @@
 {
  "schema": "shorts-rewrite-request/v1",
  "id": "secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r3",
- "filed": "2026-12-23T12:18:41Z",
+ "filed": "2026-12-23T12:21:15Z",
  "status": "open",
  "channel": "explainer",
  "slug": "secondary-school-enrollment-is-2-0x-higher-than-in-1972",
@@ -215,9 +215,9 @@
  ],
  "judge": null,
  "prior_rejection": [
-  "still held by the gate: thesis: seg1 ('Female Education Staff') does not continue the story of the headline ('School Enrollment Rose As Female Education And Teacher Access Improved') — brain: Staff representation is a separate metric and doesn’t directly follow from the enrollment increase.",
-  "still held by the gate: thesis: seg2 ('Female Education Literacy') does not continue the story of the headline ('School Enrollment Rose As Female Education And Teacher Access Improved') — brain: Adult female literacy isn’t a direct consequence of the previous beat about staff ratios.",
-  "still held by the gate: thesis: seg3 ('Teacher Access Ratio') does not continue the story of the headline ('School Enrollment Rose As Female Education And Teacher Access Improved') — brain: The drop in pupil‑teacher ratio isn’t shown as resulting from the prior literacy statistic."
+  "still held by the gate: thesis: seg1 ('Female Education Staff') does not continue the story of the headline ('School Enrollment Rose As Female Education And Teacher Access Improved') — brain: Staff gender ratio doesn't directly prove enrollment rise and isn't a logical consequence of beat 0.",
+  "still held by the gate: thesis: seg2 ('Female Education Literacy') does not continue the story of the headline ('School Enrollment Rose As Female Education And Teacher Access Improved') — brain: Adult female literacy is a downstream outcome, not a cause or direct link to the enrollment increase, nor does it follow",
+  "still held by the gate: thesis: seg3 ('Teacher Access Ratio') does not continue the story of the headline ('School Enrollment Rose As Female Education And Teacher Access Improved') — brain: Teacher‑to‑student ratio improvement is relevant to the claim but isn't a sequential result of beat 2, breaking the requ"
  ],
  "rules": [
   "The PREMISE must be CONCRETE: the TITLE or HOOK names the story's own subject plainly (a word its topics or data are labelled with) and promises a specific surprise, threat or scale the viewer can picture. The video says the number; the hook says what it means.",
