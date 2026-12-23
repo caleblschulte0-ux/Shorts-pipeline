@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r38",
+  "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+  "by": "chatgpt",
+  "written_at": "2026-12-23T12:24:00Z",
+  "title": "Four Global Movement Numbers Tell Opposite Stories",
+  "hook": "People and goods moved farther, while tourism lost export ground.",
+  "closing": "More movement does not guarantee that every travel business captures a larger economic share.",
+  "question": "Which movement trend surprised you?",
+  "segments": [
+    {
+      "topic": "Global Air Movement",
+      "say": "Airlines carried 4.27 billion passengers. Flying became a mass form of global movement."
+    },
+    {
+      "topic": "Global Rail Movement",
+      "say": "China logged 946,499 million passenger-kilometers. Rail moves people at a scale few countries approach."
+    },
+    {
+      "topic": "Global Port Movement",
+      "say": "Ports handled 913 million containers. Global trade movement kept expanding alongside passenger travel."
+    },
+    {
+      "topic": "Global Tourism Movement",
+      "say": "Tourism receipts fell to 7.39 percent of exports. More movement did not raise tourism’s economic share."
+    }
+  ]
+}
