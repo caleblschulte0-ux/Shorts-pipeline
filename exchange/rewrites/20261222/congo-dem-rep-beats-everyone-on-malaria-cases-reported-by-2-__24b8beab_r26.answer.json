@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r26",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "by": "chatgpt",
+  "written_at": "2026-12-23T12:14:00Z",
+  "title": "Malaria Cases, Tuberculosis Treatment, And Life Expectancy Split Congo’s Health Story",
+  "hook": "Congo carries the biggest malaria burden beside striking health gains.",
+  "closing": "Health progress can be real while one enormous disease burden remains.",
+  "question": "Which health measure surprised you?",
+  "segments": [
+    {
+      "topic": "Malaria Cases",
+      "say": "Congo reported 29.4 million malaria cases, the highest total listed and the clearest sign its burden still dominates."
+    },
+    {
+      "topic": "Tuberculosis Treatment",
+      "say": "Tuberculosis treatment success reached 88 percent, showing a major health gain beside the malaria burden."
+    },
+    {
+      "topic": "Life Expectancy",
+      "say": "Life expectancy gained nearly 15 years, deepening the contrast between wider health progress and persistent malaria."
+    }
+  ]
+}
