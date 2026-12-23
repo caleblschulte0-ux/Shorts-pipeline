@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r27",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "by": "chatgpt",
+  "written_at": "2026-12-23T12:24:00Z",
+  "title": "Health Improved Despite Congo’s Massive Malaria Burden",
+  "hook": "One malaria giant sits beside two hard-won health gains.",
+  "closing": "Health can improve overall while one disease still crushes a particular country.",
+  "question": "Which health fight needs more attention?",
+  "segments": [
+    {
+      "topic": "Health Malaria Burden",
+      "say": "Congo reported 29.4 million malaria cases. That enormous burden shows where progress remains dangerously uneven."
+    },
+    {
+      "topic": "Health Treatment Gain",
+      "say": "Tuberculosis treatment success reached 88 percent. Stronger care proves health systems can beat other deadly infections."
+    },
+    {
+      "topic": "Health Longevity Gain",
+      "say": "Life expectancy reached 73.5 years. People are living longer even while malaria remains a major threat."
+    }
+  ]
+}
