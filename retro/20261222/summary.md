@@ -14,8 +14,8 @@
     - worst: Early Peanut Eating Cut Allergies To 1.9% (0.0 vph)
 - **curiosity**: nothing in the 24h window yet
 - **third**: 5 video(s) at ~24h, median 0.0 views
-    - best: IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me'  (8.1863 vph)
-    - worst: Zoreee Hits The Craziest Gas Station Glitch And Can't Believ (0.0 vph)
+    - best: IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me'  (7.8205 vph)
+    - worst: Tminnzy Can't Talk About Qixso's Party After Signing An NDA  (0.0 vph)
 
 ## Experiments
 

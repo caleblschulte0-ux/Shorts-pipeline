@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261222",
-  "generated_at": "2026-12-22T23:31:07Z",
+  "generated_at": "2026-12-23T00:31:08Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -17,7 +17,7 @@
     "sample_size": "Bands listed in `thin_bands` have fewer than 5 samples. Do not build a theory on them \u2014 say the data is thin instead.",
     "channel_scale": "This channel is small. Single-digit view counts are normal and mostly noise. Prefer explanations that survive that fact over ones that require a 9-view video to mean something."
   },
-  "posted_today": 4,
+  "posted_today": 6,
   "continuity": {
     "my_verdicts_on_your_last_proposals": [],
     "decision_history": {
@@ -36,7 +36,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 89.76,
+          "days": 89.8,
           "samples": 5,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -901,16 +901,16 @@
     "third": {
       "channel": "third",
       "available": true,
-      "fetched_at": "2026-12-22T20:57:11.557396+00:00",
+      "fetched_at": "2026-12-22T23:52:08.985320+00:00",
       "today": [
         {
           "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
           "url": "https://youtube.com/shorts/lPBTV0VbatQ",
           "published_at": "2026-12-22T00:30:28Z",
-          "age_hours": 20.4,
+          "age_hours": 23.4,
           "age_band": "6-24h",
-          "views": 167,
-          "engaged_views": 167,
+          "views": 183,
+          "engaged_views": 183,
           "likes": 1,
           "comments": 0,
           "avg_view_pct": null,
@@ -923,7 +923,7 @@
             "impressions",
             "ctr"
           ],
-          "views_per_hour": 8.1863,
+          "views_per_hour": 7.8205,
           "percentile_vs_same_age": null,
           "verdict": "no comparable history"
         },
@@ -931,7 +931,7 @@
           "title": "Stable Ronaldo Guides The Way Through The Gates: 'Excuse Me Sir?!'",
           "url": "https://youtube.com/shorts/vCE4Ki4959c",
           "published_at": "2026-12-22T02:00:28Z",
-          "age_hours": 18.9,
+          "age_hours": 21.9,
           "age_band": "6-24h",
           "views": 0,
           "engaged_views": 0,
@@ -955,10 +955,10 @@
           "title": "CaseOh Yells \"What Are You Doing\" At Goo Goo Gaga Baby Talk \ud83d\ude2d",
           "url": "https://youtube.com/shorts/LcKFIr7cdgo",
           "published_at": "2026-12-22T18:30:23Z",
-          "age_hours": 2.4,
+          "age_hours": 5.4,
           "age_band": "0-6h",
-          "views": 1,
-          "engaged_views": 1,
+          "views": 2,
+          "engaged_views": 2,
           "likes": 0,
           "comments": 0,
           "avg_view_pct": null,
@@ -971,104 +971,152 @@
             "impressions",
             "ctr"
           ],
-          "views_per_hour": 0.4167,
+          "views_per_hour": 0.3704,
           "percentile_vs_same_age": null,
           "verdict": "no comparable history"
+        },
+        {
+          "title": "JasonTheWeen And Stableronaldo Roast Friends Over Tower Radio \ud83d\ude2d",
+          "url": "https://youtube.com/shorts/cwq0GvJG1Ns",
+          "published_at": "2026-12-22T21:30:10Z",
+          "age_hours": 2.4,
+          "age_band": "0-6h",
+          "views": 0,
+          "engaged_views": 0,
+          "likes": 0,
+          "comments": 0,
+          "avg_view_pct": null,
+          "avg_view_duration": null,
+          "impressions": null,
+          "ctr": null,
+          "missing_metrics": [
+            "avg_view_pct",
+            "avg_view_duration",
+            "impressions",
+            "ctr"
+          ],
+          "views_per_hour": 0.0,
+          "percentile_vs_same_age": null,
+          "verdict": "no comparable history"
+        },
+        {
+          "title": "Kai Cenat Hears 'He Was Finna Scam You' After 50 Gifted Subs \ud83d\ude02",
+          "url": "https://youtube.com/shorts/9pIIi4EmmHs",
+          "published_at": "2026-12-22T23:00:05Z",
+          "age_hours": 0.9,
+          "age_band": "0-6h",
+          "views": 0,
+          "engaged_views": 0,
+          "likes": 0,
+          "comments": 0,
+          "avg_view_pct": null,
+          "avg_view_duration": null,
+          "impressions": null,
+          "ctr": null,
+          "missing_metrics": [
+            "avg_view_pct",
+            "avg_view_duration",
+            "impressions",
+            "ctr"
+          ],
+          "views_per_hour": 0.0,
+          "percentile_vs_same_age": null,
+          "verdict": "too young to judge"
         }
       ],
       "last_7d": {
         "videos": 37,
-        "total_views": 361,
+        "total_views": 374,
         "median_views": 1.0,
-        "median_vph": 0.0251,
+        "median_vph": 0.0245,
         "best": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-        "worst": "LocalMimi Reads Bizarre Fan Email About A Weird Fetish"
+        "worst": "IShowSpeed Has The Whole Stream Reacting"
       },
       "last_30d": {
-        "videos": 171,
-        "total_views": 1651,
+        "videos": 172,
+        "total_views": 1670,
         "median_views": 2.0,
-        "median_vph": 0.0045,
+        "median_vph": 0.0043,
         "best": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-        "worst": "Zoreee Hits The Craziest Gas Station Glitch And Can't Believe It"
+        "worst": "Tminnzy Can't Talk About Qixso's Party After Signing An NDA \ud83e\udd10"
       },
       "all_time_summary": {
-        "total_videos": 171,
-        "total_views": 1651,
+        "total_videos": 172,
+        "total_views": 1670,
         "avg_views_per_video": 9.7,
         "median_views_per_hour": 0.0,
         "top_5_by_vph": [
           {
             "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-            "views_per_hour": 8.17,
-            "views": 167,
-            "age_hours": 20.4,
+            "views_per_hour": 7.83,
+            "views": 183,
+            "age_hours": 23.4,
             "url": "https://youtube.com/shorts/lPBTV0VbatQ"
-          },
-          {
-            "title": "CaseOh Yells \"What Are You Doing\" At Goo Goo Gaga Baby Talk \ud83d\ude2d",
-            "views_per_hour": 0.41,
-            "views": 1,
-            "age_hours": 2.4,
-            "url": "https://youtube.com/shorts/LcKFIr7cdgo"
-          },
-          {
-            "title": "Jynxzi Reacts To Mbappe Goal After He Breaks Defender's Ankles",
-            "views_per_hour": 0.39,
-            "views": 45,
-            "age_hours": 116.4,
-            "url": "https://youtube.com/shorts/oRs6AZi47pY"
           },
           {
             "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
             "views_per_hour": 0.38,
             "views": 175,
-            "age_hours": 457.0,
+            "age_hours": 459.9,
             "url": "https://youtube.com/shorts/-8i9ykhhBWE"
           },
           {
-            "title": "IShowSpeed Drives A Busted Car To Unserly's House In GTA 6",
+            "title": "Jynxzi Reacts To Mbappe Goal After He Breaks Defender's Ankles",
+            "views_per_hour": 0.38,
+            "views": 45,
+            "age_hours": 119.4,
+            "url": "https://youtube.com/shorts/oRs6AZi47pY"
+          },
+          {
+            "title": "CaseOh Yells \"What Are You Doing\" At Goo Goo Gaga Baby Talk \ud83d\ude2d",
             "views_per_hour": 0.37,
+            "views": 2,
+            "age_hours": 5.4,
+            "url": "https://youtube.com/shorts/LcKFIr7cdgo"
+          },
+          {
+            "title": "IShowSpeed Drives A Busted Car To Unserly's House In GTA 6",
+            "views_per_hour": 0.35,
             "views": 23,
-            "age_hours": 62.4,
+            "age_hours": 65.4,
             "url": "https://youtube.com/shorts/icf5mcN5wc0"
           }
         ],
         "bottom_5_by_vph": [
           {
+            "title": "Kai Cenat Hears 'He Was Finna Scam You' After 50 Gifted Subs \ud83d\ude02",
+            "views_per_hour": 0.0,
+            "views": 0,
+            "age_hours": 0.9,
+            "url": "https://youtube.com/shorts/9pIIi4EmmHs"
+          },
+          {
+            "title": "JasonTheWeen And Stableronaldo Roast Friends Over Tower Radio \ud83d\ude2d",
+            "views_per_hour": 0.0,
+            "views": 0,
+            "age_hours": 2.4,
+            "url": "https://youtube.com/shorts/cwq0GvJG1Ns"
+          },
+          {
             "title": "Stable Ronaldo Guides The Way Through The Gates: 'Excuse Me Sir?!'",
             "views_per_hour": 0.0,
             "views": 0,
-            "age_hours": 18.9,
+            "age_hours": 21.9,
             "url": "https://youtube.com/shorts/vCE4Ki4959c"
           },
           {
             "title": "SypherPK thinks his game is haunted",
             "views_per_hour": 0.0,
             "views": 0,
-            "age_hours": 24.9,
+            "age_hours": 27.9,
             "url": "https://youtube.com/shorts/7tnpBApvt1o"
           },
           {
             "title": "IShowSpeed Hugs Red Hulk In Gameplay And Feels Bad",
             "views_per_hour": 0.0,
             "views": 0,
-            "age_hours": 26.4,
+            "age_hours": 29.4,
             "url": "https://youtube.com/shorts/jhdgtmzguVs"
-          },
-          {
-            "title": "Fps Shaka: Human bowling on an ice rink ends with the staff on the floor",
-            "views_per_hour": 0.0,
-            "views": 0,
-            "age_hours": 27.9,
-            "url": "https://youtube.com/shorts/q8xLZQYBT-k"
-          },
-          {
-            "title": "Jerma985 Gets Jumpscared On Stream",
-            "views_per_hour": 0.0,
-            "views": 0,
-            "age_hours": 44.5,
-            "url": "https://youtube.com/shorts/BL_avQfsisw"
           }
         ],
         "opening": {
@@ -1161,7 +1209,7 @@
             "n": 141,
             "n_mature_24h": 138,
             "median_vph": 0.0,
-            "avg_views": 9.7,
+            "avg_views": 9.8,
             "enough_data": true
           },
           "story": {
@@ -1172,10 +1220,10 @@
             "enough_data": false
           },
           "simple_fallback": {
-            "n": 11,
+            "n": 12,
             "n_mature_24h": 10,
             "median_vph": 0.01,
-            "avg_views": 23.4,
+            "avg_views": 21.4,
             "enough_data": false
           },
           "note": "compare only when each arm's n_mature_24h >= 25"
@@ -1204,20 +1252,20 @@
           "n_mature_total": 5,
           "enough_data": false
         },
-        "pending_scheduled": 6,
+        "pending_scheduled": 4,
         "format_coverage": {
           "with_format": 0,
-          "total": 171,
+          "total": 172,
           "fraction": 0.0
         }
       },
       "band_sample_sizes": {
-        "0-6h": 1,
-        "1-3d": 13,
+        "0-6h": 3,
+        "1-3d": 14,
         "1-4w": 122,
-        "3-7d": 20,
-        "4w+": 12,
-        "6-24h": 3
+        "3-7d": 18,
+        "4w+": 13,
+        "6-24h": 2
       },
       "thin_bands": [
         "6-24h",
@@ -1235,20 +1283,16 @@
           },
           "by_format": {
             "clip": {
-              "n": 3,
-              "median_vph": 0.0455,
-              "median_views": 1.0,
+              "n": 4,
+              "median_vph": 0.0201,
+              "median_views": 0.5,
               "median_view_pct": null,
-              "view_pct_reported_for": "0/3",
+              "view_pct_reported_for": "0/4",
               "enough_to_judge": false
             },
             "extended": {
-              "n": 1,
-              "median_vph": 0.0,
-              "median_views": 0.0,
-              "median_view_pct": null,
-              "view_pct_reported_for": "0/1",
-              "enough_to_judge": false
+              "n": 0,
+              "note": "no videos in this age window"
             },
             "story": {
               "n": 1,
@@ -1263,7 +1307,7 @@
         "72h": {
           "all_formats": {
             "n": 6,
-            "median_vph": 0.0649,
+            "median_vph": 0.0622,
             "median_views": 4.5,
             "median_view_pct": null,
             "view_pct_reported_for": "0/6",
@@ -1272,7 +1316,7 @@
           "by_format": {
             "clip": {
               "n": 6,
-              "median_vph": 0.0649,
+              "median_vph": 0.0622,
               "median_views": 4.5,
               "median_view_pct": null,
               "view_pct_reported_for": "0/6",
@@ -1290,20 +1334,20 @@
         },
         "7d": {
           "all_formats": {
-            "n": 9,
-            "median_vph": 0.0214,
+            "n": 8,
+            "median_vph": 0.0224,
             "median_views": 4.0,
             "median_view_pct": null,
-            "view_pct_reported_for": "0/9",
+            "view_pct_reported_for": "0/8",
             "enough_to_judge": true
           },
           "by_format": {
             "clip": {
-              "n": 9,
-              "median_vph": 0.0214,
+              "n": 8,
+              "median_vph": 0.0224,
               "median_views": 4.0,
               "median_view_pct": null,
-              "view_pct_reported_for": "0/9",
+              "view_pct_reported_for": "0/8",
               "enough_to_judge": true
             },
             "extended": {
@@ -1320,65 +1364,65 @@
       "mature_enough_to_judge": [
         {
           "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-          "vph": 8.1863,
+          "vph": 7.8205,
           "fmt": "clip",
-          "age_hours": 20.4
-        },
-        {
-          "title": "Jynxzi Reacts To Mbappe Goal After He Breaks Defender's Ankles",
-          "vph": 0.3866,
-          "fmt": "clip",
-          "age_hours": 116.4
+          "age_hours": 23.4
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.3829,
+          "vph": 0.3805,
           "fmt": "clip",
-          "age_hours": 457.0
+          "age_hours": 459.9
+        },
+        {
+          "title": "Jynxzi Reacts To Mbappe Goal After He Breaks Defender's Ankles",
+          "vph": 0.3769,
+          "fmt": "clip",
+          "age_hours": 119.4
         },
         {
           "title": "IShowSpeed Drives A Busted Car To Unserly's House In GTA 6",
-          "vph": 0.3686,
+          "vph": 0.3517,
           "fmt": "clip",
-          "age_hours": 62.4
+          "age_hours": 65.4
         },
         {
           "title": "Kai Cenat Explains Twitch Chat To Letitia Wright, Wyatt Russell And Kathryn Newton",
-          "vph": 0.3353,
+          "vph": 0.3244,
           "fmt": "clip",
-          "age_hours": 86.5
+          "age_hours": 89.4
         }
       ],
       "worst_mature": [
         {
-          "title": "Zoreee Hits The Craziest Gas Station Glitch And Can't Believe It",
-          "vph": 0.0,
-          "fmt": "clip",
-          "age_hours": 718.0
-        },
-        {
           "title": "Tminnzy Can't Talk About Qixso's Party After Signing An NDA \ud83e\udd10",
           "vph": 0.0,
           "fmt": "clip",
-          "age_hours": 698.5
+          "age_hours": 701.4
         },
         {
           "title": "Stableronaldo Asks \"Is This Even Allowed?\" After What Just Happened",
           "vph": 0.0,
           "fmt": "clip",
-          "age_hours": 694.0
+          "age_hours": 696.9
         },
         {
           "title": "Lirik Gets Roasted By A Perfectly Timed NPC And Can't Believe It",
           "vph": 0.0,
           "fmt": "clip",
-          "age_hours": 675.9
+          "age_hours": 678.9
         },
         {
           "title": "Timthetatman Panics His Entire YouTube Channel Might Get Banned Over This GTA Room",
           "vph": 0.0,
           "fmt": "clip",
-          "age_hours": 668.4
+          "age_hours": 671.4
+        },
+        {
+          "title": "Avoidingthepuddle Mandy Reaction Gets Real: \"We Were Supposed To Get Married\"",
+          "vph": 0.0,
+          "fmt": "clip",
+          "age_hours": 653.4
         }
       ]
     }
@@ -1522,10 +1566,14 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "73ca8cd",
-    "commits_since": "2026-12-21",
+    "head": "8f0b4a0",
+    "commits_since": "2026-12-22",
     "commit_count": 50,
     "commits": [
+      "8f0b4a0 third: analytics [skip ci]",
+      "89fd7dc third: update posted log + analytics [skip ci]",
+      "892851b claim: mailbox verdicts 2026-12-22T23:47Z [skip ci]",
+      "3cfc71e retro: brief + triage for 20261222 [skip ci]",
       "73ca8cd claim: mailbox verdicts 2026-12-22T22:48Z [skip ci]",
       "f6f46fa claim: mailbox verdicts 2026-12-22T21:48Z [skip ci]",
       "503383b claim: mailbox verdicts 2026-12-22T21:00Z [skip ci]",
@@ -1561,11 +1609,7 @@
       "9d18d5f claim: mailbox verdicts 2026-12-22T15:48Z [skip ci]",
       "dd19d1a watchdog: chatgpt task verdicts 20261222 [skip ci]",
       "de2669d claim: mailbox verdicts 2026-12-22T14:48Z [skip ci]",
-      "5ea091a watchdog: chatgpt task verdicts 20261222 [skip ci]",
-      "3483639 claim: mailbox verdicts 2026-12-22T13:48Z [skip ci]",
-      "d0a3115 watchdog: chatgpt task verdicts 20261222 [skip ci]",
-      "71f75d8 credentials: heartbeat [skip ci]",
-      "3a6c31d third: analytics [skip ci]"
+      "5ea091a watchdog: chatgpt task verdicts 20261222 [skip ci]"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
