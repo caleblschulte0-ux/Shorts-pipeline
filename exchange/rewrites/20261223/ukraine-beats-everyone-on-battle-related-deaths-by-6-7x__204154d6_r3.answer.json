@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x__204154d6_r3",
+  "slug": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x",
+  "by": "chatgpt",
+  "written_at": "2026-12-23T12:20:00Z",
+  "title": "Three Risk Numbers That Cannot Be Compared",
+  "hook": "These giant risk numbers look comparable, but they measure different worlds.",
+  "closing": "Always check the unit before deciding which place faces the greatest risk.",
+  "question": "Which risk measure surprises you most?",
+  "segments": [
+    {
+      "topic": "Crime Risk Number",
+      "say": "Homicides fell to 5.2 per hundred thousand people. This rate tracks everyday violence, not a total death count."
+    },
+    {
+      "topic": "War Risk Number",
+      "say": "Ukraine recorded 68,097 battle deaths. This total counts war casualties, so comparing it with a population rate misleads."
+    },
+    {
+      "topic": "Heating Risk Number",
+      "say": "Greece reached 23,795 heating degree days. This measures heating demand, not violence, despite another giant-looking total."
+    }
+  ]
+}
