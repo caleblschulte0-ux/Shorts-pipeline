@@ -1,11 +1,11 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-23T12:16:14Z",
+ "updated": "2026-12-23T12:18:48Z",
  "open": [
   {
    "id": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x__204154d6_r3",
    "slug": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x",
-   "filed": "2026-12-23T12:16:14Z",
+   "filed": "2026-12-23T12:18:48Z",
    "why": [
     "premise: brain: The hook is vague and the beats lack a concrete, picture‑able surprise or conflict that viewers can immediately grasp"
    ],
@@ -13,101 +13,101 @@
    "answer_path": "exchange/rewrites/20261223/ukraine-beats-everyone-on-battle-related-deaths-by-6-7x__204154d6_r3.answer.json"
   },
   {
-   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r41",
-   "slug": "school-is-not-as-evenly-spread-as-you-think",
-   "filed": "2026-12-22T12:32:09Z",
-   "why": [
-    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
-   ],
-   "request": "exchange/rewrites/20261222/school-is-not-as-evenly-spread-as-you-think__785e1c40_r41.request.json",
-   "answer_path": "exchange/rewrites/20261222/school-is-not-as-evenly-spread-as-you-think__785e1c40_r41.answer.json"
-  },
-  {
-   "id": "secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r2",
+   "id": "secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r3",
    "slug": "secondary-school-enrollment-is-2-0x-higher-than-in-1972",
-   "filed": "2026-12-22T12:32:09Z",
+   "filed": "2026-12-23T12:18:41Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, surprising hook that frames a specific, picture‑able conflict or scale for the viewer."
    ],
-   "request": "exchange/rewrites/20261222/secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r2.request.json",
-   "answer_path": "exchange/rewrites/20261222/secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r2.answer.json"
+   "request": "exchange/rewrites/20261223/secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r3.request.json",
+   "answer_path": "exchange/rewrites/20261223/secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r3.answer.json"
   },
   {
-   "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r26",
+   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r42",
+   "slug": "school-is-not-as-evenly-spread-as-you-think",
+   "filed": "2026-12-23T12:18:39Z",
+   "why": [
+    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
+   ],
+   "request": "exchange/rewrites/20261223/school-is-not-as-evenly-spread-as-you-think__785e1c40_r42.request.json",
+   "answer_path": "exchange/rewrites/20261223/school-is-not-as-evenly-spread-as-you-think__785e1c40_r42.answer.json"
+  },
+  {
+   "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r27",
    "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
-   "filed": "2026-12-22T12:32:08Z",
+   "filed": "2026-12-23T12:18:38Z",
    "why": [
     "thesis: seg1 ('Tuberculosis cases cured') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Discusses tuberculosis cures, which does not support or explain the headline about Congo's malaria case numbers.",
     "thesis: seg2 ('Life expectancy despite malaria') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Focuses on life expectancy improvements, not directly proving the malaria case claim."
    ],
-   "request": "exchange/rewrites/20261222/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r26.request.json",
-   "answer_path": "exchange/rewrites/20261222/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r26.answer.json"
+   "request": "exchange/rewrites/20261223/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r27.request.json",
+   "answer_path": "exchange/rewrites/20261223/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r27.answer.json"
   },
   {
-   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r37",
+   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r38",
    "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
-   "filed": "2026-12-22T12:32:08Z",
+   "filed": "2026-12-23T12:18:38Z",
    "why": [
     "narration: beat 1 reads off 3 numbers: say one, and what it means",
     "narration: beat 2 reads off 2 numbers: say one, and what it means",
     "narration: beat 3 reads off 3 numbers: say one, and what it means"
    ],
-   "request": "exchange/rewrites/20261222/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r37.request.json",
-   "answer_path": "exchange/rewrites/20261222/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r37.answer.json"
+   "request": "exchange/rewrites/20261223/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r38.request.json",
+   "answer_path": "exchange/rewrites/20261223/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r38.answer.json"
   },
   {
-   "id": "pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r3",
+   "id": "pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r4",
    "slug": "pol3-immunization-is-4-6x-higher-than-in-1980",
-   "filed": "2026-12-22T12:32:08Z",
+   "filed": "2026-12-23T12:18:38Z",
    "why": [
     "narration: beat 1 reads off 5 numbers: say one, and what it means",
     "narration: beat 2 reads off 3 numbers: say one, and what it means",
     "narration: beat 3 reads off 3 numbers: say one, and what it means"
    ],
-   "request": "exchange/rewrites/20261222/pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r3.request.json",
-   "answer_path": "exchange/rewrites/20261222/pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r3.answer.json"
+   "request": "exchange/rewrites/20261223/pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r4.request.json",
+   "answer_path": "exchange/rewrites/20261223/pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r4.answer.json"
   },
   {
-   "id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r14",
+   "id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r15",
    "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
-   "filed": "2026-12-22T12:32:06Z",
+   "filed": "2026-12-23T12:18:37Z",
    "why": [
     "narration: beat 1 reads off 2 numbers: say one, and what it means",
     "narration: beat 2 reads off 2 numbers: say one, and what it means",
     "narration: beat 3 reads off 3 numbers: say one, and what it means"
    ],
-   "request": "exchange/rewrites/20261222/china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r14.request.json",
-   "answer_path": "exchange/rewrites/20261222/china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r14.answer.json"
+   "request": "exchange/rewrites/20261223/china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r15.request.json",
+   "answer_path": "exchange/rewrites/20261223/china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r15.answer.json"
   },
   {
-   "id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r28",
+   "id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r29",
    "slug": "america-is-flying-less-while-the-world-flies-more",
-   "filed": "2026-12-22T12:32:05Z",
+   "filed": "2026-12-23T12:18:36Z",
    "why": [
     "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
    ],
-   "request": "exchange/rewrites/20261222/america-is-flying-less-while-the-world-flies-more__3e2ccecc_r28.request.json",
-   "answer_path": "exchange/rewrites/20261222/america-is-flying-less-while-the-world-flies-more__3e2ccecc_r28.answer.json"
+   "request": "exchange/rewrites/20261223/america-is-flying-less-while-the-world-flies-more__3e2ccecc_r29.request.json",
+   "answer_path": "exchange/rewrites/20261223/america-is-flying-less-while-the-world-flies-more__3e2ccecc_r29.answer.json"
   },
   {
-   "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r26",
+   "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r27",
    "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
-   "filed": "2026-12-22T12:32:05Z",
+   "filed": "2026-12-23T12:18:36Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stake for viewers."
    ],
-   "request": "exchange/rewrites/20261222/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r26.request.json",
-   "answer_path": "exchange/rewrites/20261222/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r26.answer.json"
+   "request": "exchange/rewrites/20261223/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r27.request.json",
+   "answer_path": "exchange/rewrites/20261223/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r27.answer.json"
   },
   {
-   "id": "feet-are-getting-bigger__2eff01d1",
+   "id": "feet-are-getting-bigger__2eff01d1_r1",
    "slug": "feet-are-getting-bigger",
-   "filed": "2026-11-28T15:29:37Z",
+   "filed": "2026-12-23T12:18:34Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, surprising hook or clear stakes for the viewer beyond generic trends."
    ],
-   "request": "exchange/rewrites/20261128/feet-are-getting-bigger__2eff01d1.request.json",
-   "answer_path": "exchange/rewrites/20261128/feet-are-getting-bigger__2eff01d1.answer.json"
+   "request": "exchange/rewrites/20261223/feet-are-getting-bigger__2eff01d1_r1.request.json",
+   "answer_path": "exchange/rewrites/20261223/feet-are-getting-bigger__2eff01d1_r1.answer.json"
   },
   {
    "id": "cohabitation-overtakes-marriage__a21de2eb",
