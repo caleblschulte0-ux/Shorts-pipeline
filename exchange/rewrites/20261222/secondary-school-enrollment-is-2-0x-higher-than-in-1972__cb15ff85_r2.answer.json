@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r2",
+  "slug": "secondary-school-enrollment-is-2-0x-higher-than-in-1972",
+  "by": "chatgpt",
+  "written_at": "2026-12-23T12:14:00Z",
+  "title": "School Enrollment Rose As Female Education And Teacher Access Improved",
+  "hook": "Teen enrollment nearly doubled while primary classes became less crowded.",
+  "closing": "Education now reaches more students, teachers, readers, and smaller primary classes.",
+  "question": "Which education gain matters most?",
+  "segments": [
+    {
+      "topic": "School Enrollment",
+      "say": "Secondary school enrollment reached 77.3 percent, carrying far more teenagers beyond primary education."
+    },
+    {
+      "topic": "Female Education Staff",
+      "say": "Women reached 43.9 percent of tertiary academic staff, broadening representation at the top of education."
+    },
+    {
+      "topic": "Female Education Literacy",
+      "say": "Adult female literacy reached 84.6 percent, showing education gains continued long after school age."
+    },
+    {
+      "topic": "Teacher Access Ratio",
+      "say": "Primary classes fell to 23.4 pupils per teacher, giving each child more access to instruction."
+    }
+  ]
+}
