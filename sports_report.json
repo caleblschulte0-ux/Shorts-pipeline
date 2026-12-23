@@ -5,19 +5,30 @@
  "dry_run": false,
  "slots": [
   {
+   "sub": "soccer",
+   "who": "Jamie O'Hara",
+   "why": "A radio pundit sees a player celebrating a goal in a mask of the pundit's own face, and the reaction is the payoff.",
+   "post_title": "Jamie O'Hara's reaction on TALKSport Radio when he sees Hull's Oli McBurnie celebrating the goal with a mask with his face.",
+   "upvotes": 9178,
+   "url": "https://www.reddit.com/r/soccer/comments/1ykxtc0/jamie_oharas_reaction_on_talksport_radio_when_he/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ykxtc0/jamie_oharas_reaction_on_talksport_radio_when_he",
+   "skipped": "same story (brain): repeats \"Matt Crooks And McBurnie Wear Jamie O'Hara Mask After Hull Goals\" (2026-12-16, https://youtube.com/shorts/U4lhLW7NbNw)"
+  },
+  {
    "sub": "nfl",
    "who": "Chris Simms",
-   "why": "A TV analyst tells his own co-host Mike Florio to shut up.",
+   "why": "One TV host flatly tells the other to shut up on air.",
    "post_title": "[Highlight] Chris Simms tells Mike Florio to shut up.",
    "upvotes": 1172,
    "url": "https://www.reddit.com/r/nfl/comments/1ymkq33/highlight_chris_simms_tells_mike_florio_to_shut_up/",
    "topic": "https://www.reddit.com/r/nfl/comments/1ymkq33/highlight_chris_simms_tells_mike_florio_to_shut_up",
    "title": "Chris Simms Tells Mike Florio To Shut Up During Clock Argument",
-   "hook": "Chris Simms had enough of Florio \ud83d\ude2d",
+   "hook": "Simms finally snaps at Florio \ud83d\udc80",
    "ledger": {
     "moves": [
      "push@0",
-     "zoom@1.11"
+     "zoom@17.91",
+     "line2@35.67"
     ],
     "mood": null,
     "shot_plan": {
@@ -31,10 +42,10 @@
      ],
      "subtitle_spans": [
       0.238,
-      0.238,
-      0.292,
       0.289,
-      0.289
+      0.292,
+      0.103,
+      0.103
      ],
      "n_subjects": 2,
      "face_bands": [
@@ -43,16 +54,16 @@
        0.321
       ],
       [
-       0.5,
-       0.836
+       0.502,
+       0.837
       ]
      ]
     },
     "outro": null,
     "cut_in": [
-     "NFL replay review@11.89"
+     "NFL replay review@12.91"
     ],
-    "cut_in_s": 5.0,
+    "cut_in_s": 3.5,
     "shown": [],
     "music": [],
     "own_captions": false,
@@ -63,42 +74,113 @@
     {
      "score": 79,
      "reason": ""
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/23ozVPUjcEI",
+   "ok": true,
+   "publish_at": "2026-12-23T19:00:00Z",
+   "seconds": 1290,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261223-chris-simms-tells-mike-florio-to-shut-up-during--2e8506e6",
+    "tiktok": "queued for 2026-12-23T19:00:00Z"
+   }
+  },
+  {
+   "sub": "nba",
+   "who": "Erik Spoelstra",
+   "why": "A star coach nicknames Giannis 'Magic Antetokounmpo' and raves about his passing.",
+   "post_title": "Erik Spoelstra on Giannis' playmaking: \"His passing was 'Magic Antetokounmpo' - I think he had 8 assists in that 2nd quarter. He's just a brilliant passer ... He could score 40 or 50 if he put his hea",
+   "upvotes": 1350,
+   "url": "https://streamable.com/hw30vk",
+   "topic": "https://www.reddit.com/r/nba/comments/1yln1bb/erik_spoelstra_on_giannis_playmaking_his_passing",
+   "title": "Erik Spoelstra Calls Giannis \"Magic Antetokounmpo\" For His Passing",
+   "hook": "Spo gave Giannis a new name \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@2.1",
+     "line2@24.76"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 25.77,
+       "reason": "the framer: Erik Spoelstra's head, hair to chin, as he talks alone at the press conference podium \u2014 one person talking: the tall window on their head",
+       "crop": [
+        404,
+        720,
+        438,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.815,
+      0.815,
+      0.815,
+      0.815,
+      0.815
+     ],
+     "graphics_not_subtitles": true,
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.029,
+       0.71
+      ]
+     ]
     },
+    "outro": null,
+    "cut_in": [
+     "Giannis Antetokounmpo@5.82"
+    ],
+    "cut_in_s": 2.2,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "repairs": [
     {
      "score": 75,
      "reason": ""
     },
     {
      "score": 75,
+     "reason": ""
+    },
+    {
+     "score": 79,
      "reason": ""
     }
    ],
    "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
   },
   {
-   "sub": "soccer",
-   "who": "Jamie O'Hara",
-   "why": "A radio pundit reacts live to a player celebrating with a mask of O'Hara's own face.",
-   "post_title": "Jamie O'Hara's reaction on TALKSport Radio when he sees Hull's Oli McBurnie celebrating the goal with a mask with his face.",
-   "upvotes": 9178,
-   "url": "https://www.reddit.com/r/soccer/comments/1ykxtc0/jamie_oharas_reaction_on_talksport_radio_when_he/",
-   "topic": "https://www.reddit.com/r/soccer/comments/1ykxtc0/jamie_oharas_reaction_on_talksport_radio_when_he",
-   "skipped": "same story (brain): repeats \"Matt Crooks And McBurnie Wear Jamie O'Hara Mask After Hull Goals\" (2026-12-16, https://youtube.com/shorts/U4lhLW7NbNw)"
-  },
-  {
    "sub": "nba",
    "who": "Toronto Raptors",
-   "why": "A timeout camera catches a human moment that sums up the team's frustrating season.",
+   "why": "A timeout camera catches one reaction that sums up the team's whole season.",
    "post_title": "[Lowlight] A camera during a timeout captures a moment summarizing Toronto's disappointing season so far",
    "upvotes": 1313,
    "url": "https://streamable.com/6cu9h7",
    "topic": "https://www.reddit.com/r/nba/comments/1yl5xe6/lowlight_a_camera_during_a_timeout_captures_a",
-   "title": "Toronto Raptors Timeout Camera Sums Up Scottie Barnes' Rough Season",
-   "hook": "Scottie Barnes' timeout says it all \ud83e\udd40",
+   "title": "Toronto Raptors Timeout Camera Catches Scottie Barnes In A Rough Season \ud83e\udd40",
+   "hook": "The camera found Scottie Barnes \ud83e\udd40",
    "ledger": {
     "moves": [
-     "zoom@9.83",
-     "sad@6.17(silent)"
+     "zoom@9.07",
+     "sad@8.87(silent)"
     ],
     "mood": "sad",
     "shot_plan": {
@@ -109,7 +191,7 @@
        "mode": "camera",
        "t0": 0.0,
        "t1": 15.27,
-       "reason": "the framer: Scottie Barnes (#4) slumped back on the bench with his head up, the reaction the title is about; his face and upper body are whole in these columns",
+       "reason": "the framer: Scottie Barnes (#4), leaning back on the bench with his head and torso in columns 4-5; the teammates and staff around him aren't what the moment is about.",
        "crop": [
         276,
         490,
@@ -145,20 +227,30 @@
    "skipped": "author: the title names 'Raptors', which the post never does"
   },
   {
+   "sub": "soccer",
+   "who": "Scott McTominay",
+   "why": "A stoppage-time flare-up ends with a red card for each side.",
+   "post_title": "Scott McTominay (Napoli) and Viery (Fiorentina) Red Cards 90+6'",
+   "upvotes": 6776,
+   "url": "https://www.reddit.com/r/soccer/comments/1ymlxkx/scott_mctominay_napoli_and_viery_fiorentina_red/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ymlxkx/scott_mctominay_napoli_and_viery_fiorentina_red",
+   "skipped": "download failed"
+  },
+  {
    "sub": "hockey",
    "who": "Brad Marchand",
-   "why": "Michkov and Marchand trade chirps on camera.",
+   "why": "Michkov chirps Marchand and Marchand yaps right back on camera.",
    "post_title": "[FLA - PHI] Broadcast view of Michkov chirping Marchand and Marchand yapping back",
    "upvotes": 590,
    "url": "https://www.reddit.com/r/hockey/comments/1yl4vq7/fla_phi_broadcast_view_of_michkov_chirping/",
    "topic": "https://www.reddit.com/r/hockey/comments/1yl4vq7/fla_phi_broadcast_view_of_michkov_chirping",
-   "title": "Brad Marchand Yaps Back After Michkov Chirps Him By The Bench",
-   "hook": "Michkov had words for Marchand \ud83d\ude33",
+   "title": "Brad Marchand Yaps Back As Michkov Chirps Him At The Bench",
+   "hook": "Michkov went by Marchand's bench talking \ud83d\udc80",
    "ledger": {
     "moves": [
-     "whoa@10.7",
-     "zoom@13.94",
-     "line2@13.3"
+     "whoa@10.94",
+     "zoom@14.46",
+     "line2@13.4"
     ],
     "mood": null,
     "shot_plan": {
@@ -169,7 +261,7 @@
        "mode": "camera",
        "t0": 0.0,
        "t1": 4.07,
-       "reason": "the framer: The play: the puck carrier in columns 1-2 through the crowd in front to the goalie in columns 5-6 (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "reason": "the framer: The play: the puck carrier in columns 1-2, the defenders in the middle and the goalie in columns 5-6 (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
        "crop": [
         1080,
         1080,
@@ -181,7 +273,7 @@
        "mode": "camera",
        "t0": 4.07,
        "t1": 5.0,
-       "reason": "the framer: Michkov's head as he celebrates and yells, arm raised \u2014 one person talking: the tall window on their head",
+       "reason": "the framer: Michkov's head as he celebrates and talks, arm raised \u2014 one person talking: the tall window on their head",
        "crop": [
         608,
         1080,
@@ -193,11 +285,11 @@
        "mode": "camera",
        "t0": 5.0,
        "t1": 10.6,
-       "reason": "the framer: The Panthers player at the bench door (columns 1-2) and Michkov #39 (columns 3-4), with the referee between them",
+       "reason": "the framer: Florida players at their bench in columns 0-2 and Michkov (39) skating past in columns 3-4 (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
        "crop": [
-        810,
         1080,
-        170,
+        1080,
+        804,
         0
        ]
       },
@@ -205,7 +297,7 @@
        "mode": "camera",
        "t0": 10.6,
        "t1": 12.87,
-       "reason": "the framer: The Panthers bench players lined along the boards, facing the ice \u2014 moved or widened so no face is cut by the frame edge",
+       "reason": "the framer: The Florida players lined up along their bench, facing the ice \u2014 moved or widened so no face is cut by the frame edge",
        "crop": [
         608,
         1080,
@@ -216,8 +308,8 @@
       {
        "mode": "camera",
        "t0": 12.87,
-       "t1": 16.63,
-       "reason": "the framer: Michkov's head, turned as he points and talks toward the bench \u2014 one person talking: the tall window on their head",
+       "t1": 16.27,
+       "reason": "the framer: Michkov's head in profile as he talks and points toward the bench \u2014 one person talking: the tall window on their head",
        "crop": [
         608,
         1080,
@@ -227,7 +319,7 @@
       }
      ],
      "subtitle_spans": [
-      0.015,
+      0.0,
       0.0,
       0.0,
       0.0,
@@ -252,84 +344,61 @@
    },
    "repairs": [
     {
-     "score": 74,
-     "reason": ""
+     "score": 66,
+     "reason": "showrunner BLOCK: The goal and Michkov's shouting face are good, but the promised back-and-forth is told rather than shown: Marchand is never singled out and the clip ends on the back of Michkov's head."
     }
    ],
-   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 80"
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The goal and Michkov's shouting face are good, but the promised back-and-forth is told rather than shown: Marchand is never singled out and the clip ends on the back of Michkov's head.",
+    "score": 66
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The goal and Michkov's shouting face are good, but the promised back-and-forth is told rather than shown: Marchand is never singled out and the clip ends on the back of Michkov's head."
   },
   {
-   "sub": "NBATalk",
-   "who": "Dell Curry",
-   "why": "Steph feeds his dad, who drains a pregame three.",
-   "post_title": "A moment of Dell curry pure range! Hits pregame 3 off dish from Steph.",
-   "upvotes": 65,
-   "url": "https://www.reddit.com/r/NBATalk/comments/1yma7xd/a_moment_of_dell_curry_pure_range_hits_pregame_3/",
-   "topic": "https://www.reddit.com/r/NBATalk/comments/1yma7xd/a_moment_of_dell_curry_pure_range_hits_pregame_3",
-   "title": "Dell Curry Hits A 40-Footer Off The Glass From Steph Curry \ud83d\ude33",
-   "hook": "Steph passed it to Pops \ud83d\ude33",
+   "sub": "baseball",
+   "who": "Chicago Cubs",
+   "why": "A big league team is stuck outside its own bullpen because nobody can open the door.",
+   "post_title": "July 22, 2019 - Cubs locked out of Wrigley Field bullpen",
+   "upvotes": 390,
+   "url": "https://www.reddit.com/r/baseball/comments/1ykm1ms/july_22_2019_cubs_locked_out_of_wrigley_field/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1ykm1ms/july_22_2019_cubs_locked_out_of_wrigley_field",
+   "title": "Chicago Cubs Get Locked Out Of Their Own Wrigley Field Bullpen",
+   "hook": "The Cubs couldn't open their own bullpen \ud83d\ude02",
    "ledger": {
     "moves": [
-     "whoa@6.6",
-     "zoom@17.0"
+     "whoa@18.39",
+     "zoom@46.73",
+     "line2@18.37"
     ],
     "mood": null,
     "shot_plan": {
-     "layout": "cameras",
-     "reason": "3 camera shot(s), each framed by a look at it",
+     "layout": "action",
+     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
      "shots": [
       {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 7.87,
-       "reason": "the framer: The man in the gray suit holding the ball, set to shoot. The group on the far left doesn't appear to be part of the play.",
-       "crop": [
-        404,
-        720,
-        876,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 7.87,
-       "t1": 11.33,
-       "reason": "the framer: The man in the gray top releasing the shot, with his head, raised hands and body.",
-       "crop": [
-        404,
-        720,
-        0,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 11.33,
-       "t1": 18.43,
-       "reason": "the framer: Steph laughing in the Warriors warm-up shirt, with his whole head and upper body.",
-       "crop": [
-        404,
-        720,
-        502,
-        0
-       ]
+       "mode": "action",
+       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
       }
      ],
      "subtitle_spans": [
       0.0,
       0.0,
       0.0,
-      0.048,
+      0.0,
       0.0
      ],
      "n_subjects": 0,
-     "face_bands": []
+     "crop": [
+      360,
+      480,
+      246,
+      0
+     ]
     },
     "outro": null,
-    "cut_in": [
-     "Dell Curry@12.68"
-    ],
-    "cut_in_s": 2.2,
+    "cut_in": [],
+    "cut_in_s": 0,
     "shown": [],
     "music": [],
     "own_captions": false,
@@ -338,30 +407,55 @@
    },
    "repairs": [
     {
-     "score": 78,
-     "reason": ""
+     "score": 83,
+     "reason": "showrunner BLOCK: A funny, clear lockout story with a real payoff when the door opens, but the opening drops to a near-black empty shot at about 1.5s, when viewers decide whether to stay."
     },
     {
-     "score": 78,
-     "reason": ""
+     "score": 66,
+     "reason": "showrunner BLOCK: A funny real moment that is properly shown at the door, but the opening drops to a near-black shot from about 1.5s to at least 2.5s, exactly when a stranger decides to stay."
     }
    ],
-   "skipped": "below the channel bar: the judge shipped it at 78, the bar is 80"
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A funny, clear lockout story with a real payoff when the door opens, but the opening drops to a near-black empty shot at about 1.5s, when viewers decide whether to stay.",
+    "score": 83
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A funny, clear lockout story with a real payoff when the door opens, but the opening drops to a near-black empty shot at about 1.5s, when viewers decide whether to stay."
   },
   {
-   "sub": "baseball",
-   "who": "Teoscar Hernandez",
-   "why": "A big leaguer haggling for One Piece trading cards is an unexpected personality moment.",
-   "post_title": "Teoscar Hernandez does a deal for some One Piece trading cards",
-   "upvotes": 605,
-   "url": "https://www.reddit.com/r/baseball/comments/1ylgzb9/teoscar_hernandez_does_a_deal_for_some_one_piece/",
-   "topic": "https://www.reddit.com/r/baseball/comments/1ylgzb9/teoscar_hernandez_does_a_deal_for_some_one_piece",
-   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+   "sub": "NBATalk",
+   "who": "Dell Curry",
+   "why": "Steph feeds his dad pregame and Dell still drains the three.",
+   "post_title": "A moment of Dell curry pure range! Hits pregame 3 off dish from Steph.",
+   "upvotes": 65,
+   "url": "https://www.reddit.com/r/NBATalk/comments/1yma7xd/a_moment_of_dell_curry_pure_range_hits_pregame_3/",
+   "topic": "https://www.reddit.com/r/NBATalk/comments/1yma7xd/a_moment_of_dell_curry_pure_range_hits_pregame_3",
+   "skipped": "same story (brain): repeats \"Steph Curry Finds Out His Spotify Wrapped Is Basically Just His Kids' Music\" (2026-12-07, https://youtube.com/shorts/zRztqO_IIZM)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Dave Canales",
+   "why": "A head coach gets emotional about a player finally scoring after years of season-ending injuries.",
+   "post_title": "[Highlight] Dave Canales on field reaction to Jonathan Brooks\u2019 first NFL TD, three years after being drafted: \u201cIf that don\u2019t get your eyes watery, I don\u2019t know what will.\u201d After multiple season-ending",
+   "upvotes": 706,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylvtn8/highlight_dave_canales_on_field_reaction_to/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylvtn8/highlight_dave_canales_on_field_reaction_to",
+   "skipped": "same story (brain): repeats 'Jonathan Brooks scores first NFL touchdown three years after injuries' (2026-12-15, https://youtube.com/shorts/H_R2lHmzXzQ)"
+  },
+  {
+   "sub": "MMA",
+   "who": "Rashad Evans",
+   "why": "A former champion promises to ruin Khamzat Chimaev's day.",
+   "post_title": "Rashad Evans on facing Chimaev at RAF 16 this weekend: \"I've been training to go out there and ruin his day\"",
+   "upvotes": 46,
+   "url": "https://www.youtube.com/watch?v=B7W3Y-Vqqo8",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yls9c6/rashad_evans_on_facing_chimaev_at_raf_16_this",
+   "skipped": "download failed"
   },
   {
    "sub": "nba",
    "who": "Steph Curry",
-   "why": "The night Curry became the all-time three-point leader, with the reaction around him.",
+   "why": "The night he became the all-time three-point leader, with the game stopping around him as he reacts.",
    "post_title": "[Highlight] 5 years ago Chef Curry became the all time leader in 3 pointers made.",
    "upvotes": 2293,
    "url": "https://streamable.com/343gql",
@@ -369,168 +463,35 @@
    "skipped": "same story (brain): repeats \"Steph Curry Reveals Klay's Hilarious Text After Passing Ray Allen\" (2026-12-06, https://youtube.com/shorts/6coCSSLUQ8U)"
   },
   {
-   "sub": "NFLv2",
-   "who": "Denver Broncos",
-   "why": "Players at a team cookout show their off-field personalities.",
-   "post_title": "The Broncos held a cookout",
-   "upvotes": 388,
-   "url": "https://www.reddit.com/r/NFLv2/comments/1ym077i/the_broncos_held_a_cookout/",
-   "topic": "https://www.reddit.com/r/NFLv2/comments/1ym077i/the_broncos_held_a_cookout",
-   "title": "Denver Broncos Cookout Gets Its Overnight Fried Chicken Baptism \ud83c\udf57",
-   "hook": "The Broncos cookout got serious \ud83c\udf57",
-   "ledger": {
-    "moves": [
-     "zoom@2.73"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "wide",
-     "reason": "no persistent subject \u2014 show the whole frame",
-     "shots": [],
-     "n_subjects": 0
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": false,
-    "take": null
-   },
-   "showrunner": {
-    "blocked": false,
-    "reason": "",
-    "score": 87
-   },
-   "video_url": "https://youtube.com/shorts/srqpAyk3S5E",
-   "ok": true,
-   "publish_at": "2026-12-23T14:00:00Z",
-   "seconds": 231,
-   "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261223-denver-broncos-cookout-gets-its-overnight-fried--b8ef8990",
-    "tiktok": "queued for 2026-12-23T14:00:00Z"
-   }
-  },
-  {
-   "sub": "nba",
-   "who": "Julius Randle",
-   "why": "A buzzer-beating winner sets off an on-court celebration.",
-   "post_title": "[Highlight] Julius Randle wins the game for the Nets at the buzzer!",
-   "upvotes": 2761,
-   "url": "https://streamable.com/utrcu8",
-   "topic": "https://www.reddit.com/r/nba/comments/1yl5f9k/highlight_julius_randle_wins_the_game_for_the",
-   "title": "Julius Randle Buzzer Beater Wins The Game For The Nets \ud83d\ude33",
-   "hook": "Julius Randle had one last shot",
-   "ledger": {
-    "moves": [
-     "whoa@7.51",
-     "zoom@10.15",
-     "hype@7.49(silent)"
-    ],
-    "mood": "hype",
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "4 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 2.85,
-       "reason": "the framer: The live last-second play: the hoop in column 3, the ball handler and defender in 4-5 and players spread across 1-6 (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
-       "crop": [
-        720,
-        720,
-        120,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 2.85,
-       "t1": 5.25,
-       "reason": "the framer: The finish: the rim in column 3, the shooter in the air in column 5 and the players under the basket",
-       "crop": [
-        404,
-        720,
-        230,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 5.25,
-       "t1": 6.77,
-       "reason": "the framer: The rim in columns 2-3 and Brooklyn's player in white leaping away in column 4 after the shot",
-       "crop": [
-        404,
-        720,
-        134,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 6.77,
-       "t1": 12.98,
-       "reason": "the framer: Randle (Brooklyn #30) celebrating, head and jersey whole in columns 3-5",
-       "crop": [
-        404,
-        720,
-        230,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.51,
-      0.516,
-      0.41,
-      0.509,
-      0.082
-     ],
-     "n_subjects": 0,
-     "face_bands": []
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": false,
-    "take": null
-   },
-   "skipped": "too short: the cut runs 13.0s (< 15s)"
-  },
-  {
    "sub": "nba",
    "who": "Victor Wembanyama",
-   "why": "Wembanyama turns James Harden's own signature move against him.",
+   "why": "Wemby turns James Harden's own kind of move against him, a star-on-star moment people replay.",
    "post_title": "[Highlight] Wembanyama Hardens James Harden",
    "upvotes": 6250,
    "url": "https://streamable.com/f2xl08",
    "topic": "https://www.reddit.com/r/nba/comments/1ylzats/highlight_wembanyama_hardens_james_harden",
-   "title": "Victor Wembanyama Gives James Harden A Taste Of His Own Foul Move",
-   "hook": "Wemby used Harden's move on Harden \ud83d\udc80",
+   "title": "Victor Wembanyama Uses James Harden's Own Foul Move On Him",
+   "hook": "Wemby gave Harden his own medicine \ud83d\udc80",
    "ledger": {
     "moves": [
-     "whoa@9.53"
+     "zoom@0.81",
+     "whoa@9.97",
+     "zoom@23.11"
     ],
     "mood": null,
     "shot_plan": {
      "layout": "cameras",
-     "reason": "4 camera shot(s), each framed by a look at it",
+     "reason": "5 camera shot(s), each framed by a look at it",
      "shots": [
       {
        "mode": "camera",
        "t0": 0.0,
        "t1": 6.05,
-       "reason": "the framer: Wide play: Harden, the referee, Wembanyama (#1) and other players spread across the court (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "reason": "the framer: Harden by the referee (column 6) and Wemby wearing number 1 (column 8)",
        "crop": [
+        608,
         1080,
-        1080,
-        420,
+        1136,
         0
        ]
       },
@@ -538,7 +499,7 @@
        "mode": "camera",
        "t0": 6.05,
        "t1": 8.58,
-       "reason": "the framer: Wembanyama facing the camera, the referee between them, and Harden's head at right \u2014 moved or widened so no face is cut by the frame edge",
+       "reason": "the framer: Wemby staring from columns 3-5, with the referee and Harden's head to column 6 \u2014 moved or widened so no face is cut by the frame edge",
        "crop": [
         810,
         1080,
@@ -550,7 +511,7 @@
        "mode": "camera",
        "t0": 8.58,
        "t1": 15.35,
-       "reason": "the framer: Harden's head as he argues with the referee \u2014 one person talking: the tall window on their head",
+       "reason": "the framer: Harden's head and beard as he argues with the referee \u2014 one person talking: the tall window on their head",
        "crop": [
         608,
         1080,
@@ -561,22 +522,34 @@
       {
        "mode": "camera",
        "t0": 15.35,
-       "t1": 17.28,
-       "reason": "the framer: Wembanyama's head, hair to chin \u2014 one person talking: the tall window on their head",
+       "t1": 17.0,
+       "reason": "the framer: Wemby's head, the one player the shot is on \u2014 one person talking: the tall window on their head",
        "crop": [
         608,
         1080,
         656,
         0
        ]
+      },
+      {
+       "mode": "camera",
+       "t0": 17.0,
+       "t1": 26.52,
+       "reason": "the framer: The play itself: Harden (columns 4-5) under Wemby rising with the ball (columns 5-7)",
+       "crop": [
+        810,
+        1080,
+        746,
+        0
+       ]
       }
      ],
      "subtitle_spans": [
-      0.302,
-      0.189,
       0.299,
-      0.217,
-      0.217
+      0.299,
+      0.299,
+      0.0,
+      0.0
      ],
      "n_subjects": 0,
      "face_bands": [
@@ -585,8 +558,8 @@
        0.718
       ],
       [
-       0.017,
-       0.374
+       0.012,
+       0.37
       ]
      ]
     },
@@ -601,20 +574,28 @@
    },
    "repairs": [
     {
-     "score": 79,
-     "reason": "showrunner BLOCK: The right moment with a strong Harden close-up and a clear second angle of the contact, but our line is printed over the scorebug at 6.9s and the cut drifts out on a wide shot of players standing around."
-    },
-    {
-     "score": 70,
+     "score": 75,
      "reason": ""
     }
    ],
-   "skipped": "below the channel bar: the judge shipped it at 70, the bar is 80"
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/1GykONSdZHk",
+   "ok": true,
+   "publish_at": "2026-12-24T00:00:00Z",
+   "seconds": 745,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261223-victor-wembanyama-uses-james-harden-s-own-foul-m-de140042",
+    "tiktok": "queued for 2026-12-24T00:00:00Z"
+   }
   }
  ],
- "already_today": 0,
+ "already_today": 1,
  "pool": 227,
- "already_posted": 17,
- "refused_before": 43,
- "shipped": 1
+ "already_posted": 18,
+ "refused_before": 44,
+ "shipped": 2
 }
