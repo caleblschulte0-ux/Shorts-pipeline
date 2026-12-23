@@ -29557,13 +29557,68 @@
       "director_cut": true
     },
     "clip-20261223-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/jynxzi/clip/ThoughtfulSlickEagleVoHiYo-NB7iaz3X7YkBQdRw",
-      "story_key": null,
-      "streamer": "jynxzi",
+      "url": "https://youtube.com/shorts/eO-1sp9E2sU",
       "title": "Jynxzi Rages At Website For Saying \"Nit\" Isn't A Poker Term \ud83d\ude2d",
       "kind": "twitch_clip",
-      "ts": "2026-12-23T12:31:59.284608+00:00",
+      "ts": "2026-12-23T12:32:10.228787+00:00",
+      "uploaded_at": "2026-12-23T12:32:10.228801+00:00",
+      "publish_at": "2026-12-23T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261223-jynxzi-rages-at-website-for-saying-nit-isn-t-a-p-8be17748",
+        "tiktok": "queued for 2026-12-23T18:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/jynxzi/clip/ThoughtfulSlickEagleVoHiYo-NB7iaz3X7YkBQdRw",
+      "streamer": "jynxzi",
+      "series": "rage",
+      "hook": "Jynxzi's poker word gets rejected \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3979,
+      "banger": 0.5,
+      "cut": {
+        "start": 0.0,
+        "end": 30.0
+      },
+      "director_cut": true
+    },
+    "rejected-sourrenownedhumanrlytho-x7kzkxppw8ash0v_": {
+      "source_url": "https://www.twitch.tv/kaicenat/clip/SourRenownedHumanRlyTho-x7kZkXPpw8aSH0V_",
+      "streamer": "kaicenat",
+      "title": "ron mail",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (talking in parking lot, no payoff)",
+      "ts": "2026-12-23T12:32:52.672201+00:00"
+    },
+    "rejected-blightedenjoyableswordsquadgoals-qly_nhpejpeibnej": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/BlightedEnjoyableSwordSquadGoals-qLy_NhpEjpeiBNeJ",
+      "streamer": "jynxzi",
+      "title": "ALIEN GAMBIT",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.34 < 0.35 (Watching videos, unclear laugh trigger)",
+      "ts": "2026-12-23T12:33:20.205379+00:00"
+    },
+    "rejected-naivewrongdogninjagrumpy-i-wlmw-y41jwculz": {
+      "source_url": "https://www.twitch.tv/jasontheween/clip/NaiveWrongDogNinjaGrumpy-i-WlMw-y41jwcuLZ",
+      "streamer": "jasontheween",
+      "title": "JasonTheWeen VAR Moment: 'Out Out'",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Framing failed: the sharp picture is a thin 16:9 strip filling only about a third of the canvas (target about three quar; vision: People are small and far away in most frames, so faces, reactions and the foot-on-the-line 'out' call are hard to read o; vision: Uncropped wide stream layout (ch",
+      "ts": "2026-12-23T12:39:41.574604+00:00"
+    },
+    "clip-20261223-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/joe_bartolozzi/clip/CrispyFunScorpionDogFace-abQflZc7GHnz-P_R",
+      "story_key": null,
+      "streamer": "joe_bartolozzi",
+      "title": "Joe Bartolozzi Sees A Dude Standing In The Bathroom \ud83d\ude33",
+      "kind": "twitch_clip",
+      "ts": "2026-12-23T12:43:43.888445+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
