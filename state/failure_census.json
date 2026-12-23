@@ -1,15 +1,62 @@
 {
  "n_verdicts": 20,
- "classes": {},
+ "classes": {
+  "empty_void": {
+   "count": 3,
+   "stories": {
+    "sports_chicago_cubs_rigley_field": 3
+   },
+   "timestamps": [
+    "2026-12-23T14:30:05+00:00",
+    "2026-12-23T14:35:28+00:00",
+    "2026-12-23T14:40:42+00:00"
+   ],
+   "examples": [
+    "empty_void: At hook@1.5, hook@2.2 and mid0 (t=1.5-2.5s) the frame is almost entirely black: a dim bullpen interior with one small Cubs bag at the bottom and no people, during the opening seconds.",
+    "empty_void: hook@1.5, hook@2.2 and mid0 (t=1.5-2.5s) are almost entirely black. Only a dim strip of dirt and a faint Cubs bag show behind the captions, with no person or door visible, right in the ope",
+    "empty_void: hook@1.5, hook@2.2 and mid0 (2.5s) are almost entirely black: only a dim strip of dirt and a faint Cubs bag are visible, with no person or door, inside the opening seconds"
+   ],
+   "recurred_after_fix": false
+  },
+  "junk_imagery": {
+   "count": 2,
+   "stories": {
+    "sports_dell_curry_ts_pregame_3": 1,
+    "sports_brad_marchand_kov_chirping": 1
+   },
+   "timestamps": [
+    "2026-12-23T12:38:31+00:00",
+    "2026-12-23T14:24:11+00:00"
+   ],
+   "examples": [
+    "junk_imagery: hook@0.3 through mid1 (t=4.77s): while the captions say 'STEPH CURRY AND / POPS DELL CURRY, / A 40-FOOTER OFF', the crop shows bystanders on the sideline, a man in black with a blond com",
+    "junk_imagery: The title promises Marchand yapping back, but no sampled frame shows him identifiably talking: mid3 and mid4 are a crowded Panthers bench with nobody singled out, and payoff@-1.8 and pay"
+   ],
+   "recurred_after_fix": false
+  },
+  "other": {
+   "count": 1,
+   "stories": {
+    "sports_victor_wembanyama_james_harden": 1
+   },
+   "timestamps": [
+    "2026-12-23T12:53:11+00:00"
+   ],
+   "examples": [
+    "unreadable: mid1 (t=6.90s): the second row of our line, 'his own medicine', is printed directly over the TV scorebug, covering both teams' scores and the clock, so the line and the graphic collide."
+   ],
+   "recurred_after_fix": false
+  }
+ },
  "weak_dims": {
   "hook": {
    "median": 2,
-   "min": 2,
+   "min": 1,
    "max": 3
   },
   "data_demo": {
    "median": 3,
-   "min": 3,
+   "min": 2,
    "max": 4
   },
   "mascot": {
@@ -29,7 +76,7 @@
   },
   "payoff": {
    "median": 1,
-   "min": 1,
+   "min": 0,
    "max": 2
   },
   "temporal_craft": {
@@ -39,25 +86,25 @@
   }
  },
  "scores": [
-  70,
-  75,
-  70,
-  70,
-  70,
-  79,
-  70,
-  70,
-  75,
-  75,
-  70,
-  70,
+  74,
+  78,
+  78,
+  57,
   87,
-  75,
-  70,
-  70,
-  75,
   79,
   70,
+  62,
+  79,
+  83,
+  75,
+  75,
+  79,
+  75,
+  66,
+  83,
+  66,
+  66,
+  75,
   83
  ]
 }
