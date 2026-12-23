@@ -1,17 +1,17 @@
 {
   "deliver": false,
-  "why": "74 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "why": "69 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
   "fixes": [
-    "In seg0, have Data run the drill so it visibly spins and digs in, with a large thermometer climbing beside him.",
-    "Give Data a physical reaction in the eruption: thrown back, ducking, or clinging to the drill handle as it blows.",
-    "End on a different or wider angle of the eruption, such as the plume towering over the whole hill, so the payoff tops the hook.",
-    "Give the plume more texture, internal detail and light so it reads as gas and debris rather than a brown smear.",
-    "Add a depth cue to the shaft, such as a fifteen-storey building ghosted beside it or a long camera drop down the pipe.",
-    "In seg1, add bubbling and steaming liquid around the hot core so the heat reads as boiling."
+    "Give the hook its own shot: trash blasting out of the hill into the sky from frame one",
+    "Keep the underground glow exclusive to seg1",
+    "In seg0 show the drill biting into the ground and the thermometer's red column visibly climbing in Data's hands",
+    "Show the boiling-water comparison in seg1, such as Data's can of water boiling over from the heat",
+    "Ground the floating trash pile in seg2 on a visible mound",
+    "Move Data fully into frame in the closing and have him visibly trigger or be knocked back by the blast"
   ],
   "best_take": {
-    "run": "51108758923",
-    "verdict": "ship",
-    "score": 74
+    "run": "51267854715",
+    "verdict": "block",
+    "score": 69
   }
 }
