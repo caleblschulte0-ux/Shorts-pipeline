@@ -1,0 +1,107 @@
+{
+  "schema": "chatgpt-production-blocker/v1",
+  "date": "20261223",
+  "recorded_at": "2026-12-23T12:26:00Z",
+  "bundle": {
+    "identity": "9256a6e376207efc4e33fac8433b176b1e8ede6e650cc8bb026b5615b34473c4",
+    "source_commit": "a879317b8444039caa291bd8bc9b68e6d6010703",
+    "registry_sha256": "722972c1717d60a90d612052f9d3c523cb420a4b214d8545c09cd7f6e019bacd"
+  },
+  "status": "blocked",
+  "failed_step": "Verify actual channel output against the frozen contract using accepted upload URLs.",
+  "attempts": [
+    "Read state/third_posted_log.json from main twice after DONE and mailbox claims.",
+    "Read state/posted_log.json from main twice and filtered by 2026-12-23 publish_at.",
+    "Read exchange/bundles/20261223/phase_b_report.json after DONE.",
+    "Completed two direct mailbox rounds from reviews/OPEN.json, asks/OPEN.json, and rewrites/OPEN.json."
+  ],
+  "channels": {
+    "explainer": {
+      "required": 0,
+      "verified_posted": 0,
+      "pending": 0,
+      "editorial_applied": 4,
+      "editorial_rejected": 3
+    },
+    "third": {
+      "required": 6,
+      "verified_posted": 0,
+      "pending": 6,
+      "observed": [
+        {
+          "id": "rejected-athleticcomfortablekangaroobrainslug-m03xxbnbuvh7evjs",
+          "status": "qa_rejected",
+          "reason": "source barely moves; static image or paused screen"
+        },
+        {
+          "id": "clip-20261223-1",
+          "status": "pending",
+          "reason": "upload started but no accepted URL is present"
+        }
+      ]
+    },
+    "trending": {
+      "required": 3,
+      "verified_posted": 1,
+      "pending": 2,
+      "accepted_urls": [
+        "https://youtube.com/shorts/XosFMvZM4y8"
+      ]
+    }
+  },
+  "mailboxes": {
+    "round_1": {
+      "reviews": {
+        "open": 0,
+        "answered": 0,
+        "skipped": 0
+      },
+      "asks": {
+        "open": 56,
+        "answered_or_reused": 20,
+        "skipped": 36,
+        "reason": "per-round cap"
+      },
+      "rewrites": {
+        "open": 79,
+        "answered": 10,
+        "skipped": 69,
+        "reason": "per-round cap"
+      }
+    },
+    "round_2": {
+      "reviews": {
+        "open": 0,
+        "answered": 0,
+        "skipped": 0
+      },
+      "asks": {
+        "open": 56,
+        "answered_or_reused": 20,
+        "skipped": 36,
+        "reason": "per-round cap"
+      },
+      "rewrites": {
+        "open": 79,
+        "answered": 10,
+        "skipped": 69,
+        "reason": "per-round cap; additional revisions were filed while claims consumed answers"
+      }
+    }
+  },
+  "phase_b": {
+    "commit": "2c0c2da58765b2dcca007c3d301d631c1786a367",
+    "applied_explainer": 4,
+    "rejected_explainer": 3,
+    "media_checked": 0,
+    "media_unfilled": 0
+  },
+  "remaining_shortfall": {
+    "third": 6,
+    "trending": 2,
+    "total_required_videos": 8
+  },
+  "workers_enabled": true,
+  "day_closed": false,
+  "note": "DONE triggered Phase B successfully, but DONE and an active or pending upload are not evidence of accepted channel output."
+}
