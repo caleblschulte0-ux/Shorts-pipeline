@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r42",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-23T12:24:00Z",
+  "title": "School Expanded From Preschool Through College",
+  "hook": "Education widened at both ends, while India dominates the middle.",
+  "closing": "School now reaches more ages, but its biggest student populations remain unevenly distributed.",
+  "question": "Which school level changed most?",
+  "segments": [
+    {
+      "topic": "School Primary Growth",
+      "say": "Primary school reached 780 million pupils. The education ladder now begins with a much wider base."
+    },
+    {
+      "topic": "School Secondary Scale",
+      "say": "India has 133 million secondary students. One country now carries an enormous share of the middle rung."
+    },
+    {
+      "topic": "School College Growth",
+      "say": "College enrollment reached 43.6 percent. Higher education moved from rare to mainstream."
+    },
+    {
+      "topic": "School Literacy Result",
+      "say": "Youth literacy reached 93.1 percent. The wider school system now leaves far fewer young people unable to read."
+    },
+    {
+      "topic": "School Preschool Growth",
+      "say": "Preschool enrollment reached 60.9 percent. Education now begins for most children before primary school."
+    }
+  ]
+}
