@@ -3,58 +3,6 @@
     {
       "date": "20261218",
       "dry_run": false,
-      "ts": "2026-12-18T13:15:26+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 14,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 170,
-        "with_retention": 102,
-        "with_curve": 9,
-        "fetched_at": "2026-12-18T12:59:12.387820+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261218-1",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261218-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261218-3",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261218-4",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261218-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261218-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
-      "date": "20261218",
-      "dry_run": false,
       "ts": "2026-12-18T16:45:29+00:00",
       "feedback": {
         "snapshot": true,
@@ -5302,6 +5250,317 @@
           "slug": "clip-20261223-6",
           "ok": false,
           "skipped": "next wave"
+        }
+      ]
+    },
+    {
+      "date": "20261223",
+      "dry_run": false,
+      "ts": "2026-12-23T20:47:33+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 14,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 173,
+        "with_retention": 106,
+        "with_curve": 7,
+        "fetched_at": "2026-12-23T17:53:31.841385+00:00"
+      },
+      "brain": {
+        "ok": 16,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261223-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261223-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261223-3",
+          "ok": true,
+          "render_level": "full",
+          "self_healed": true,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 149,
+                "refused_shown": 10,
+                "scouted": [
+                  {
+                    "premise": "CaseOh's frantic GTA 6 drive turns into a race to find out what happened to his character's wife and get to the hospital",
+                    "shape": "one_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "xQc pushes something to do a deep analysis of Tetris, and about 20 minutes later he is shouting that they've been banned",
+                    "shape": "one_stream",
+                    "n": 2
+                  },
+                  {
+                    "premise": "Radda's helicopter flying in the VCR GTA server wows the people around them: a slick pickup under attack, a heated escap",
+                    "shape": "multi_streamer",
+                    "n": 4
+                  },
+                  {
+                    "premise": "Kai Cenat goes through Reggie's account of a 2:32 AM call and catches what Kai says is a lie.",
+                    "shape": "multi_streamer",
+                    "n": 5
+                  }
+                ],
+                "vod_arcs": 310,
+                "moments": 40,
+                "candidates": 505,
+                "pool": 2906,
+                "pool_with_vod": 2027,
+                "arc_sizes": [
+                  4,
+                  3,
+                  3,
+                  2,
+                  3,
+                  6,
+                  2,
+                  2,
+                  2,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel",
+                  "outcome": "already_refused",
+                  "why": "2026-12-22: the approved edit, rendered: rendered 21s, outside the 25-90s story band"
+                },
+                {
+                  "cluster": "scout:caseoh/caseoh-about-caseoh-2026w49",
+                  "outcome": "render_failed",
+                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 freeze: 6.9s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+                },
+                {
+                  "cluster": "@momentattractiveprettycrocodilethisissparta-djokfi5csz-66gn",
+                  "outcome": "already_refused",
+                  "why": "2026-12-23: director judged: not a story \u2014 Neither the stream before nor the stream after gives the clip a cause or a consequence. The clip shows an orange helicopter near "
+                },
+                {
+                  "cluster": "scout:xqc/xqc-bann-says-2026w51",
+                  "outcome": "narrative_failed",
+                  "why": "scores [72, 76, 72] after 2 revision(s) \u2014 @4s missing_context: The cut jumps from asking for a Tetris analysis to the ban, and never shows the helper doing anything in the game. If the source has it, add 2-3s of the robot actually helping or playing. If not, have; @2s confusing: The helper is introd"
+                },
+                {
+                  "cluster": "@momentsuccessfulsparklyeeltbcheesepull-ydssgjnrbnmfqub3",
+                  "outcome": "already_refused",
+                  "why": "2026-12-23: director judged: not a story \u2014 The sources show no setup, change or payoff that can be stated plainly. The clip is a boat ride at night with a fragmented, repea"
+                },
+                {
+                  "cluster": "kaicenat@vod2939504732/kaicenat-blue-city-2026w48",
+                  "outcome": "narrative_failed",
+                  "why": "scores [62, 66, 64] after 2 revision(s) \u2014 @6s weak_payoff: The first clip is only a police bump and a soft stop against a wall, with one shout. Replace it with a bigger crash or chase moment, or trim to the collision and impact so the shootout arrives sooner.; @9s confusing: The cut jumps from the c"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.55,
+              "why": "big reaction, cause unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.82,
+              "why": "Pulls $3,800 card, room erupts",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Stable Ronaldo Can't Believe Who Was In This Pack"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.62,
+              "problems": [
+                "Sharp picture fills only about a third of the canvas (an uncropped 16:9 strip), well short of the three-quarter target. ",
+                "Around 14.6s the camera whips and the frame is motion-blurred with no clear subject (appears to be in the source footage",
+                "Uncensored profanity in the burned-in caption at about 3.4s ('HOW THE FUCK')"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: From about 19s to the end, the picture shrinks to a thin strip filling only about a third of the frame, with large blurr",
+                "vision: The payoff is in that strip: the hit card, the $3,799.84 price and the chat are tiny and hard to read on a phone",
+                "vision: Framing jumps from a tight, full crop to a small wide shot, which looks inconsistent and reposted",
+                "vision: Minor: the frame at 14.5s is a heavily motion-blurred camera swing with no clear subject"
+              ]
+            }
+          },
+          "took_s": 430.5
+        },
+        {
+          "slug": "clip-20261223-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261223-5",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, no visible event",
+              "blind": false
+            },
+            "content": {
+              "score": 0.68,
+              "why": "GTA 6 strip dance, age-limit risk",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Fuslie Tries To Nail The Strip Dance Minigame \ud83d\ude33"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.7,
+              "problems": [
+                "Game characters are stripping in thong-level outfits, so there is some risk of platform age restriction",
+                "Hook line sits over the middle of the game view and partly covers the action, though no faces",
+                "The game's own small prompts and subtitles at the bottom ('Dance on stage', dialogue) are barely readable on a phone",
+                "The frames don't clearly show a missed cue, so the hook's payoff may be weak"
+              ]
+            }
+          },
+          "took_s": 401.1
+        },
+        {
+          "slug": "clip-20261223-6",
+          "ok": true,
+          "render_level": "full",
+          "self_healed": true,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, can't tell moment",
+              "blind": false
+            },
+            "content": {
+              "score": 0.82,
+              "why": "GTA 6 scooter launch, wasted",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Vinesauce On 15% For The Most Dangerous Jobs On The Crew"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.55,
+              "problems": [
+                "Sharp picture fills only about a third of the canvas, not the target three quarters; it is a full-width 16:9 strip that ",
+                "Character and streamer facecam read small on a phone, though the character stays centred and identifiable in the yellow ",
+                "Word captions sit low on the game HUD and subtitle line, slightly crowding the bottom of the picture"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: The crop cuts off the game's subtitles at the frame edges in most frames from 0.7s to 12.7s (e.g. 'en percent? When we g",
+                "vision: The picture is dim and murky through about 11s, which makes it flat to watch on a phone"
+              ]
+            }
+          },
+          "took_s": 275.0
         }
       ]
     }

@@ -29714,14 +29714,32 @@
       "ts": "2026-12-23T20:42:58.222138+00:00"
     },
     "clip-20261223-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/vinesauce/clip/TubularHandsomeMeatloafWTRuck-gx7peEsxcGOwT31c",
-      "story_key": null,
-      "streamer": "vinesauce",
+      "url": "https://youtube.com/shorts/78qVIPVsgtQ",
       "title": "Vinesauce On 15% For The Most Dangerous Jobs On The Crew",
       "kind": "twitch_clip",
-      "ts": "2026-12-23T20:47:24.353308+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-23T20:47:33.233400+00:00",
+      "uploaded_at": "2026-12-23T20:47:33.233415+00:00",
+      "publish_at": "2026-12-24T02:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261223-vinesauce-on-15-for-the-most-dangerous-jobs-on-t-ef0a7596",
+        "tiktok": "queued for 2026-12-24T02:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/vinesauce/clip/TubularHandsomeMeatloafWTRuck-gx7peEsxcGOwT31c",
+      "streamer": "vinesauce",
+      "series": "argument",
+      "hook": "15% for the most dangerous job? \ud83d\ude02",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "simple_fallback",
+      "actual_structure": "simple_fallback",
+      "self_healed": true,
+      "source_views": 1435,
+      "banger": 0.5,
+      "cut": {
+        "start": 0.0,
+        "end": 16.0
+      },
+      "director_cut": true
     }
   }
 }
