@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r28",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "by": "chatgpt",
+  "written_at": "2026-12-24T12:13:27Z",
+  "title": "What Malaria Cases, Tuberculosis Treatment, and Life Expectancy Measure",
+  "hook": "A malaria case count can look grim even as other health measures improve.",
+  "closing": "A gain in one health measure doesn’t erase another disease’s burden.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "malaria cases",
+      "say": "Congo, Dem. Rep. reported 29.4 million malaria cases. That count shows the scale of illness, not how many people recovered."
+    },
+    {
+      "topic": "tuberculosis treatment",
+      "say": "Tuberculosis treatment success reached 88 percent. Unlike a case count, this tells you how often treatment succeeds."
+    },
+    {
+      "topic": "life expectancy",
+      "say": "Life expectancy reached 73.5 years. Longer lives overall don’t mean the malaria burden has disappeared."
+    }
+  ]
+}
