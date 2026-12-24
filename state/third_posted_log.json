@@ -29867,6 +29867,70 @@
         "end": 30.0
       },
       "director_cut": true
+    },
+    "rejected-piliableminiaturebadgermrdestructoid-us3a3i7hnzspqqyw": {
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/PiliableMiniatureBadgerMrDestructoid-Us3a3i7HNzsPqQyW",
+      "streamer": "ishowspeed",
+      "title": "IShowSpeed Meets The Punisher And Screams Hell No \ud83d\ude2d",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Framing failed: the sharp picture is a 16:9 strip filling only about a third of the canvas, not about three quarters, so; vision: Speed's facecam, the subject of the title, is tiny and unreadable on a phone, so his reaction is lost; vision: Word captions are drawn over the game's own subtitl",
+      "ts": "2026-12-24T19:35:27.722642+00:00"
+    },
+    "rejected-tsundereunsightlyherringtheringer-e5e9rat_gfyo9fx0": {
+      "source_url": "https://www.twitch.tv/chloe__irl/clip/TsundereUnsightlyHerringTheRinger-e5E9RaT_GFyo9fx0",
+      "streamer": "chloe__irl",
+      "title": "Chloe__IRL's Red Light Safety Commercial Fails On The First Try",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not about three q; vision: The game character and facecam are tiny and hard to read on a phone, especially in the dark night shots from about 15s t; vision: A game weapon-wheel menu takes o",
+      "ts": "2026-12-24T19:40:30.142190+00:00"
+    },
+    "rejected-deadwildspiderbrainslug-mkicxk8qwj90g3lp": {
+      "source_url": "https://www.twitch.tv/michou/clip/DeadWildSpiderBrainSlug-MkIcXk8QwJ90G3Lp",
+      "streamer": "michou",
+      "title": "Michou Gets A Second Ending (2\u00e8me Fin)",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "render_qa: freeze: 2.5s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: Sharp picture is a thin horizontal strip, about a third of the canvas height, not the roughly three quarters expected; m; vision: The streamer is only a tiny facecam in the top right and is hard to read on a ph",
+      "ts": "2026-12-24T20:26:57.474521+00:00"
+    },
+    "rejected-homelyauspiciouskuduseemsgood-teqwl6u_qvdgopq-": {
+      "source_url": "https://www.twitch.tv/michou/clip/HomelyAuspiciousKuduSeemsGood-tEQWl6U_QVdgopQ-",
+      "streamer": "michou",
+      "title": "Michou 100%s GTA 6 After 129 Hours And 50 Minutes Live",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "render_qa: freeze: 2.6s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: Sharp picture is a thin 16:9 strip filling only about a third of the canvas, not the intended three quarters, so it look; vision: Michou's facecam is a tiny box at the left edge, and their face and reaction can",
+      "ts": "2026-12-24T20:29:11.407048+00:00"
+    },
+    "rejected-kathishwanderinghamburgervotenay--f16tcwsyx4hj00t": {
+      "source_url": "https://www.twitch.tv/dark_yosip/clip/KathishWanderingHamburgerVoteNay--F16TCwsYx4hJ00T",
+      "streamer": "\u3088\u3057\u3074",
+      "title": "\u5922\u304b\u73fe(\u3046\u3064\u3064)\u304b\u30e8\u30b7\u30e3\u30d1\u30c6\u306f\u4eca\u65e5\u3082\u5922\u3092\u898b\u308b",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.15 < 0.35 (Roleplay chatter, ends at logout menu)",
+      "ts": "2026-12-24T20:30:30.072926+00:00"
+    },
+    "rejected-tubularvastelephantbabyrage-z0omebp5w68idwzw": {
+      "source_url": "https://www.twitch.tv/joe_bartolozzi/clip/TubularVastElephantBabyRage-Z0OmEBP5W68iDwzW",
+      "streamer": "joe_bartolozzi",
+      "title": "Joes blackout",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.25 < 0.35 (Drunk chatter, no clear payoff)",
+      "ts": "2026-12-24T20:31:11.677814+00:00"
+    },
+    "clip-20261224-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/samwitch/clip/EntertainingEnjoyableChamoisFailFish-gZMNIORaLWU4dQbq",
+      "story_key": null,
+      "streamer": "samwitch",
+      "title": "Samwitch Says Everyone Has Guns Out In The Country",
+      "kind": "twitch_clip",
+      "ts": "2026-12-24T20:34:09.010705+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
