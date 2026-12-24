@@ -9676,5 +9676,1268 @@
       "music_vibe": "dark",
       "bottom_theme": "auto"
     }
+  },
+  "20260923": {
+    "01_spacex-out-launches-the-world.json": {
+      "format": "graph_race",
+      "slug": "spacex-out-launches-the-world",
+      "title": "SpaceX Now Out-Launches Every Other Country",
+      "hook": "SpaceX Out-Launched Everyone",
+      "y_label": "Orbital launch attempts per year",
+      "duration": 13,
+      "source": "Global orbital launch attempts by year (newspace.im / Payload Space launch trackers) vs. SpaceX's own annual Falcon 9 + Starship orbital launch count (Space.com, AIAA, BryceTech's 2025 launch report). SpaceX flew 165 orbital missions in 2025 alone \u2014 roughly 51% of the ~329 orbital launch attempts worldwide that year, more than every other country combined (China ~90, Russia ~17, and the rest smaller still).",
+      "years": [
+        2015,
+        2018,
+        2020,
+        2022,
+        2024,
+        2025
+      ],
+      "series": [
+        {
+          "name": "SpaceX",
+          "color": "#e74c3c",
+          "icon": "SpaceX",
+          "values": [
+            7,
+            21,
+            25,
+            61,
+            134,
+            165
+          ]
+        },
+        {
+          "name": "Rest of the world",
+          "color": "#4a90e2",
+          "values": [
+            77,
+            93,
+            121,
+            125,
+            127,
+            164
+          ]
+        }
+      ],
+      "hashtags": [
+        "spacex",
+        "rocketlaunches",
+        "spacerace",
+        "falcon9",
+        "starship",
+        "elonmusk",
+        "rocketscience",
+        "space",
+        "aerospace",
+        "launchrecord",
+        "satellites",
+        "orbitallaunch",
+        "nasa",
+        "spacetech",
+        "usa"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "02_india-passed-japan-gdp.json": {
+      "format": "graph_race",
+      "slug": "india-passed-japan-gdp",
+      "title": "India Just Passed Japan In GDP",
+      "hook": "India Just Passed Japan",
+      "y_label": "Nominal GDP ($ trillions)",
+      "duration": 13,
+      "source": "IMF World Economic Outlook (nominal GDP, current prices) and World Bank national accounts data, 2015-2025. India's nominal GDP grew from $2.10T (2015) to $2.72T (2018), $2.68T (2020), $3.35T (2022) and $3.91T (2024); Japan's slid from $4.12T (2015) to a 2018-2020 peak near $5.05-5.07T before a weak yen pulled it to $4.26T (2022) and $4.03T (2024). The IMF's 2025 projection puts India at $4.187T against Japan's $4.186T \u2014 India overtaking Japan as the world's 4th-largest economy, reported April/May 2025 (IMF, NITI Aayog).",
+      "years": [
+        2015,
+        2018,
+        2020,
+        2022,
+        2024,
+        2025
+      ],
+      "series": [
+        {
+          "name": "India",
+          "color": "#ff9933",
+          "icon": "IN",
+          "values": [
+            2.1,
+            2.72,
+            2.675,
+            3.353,
+            3.91,
+            4.187
+          ]
+        },
+        {
+          "name": "Japan",
+          "color": "#bc002d",
+          "icon": "JP",
+          "values": [
+            4.12,
+            5.07,
+            5.056,
+            4.256,
+            4.03,
+            4.186
+          ]
+        }
+      ],
+      "hashtags": [
+        "indiaeconomy",
+        "japaneconomy",
+        "gdp",
+        "globaleconomy",
+        "imf",
+        "worldeconomy",
+        "india",
+        "japan",
+        "economicgrowth",
+        "emergingmarkets",
+        "macroeconomics",
+        "finance",
+        "economicnews",
+        "asia",
+        "geopolitics"
+      ],
+      "music_vibe": "tense",
+      "bottom_theme": "auto"
+    },
+    "03_byd-passed-tesla-ev-sales.json": {
+      "format": "graph_race",
+      "slug": "byd-passed-tesla-ev-sales",
+      "title": "BYD Passed Tesla In Global EV Sales",
+      "hook": "China's EV Maker Took The Lead",
+      "y_label": "Global annual sales (vehicles)",
+      "duration": 13,
+      "source": "BYD's reported annual new-energy-vehicle sales (BEV + plug-in hybrid, via CnEVPost and BYD's own sales releases) vs. Tesla's annual global delivery totals (Tesla investor updates). 2018: BYD 247,811 NEVs vs Tesla 245,491 deliveries. BYD's NEV sales then pulled ahead through 2022-2025 (1.80M, 3.02M, 4.27M, 4.60M) while Tesla's deliveries plateaued and slipped (1.31M, 1.81M, 1.79M, 1.64M) \u2014 BYD's full-year sales topped Tesla's for the first time in 2023-2024, confirmed in BYD's 2024 annual report (CNN Business, CNBC, March 2025). Note: BYD's total includes plug-in hybrids; Tesla sells fully-electric only.",
+      "years": [
+        2018,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "series": [
+        {
+          "name": "BYD",
+          "color": "#e74c3c",
+          "icon": "BYD",
+          "values": [
+            247811,
+            593745,
+            1802464,
+            3024417,
+            4272145,
+            4602436
+          ]
+        },
+        {
+          "name": "Tesla",
+          "color": "#4a90e2",
+          "icon": "Tesla",
+          "values": [
+            245491,
+            936222,
+            1313851,
+            1808581,
+            1789226,
+            1636129
+          ]
+        }
+      ],
+      "hashtags": [
+        "byd",
+        "tesla",
+        "electricvehicles",
+        "evsales",
+        "chinaevs",
+        "evmarket",
+        "elonmusk",
+        "automotive",
+        "evindustry",
+        "cars",
+        "nev",
+        "chinamanufacturing",
+        "globalmarket",
+        "autonews",
+        "ev"
+      ],
+      "music_vibe": "tense",
+      "bottom_theme": "auto"
+    },
+    "04_nones-passed-catholics.json": {
+      "format": "graph_race",
+      "slug": "nones-passed-catholics",
+      "title": "Non-Religious Americans Just Passed Catholics",
+      "hook": "Nones Passed Catholics",
+      "y_label": "Share of US adults (percent)",
+      "duration": 13,
+      "source": "Pew Research Center's religious-identity trend surveys: the religiously unaffiliated (\"nones\") share of US adults rose from 16% (2007) to 17% (2009), 22.8% (2014, Religious Landscape Study), 26% (2019), and 29% (2021 NPORS) \u2014 overtaking Catholics, who declined from 24% (2007) to 23% (2009), roughly 21% (2014, 2019, 2021) and 19% (2023-24 Religious Landscape Study, published Feb 2025). Pew's newest study confirms the unaffiliated are now the single largest religious-identity group in America.",
+      "years": [
+        2007,
+        2009,
+        2014,
+        2019,
+        2021,
+        2023
+      ],
+      "series": [
+        {
+          "name": "Religiously unaffiliated",
+          "color": "#7f8c8d",
+          "values": [
+            16,
+            17,
+            22.8,
+            26,
+            29,
+            29
+          ]
+        },
+        {
+          "name": "Catholic",
+          "color": "#4a90e2",
+          "values": [
+            24,
+            23,
+            20.8,
+            20,
+            21,
+            19
+          ]
+        }
+      ],
+      "hashtags": [
+        "religion",
+        "religiousnones",
+        "catholicism",
+        "secularization",
+        "pewresearch",
+        "unaffiliated",
+        "americanreligion",
+        "atheism",
+        "agnostic",
+        "religiousdecline",
+        "evangelicals",
+        "demographics",
+        "culture",
+        "society",
+        "usareligion"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "05_allergy-excuse-fundraiser-fraud.json": {
+      "subreddit": "entitledparents",
+      "slug": "allergy-excuse-fundraiser-fraud",
+      "title": "She Faked A Fourth Excuse. I Had The Paperwork.",
+      "hashtags": [
+        "entitledparents",
+        "ptastory",
+        "schoolfundraiser",
+        "reddit",
+        "redditstories",
+        "karma",
+        "parenting",
+        "schoolstory",
+        "satisfying",
+        "storytime",
+        "truestory",
+        "pta",
+        "fraud",
+        "justice",
+        "school"
+      ],
+      "script": "The fundraiser fee was forty dollars, and one mom wanted a refund for her son's sudden peanut allergy, then decided every parent whose kid skipped deserved one too. I run the PTA sign-up sheets, so before anyone got a check I pulled the year's paperwork. The same mom had used a dairy intolerance to skip the bake sale shift, a migraine to skip chaperoning, and a family emergency to dodge the car wash \u2014 four different excuses, four different fee waivers, all drawn from the district's actual needs-based hardship fund, the one meant for families who genuinely couldn't pay forty dollars. I didn't say a word to her. I forwarded the sign-up history to the district's finance office with the fund's real purpose attached. Three weeks later the district audited every waiver on that sheet, flagged hers by name, and mailed her an invoice for eleven months of fees. The whole PTA got a calm, cheerful email about 'fund integrity' that same afternoon.",
+      "shots": [
+        {
+          "phrase": "The fundraiser fee was forty dollars",
+          "query": "school fundraiser table",
+          "image_url": "https://pixabay.com/get/gbd2b1696c6bfa8d1ed7847e1ebf0ae0c1fa040d215e84ca5739cec7d58098bb9e7c09a75df4cdac24b72e0be0097296ddaba1694030a5c0b0927930f03e5792c_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gbd2b1696c6bfa8d1ed7847e1ebf0ae0c1fa040d215e84ca5739cec7d58098bb9e7c09a75df4cdac24b72e0be0097296ddaba1694030a5c0b0927930f03e5792c_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-23T23:34:26Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "a refund for her son's sudden peanut allergy",
+          "query": "peanut allergy warning label",
+          "image_url": "https://live.staticflickr.com/2844/12732455245_1667bb0f1c_b.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://live.staticflickr.com/2844/12732455245_1667bb0f1c_b.jpg",
+            "source_class": "unverified",
+            "provider": "live.staticflickr.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-23T23:34:27Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "I run the PTA sign-up sheets",
+          "query": "clipboard sign-up sheet",
+          "pin_query": "PTA",
+          "pin_context": "parent teacher association meeting paperwork",
+          "news_query": "PTA",
+          "news_angle": "The PTA reviews sign-up sheets and discovers the mom's multiple fee waivers.",
+          "image_url": "https://pixabay.com/get/gd8293c1e30971a8d493052edc36d540bdd6934234daa6ab0035906669a358fcd41246081fd807e1f0ce3d4a2bf44bbc2fc51f6a49a45175d2c3801fd06e49233_1280.jpg",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gd8293c1e30971a8d493052edc36d540bdd6934234daa6ab0035906669a358fcd41246081fd807e1f0ce3d4a2bf44bbc2fc51f6a49a45175d2c3801fd06e49233_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-23T23:34:27Z",
+            "resolved_by": "verify_shot_urls"
+          },
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "a dairy intolerance to skip the bake sale shift",
+          "query": "school bake sale table",
+          "image_url": "https://pixabay.com/get/ga79b67b099bedbc4392533ebb8298a50c2d4a6eab573694c71391f74260f01a5f0e0fb0797aa7ca806b38b9100d6fc173fdfa8e57aca875512322c4c465b28f0_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/ga79b67b099bedbc4392533ebb8298a50c2d4a6eab573694c71391f74260f01a5f0e0fb0797aa7ca806b38b9100d6fc173fdfa8e57aca875512322c4c465b28f0_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-23T23:34:27Z",
+            "resolved_by": "verify_shot_urls"
+          },
+          "pin_query": "bake sale",
+          "pin_context": "school fundraising bake sale event",
+          "news_query": "bake sale",
+          "news_angle": "A mom used a dairy intolerance excuse to skip her bake\u2011sale shift."
+        },
+        {
+          "phrase": "a migraine to skip chaperoning",
+          "query": "person holding forehead headache",
+          "image_url": "https://pixabay.com/get/g882679da5b36bbf5bb884c072a9e5db3892ce0cf95c3c5a8479bfd6625e0bfa308416a4ba59572d3bbcc7fd8dbc8cf44faafe1a4176e3a50d0820109ca700b71_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g882679da5b36bbf5bb884c072a9e5db3892ce0cf95c3c5a8479bfd6625e0bfa308416a4ba59572d3bbcc7fd8dbc8cf44faafe1a4176e3a50d0820109ca700b71_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-23T23:34:28Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "the district's actual needs-based hardship fund",
+          "query": "school district office building",
+          "pin_query": "needs-based hardship fund",
+          "pin_context": "school district needs-based hardship fund",
+          "news_query": "needs-based hardship fund",
+          "news_angle": "The needs-based hardship fund is meant for families who genuinely cannot afford the fundraiser fee.",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Tintic_School_District_office_building%2C_May_16.jpg",
+          "media_evidence": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Tintic_School_District_office_building%2C_May_16.jpg",
+            "source_class": "open_or_licensed",
+            "provider": "wikimedia",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-23T23:34:28Z",
+            "resolved_by": "verify_shot_urls"
+          },
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "the district audited every waiver on that sheet",
+          "query": "auditor reviewing paperwork",
+          "image_url": "https://pixabay.com/get/gc2f42ab537f0f2f5e836a296e5ec995393b704aeaaced6cb87fb4898f611c425944acc52f20b478c7c4075799210408d4a33a523a1853417070cc9dfe8a13115_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gc2f42ab537f0f2f5e836a296e5ec995393b704aeaaced6cb87fb4898f611c425944acc52f20b478c7c4075799210408d4a33a523a1853417070cc9dfe8a13115_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-23T23:34:28Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "mailed her an invoice for eleven months of fees",
+          "query": "mailbox envelope invoice",
+          "image_url": "https://pixabay.com/get/g348e9bc1e494efd79f68d27b569eb3388c6f3c299bb526179337379cbd2b4ff4586022ace9d2ad7ff809610a7a70c97ca420b6c92cd720d755c96dbcaa949e75_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g348e9bc1e494efd79f68d27b569eb3388c6f3c299bb526179337379cbd2b4ff4586022ace9d2ad7ff809610a7a70c97ca420b6c92cd720d755c96dbcaa949e75_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-23T23:34:29Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "one mom wanted a refund",
+          "text": "REFUND DEMAND",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "four different excuses, four different fee waivers",
+          "text": "4 FAKE EXCUSES",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "the district audited every waiver on that sheet",
+          "text": "AUDIT TRIGGERED",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "an invoice for eleven months of fees",
+          "text": "SHE OWES IT ALL",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "dark",
+      "bottom_theme": "auto"
+    },
+    "06_same-serial-number-returns.json": {
+      "subreddit": "TalesFromTheCustomer",
+      "slug": "same-serial-number-returns",
+      "title": "He Returned The Same Machine Five Times",
+      "hashtags": [
+        "talesfromthecustomer",
+        "customerservice",
+        "retail",
+        "returnfraud",
+        "reddit",
+        "redditstories",
+        "karma",
+        "satisfying",
+        "storytime",
+        "truestory",
+        "retailstory",
+        "shopping",
+        "employee",
+        "corporatepolicy",
+        "justice"
+      ],
+      "script": "A guy came into my store returning a five-hundred-dollar espresso machine, insisting it 'just stopped working' after three weeks, demanding a brand new replacement instead of the free repair our policy actually offers. I processed it because that's the job, but our warranty system logs a serial number on every claim, and something about his story felt rehearsed. I searched it. It was the same serial number, four returns, four different store locations, four different months, always the same claim, always a brand new box walking back out the door with him. He wasn't buying new machines and returning broken ones \u2014 he'd found one machine that never left his house, and just kept 'returning' it for a fresh one every time the warranty reset. I flagged the account company-wide with the pattern attached. He came back a fifth time, receipt in hand, and the register simply refused the return \u2014 right in front of the whole line, with his own serial number printed on the screen.",
+      "shots": [
+        {
+          "phrase": "a five-hundred-dollar espresso machine",
+          "query": "espresso machine countertop",
+          "pin_query": "espresso machine",
+          "pin_context": "espresso machine coffee shop retail",
+          "news_query": "espresso machine",
+          "news_angle": "The espresso machine is being returned repeatedly by the customer as a faulty item.",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Rocket_silver_metal_espresso_machine_on_table.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+          "media_evidence": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Rocket_silver_metal_espresso_machine_on_table.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+            "source_class": "open_or_licensed",
+            "provider": "wikimedia",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-23T23:34:30Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "insisting it 'just stopped working' after three weeks",
+          "query": "broken appliance box",
+          "image_url": "https://pixabay.com/get/g7bb3a06e38fc252b410e4a158bec3f80f703afcea86c4d22a2ed489c06b868795b5a113145e2f81d65fc1d523387366b9bb527815c325cda4abb1f1a7d2efa8c_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g7bb3a06e38fc252b410e4a158bec3f80f703afcea86c4d22a2ed489c06b868795b5a113145e2f81d65fc1d523387366b9bb527815c325cda4abb1f1a7d2efa8c_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-23T23:34:30Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "our warranty system logs a serial number",
+          "query": "barcode scanner receipt",
+          "image_url": "https://pixabay.com/get/gb58cbdab53584f7c82793708869e6fbd5d60b64fce4a3a8f2dfea53e0b153c8ebdfc72aa4e7fe76f81fe70935be27677fb74eba37483672b5f3e5e627c6f1b52_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gb58cbdab53584f7c82793708869e6fbd5d60b64fce4a3a8f2dfea53e0b153c8ebdfc72aa4e7fe76f81fe70935be27677fb74eba37483672b5f3e5e627c6f1b52_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-23T23:34:30Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "four returns, four different store locations",
+          "query": "retail store storefront",
+          "image_url": "https://pixabay.com/get/gccfc645a62215fc1dc5466348921725660734ce253f3347b9fa3b37f935e9ffdc0c5878ae14fed8baf4cbb053d9d4e74f884d445ea310b7f5e0a8eae58cf0e1d_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gccfc645a62215fc1dc5466348921725660734ce253f3347b9fa3b37f935e9ffdc0c5878ae14fed8baf4cbb053d9d4e74f884d445ea310b7f5e0a8eae58cf0e1d_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-23T23:34:30Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "a brand new box walking back out the door",
+          "query": "customer carrying box",
+          "image_url": "https://pixabay.com/get/g9213d5d19958593921fd65a03cf4b96b2ab58b6d5f19da6042014c714ba529ef9a2232dea63a3fe5ad5d10fa8ef8dc4a749aad340f26b2d49db3f1b5f3b55d8f_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g9213d5d19958593921fd65a03cf4b96b2ab58b6d5f19da6042014c714ba529ef9a2232dea63a3fe5ad5d10fa8ef8dc4a749aad340f26b2d49db3f1b5f3b55d8f_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-23T23:34:31Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "I flagged the account company-wide",
+          "query": "computer database screen",
+          "image_url": "https://pixabay.com/get/g2818d96c70fb45e231942083de0da17b679969062e133188cdd60b084ff372cdcd5febf385de16f58c0a9c7cc987353c1eee71d6d3b2838d49e05b1e65834b9a_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g2818d96c70fb45e231942083de0da17b679969062e133188cdd60b084ff372cdcd5febf385de16f58c0a9c7cc987353c1eee71d6d3b2838d49e05b1e65834b9a_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-23T23:34:31Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "the register simply refused the return",
+          "query": "cash register checkout counter",
+          "image_url": "https://pixabay.com/get/gf25c96a0cb2098ebd21087cee4526200729992f91f148c30c9340ad9d1517f06882f3a10187e1d8659dc1d2c13e153fc7f913caf70db2b90de932733ec296cd4_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gf25c96a0cb2098ebd21087cee4526200729992f91f148c30c9340ad9d1517f06882f3a10187e1d8659dc1d2c13e153fc7f913caf70db2b90de932733ec296cd4_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-23T23:34:32Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "his own serial number printed on the screen",
+          "query": "receipt printer screen",
+          "image_url": "https://pixabay.com/get/gd572359a9dada91fe86a3325138f4da610d68dacd2211986cca09df722f33e323fa1da5fec8526ce22febf53a95da9191ee0f6051fabc056387b4a23c1a7e76d_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gd572359a9dada91fe86a3325138f4da610d68dacd2211986cca09df722f33e323fa1da5fec8526ce22febf53a95da9191ee0f6051fabc056387b4a23c1a7e76d_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-23T23:34:32Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "insisting it 'just stopped working'",
+          "text": "'BROKEN' AGAIN",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "four returns, four different store locations",
+          "text": "SAME SERIAL, 4X",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "he'd found one machine that never left his house",
+          "text": "NEVER EVEN BROKE",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "the register simply refused the return",
+          "text": "DENIED",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "dark",
+      "bottom_theme": "auto"
+    }
+  },
+  "20260924": {
+    "01_nvidia-passed-apple-market-cap.json": {
+      "format": "graph_race",
+      "slug": "nvidia-passed-apple-market-cap",
+      "title": "Nvidia Overtook Apple In Market Value",
+      "hook": "Nvidia Passed Apple's Value",
+      "y_label": "Market capitalization ($ billions)",
+      "duration": 13,
+      "source": "Public equity market capitalization, NASDAQ: NVDA vs NASDAQ: AAPL, approximate period closes compiled from CNBC/Reuters/Forbes/MacRumors reporting. Nvidia first passed Apple in market cap on June 5, 2024 ($3.02T vs $2.99T), passed it again on Nov 5, 2024 ($3.43T vs $3.4T), crossed $4T on July 9, 2025, and stood at roughly $5.42T vs Apple's $4.92T as of Sept 23, 2026.",
+      "years": [
+        2016,
+        2018,
+        2020,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "series": [
+        {
+          "name": "Nvidia",
+          "color": "#76b900",
+          "icon": "Nvidia",
+          "values": [
+            53,
+            84,
+            322,
+            359,
+            1223,
+            3660,
+            4000,
+            5420
+          ]
+        },
+        {
+          "name": "Apple",
+          "color": "#a2aaad",
+          "icon": "Apple",
+          "values": [
+            617,
+            748,
+            2255,
+            2066,
+            2994,
+            3500,
+            3800,
+            4920
+          ]
+        }
+      ],
+      "hashtags": [
+        "nvidia",
+        "apple",
+        "stockmarket",
+        "ai",
+        "techstocks",
+        "wallstreet",
+        "marketcap",
+        "semiconductors",
+        "bigtech",
+        "investing",
+        "nasdaq",
+        "aichips",
+        "tech",
+        "finance",
+        "trillion"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "02_bitcoin-and-silver-trade-the-lead.json": {
+      "format": "graph_race",
+      "slug": "bitcoin-and-silver-trade-the-lead",
+      "title": "Bitcoin And Silver Keep Trading The Lead",
+      "hook": "They Keep Swapping The Lead",
+      "y_label": "Market capitalization ($ billions)",
+      "duration": 13,
+      "source": "Total market value of circulating bitcoin vs the world's above-ground investable silver stock at spot price, approximate figures compiled from CoinDesk/CoinMarketCap/The Block/Phemex reporting. Bitcoin passed silver's market cap in March 2024 (~$1.4T) and again in November 2024 (~$1.77T, becoming the 8th-largest asset); silver's 2025 price surge then pushed its own market cap to roughly $6.1T, well back ahead of bitcoin's ~$1.75T, before silver eased to about $3.6T (bitcoin ~$1.7T) by September 2026.",
+      "years": [
+        2016,
+        2018,
+        2020,
+        2021,
+        2022,
+        2024,
+        2025,
+        2026
+      ],
+      "series": [
+        {
+          "name": "Bitcoin",
+          "color": "#f7931a",
+          "icon": "Bitcoin",
+          "values": [
+            15,
+            65,
+            540,
+            830,
+            320,
+            1730,
+            1750,
+            1705
+          ]
+        },
+        {
+          "name": "Silver",
+          "color": "#c0c0c0",
+          "values": [
+            952,
+            840,
+            1456,
+            1288,
+            1344,
+            1700,
+            2800,
+            3640
+          ]
+        }
+      ],
+      "hashtags": [
+        "bitcoin",
+        "silver",
+        "cryptocurrency",
+        "preciousmetals",
+        "btc",
+        "commodities",
+        "investing",
+        "cryptomarket",
+        "silverprice",
+        "finance",
+        "stockmarket",
+        "wallstreet",
+        "hardassets",
+        "markets",
+        "trading"
+      ],
+      "music_vibe": "electronic",
+      "bottom_theme": "auto"
+    },
+    "03_us-oil-passed-saudi-arabia.json": {
+      "format": "graph_race",
+      "slug": "us-oil-passed-saudi-arabia",
+      "title": "US Oil Production Passed Saudi Arabia's",
+      "hook": "US Out-Pumped Saudi Arabia",
+      "y_label": "Crude oil production (million barrels per day)",
+      "duration": 13,
+      "source": "EIA crude oil production estimates, approximate annual averages. The US became the world's largest crude producer in 2018, overtaking Saudi Arabia and Russia, and by 2025 was producing about 13.6 million barrels/day versus Saudi Arabia's roughly 9.5 million barrels/day (EIA, Reuters, Wolf Street).",
+      "years": [
+        2008,
+        2012,
+        2015,
+        2018,
+        2021,
+        2023,
+        2025
+      ],
+      "series": [
+        {
+          "name": "United States",
+          "color": "#4a90e2",
+          "icon": "US",
+          "values": [
+            5.0,
+            6.5,
+            9.4,
+            11.0,
+            11.2,
+            12.9,
+            13.6
+          ]
+        },
+        {
+          "name": "Saudi Arabia",
+          "color": "#2ecc71",
+          "icon": "SA",
+          "values": [
+            9.3,
+            9.8,
+            10.2,
+            10.3,
+            9.1,
+            9.6,
+            9.51
+          ]
+        }
+      ],
+      "hashtags": [
+        "oil",
+        "energy",
+        "unitedstates",
+        "saudiarabia",
+        "crudeoil",
+        "shaleoil",
+        "opec",
+        "energyindependence",
+        "fossilfuels",
+        "commodities",
+        "geopolitics",
+        "petroleum",
+        "globalenergy",
+        "economy",
+        "energymarkets"
+      ],
+      "music_vibe": "dark",
+      "bottom_theme": "auto"
+    },
+    "04_obesity-passed-underweight-worldwide.json": {
+      "format": "graph_race",
+      "slug": "obesity-passed-underweight-worldwide",
+      "title": "Obesity Passed Underweight Worldwide",
+      "hook": "The World Flipped Around 2010",
+      "y_label": "Adults worldwide (millions)",
+      "duration": 13,
+      "source": "Global adult counts from the NCD Risk Factor Collaboration's 2016 Lancet analysis (Di Cesare et al., pooling 1,698 population-based studies across 186 countries, 1975-2014): obese adults worldwide rose from 105 million in 1975 to 641 million in 2014, while underweight adults rose more slowly, from about 330 million to about 432 million over the same period. A 2024 NCD-RisC/Lancet update on age-standardised prevalence found obesity overtook underweight for women around 2003-2004 and for men around 2008-2011 -- so the crossover in raw worldwide counts shown here lands in that same mid-to-late-2000s window, not a single precise year.",
+      "years": [
+        1975,
+        1985,
+        1995,
+        2005,
+        2010,
+        2014
+      ],
+      "series": [
+        {
+          "name": "Obese adults",
+          "color": "#e74c3c",
+          "values": [
+            105,
+            165,
+            260,
+            400,
+            525,
+            641
+          ]
+        },
+        {
+          "name": "Underweight adults",
+          "color": "#4a90e2",
+          "values": [
+            330,
+            348,
+            372,
+            402,
+            418,
+            432
+          ]
+        }
+      ],
+      "hashtags": [
+        "obesity",
+        "publichealth",
+        "globalhealth",
+        "nutrition",
+        "healthdata",
+        "bodyweight",
+        "lancet",
+        "worldhealth",
+        "malnutrition",
+        "health",
+        "science",
+        "demographics",
+        "medicine",
+        "statistics",
+        "who"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "05_time-tracking-app-catches-the-boss.json": {
+      "subreddit": "MaliciousCompliance",
+      "slug": "time-tracking-app-catches-the-boss",
+      "title": "He Wanted Every Minute Logged. So I Logged His.",
+      "hashtags": [
+        "maliciouscompliance",
+        "workplace",
+        "reddit",
+        "redditstories",
+        "karma",
+        "officestory",
+        "hr",
+        "storytime",
+        "truestory",
+        "justice",
+        "worklife",
+        "management",
+        "satisfying",
+        "corporate",
+        "9to5"
+      ],
+      "script": "My manager rolled out a badge-and-app system that logged every arrival, departure, and bathroom break to the exact minute, because he was convinced the team was stealing company time. I complied down to the second, logging every swipe and every fifteen-minute lunch like scripture, since the app synced straight to the building's own badge readers and nobody told it to skip management. Three weeks in, payroll ran a companywide punctuality report to justify the new policy, and the same system that clocked my perfect ten-hour days also clocked my manager arriving forty minutes late four days a week and slipping out early every Friday for his gym class. HR didn't need my testimony, just the export. The rule that was supposed to catch us stayed exactly as strict as he wrote it, and he became the first person written up under his own policy.",
+      "shots": [
+        {
+          "phrase": "badge-and-app system that logged every arrival",
+          "query": "employee badge scanner",
+          "image_url": "https://pixabay.com/get/gf4300bdcf90816f40071214555e84eb1effdb2bc611a15adb794b0e94a31a7090d91b7645bd06e8cee8378ff5db491125bf0fe50bc046d213c8a076aa3df55ce_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gf4300bdcf90816f40071214555e84eb1effdb2bc611a15adb794b0e94a31a7090d91b7645bd06e8cee8378ff5db491125bf0fe50bc046d213c8a076aa3df55ce_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-24T23:07:46Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "convinced the team was stealing company time",
+          "query": "office wall clock",
+          "image_url": "https://pixabay.com/get/gad1910b6e1b9d4ee97070ce38da3add15a67b28a739392da277a5872e92ac1d893e7f1e9b362c78d45e7f129e79d32dea39f11d0a1b1511f9fb382ecfbfa069e_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gad1910b6e1b9d4ee97070ce38da3add15a67b28a739392da277a5872e92ac1d893e7f1e9b362c78d45e7f129e79d32dea39f11d0a1b1511f9fb382ecfbfa069e_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-24T23:07:46Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "logging every swipe and every fifteen-minute lunch",
+          "query": "phone time tracking app",
+          "image_url": "https://pixabay.com/get/g3cc54b0d5273143fd9cf3d90d2088af4782717190b383c0de4849f3e5fe976723f774b3ce45bffb28a1b6f04ad2e8b6f47b4a3f9cd826f4824b7744a1c95bf44_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g3cc54b0d5273143fd9cf3d90d2088af4782717190b383c0de4849f3e5fe976723f774b3ce45bffb28a1b6f04ad2e8b6f47b4a3f9cd826f4824b7744a1c95bf44_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-24T23:07:47Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "payroll ran a companywide punctuality report",
+          "query": "spreadsheet report desk",
+          "image_url": "https://pixabay.com/get/g2064b94a8d5b200a7f73b2a8e63c670f67f909a0243046bce9b0deb12976806cb5b842d93996b0e09c2f9f36be6cc89770451c509ddb81d1bced5bba491d11f5_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g2064b94a8d5b200a7f73b2a8e63c670f67f909a0243046bce9b0deb12976806cb5b842d93996b0e09c2f9f36be6cc89770451c509ddb81d1bced5bba491d11f5_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-24T23:07:47Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "clocked my manager arriving forty minutes late",
+          "query": "empty office chair morning",
+          "image_url": "https://live.staticflickr.com/8726/16955668290_ab227938c4.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://live.staticflickr.com/8726/16955668290_ab227938c4.jpg",
+            "source_class": "unverified",
+            "provider": "live.staticflickr.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-24T23:07:47Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "slipping out early every Friday for his gym class",
+          "query": "gym bag office locker",
+          "image_url": "https://pixabay.com/get/gabc9936cf7b7c6c76c38dde19683c24561b548e37a1f2fda70119179af7d3901264920298cf584774d1e25d81b8c09e1f5bf128d0411871cfd9aabf5f16f8ed4_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gabc9936cf7b7c6c76c38dde19683c24561b548e37a1f2fda70119179af7d3901264920298cf584774d1e25d81b8c09e1f5bf128d0411871cfd9aabf5f16f8ed4_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-24T23:07:48Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "HR didn't need my testimony, just the export",
+          "query": "hr office meeting",
+          "image_url": "https://pixabay.com/get/g67928e3723c09b2a0d274d70a8caf5cd83adf632954b13a504d02a5f58fcd279963a48de08b34bf5d308970886f6ee1f34d58efe64774cb176d4884b80964a07_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g67928e3723c09b2a0d274d70a8caf5cd83adf632954b13a504d02a5f58fcd279963a48de08b34bf5d308970886f6ee1f34d58efe64774cb176d4884b80964a07_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-24T23:07:48Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "the first person written up under his own policy",
+          "query": "written warning paperwork",
+          "image_url": "https://pixabay.com/get/gae845024cd3b52f253f290ed82c7c6d129746e3f8c37a17e9d9c6eeda6fda44a98ed03e568f9cecc11c01b3f1169fb62e2d467a48fab44fb781d0e157c277773_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gae845024cd3b52f253f290ed82c7c6d129746e3f8c37a17e9d9c6eeda6fda44a98ed03e568f9cecc11c01b3f1169fb62e2d467a48fab44fb781d0e157c277773_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-24T23:07:48Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "stealing company time",
+          "text": "TIME THEFT ACCUSATION",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "logging every swipe and every fifteen-minute lunch",
+          "text": "LOGGED EVERYTHING",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "clocked my manager arriving forty minutes late",
+          "text": "HE WAS LATE TOO",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "the first person written up under his own policy",
+          "text": "WRITTEN UP FIRST",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "dark",
+      "bottom_theme": "auto"
+    },
+    "06_mystery-auditor-mistaken-for-staff.json": {
+      "subreddit": "IDontWorkHereLady",
+      "slug": "mystery-auditor-mistaken-for-staff",
+      "title": "She Screamed To Get Me Fired. I Audit This Store.",
+      "hashtags": [
+        "idontworkherelady",
+        "reddit",
+        "redditstories",
+        "karma",
+        "retailstory",
+        "customerservice",
+        "storytime",
+        "truestory",
+        "justice",
+        "corporate",
+        "satisfying",
+        "hardwarestore",
+        "compliance",
+        "entitled",
+        "workplace"
+      ],
+      "script": "I was doing an incognito compliance walkthrough at a hardware store in a borrowed vest so I wouldn't stand out, checking aisle safety hours before the real inspection team was due. A customer decided I was the worst employee alive for not knowing which aisle had grout sealant, and when I calmly offered to find someone who actually worked there, she started filming, announcing to her camera that she was getting me fired and posting it for her twelve thousand followers. The store manager walked over mid-rant, recognized my badge instantly, and asked, loudly enough for her phone to catch it, whether corporate's hazard inspection was going well. She lowered the phone but never took the video down, and it stayed up three days before someone in her own comments recognized the audit badge and asked why she was trying to get a state inspector fired. Corporate's report never mentioned her name once. Her followers did.",
+      "shots": [
+        {
+          "phrase": "incognito compliance walkthrough at a hardware store",
+          "query": "hardware store aisle",
+          "image_url": "https://pixabay.com/get/gfc37ff0dbcb2c24d146ab9da700e9ac3510d91fd3434cef858e65309956d6ee15d10bbf444ac75407e918ad964b9191c987a5bab76627c6f3a41457dd3f9479a_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gfc37ff0dbcb2c24d146ab9da700e9ac3510d91fd3434cef858e65309956d6ee15d10bbf444ac75407e918ad964b9191c987a5bab76627c6f3a41457dd3f9479a_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-24T23:07:49Z",
+            "resolved_by": "verify_shot_urls"
+          },
+          "pin_query": "hardware store",
+          "pin_context": "retail home improvement aisle interior",
+          "news_query": "hardware store",
+          "news_angle": "The narrator is covertly conducting an incognito compliance walkthrough inside the hardware store."
+        },
+        {
+          "phrase": "checking aisle safety hours before the real inspection team was due",
+          "query": "warehouse safety inspection",
+          "image_url": "https://pixabay.com/get/g439c476c690b1c4b2cf4911aead2ac584eae73fea2167ba64ae13d5f2ff6dce7a740859814689796552e6e55875cf2438b2dbccc2a45c3a113d8a1cb09b8794a_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g439c476c690b1c4b2cf4911aead2ac584eae73fea2167ba64ae13d5f2ff6dce7a740859814689796552e6e55875cf2438b2dbccc2a45c3a113d8a1cb09b8794a_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-24T23:07:50Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "not knowing which aisle had grout sealant",
+          "query": "tile grout aisle",
+          "pin_query": "grout sealant",
+          "pin_context": "hardware store building material aisle",
+          "news_query": "grout sealant",
+          "news_angle": "A customer demanded the aisle for grout sealant, prompting the narrator to offer to find an employee.",
+          "image_url": "https://pixabay.com/get/g44b8c29413d077817598d7588e1561258b247f05313217c72863f8d526832ac060eab2916dd70e646bca87865616d5e8774886f0b2eb1739150615fceaf7dcdc_1280.jpg",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g44b8c29413d077817598d7588e1561258b247f05313217c72863f8d526832ac060eab2916dd70e646bca87865616d5e8774886f0b2eb1739150615fceaf7dcdc_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-24T23:07:50Z",
+            "resolved_by": "verify_shot_urls"
+          },
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "she started filming",
+          "query": "phone recording video",
+          "image_url": "https://pixabay.com/get/g2b9ad92e3a27fc82a2d85ea3b8f5f22c858978093396ac360ce7d0e3fe18acc0959c5961151c2ea19d12e12349ea19adedf51af4eda152be92c1f5bbf0cb6016_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g2b9ad92e3a27fc82a2d85ea3b8f5f22c858978093396ac360ce7d0e3fe18acc0959c5961151c2ea19d12e12349ea19adedf51af4eda152be92c1f5bbf0cb6016_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-24T23:07:50Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "posting it for her twelve thousand followers",
+          "query": "social media phone screen",
+          "image_url": "https://pixabay.com/get/g87cd779129f25368eb59aa05f4f913d8caf7f46b5b23ed98c0db93d67e188bdeac21758f062de28d232cc77d8417fefdca89923ca1996510b2321f09b20e3d75_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g87cd779129f25368eb59aa05f4f913d8caf7f46b5b23ed98c0db93d67e188bdeac21758f062de28d232cc77d8417fefdca89923ca1996510b2321f09b20e3d75_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-24T23:07:51Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "recognized my badge instantly",
+          "query": "id badge lanyard",
+          "image_url": "https://pd.w.org/2023/05/164651861010e55.25534567-2048x1366.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pd.w.org/2023/05/164651861010e55.25534567-2048x1366.jpg",
+            "source_class": "unverified",
+            "provider": "pd.w.org",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-24T23:07:51Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "whether corporate's hazard inspection was going well",
+          "query": "store manager clipboard",
+          "image_url": "https://pixabay.com/get/g71b6a8a159b1b0680a6b2a5def8a346f3608708055997122ea2eccbbcece22514b37ca2c2e3167d60ed10f97289c5956465051dd839e2767f520b05073e7e2a7_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g71b6a8a159b1b0680a6b2a5def8a346f3608708055997122ea2eccbbcece22514b37ca2c2e3167d60ed10f97289c5956465051dd839e2767f520b05073e7e2a7_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-24T23:07:51Z",
+            "resolved_by": "verify_shot_urls"
+          },
+          "pin_query": "corporate",
+          "pin_context": "company headquarters corporate office inspection",
+          "news_query": "corporate",
+          "news_angle": "The manager asked if corporate's hazard inspection was going well while the customer filmed."
+        },
+        {
+          "phrase": "recognized the audit badge",
+          "query": "close up id badge",
+          "pin_query": "audit badge",
+          "pin_context": "state inspector identification badge corporate",
+          "news_query": "audit badge",
+          "news_angle": "The store manager recognized the narrator's audit badge during the confrontation.",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/SANDF_Insignia_Internal_Audit_Practioner_badge_embossed.png",
+          "media_evidence": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/SANDF_Insignia_Internal_Audit_Practioner_badge_embossed.png",
+            "source_class": "open_or_licensed",
+            "provider": "wikimedia",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-24T23:07:51Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "worst employee alive",
+          "text": "WORST EMPLOYEE EVER",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "getting me fired",
+          "text": "TRYING TO GET ME FIRED",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "recognized my badge instantly",
+          "text": "WRONG PERSON, LADY",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "Corporate's report never mentioned her name once",
+          "text": "SHE MADE HERSELF FAMOUS",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "hiphop",
+      "bottom_theme": "auto"
+    }
   }
 }
