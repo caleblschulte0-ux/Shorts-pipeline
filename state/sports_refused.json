@@ -67,6 +67,10 @@
   "n": 1,
   "why": "download failed"
  },
+ "https://www.reddit.com/r/CFB/comments/1yky178/marcello_miami_oc_shannon_dawson_on_strange": {
+  "n": 1,
+  "why": "download failed"
+ },
  "https://www.reddit.com/r/CFB/comments/1ykyvm0/quinlan_georgia_tech_rb_justice_haynes_presents": {
   "n": 1,
   "why": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
@@ -412,8 +416,8 @@
   "why": "author: no setup or no payoff in the clip"
  },
  "https://www.reddit.com/r/baseball/comments/1ykm1ms/july_22_2019_cubs_locked_out_of_wrigley_field": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: A funny, clear lockout story with a real payoff when the door opens, but the opening drops to a near-black empty shot at abo"
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: A funny real moment with the stuck door clearly shown, but the picture drops to near-black about 1.5 seconds in, right where"
  },
  "https://www.reddit.com/r/baseball/comments/1ylgzb9/teoscar_hernandez_does_a_deal_for_some_one_piece": {
   "n": 2,
@@ -790,6 +794,10 @@
  "https://www.reddit.com/r/nba/comments/1yl4w4x/highlight_steven_adams_steals_the_ball_from_jalen": {
   "n": 2,
   "why": "too short: the post runs 12.7s (< 15s)"
+ },
+ "https://www.reddit.com/r/nba/comments/1yl5f9k/highlight_julius_randle_wins_the_game_for_the": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: The buzzer beater is shown cleanly from inbound to 108-106, but our line is printed on the scorebug for the first half and t"
  },
  "https://www.reddit.com/r/nba/comments/1yl6eys/brian_scalabrine_randomly_starts_roasting_anthony": {
   "n": 2,
