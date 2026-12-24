@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "feet-are-getting-bigger__2eff01d1_r2",
+  "slug": "feet-are-getting-bigger",
+  "by": "chatgpt",
+  "written_at": "2026-12-24T12:13:27Z",
+  "title": "Why UK Shoe Size Is Only Half the Fit",
+  "hook": "An old pair can pinch even if its size still sounds right.",
+  "closing": "When shoes pinch, check width as well as the number on the label.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "shoe size",
+      "say": "The average UK men’s shoe reached size 10. A shoe sized for the earlier average would now be too short."
+    },
+    {
+      "topic": "feet widened",
+      "say": "Among women surveyed, 67 percent reported wider feet in adulthood. A longer shoe alone won’t fix a narrow fit."
+    },
+    {
+      "topic": "adults in England",
+      "say": "In England, 66 percent of adults were overweight or obese. That figure does not explain why anyone’s feet widened."
+    }
+  ]
+}
