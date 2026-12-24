@@ -3,428 +3,6 @@
     {
       "date": "20261219",
       "dry_run": false,
-      "ts": "2026-12-19T12:39:40+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 12,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 170,
-        "with_retention": 101,
-        "with_curve": 8,
-        "fetched_at": "2026-12-19T08:46:37.219692+00:00"
-      },
-      "brain": {
-        "ok": 49,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:kaysan": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:deshaefrost": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261219-1",
-          "ok": false,
-          "render_level": "full",
-          "layout": "wide",
-          "self_healed": false,
-          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, roughly a quarter of the canvas height. The rest is blurred padding, so the framing f; vision: Jynxzi is tiny in the bottom-right corner of the sharp strip, ",
-          "judges": {
-            "banger": {
-              "score": 0.62,
-              "why": "visible rage, searched streamer",
-              "blind": false
-            },
-            "content": {
-              "score": 0.5,
-              "why": "visible rage, but no clear payoff",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Jynxzi Rages At Chess After Hanging A Piece"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.85,
-              "problems": [
-                "The sharp picture is a thin strip, roughly a quarter of the canvas height. The rest is blurred padding, so the framing f",
-                "Jynxzi is tiny in the bottom-right corner of the sharp strip, and his reactions are hard to read on a phone.",
-                "The chess board and the stream UI take up most of the strip, and the pieces are too small to follow the hung piece.",
-                "The crop doesn't follow the action. It stays on the full 16:9 desktop capture and never zooms in on the facecam or the b",
-                "The captions are cramped against the strip's bottom edge and overlap the facecam area."
-              ]
-            },
-            "self_heal": {
-              "verdict": "skipped",
-              "why": "the first render was already the blur fill; the simple render is the same picture"
-            }
-          },
-          "took_s": 152.2
-        },
-        {
-          "slug": "clip-20261219-2",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.4,
-              "why": "searched name, vague title",
-              "blind": false
-            },
-            "content": {
-              "score": 0.5,
-              "why": "GTA 6 in-game phone meme, mild",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Fuslie Says Getting High Feels Good In Clip"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.78,
-              "problems": [
-                "The hook line and word captions sit over the top of the phone screen in the lower panel. They cover a little of the acti",
-                "Emoji at the end (7.4s, 8.1s) overlap the top edge of the phone. This is minor."
-              ]
-            }
-          },
-          "took_s": 145.3
-        },
-        {
-          "slug": "clip-20261219-3",
-          "ok": false,
-          "render_level": "full",
-          "layout": "wide",
-          "self_healed": false,
-          "error": "RuntimeError: qa_rejected: frozen video at 12.6s; render_qa: freeze: 4.9s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: The sharp picture is a thin strip, about 10-15% of the canvas height, and the subject i",
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.35,
-              "why": "foreign title, unclear content",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "GTA 6 crashes mid-drive, visible fail",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "LRU_ROSE On 70 Years Of Development And A 22,000 Car"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": [
-                "frozen video at 12.6s",
-                "render_qa: freeze: 4.9s of frozen frames (>= 2s) \u2014 stalled render or dead source"
-              ]
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.93,
-              "problems": [
-                "The sharp picture is a thin strip, about 10-15% of the canvas height, and the subject is tiny and unreadable on a phone.",
-                "From about 7s to the end, the footage is a static PS5 crash/error screen (Russian text, 'Grand Theft Auto VI') and not g",
-                "The first 5s of footage is very dark with nothing identifiable, so the opening has no hook.",
-                "The hook caption '70 years of development for a car?' doesn't match what's on screen, which is an error dialog. The payo",
-                "The blurred padding enlarges the error text ('d Theft', 'inment') into big, distracting blocks."
-              ]
-            },
-            "self_heal": {
-              "verdict": "skipped",
-              "why": "the first render was already the blur fill; the simple render is the same picture"
-            }
-          },
-          "took_s": 175.2
-        },
-        {
-          "slug": "clip-20261219-4",
-          "ok": false,
-          "render_level": "full",
-          "layout": "wide",
-          "self_healed": false,
-          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, about a third of the canvas height. The subjects are small and far away, so the frami; vision: The source is a screen recording of a YouTube page. Browser ch",
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 153,
-                "refused_shown": 7,
-                "scouted": [
-                  {
-                    "premise": "IShowSpeed's GTA 6 stream goes from a bedroom scene to the sleep prompt to a naked man being confronted, and he reacts t",
-                    "shape": "one_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Kai Cenat's GTA 6 run goes from hitting 6 stars as Lucia to ending with the worst ending and crying.",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Tminnzy's GTA 6 playthrough runs from losing control of his car and raging at the garage and the wall-painting missions ",
-                    "shape": "multi_stream",
-                    "n": 4
-                  },
-                  {
-                    "premise": "CaseOh's GTA 6 driving chaos escalates from locked brakes and a homicide report to an almost-caught body and a 'Nice Sco",
-                    "shape": "multi_stream",
-                    "n": 4
-                  }
-                ],
-                "vod_arcs": 318,
-                "moments": 40,
-                "candidates": 518,
-                "pool": 2941,
-                "pool_with_vod": 2040,
-                "arc_sizes": [
-                  6,
-                  2,
-                  2,
-                  2,
-                  3,
-                  2,
-                  4,
-                  4,
-                  3,
-                  2
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
-                  "outcome": "duration",
-                  "why": "21s outside 25-90s"
-                },
-                {
-                  "cluster": "scout:ishowspeed/ishowspeed-charact-dark-2026w47",
-                  "outcome": "narrative_failed",
-                  "why": "scores [74, 72, 74] after 2 revision(s) \u2014 @12s repetition: Trim the first clip so 'this is getting too crazy' is said once or twice, not four or five times. Cut about 10 seconds from 0-24s and start close to the 'I don't know if this is TOS or not' line.; @27s pacing: The 'It's not TOS / It's not ok"
-                },
-                {
-                  "cluster": "ishowspeed@momentlongheartlesswhalemau5-b9nbfquvbphrrgp4",
-                  "outcome": "starved",
-                  "why": "<2 analyzable sources (1) \u2014 vod_before:unavailable; vod_after:unavailable"
-                }
-              ]
-            },
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.4,
-              "why": "vague title, streamer searchable, unclea",
-              "blind": false
-            },
-            "content": {
-              "score": 0.5,
-              "why": "Bodycam reaction, hard to follow, stolen",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "MoistCr1TiKaL Begs Garbage Truck Guy To Flip It, Then Thanks Him Anyway"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.8,
-              "problems": [
-                "The sharp picture is a thin strip, about a third of the canvas height. The subjects are small and far away, so the frami",
-                "The source is a screen recording of a YouTube page. Browser chrome, the taskbar, a webcam inset and player UI all show i",
-                "The source video sits in a small window inside that screen recording, so it is even smaller than the strip suggests. The",
-                "The hook caption sits in the blurred area above the picture and stays there the whole clip. It is legible but disconnect",
-                "There is no sign of cropping toward the action. The webcam reactor and the screen borders are left in frame."
-              ]
-            },
-            "self_heal": {
-              "verdict": "skipped",
-              "why": "the first render was already the blur fill; the simple render is the same picture"
-            }
-          },
-          "took_s": 245.2
-        },
-        {
-          "slug": "clip-20261219-5",
-          "ok": false,
-          "error": "RuntimeError: director: clip incomplete (no setup / payoff cut off)",
-          "judges": {
-            "story_director": {
-              "clusters": [
-                {
-                  "cluster": "clip-20261219-5",
-                  "outcome": "story_budget",
-                  "why": "run past story_budget_min"
-                }
-              ]
-            },
-            "banger": {
-              "score": 0.5,
-              "why": "vague title, surprise unclear, big name",
-              "blind": false
-            },
-            "content": {
-              "score": 0.42,
-              "why": "Storytelling talking head, no visible ev",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            }
-          },
-          "took_s": 59.5
-        },
-        {
-          "slug": "clip-20261219-6",
-          "ok": true,
-          "render_level": "full",
-          "layout": "action",
-          "self_healed": false,
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.3,
-              "why": "vague title, niche streamer, unclear eve",
-              "blind": false
-            },
-            "content": {
-              "score": 0.5,
-              "why": "GTA 6 pileup, vague payoff",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Vinesauce Hunts For A Missing Item After A Glitch"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.68,
-              "problems": [
-                "Footage is very dark in several frames, so the subject is hard to read on a phone",
-                "The hook caption overlaps the bike and rider's lower body in a few frames (4.1s, 6.8s, 23.0s, 31.1s)",
-                "The 'WHERE IS IT?' word caption sits over the rider's back at 25.7s",
-                "Some wide frames (12.2s, 28.4s) show the subject fairly small"
-              ]
-            }
-          },
-          "took_s": 270.1
-        }
-      ]
-    },
-    {
-      "date": "20261219",
-      "dry_run": false,
       "ts": "2026-12-19T13:57:33+00:00",
       "feedback": {
         "snapshot": true,
@@ -5332,6 +4910,328 @@
           "slug": "clip-20261224-6",
           "ok": false,
           "skipped": "next wave"
+        }
+      ]
+    },
+    {
+      "date": "20261224",
+      "dry_run": false,
+      "ts": "2026-12-24T20:34:20+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 13,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 171,
+        "with_retention": 103,
+        "with_curve": 8,
+        "fetched_at": "2026-12-24T17:41:17.404937+00:00"
+      },
+      "brain": {
+        "ok": 25,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261224-1",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not about three q; vision: The game character and facecam are tiny and hard to read on a ",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "win claim, stakes unclear",
+              "blind": false
+            },
+            "content": {
+              "score": 0.4,
+              "why": "routine GTA 6 wandering, unclear payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Chloe__IRL's Red Light Safety Commercial Fails On The First Try"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.7,
+              "problems": [
+                "Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not about three q",
+                "The game character and facecam are tiny and hard to read on a phone, especially in the dark night shots from about 15s t",
+                "A game weapon-wheel menu takes over the picture around 12.9s and hides the action",
+                "Stream chat and pop-up notification text add unreadable clutter inside the small strip"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: Picture is a thin full-width 16:9 strip filling only about a third of the canvas, not about three quarters; no crop towa",
+                "vision: Game character and streamer facecam are tiny and hard to read on a phone, so it looks like a repost",
+                "vision: Very dark night footage, with the subject nearly lost in several frames (about 7s and 27-33s)",
+                "vision: Small chat text, minimap and game notifications clutter the already small picture",
+                "vision: Weapon-wheel menu takes over the frame around 13s"
+              ]
+            }
+          },
+          "took_s": 262.3
+        },
+        {
+          "slug": "clip-20261224-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261224-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261224-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261224-5",
+          "ok": false,
+          "render_level": "full",
+          "layout": "wide",
+          "self_healed": false,
+          "error": "RuntimeError: qa_rejected: render_qa: freeze: 2.6s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: Sharp picture is a thin 16:9 strip filling only about a third of the canvas, not the intended three quarters, ",
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 156,
+                "refused_shown": 13,
+                "scouted": [
+                  {
+                    "premise": "CaseOh's GTA 6 driving keeps falling apart: a wrecked car and a desperate shortcut, then a cement mixer he drives to fin",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "GTA 6's alligators get two streamers: SypherPK loses his car in the water after seeing Bigfoot and gets eaten, and IShow",
+                    "shape": "multi_streamer",
+                    "n": 2
+                  },
+                  {
+                    "premise": "Kai Cenat's GTA 6 crime spree: a witness gets flying-kicked for calling the cops, his store robbery finds someone alread",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Sodapoppin's poker nights go from ego betting, to Tyler1's 'lock in' tell, to Soda yelling that it's rigged.",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Streamers go poking at GTA 6's secrets: a UFO that can't lift the character, an egg in a tower nest, and a Bigfoot sight",
+                    "shape": "multi_streamer",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Streamer Awards night: Jynxzi wins Gamer of the Year and loses it on stage, then QTCinderella cries as Speed takes Strea",
+                    "shape": "multi_streamer",
+                    "n": 2
+                  }
+                ],
+                "vod_arcs": 304,
+                "moments": 40,
+                "candidates": 501,
+                "pool": 2847,
+                "pool_with_vod": 1984,
+                "arc_sizes": [
+                  4,
+                  3,
+                  3,
+                  2,
+                  2,
+                  3,
+                  2,
+                  2,
+                  5,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel",
+                  "outcome": "already_refused",
+                  "why": "2026-12-22: the approved edit, rendered: rendered 21s, outside the 25-90s story band"
+                },
+                {
+                  "cluster": "scout:caseoh/caseoh-caseoh-driv-2026w49",
+                  "outcome": "render_failed",
+                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 freeze: 3.1s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+                },
+                {
+                  "cluster": "@momentattractiveprettycrocodilethisissparta-djokfi5csz-66gn",
+                  "outcome": "already_refused",
+                  "why": "2026-12-23: director judged: not a story \u2014 Neither the stream before nor the stream after gives the clip a cause or a consequence. The clip shows an orange helicopter near "
+                },
+                {
+                  "cluster": "sypherpk@vod2940627025/sypherpk-charact-foot-2026w48",
+                  "outcome": "narrative_failed",
+                  "why": "scores [56, 48, 54] after 2 revision(s) \u2014 @26s confusing: The cut stops mid-sentence on \"It's\" after jumping to an unrelated driving shot. End the last beat on the stats screen right after \"What does that mean?\" (about 23.5s).; @11s weak_payoff: The cocaine line sets up a police conversation that ne"
+                }
+              ]
+            },
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.48 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.4,
+              "why": "vague ending title, unclear event",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "GTA 6 100% finish, screaming",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Michou 100%s GTA 6 After 129 Hours And 50 Minutes Live"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": [
+                "render_qa: freeze: 2.6s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+              ]
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.85,
+              "problems": [
+                "Sharp picture is a thin 16:9 strip filling only about a third of the canvas, not the intended three quarters, so it look",
+                "Michou's facecam is a tiny box at the left edge, and their face and reaction can't be read on a phone",
+                "Menu, save list and trophy text are far too small to read, so the 100% payoff barely registers",
+                "Most of the clip (about 21s to 37s) is a near-static, dark trophy list with very little visible action",
+                "Opening frame at 1.6s looks washed out under a flat purple veil"
+              ]
+            },
+            "self_heal": {
+              "verdict": "skipped",
+              "why": "the first render was already the blur fill; the simple render is the same picture"
+            }
+          },
+          "took_s": 133.9
+        },
+        {
+          "slug": "clip-20261224-6",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.48 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.48,
+              "why": "vague, possible chaos, unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "GTA 6 standoff, then fleeing",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Samwitch Says Everyone Has Guns Out In The Country"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.85,
+              "problems": [
+                "minor: captions and hook line sit over the gameplay, briefly near the character at 13.7s",
+                "minor: small HUD slivers show at the left edge of the gameplay panel"
+              ]
+            }
+          },
+          "took_s": 189.1
         }
       ]
     }
