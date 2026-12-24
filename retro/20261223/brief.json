@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261223",
-  "generated_at": "2026-12-23T23:31:06Z",
+  "generated_at": "2026-12-24T00:31:06Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -17,7 +17,7 @@
     "sample_size": "Bands listed in `thin_bands` have fewer than 5 samples. Do not build a theory on them \u2014 say the data is thin instead.",
     "channel_scale": "This channel is small. Single-digit view counts are normal and mostly noise. Prefer explanations that survive that fact over ones that require a 9-view video to mean something."
   },
-  "posted_today": 5,
+  "posted_today": 7,
   "continuity": {
     "my_verdicts_on_your_last_proposals": [],
     "decision_history": {
@@ -36,7 +36,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 90.76,
+          "days": 90.8,
           "samples": 5,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -876,13 +876,13 @@
     "third": {
       "channel": "third",
       "available": true,
-      "fetched_at": "2026-12-23T20:47:42.510801+00:00",
+      "fetched_at": "2026-12-23T23:47:16.558608+00:00",
       "today": [
         {
           "title": "Kai Cenat and AMP Get Pulled Over Mid Stream \ud83d\udc80",
           "url": "https://youtube.com/shorts/g1RFG5wNTrE",
           "published_at": "2026-12-23T00:30:18Z",
-          "age_hours": 20.3,
+          "age_hours": 23.3,
           "age_band": "6-24h",
           "views": 2,
           "engaged_views": 2,
@@ -898,7 +898,7 @@
             "impressions",
             "ctr"
           ],
-          "views_per_hour": 0.0985,
+          "views_per_hour": 0.0858,
           "percentile_vs_same_age": null,
           "verdict": "no comparable history"
         },
@@ -906,7 +906,7 @@
           "title": "Stable Ronaldo Fortnite Icon Confirmed While Talking To Epic Worker",
           "url": "https://youtube.com/shorts/-BxAewJDVug",
           "published_at": "2026-12-23T03:30:03Z",
-          "age_hours": 17.3,
+          "age_hours": 20.3,
           "age_band": "6-24h",
           "views": 0,
           "engaged_views": 0,
@@ -930,7 +930,7 @@
           "title": "Jynxzi Sees 4 Kills From Outside The Building In R6 Siege \ud83d\udc80",
           "url": "https://youtube.com/shorts/ExSbCY0Gr7k",
           "published_at": "2026-12-23T05:00:11Z",
-          "age_hours": 15.8,
+          "age_hours": 18.8,
           "age_band": "6-24h",
           "views": 1,
           "engaged_views": 1,
@@ -946,7 +946,7 @@
             "impressions",
             "ctr"
           ],
-          "views_per_hour": 0.0633,
+          "views_per_hour": 0.0532,
           "percentile_vs_same_age": null,
           "verdict": "no comparable history"
         },
@@ -954,7 +954,31 @@
           "title": "ohnePixel Thinks The Game Is Doing It On Purpose \ud83d\ude2d",
           "url": "https://youtube.com/shorts/ITKpTnlVijk",
           "published_at": "2026-12-23T17:00:25Z",
-          "age_hours": 3.8,
+          "age_hours": 6.8,
+          "age_band": "6-24h",
+          "views": 2,
+          "engaged_views": 2,
+          "likes": 0,
+          "comments": 0,
+          "avg_view_pct": null,
+          "avg_view_duration": null,
+          "impressions": null,
+          "ctr": null,
+          "missing_metrics": [
+            "avg_view_pct",
+            "avg_view_duration",
+            "impressions",
+            "ctr"
+          ],
+          "views_per_hour": 0.2941,
+          "percentile_vs_same_age": null,
+          "verdict": "no comparable history"
+        },
+        {
+          "title": "Jynxzi Rages At Website For Saying \"Nit\" Isn't A Poker Term \ud83d\ude2d",
+          "url": "https://youtube.com/shorts/eO-1sp9E2sU",
+          "published_at": "2026-12-23T18:30:08Z",
+          "age_hours": 5.3,
           "age_band": "0-6h",
           "views": 0,
           "engaged_views": 0,
@@ -975,9 +999,9 @@
           "verdict": "no comparable history"
         },
         {
-          "title": "Jynxzi Rages At Website For Saying \"Nit\" Isn't A Poker Term \ud83d\ude2d",
-          "url": "https://youtube.com/shorts/eO-1sp9E2sU",
-          "published_at": "2026-12-23T18:30:08Z",
+          "title": "Joe Bartolozzi Sees A Dude Standing In The Bathroom \ud83d\ude33",
+          "url": "https://youtube.com/shorts/GtLesQgJXUA",
+          "published_at": "2026-12-23T21:30:04Z",
           "age_hours": 2.3,
           "age_band": "0-6h",
           "views": 0,
@@ -997,15 +1021,39 @@
           "views_per_hour": 0.0,
           "percentile_vs_same_age": null,
           "verdict": "no comparable history"
+        },
+        {
+          "title": "Stable Ronaldo Can't Believe Who Was In This Pack",
+          "url": "https://youtube.com/shorts/Q5qjR0qYZOc",
+          "published_at": "2026-12-23T23:00:33Z",
+          "age_hours": 0.8,
+          "age_band": "0-6h",
+          "views": 0,
+          "engaged_views": 0,
+          "likes": 0,
+          "comments": 0,
+          "avg_view_pct": null,
+          "avg_view_duration": null,
+          "impressions": null,
+          "ctr": null,
+          "missing_metrics": [
+            "avg_view_pct",
+            "avg_view_duration",
+            "impressions",
+            "ctr"
+          ],
+          "views_per_hour": 0.0,
+          "percentile_vs_same_age": null,
+          "verdict": "too young to judge"
         }
       ],
       "last_7d": {
-        "videos": 38,
-        "total_views": 425,
+        "videos": 39,
+        "total_views": 433,
         "median_views": 1.0,
-        "median_vph": 0.0261,
+        "median_vph": 0.0259,
         "best": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-        "worst": "\u30dc\u30c9\u30ab\u3055\u3093: Bodoka walks into a GTA RP store and gets called Higewine"
+        "worst": "Tminnzy Rages Over Painting Walls In GTA Instead Of Playing GTA"
       },
       "last_30d": {
         "videos": 172,
@@ -1013,7 +1061,7 @@
         "median_views": 1.5,
         "median_vph": 0.0047,
         "best": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-        "worst": "Stableronaldo Asks \"Is This Even Allowed?\" After What Just Happened"
+        "worst": "Lirik Gets Roasted By A Perfectly Timed NPC And Can't Believe It"
       },
       "all_time_summary": {
         "total_videos": 172,
@@ -1023,97 +1071,97 @@
         "top_5_by_vph": [
           {
             "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-            "views_per_hour": 5.15,
-            "views": 228,
-            "age_hours": 44.3,
+            "views_per_hour": 4.84,
+            "views": 229,
+            "age_hours": 47.3,
             "url": "https://youtube.com/shorts/lPBTV0VbatQ"
+          },
+          {
+            "title": "CaseOh Yells \"What Are You Doing\" At Goo Goo Gaga Baby Talk \ud83d\ude2d",
+            "views_per_hour": 0.38,
+            "views": 11,
+            "age_hours": 29.3,
+            "url": "https://youtube.com/shorts/LcKFIr7cdgo"
           },
           {
             "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
             "views_per_hour": 0.36,
             "views": 175,
-            "age_hours": 480.8,
+            "age_hours": 483.8,
             "url": "https://youtube.com/shorts/-8i9ykhhBWE"
           },
           {
             "title": "Jynxzi Reacts To Mbappe Goal After He Breaks Defender's Ankles",
             "views_per_hour": 0.34,
-            "views": 47,
-            "age_hours": 140.3,
+            "views": 48,
+            "age_hours": 143.3,
             "url": "https://youtube.com/shorts/oRs6AZi47pY"
           },
           {
-            "title": "CaseOh Yells \"What Are You Doing\" At Goo Goo Gaga Baby Talk \ud83d\ude2d",
-            "views_per_hour": 0.3,
-            "views": 8,
-            "age_hours": 26.3,
-            "url": "https://youtube.com/shorts/LcKFIr7cdgo"
-          },
-          {
-            "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
-            "views_per_hour": 0.28,
-            "views": 134,
-            "age_hours": 476.3,
-            "url": "https://youtube.com/shorts/wisRZf2i4h0"
+            "title": "ohnePixel Thinks The Game Is Doing It On Purpose \ud83d\ude2d",
+            "views_per_hour": 0.29,
+            "views": 2,
+            "age_hours": 6.8,
+            "url": "https://youtube.com/shorts/ITKpTnlVijk"
           }
         ],
         "bottom_5_by_vph": [
           {
-            "title": "Jynxzi Rages At Website For Saying \"Nit\" Isn't A Poker Term \ud83d\ude2d",
+            "title": "Stable Ronaldo Can't Believe Who Was In This Pack",
+            "views_per_hour": 0.0,
+            "views": 0,
+            "age_hours": 0.8,
+            "url": "https://youtube.com/shorts/Q5qjR0qYZOc"
+          },
+          {
+            "title": "Joe Bartolozzi Sees A Dude Standing In The Bathroom \ud83d\ude33",
             "views_per_hour": 0.0,
             "views": 0,
             "age_hours": 2.3,
-            "url": "https://youtube.com/shorts/eO-1sp9E2sU"
+            "url": "https://youtube.com/shorts/GtLesQgJXUA"
           },
           {
-            "title": "ohnePixel Thinks The Game Is Doing It On Purpose \ud83d\ude2d",
+            "title": "Jynxzi Rages At Website For Saying \"Nit\" Isn't A Poker Term \ud83d\ude2d",
             "views_per_hour": 0.0,
             "views": 0,
-            "age_hours": 3.8,
-            "url": "https://youtube.com/shorts/ITKpTnlVijk"
+            "age_hours": 5.3,
+            "url": "https://youtube.com/shorts/eO-1sp9E2sU"
           },
           {
             "title": "Stable Ronaldo Fortnite Icon Confirmed While Talking To Epic Worker",
             "views_per_hour": 0.0,
             "views": 0,
-            "age_hours": 17.3,
+            "age_hours": 20.3,
             "url": "https://youtube.com/shorts/-BxAewJDVug"
           },
           {
             "title": "Stable Ronaldo Guides The Way Through The Gates: 'Excuse Me Sir?!'",
             "views_per_hour": 0.0,
             "views": 0,
-            "age_hours": 42.8,
+            "age_hours": 45.8,
             "url": "https://youtube.com/shorts/vCE4Ki4959c"
-          },
-          {
-            "title": "SypherPK thinks his game is haunted",
-            "views_per_hour": 0.0,
-            "views": 0,
-            "age_hours": 48.8,
-            "url": "https://youtube.com/shorts/7tnpBApvt1o"
           }
         ],
         "opening": {
-          "median_early_retention": 0.808,
+          "median_early_retention": 0.737,
           "videos_with_curve": 8,
           "worst": 0.467,
           "best": 0.917
         },
         "videos_with_retention": 8,
-        "avg_view_percentage": 63.5,
+        "avg_view_percentage": 64.1,
         "top_5_by_retention": [
           {
             "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
             "average_view_percentage": 140.9,
             "average_view_duration_s": 22.0,
-            "views": 134,
+            "views": 136,
             "url": "https://youtube.com/shorts/wisRZf2i4h0"
           },
           {
             "title": "Jynxzi Plays GTA 6 For The First Time And Crashes Out",
-            "average_view_percentage": 79.4,
-            "average_view_duration_s": 11.0,
+            "average_view_percentage": 84.2,
+            "average_view_duration_s": 12.0,
             "views": 51,
             "url": "https://youtube.com/shorts/gBk6mslMres"
           },
@@ -1158,7 +1206,7 @@
             "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
             "average_view_percentage": 36.4,
             "average_view_duration_s": 7.0,
-            "views": 228,
+            "views": 229,
             "url": "https://youtube.com/shorts/lPBTV0VbatQ"
           },
           {
@@ -1181,10 +1229,10 @@
             "n": 0
           },
           "clip": {
-            "n": 140,
-            "n_mature_24h": 135,
+            "n": 139,
+            "n_mature_24h": 134,
             "median_vph": 0.01,
-            "avg_views": 10.3,
+            "avg_views": 10.4,
             "enough_data": true
           },
           "story": {
@@ -1195,10 +1243,10 @@
             "enough_data": false
           },
           "simple_fallback": {
-            "n": 13,
-            "n_mature_24h": 11,
+            "n": 14,
+            "n_mature_24h": 12,
             "median_vph": 0.01,
-            "avg_views": 20.1,
+            "avg_views": 18.6,
             "enough_data": false
           },
           "note": "compare only when each arm's n_mature_24h >= 25"
@@ -1227,7 +1275,7 @@
           "n_mature_total": 5,
           "enough_data": false
         },
-        "pending_scheduled": 5,
+        "pending_scheduled": 3,
         "format_coverage": {
           "with_format": 0,
           "total": 172,
@@ -1235,34 +1283,35 @@
         }
       },
       "band_sample_sizes": {
-        "0-6h": 2,
-        "1-3d": 9,
+        "0-6h": 3,
+        "1-3d": 10,
         "1-4w": 121,
         "3-7d": 22,
-        "4w+": 13,
-        "6-24h": 5
+        "4w+": 12,
+        "6-24h": 4
       },
       "thin_bands": [
+        "6-24h",
         "0-6h"
       ],
       "maturity": {
         "24h": {
           "all_formats": {
-            "n": 4,
-            "median_vph": 0.1351,
-            "median_views": 3.0,
+            "n": 5,
+            "median_vph": 0.0858,
+            "median_views": 2.0,
             "median_view_pct": null,
-            "view_pct_reported_for": "0/4",
-            "enough_to_judge": false
+            "view_pct_reported_for": "0/5",
+            "enough_to_judge": true
           },
           "by_format": {
             "clip": {
-              "n": 4,
-              "median_vph": 0.1351,
-              "median_views": 3.0,
+              "n": 5,
+              "median_vph": 0.0858,
+              "median_views": 2.0,
               "median_view_pct": null,
-              "view_pct_reported_for": "0/4",
-              "enough_to_judge": false
+              "view_pct_reported_for": "0/5",
+              "enough_to_judge": true
             },
             "extended": {
               "n": 0,
@@ -1304,21 +1353,21 @@
         },
         "7d": {
           "all_formats": {
-            "n": 7,
+            "n": 5,
             "median_vph": 0.0,
             "median_views": 0.0,
             "median_view_pct": null,
-            "view_pct_reported_for": "0/7",
+            "view_pct_reported_for": "0/5",
             "enough_to_judge": true
           },
           "by_format": {
             "clip": {
-              "n": 6,
-              "median_vph": 0.0106,
+              "n": 4,
+              "median_vph": 0.0115,
               "median_views": 2.0,
               "median_view_pct": null,
-              "view_pct_reported_for": "0/6",
-              "enough_to_judge": true
+              "view_pct_reported_for": "0/4",
+              "enough_to_judge": false
             },
             "extended": {
               "n": 1,
@@ -1338,65 +1387,65 @@
       "mature_enough_to_judge": [
         {
           "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-          "vph": 5.1467,
+          "vph": 4.8414,
           "fmt": "clip",
-          "age_hours": 44.3
+          "age_hours": 47.3
+        },
+        {
+          "title": "CaseOh Yells \"What Are You Doing\" At Goo Goo Gaga Baby Talk \ud83d\ude2d",
+          "vph": 0.3754,
+          "fmt": "clip",
+          "age_hours": 29.3
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.364,
+          "vph": 0.3617,
           "fmt": "clip",
-          "age_hours": 480.8
+          "age_hours": 483.8
         },
         {
           "title": "Jynxzi Reacts To Mbappe Goal After He Breaks Defender's Ankles",
           "vph": 0.335,
           "fmt": "clip",
-          "age_hours": 140.3
-        },
-        {
-          "title": "CaseOh Yells \"What Are You Doing\" At Goo Goo Gaga Baby Talk \ud83d\ude2d",
-          "vph": 0.3042,
-          "fmt": "clip",
-          "age_hours": 26.3
+          "age_hours": 143.3
         },
         {
           "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
-          "vph": 0.2813,
+          "vph": 0.2837,
           "fmt": "clip",
-          "age_hours": 476.3
+          "age_hours": 479.3
         }
       ],
       "worst_mature": [
         {
-          "title": "Stableronaldo Asks \"Is This Even Allowed?\" After What Just Happened",
-          "vph": 0.0,
-          "fmt": "clip",
-          "age_hours": 717.8
-        },
-        {
           "title": "Lirik Gets Roasted By A Perfectly Timed NPC And Can't Believe It",
           "vph": 0.0,
           "fmt": "clip",
-          "age_hours": 699.8
+          "age_hours": 702.8
         },
         {
           "title": "Timthetatman Panics His Entire YouTube Channel Might Get Banned Over This GTA Room",
           "vph": 0.0,
           "fmt": "clip",
-          "age_hours": 692.3
+          "age_hours": 695.3
         },
         {
           "title": "Avoidingthepuddle Mandy Reaction Gets Real: \"We Were Supposed To Get Married\"",
           "vph": 0.0,
           "fmt": "clip",
-          "age_hours": 674.3
+          "age_hours": 677.3
         },
         {
           "title": "Rubius Shows Off Lucia From GTA 6 In 60 FPS And Chat Can't Handle It \ud83e\udd75",
           "vph": 0.0,
           "fmt": "clip",
-          "age_hours": 672.8
+          "age_hours": 675.8
+        },
+        {
+          "title": "Marlon Clip Shows Lucia Is Actually Too Strong After This Drink Moment",
+          "vph": 0.0,
+          "fmt": "clip",
+          "age_hours": 650.3
         }
       ]
     }
@@ -1587,10 +1636,14 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "7ebb4f5",
-    "commits_since": "2026-12-22",
+    "head": "09350d5",
+    "commits_since": "2026-12-23",
     "commit_count": 50,
     "commits": [
+      "09350d5 claim: mailbox verdicts 2026-12-23T23:48Z [skip ci]",
+      "2baea31 third: analytics [skip ci]",
+      "c14a37e third: update posted log + analytics [skip ci]",
+      "60d52c9 retro: brief + triage for 20261223 [skip ci]",
       "7ebb4f5 claim: mailbox verdicts 2026-12-23T22:48Z [skip ci]",
       "427662a claim: mailbox verdicts 2026-12-23T21:47Z [skip ci]",
       "fa77f13 claim: mailbox verdicts 2026-12-23T20:48Z [skip ci]",
@@ -1626,11 +1679,7 @@
       "e288d15 trending: posted chris_simms_tells_mike_florio_to_shut_up [skip ci]",
       "dd691be trending: claim upload slot chris_simms_tells_mike_florio_to_shut_up [skip ci]",
       "a346a6c claim: mailbox verdicts 2026-12-23T13:47Z [skip ci]",
-      "27ba1be watchdog: chatgpt task verdicts 20261223 [skip ci]",
-      "57269ef deadman: repaired 2026-12-23 [skip ci]",
-      "b0aaac0 sports: 2026-12-23 posted log + verdicts [skip ci]",
-      "9079bbc claim: mailbox verdicts 2026-12-23T12:48Z [skip ci]",
-      "e43e4a6 third: analytics [skip ci]"
+      "27ba1be watchdog: chatgpt task verdicts 20261223 [skip ci]"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",

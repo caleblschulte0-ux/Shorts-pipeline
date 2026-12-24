@@ -1,6 +1,6 @@
 # Retro — 20261223
 
-generated 2026-12-23T23:31:06Z · 5 video(s) posted today
+generated 2026-12-24T00:31:06Z · 7 video(s) posted today
 
 ## trending
 
@@ -30,15 +30,17 @@ _nothing published today_
 
 | video | age | views | vph | vs same age |
 |---|---|---|---|---|
-| Kai Cenat and AMP Get Pulled Over Mid Stream | 20.3h | 2 | 0.0985 | — · no comparable history |
-| Stable Ronaldo Fortnite Icon Confirmed While | 17.3h | 0 | 0.0 | — · no comparable history |
-| Jynxzi Sees 4 Kills From Outside The Buildin | 15.8h | 1 | 0.0633 | — · no comparable history |
-| ohnePixel Thinks The Game Is Doing It On Pur | 3.8h | 0 | 0.0 | — · no comparable history |
-| Jynxzi Rages At Website For Saying "Nit" Isn | 2.3h | 0 | 0.0 | — · no comparable history |
+| Kai Cenat and AMP Get Pulled Over Mid Stream | 23.3h | 2 | 0.0858 | — · no comparable history |
+| Stable Ronaldo Fortnite Icon Confirmed While | 20.3h | 0 | 0.0 | — · no comparable history |
+| Jynxzi Sees 4 Kills From Outside The Buildin | 18.8h | 1 | 0.0532 | — · no comparable history |
+| ohnePixel Thinks The Game Is Doing It On Pur | 6.8h | 2 | 0.2941 | — · no comparable history |
+| Jynxzi Rages At Website For Saying "Nit" Isn | 5.3h | 0 | 0.0 | — · no comparable history |
+| Joe Bartolozzi Sees A Dude Standing In The B | 2.3h | 0 | 0.0 | — · no comparable history |
+| Stable Ronaldo Can't Believe Who Was In This | 0.8h | 0 | 0.0 | — · too young to judge |
 
-- 7d: 38 videos, median 1.0 views
+- 7d: 39 videos, median 1.0 views
 - 30d: 172 videos, median 1.5 views
-- thin data (<5): 0-6h
+- thin data (<5): 6-24h, 0-6h
 
 ## What you owe today
 
@@ -47,7 +49,7 @@ _nothing published today_
 ## Running experiments
 
 - `20260924-third-story-arm-slot-beats-mature-clip-baseline-on` — Third story-arm slot beats mature clip baseline on views-per-hour
-    - 90.76d, 5 samples, needs 28d / 25 samples · 5/25 samples — not enough videos have run under this change
+    - 90.8d, 5 samples, needs 28d / 25 samples · 5/25 samples — not enough videos have run under this change
 
 ## Bespoke pictures vs performance
 
@@ -73,6 +75,6 @@ _views-per-hour percentile vs same-age explainer videos, by style arm, videos >=
 
 ## Repo
 
-- HEAD 7ebb4f5, 50 commit(s) since 2026-12-22
+- HEAD 09350d5, 50 commit(s) since 2026-12-23
 
 Write proposals per `retro/README.md`. Nothing you write is applied automatically.

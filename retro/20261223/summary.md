@@ -13,9 +13,9 @@
     - best: A Skydiver Got Stuck on the Plane's Tail 15,000 Feet Up (39.0222 vph)
     - worst: Early Peanut Eating Cut Allergies To 1.9% (0.0 vph)
 - **curiosity**: nothing in the 24h window yet
-- **third**: 4 video(s) at ~24h, median 3.0 views _(thin)_
-    - best: IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me'  (5.1467 vph)
-    - worst: Stableronaldo Asks "Is This Even Allowed?" After What Just H (0.0 vph)
+- **third**: 5 video(s) at ~24h, median 2.0 views
+    - best: IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me'  (4.8414 vph)
+    - worst: Lirik Gets Roasted By A Perfectly Timed NPC And Can't Believ (0.0 vph)
 
 ## Experiments
 
