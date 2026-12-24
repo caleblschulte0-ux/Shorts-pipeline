@@ -4414,8 +4414,8 @@
     }
   },
   "recent_commits": [
-    "11a1a3b 2026-12-24 claim: mailbox verdicts 2026-12-24T04:48Z [skip ci]",
-    "b7e5a4a 2026-12-24 sports: 2026-12-24 posted log + verdicts [skip ci]"
+    "b0a3a37 2026-12-24 claim: mailbox verdicts 2026-12-24T12:21Z [skip ci]",
+    "6102b9e 2026-12-24 claim: mailbox verdicts 2026-12-24T12:18Z [skip ci]"
   ],
   "channel_performance": {
     "trending": {
@@ -4466,11 +4466,11 @@
         "2026-12-21": 5,
         "2026-12-22": 5,
         "2026-12-23": 7,
-        "2026-12-24": 2
+        "2026-12-24": 5
       },
-      "total_posted": 767,
-      "attempted": 2007,
-      "rejected_or_pending": 1240
+      "total_posted": 770,
+      "attempted": 2014,
+      "rejected_or_pending": 1244
     },
     "analytics_curiosity": {
       "videos": 1,
@@ -4519,28 +4519,28 @@
       "top_by_vph": [
         {
           "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-          "vph": 4.84,
-          "views": 229
+          "vph": 3.87,
+          "views": 231
+        },
+        {
+          "title": "ohnePixel Thinks The Game Is Doing It On Purpose \ud83d\ude2d",
+          "vph": 0.62,
+          "views": 12
         },
         {
           "title": "CaseOh Yells \"What Are You Doing\" At Goo Goo Gaga Baby Talk \ud83d\ude2d",
-          "vph": 0.38,
-          "views": 11
+          "vph": 0.36,
+          "views": 15
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.36,
+          "vph": 0.35,
           "views": 175
         },
         {
           "title": "Jynxzi Reacts To Mbappe Goal After He Breaks Defender's Ankles",
-          "vph": 0.34,
-          "views": 48
-        },
-        {
-          "title": "ohnePixel Thinks The Game Is Doing It On Purpose \ud83d\ude2d",
-          "vph": 0.29,
-          "views": 2
+          "vph": 0.32,
+          "views": 50
         }
       ],
       "full_data": "state/analytics_third/latest.json"
