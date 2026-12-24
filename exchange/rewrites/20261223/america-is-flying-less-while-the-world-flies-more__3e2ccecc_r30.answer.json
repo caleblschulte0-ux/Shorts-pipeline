@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r30",
+  "slug": "america-is-flying-less-while-the-world-flies-more",
+  "by": "chatgpt",
+  "written_at": "2026-12-24T12:13:27Z",
+  "title": "Airline Departures Rose Worldwide but Fell in the United States",
+  "hook": "The busiest country in the ranking flew fewer departures while global flights rose.",
+  "closing": "A country can still lead in flights even when its own traffic is falling.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "worldwide airline departures",
+      "say": "Worldwide airline departures reached 34,764,894. The global total rose over the decade shown."
+    },
+    {
+      "topic": "airline departures ranking",
+      "say": "The United States led the ranking with 9,267,193 departures. First place tells us its size, not whether it grew."
+    },
+    {
+      "topic": "united states departures",
+      "say": "United States departures fell by 478,305 over that decade. The leader moved in the opposite direction from the worldwide total."
+    }
+  ]
+}
