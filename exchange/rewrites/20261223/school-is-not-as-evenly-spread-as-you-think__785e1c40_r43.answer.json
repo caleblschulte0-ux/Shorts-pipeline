@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r43",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-24T12:13:27Z",
+  "title": "School Reaches Earlier and Runs Longer, From Enrollment to Literacy",
+  "hook": "School starts earlier for more children, and college is much less rare.",
+  "closing": "More children get a start in school and more young people can read.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "primary school pupils",
+      "say": "Primary school reached about 781 million pupils. The school ladder now has a much wider first rung."
+    },
+    {
+      "topic": "secondary school pupils",
+      "say": "India counted about 133 million secondary pupils. At the next rung, one country leads the countries shown."
+    },
+    {
+      "topic": "tertiary school enrollment",
+      "say": "Tertiary enrollment reached 43.6 percent. The ladder expanded beyond secondary school as well."
+    },
+    {
+      "topic": "youth literacy",
+      "say": "Youth literacy reached 93.1 percent. Enrollment counts seats, while literacy tells us whether young people can read and write."
+    },
+    {
+      "topic": "preprimary school enrollment",
+      "say": "Preprimary enrollment reached 60.9 percent. The school ladder has expanded below primary as well as above secondary."
+    }
+  ]
+}
