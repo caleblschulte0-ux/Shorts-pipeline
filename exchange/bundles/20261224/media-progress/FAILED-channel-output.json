@@ -1,0 +1,146 @@
+{
+  "schema": "chatgpt-production-blocker/v1",
+  "date": "20261224",
+  "recorded_at": "2026-12-24T12:18:19Z",
+  "bundle": {
+    "identity": "d4f74af26b75bf638a5cc9d1e773a1e0bc3ec75b68f68e1dad8933ea88d7619c",
+    "source_commit": "a039ce617fba5a5cc8d76713b1d4e11b6cd12dc5",
+    "registry_sha256": "722972c1717d60a90d612052f9d3c523cb420a4b214d8545c09cd7f6e019bacd"
+  },
+  "status": "blocked",
+  "failed_step": "Reconcile required daily uploads against accepted YouTube URLs; Third and Trending remain below frozen targets.",
+  "attempts": [
+    "Read accepted output and rejection entries from the Third, Trending, and Explainer posted logs on main.",
+    "Inspected sports_report.json: want=3, pool=0, slots=[]; no new accepted sports URL in that report.",
+    "Read Phase B report and job logs: 3 Explainer edits applied, 4 refused; render dispatch accepted (HTTP 204).",
+    "Read all three direct mailbox indexes in both rounds; committed and verified 10 first-round answers and one new revision in round two; inspected claim jobs."
+  ],
+  "channels": {
+    "explainer": {
+      "required": 0,
+      "verified_posted": 0,
+      "pending": 0,
+      "editorial_applied": 3,
+      "editorial_rejected": 4
+    },
+    "third": {
+      "required": 6,
+      "verified_posted": 3,
+      "pending": 3,
+      "accepted_uploads": [
+        {
+          "id": "clip-20261224-2",
+          "url": "https://youtube.com/shorts/N2_cgdtlTGc",
+          "kind": "story",
+          "publish_at": "2026-12-24T18:30:00Z"
+        },
+        {
+          "id": "clip-20261224-3",
+          "url": "https://youtube.com/shorts/jp8k8hfrkRk",
+          "kind": "twitch_clip",
+          "publish_at": "2026-12-24T20:00:00Z"
+        },
+        {
+          "id": "clip-20261224-4",
+          "url": "https://youtube.com/shorts/giiIo6VvCzQ",
+          "kind": "twitch_clip",
+          "publish_at": "2026-12-24T21:30:00Z"
+        }
+      ],
+      "verification_note": "All three are accepted uploads for today's slots, not yet public at verification time; one is the worker's story variant in an assigned clip slot.",
+      "observed_rejections": [
+        {
+          "id": "rejected-lazydeliciouscoyotefunrun-latqtuxr3e7t_c2g",
+          "stage": "content gate",
+          "reason": "0.10 < 0.35 (topless lap dance, age-restrict risk)"
+        },
+        {
+          "id": "rejected-pricklyalluringlasagnakippa-ckke9z9iythzugdh",
+          "stage": "qa",
+          "reason": "vision: Sharp picture is a thin strip filling only about a third of the canvas (target is about three quarters), with large blur; vision: The full stream layout is left uncropped: chat column, webcam and goal banner take up much of the strip, leaving the car; vision: Word captions ('off the', 'Watch"
+        },
+        {
+          "id": "rejected-smoggycreativejellyfishprchase-jaquk310c5piidta",
+          "stage": "preflight",
+          "reason": "source too dark (avg luma 27/255) — unwatchable IRL/night footage"
+        },
+        {
+          "id": "rejected-antediluvianhealthysaladdxcat-xzrlw9mpuuhyernd",
+          "stage": "content gate",
+          "reason": "0.20 < 0.35 (routine Fortnite gameplay, no payoff)"
+        }
+      ]
+    },
+    "trending": {
+      "required": 3,
+      "verified_posted": 1,
+      "pending": 2,
+      "accepted_uploads": [
+        {
+          "url": "https://youtube.com/shorts/1GykONSdZHk",
+          "publish_at": "2026-12-24T00:00:00Z"
+        }
+      ]
+    }
+  },
+  "remaining_shortfall": {
+    "third": 3,
+    "trending": 2
+  },
+  "mailboxes": {
+    "round_1": {
+      "reviews": {
+        "open": 0,
+        "answered": 0,
+        "skipped": 0
+      },
+      "asks": {
+        "open": 56,
+        "answered": 0,
+        "reused": 20,
+        "skipped": 36,
+        "reason": "section 7 cap"
+      },
+      "rewrites": {
+        "open": 79,
+        "answered": 10,
+        "reused": 0,
+        "skipped": 69,
+        "reason": "section 7 cap; an open index is not an applied verdict"
+      }
+    },
+    "round_2": {
+      "reviews": {
+        "open": 0,
+        "answered": 0,
+        "skipped": 0
+      },
+      "asks": {
+        "open": 56,
+        "answered": 0,
+        "reused": 20,
+        "skipped": 36,
+        "reason": "section 7 cap"
+      },
+      "rewrites": {
+        "open": 79,
+        "answered": 1,
+        "reused": 9,
+        "skipped": 69,
+        "reason": "section 7 cap; an open index is not an applied verdict"
+      }
+    },
+    "latest_index_counts": {
+      "reviews": 0,
+      "ask_keys": 56,
+      "rewrites": 79
+    }
+  },
+  "phase_b_run": 51582805742,
+  "claim_runs": [
+    51582655180,
+    51583199375
+  ],
+  "workers_disabled_by_this_run": false,
+  "day_closed": false
+}
