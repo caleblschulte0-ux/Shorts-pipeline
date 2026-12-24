@@ -29841,14 +29841,32 @@
       "director_cut": true
     },
     "clip-20261224-4": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/lacy/clip/ArtisticPatientSnailPartyTime-7-Rz0UPukny6mzqF",
-      "story_key": null,
-      "streamer": "lacy",
+      "url": "https://youtube.com/shorts/giiIo6VvCzQ",
       "title": "Lacy x Clix: \"I Bought Ten, Wouldn't Let Me Buy More\" \ud83d\ude02",
       "kind": "twitch_clip",
-      "ts": "2026-12-24T12:11:36.155673+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-24T12:11:44.471128+00:00",
+      "uploaded_at": "2026-12-24T12:11:44.471141+00:00",
+      "publish_at": "2026-12-24T21:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261224-lacy-x-clix-i-bought-ten-wouldn-t-let-me-buy-mor-36fc9297",
+        "tiktok": "queued for 2026-12-24T21:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/lacy/clip/ArtisticPatientSnailPartyTime-7-Rz0UPukny6mzqF",
+      "streamer": "lacy",
+      "series": "chaos",
+      "hook": "Lacy and Clix link up \ud83d\ude02",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "simple_fallback",
+      "actual_structure": "simple_fallback",
+      "self_healed": true,
+      "source_views": 4330,
+      "banger": 0.5,
+      "cut": {
+        "start": 5.6,
+        "end": 30.0
+      },
+      "director_cut": true
     }
   }
 }

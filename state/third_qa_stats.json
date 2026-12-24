@@ -3,318 +3,6 @@
     {
       "date": "20261218",
       "dry_run": false,
-      "ts": "2026-12-18T20:51:06+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 13,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 170,
-        "with_retention": 102,
-        "with_curve": 9,
-        "fetched_at": "2026-12-18T16:45:36.428333+00:00"
-      },
-      "brain": {
-        "ok": 11,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:kaysan": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:deshaefrost": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261218-1",
-          "ok": false,
-          "render_level": "full",
-          "self_healed": true,
-          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin 16:9 strip, about 30% of the 9:16 canvas, when it should fill roughly three quarters. The re; vision: IShowSpeed's facecam is a tiny inset in the corner and hard to",
-          "judges": {
-            "banger": {
-              "score": 0.55,
-              "why": "GTA 6 reaction, vague, searched name",
-              "blind": false
-            },
-            "content": {
-              "score": 0.5,
-              "why": "GTA 6 ending credits, small facecam reac",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "IShowSpeed GTA Ending Reaction"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.8,
-              "problems": [
-                "The sharp picture is a thin 16:9 strip, about 30% of the 9:16 canvas, when it should fill roughly three quarters. The re",
-                "IShowSpeed's facecam is a tiny inset in the corner and hard to read on a phone. The reaction is the point of the clip.",
-                "Most of the footage is distant GTA scenery and end credits, with small text that is unreadable at this size. Nothing cro",
-                "The hook caption sits on the blurred padding and repeats unchanged for all 30s. The blurred credits text behind it adds "
-              ]
-            },
-            "first_render": {
-              "reframe": "cameras",
-              "layout": "cameras",
-              "problems": [
-                "vision: For about the first 21s the sharp picture is a thin widescreen strip, roughly a sixth of the canvas height, with the res",
-                "vision: In that strip the people and action are tiny and far away. The streamer's facecam is a small thumbnail and the cops and ",
-                "vision: For the middle stretch (about 16-21s) the strip shows only dim, dark ending credits with small text. There is no person ",
-                "vision: Framing is inconsistent. It jumps from the thin strip to a large, tight 4:3-style crop at about 23s with no transition, ",
-                "vision: The hook caption sits on the blurred padding over blurred, mostly unreadable credit text. It is legible, but the lower p"
-              ]
-            }
-          },
-          "took_s": 257.0
-        },
-        {
-          "slug": "clip-20261218-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261218-3",
-          "ok": true,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 164,
-                "refused_shown": 12,
-                "scouted": [],
-                "vod_arcs": 335,
-                "moments": 40,
-                "candidates": 40,
-                "pool": 2949,
-                "pool_with_vod": 2055,
-                "arc_sizes": [
-                  4,
-                  4,
-                  5,
-                  3,
-                  2,
-                  2,
-                  2,
-                  3,
-                  3,
-                  2
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "kaicenat@momentexquisiteinnocentgaragepoooound-mldj-ot7fg9jj",
-                  "outcome": "already_refused",
-                  "why": "2026-12-15: director judged: not a story \u2014 The sources show Kai Cenat playing Grand Theft Auto VI and reacting to random in-game events, but there is no overarching narrati"
-                },
-                {
-                  "cluster": "ishowspeed@momentlightevilquelealitfam-ues9l-nllxkdrclp",
-                  "outcome": "already_refused",
-                  "why": "2026-12-13: extended clip failed its checks: 4.6s of dead air at 4s; trails 32s past the picked moment"
-                },
-                {
-                  "cluster": "ishowspeed@momentlongheartlesswhalemau5-b9nbfquvbphrrgp4",
-                  "outcome": "starved",
-                  "why": "<2 analyzable sources (1) \u2014 vod_before:unavailable; vod_after:unavailable"
-                },
-                {
-                  "cluster": "jynxzi@momentonerouscoldwebtbcheesepull-jhj_mzwekg7vi3oh",
-                  "outcome": "already_refused",
-                  "why": "2026-12-13: its VOD is unavailable: preflight:source only 5.3s \u2014 too short to edit"
-                },
-                {
-                  "cluster": "caseoh@momententertainingartisticpuffinjkanstyle-sa4sq_vfsuz",
-                  "outcome": "already_refused",
-                  "why": "2026-12-15: director judged: not a story \u2014 The footage shows CaseOh playing a story-driven game with a sudden shift from a luxury hotel scene to a stark parenting flashback"
-                },
-                {
-                  "cluster": "stableronaldo@momentprecioussaltypotthething-sid0bcrizpt3s_d",
-                  "outcome": "structure_ok",
-                  "why": "kept"
-                }
-              ]
-            }
-          },
-          "took_s": 1970.9
-        },
-        {
-          "slug": "clip-20261218-4",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 164,
-                "refused_shown": 12,
-                "scouted": [
-                  {
-                    "premise": "Kai Cenat's Marvel stream builds from Kevin Feige sitting down, through Anthony Mackie and his memes, to Robert Downey J",
-                    "shape": "one_stream",
-                    "n": 4
-                  },
-                  {
-                    "premise": "xQc reviews GTA 6 over several days: first praising the missions and story, then criticising how it locks players into a",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "IShowSpeed's wildest GTA 6 reactions: he knocks a man out, stays at the screen as a cutscene turns on a naked man, then ",
-                    "shape": "multi_stream",
-                    "n": 3
-                  }
-                ],
-                "vod_arcs": 335,
-                "moments": 40,
-                "candidates": 532,
-                "pool": 2949,
-                "pool_with_vod": 2055,
-                "arc_sizes": [
-                  4,
-                  4,
-                  5,
-                  3,
-                  2,
-                  2,
-                  2,
-                  3,
-                  3,
-                  2
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
-                  "outcome": "duration",
-                  "why": "21s outside 25-90s"
-                },
-                {
-                  "cluster": "scout:kaicenat/kaicenat-about-asks-2026w51",
-                  "outcome": "narrative_failed",
-                  "why": "scores [66, 76, 72] after 2 revision(s) \u2014 @22s confusing: The click is never shown or explained, so the caption's question ('Did RDJ just end Kai's stream?') isn't clearly answered. Keep a beat of footage that shows or says what RDJ clicked, or trim to a cli; @13s misleading: The 'Later that night' "
-                }
-              ]
-            },
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.45,
-              "why": "vague title, searched name",
-              "blind": false
-            },
-            "content": {
-              "score": 0.74,
-              "why": "GTA6 NPC set on fire, wasted",
-              "floor": 0.7,
-              "aspirational": 0.7,
-              "attempt": 1,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Fuslie Panics As Robot Tries To Kill Her In Ignite Horror Game"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.8,
-              "problems": [
-                "The hook caption sits over the middle of the gameplay panel for the whole video. It partly covers the 'wasted' text in t",
-                "The gameplay panel is dark, and the player is small in some frames."
-              ]
-            }
-          },
-          "took_s": 2265.5
-        },
-        {
-          "slug": "clip-20261218-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261218-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
-      "date": "20261218",
-      "dry_run": false,
       "ts": "2026-12-18T20:57:41+00:00",
       "feedback": {
         "snapshot": true,
@@ -5561,6 +5249,268 @@
           "slug": "clip-20261223-6",
           "ok": true,
           "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261224",
+      "dry_run": false,
+      "ts": "2026-12-24T12:11:44+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 13,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 172,
+        "with_retention": 103,
+        "with_curve": 8,
+        "fetched_at": "2026-12-24T08:46:23.549121+00:00"
+      },
+      "brain": {
+        "ok": 21,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261224-1",
+          "ok": false,
+          "error": "RuntimeError: preflight: source too dark (avg luma 27/255) \u2014 unwatchable IRL/night footage",
+          "judges": {
+            "banger": {
+              "score": 0.55,
+              "why": "GTA 6 searched, moment unclear",
+              "blind": false
+            }
+          },
+          "took_s": 9.8
+        },
+        {
+          "slug": "clip-20261224-2",
+          "ok": true,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 155,
+                "refused_shown": 13,
+                "scouted": [],
+                "vod_arcs": 298,
+                "moments": 40,
+                "candidates": 40,
+                "pool": 2857,
+                "pool_with_vod": 1985,
+                "arc_sizes": [
+                  4,
+                  3,
+                  3,
+                  2,
+                  2,
+                  3,
+                  6,
+                  2,
+                  2,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "@momentattractiveprettycrocodilethisissparta-djokfi5csz-66gn",
+                  "outcome": "already_refused",
+                  "why": "2026-12-23: director judged: not a story \u2014 Neither the stream before nor the stream after gives the clip a cause or a consequence. The clip shows an orange helicopter near "
+                },
+                {
+                  "cluster": "2xrakai@momenthomelyartistictirepjsugar-fhoxfgn1kf13nav5/2xr",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 Neither the stream before nor after the clip shows what caused its moment or what came of it. The clip is a run of shouted \"no\" and \"stop\" in a parked-or-moving car at night that ends on the ceiling. "
+                },
+                {
+                  "cluster": "@momentsuccessfulsparklyeeltbcheesepull-ydssgjnrbnmfqub3",
+                  "outcome": "already_refused",
+                  "why": "2026-12-23: director judged: not a story \u2014 The sources show no setup, change or payoff that can be stated plainly. The clip is a boat ride at night with a fragmented, repea"
+                },
+                {
+                  "cluster": "crvanilla@momentspineyheartlesseggnogdududu-rh6bgqzx-ljwyhs9",
+                  "outcome": "already_refused",
+                  "why": "2026-12-23: its VOD is unavailable: vod_before:unavailable; vod_after:unavailable"
+                },
+                {
+                  "cluster": "jynxzi@momentlittlebombasticpangolindoublerainbow-85e1yrxtrc",
+                  "outcome": "already_refused",
+                  "why": "2026-12-23: rendered 19s, outside the 25-90s story band"
+                },
+                {
+                  "cluster": "hachubby@momentbigcallousguanacofreakinstinkin-ywjmb-wtrefcn",
+                  "outcome": "structure_ok",
+                  "why": "kept"
+                }
+              ]
+            }
+          },
+          "took_s": 1168.9
+        },
+        {
+          "slug": "clip-20261224-3",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.45,
+              "why": "vague ending title, unknown moment",
+              "blind": false
+            },
+            "content": {
+              "score": 0.55,
+              "why": "GTA 6 trophies, mostly driving",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Michou Goes For The GTA Platinum Trophy In A 24 Hour Stream"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.68,
+              "problems": [
+                "Caption at 2.3s reads 'WE'LL TO PORTS.', which looks like a garbled transcription or translation",
+                "Stream timer box is cut off at the right edge ('129...') in every frame",
+                "Hook line sits over the player's car for the whole clip",
+                "Game half is heavily blurred at 49.0s and 53.7s (looks like an in-game menu or transition), so the ending is visually we",
+                "Right-hand trophy popup is slightly clipped at 35.0s"
+              ]
+            }
+          },
+          "took_s": 321.2
+        },
+        {
+          "slug": "clip-20261224-4",
+          "ok": true,
+          "render_level": "full",
+          "self_healed": true,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "Vague title; known names, unclear",
+              "blind": false
+            },
+            "content": {
+              "score": 0.6,
+              "why": "Surprise visitor greets costumed streame",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Lacy x Clix: \"I Bought Ten, Wouldn't Let Me Buy More\" \ud83d\ude02"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.62,
+              "problems": [
+                "Sharp picture fills only about a third of the canvas, well short of three quarters; a tighter crop on the three people b",
+                "Opening frames (about 1-3s) show a crowd, staff and a blurred passer-by, with no clear subject, so the hook is weak",
+                "Word captions change size and style (large at some points, tiny at about 7s, 11s, 15s and 21s) and are hard to read when",
+                "Small stream chat and viewer-count overlays remain in the picture"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: The source's burned-in captions are cropped off the left edge from about 7s to 19s, leaving fragments like 'my', 'lled m",
+                "vision: Source chat overlay is sliced at the frame edges at about 11s to 19s, which looks cluttered and reposted",
+                "vision: The 3.0s frame is a blurry close pass by someone's body with no clear subject (minor, likely motion)"
+              ]
+            }
+          },
+          "took_s": 316.5
+        },
+        {
+          "slug": "clip-20261224-5",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261224-6",
+          "ok": false,
+          "skipped": "next wave"
         }
       ]
     }
