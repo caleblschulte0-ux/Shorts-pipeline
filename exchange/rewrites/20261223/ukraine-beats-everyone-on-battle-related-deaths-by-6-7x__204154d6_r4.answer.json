@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x__204154d6_r4",
+  "slug": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x",
+  "by": "chatgpt",
+  "written_at": "2026-12-24T12:13:27Z",
+  "title": "Why Homicides, Battle Deaths, and Heating Need Different Scales",
+  "hook": "A homicide rate and a battlefield death toll can’t share a scoreboard.",
+  "closing": "Read the unit first, or a bigger number can tell the wrong story.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "intentional homicides",
+      "say": "Homicides fell to 5.2 per hundred thousand people. A population rate lets you compare places of different sizes."
+    },
+    {
+      "topic": "battle deaths",
+      "say": "Ukraine recorded 68,097 battle deaths. Unlike the homicide rate, this is a count, so the digits alone cannot compare the dangers."
+    },
+    {
+      "topic": "heating degree days",
+      "say": "Greece reached 23,795 heating degree days. Here the digits measure heating needs, not lives lost."
+    }
+  ]
+}
