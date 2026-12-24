@@ -29813,13 +29813,41 @@
       "ts": "2026-12-24T11:59:47.157324+00:00"
     },
     "clip-20261224-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/michou/clip/CrypticHandsomeLlamaPeteZarollTie-1eZnC98bIxcUAYmI",
-      "story_key": null,
-      "streamer": "michou",
+      "url": "https://youtube.com/shorts/jp8k8hfrkRk",
       "title": "Michou Goes For The GTA Platinum Trophy In A 24 Hour Stream",
       "kind": "twitch_clip",
-      "ts": "2026-12-24T12:04:44.775785+00:00",
+      "ts": "2026-12-24T12:05:08.396487+00:00",
+      "uploaded_at": "2026-12-24T12:05:08.396502+00:00",
+      "publish_at": "2026-12-24T20:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261224-michou-goes-for-the-gta-platinum-trophy-in-a-24--8f26f377",
+        "tiktok": "queued for 2026-12-24T20:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/michou/clip/CrypticHandsomeLlamaPeteZarollTie-1eZnC98bIxcUAYmI",
+      "streamer": "michou",
+      "series": "chaos",
+      "hook": "Michou is going for the platinum trophy",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 4790,
+      "banger": 0.45,
+      "cut": {
+        "start": 4.0,
+        "end": 60.0
+      },
+      "director_cut": true
+    },
+    "clip-20261224-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/lacy/clip/ArtisticPatientSnailPartyTime-7-Rz0UPukny6mzqF",
+      "story_key": null,
+      "streamer": "lacy",
+      "title": "Lacy x Clix: \"I Bought Ten, Wouldn't Let Me Buy More\" \ud83d\ude02",
+      "kind": "twitch_clip",
+      "ts": "2026-12-24T12:11:36.155673+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
