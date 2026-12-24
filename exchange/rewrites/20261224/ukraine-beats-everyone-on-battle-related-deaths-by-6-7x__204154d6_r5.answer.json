@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x__204154d6_r5",
+  "slug": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x",
+  "by": "chatgpt",
+  "written_at": "2026-12-24T12:16:58Z",
+  "title": "Why Ukraine’s Battle Deaths and Greece’s Heating Days Can’t Share an Axis",
+  "hook": "Ukraine tops a chart of war deaths. Greece tops one about heating.",
+  "closing": "Before comparing the bars on a chart, check what each bar actually counts.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "intentional homicides",
+      "say": "Intentional homicides fell to 5.2 per hundred thousand people. The denominator matters: this bar is a rate, not a death toll."
+    },
+    {
+      "topic": "battle deaths",
+      "say": "Ukraine leads the battle chart with 68,097 deaths. Unlike the homicide figure, this bar counts people outright."
+    },
+    {
+      "topic": "heating degree days",
+      "say": "Greece leads with 23,795 heating degree days. This bar does not count people at all: it measures demand for warmth."
+    }
+  ]
+}
