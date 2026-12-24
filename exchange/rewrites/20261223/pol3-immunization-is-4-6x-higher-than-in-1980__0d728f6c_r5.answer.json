@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r5",
+  "slug": "pol3-immunization-is-4-6x-higher-than-in-1980",
+  "by": "chatgpt",
+  "written_at": "2026-12-24T12:13:27Z",
+  "title": "Pol3 Immunization Climbed as Anemia and Death Rates Fell More Unevenly",
+  "hook": "Vaccination spread far faster than childhood anemia receded.",
+  "closing": "One health gain doesn’t tell families which other risks are still common.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "crude death rate",
+      "say": "The death rate fell to 7.55 per thousand people. That average doesn’t tell us which conditions still affect children."
+    },
+    {
+      "topic": "anemia among children",
+      "say": "Anemia still affected 40.5 percent of young children. A falling death rate doesn’t mean childhood illness has disappeared."
+    },
+    {
+      "topic": "pol3 immunization",
+      "say": "Pol3 immunization reached 84.2 percent. Vaccination spread much faster than anemia declined; the two measures track different things."
+    },
+    {
+      "topic": "maternal deaths",
+      "say": "Maternal deaths fell to 260,000. Wider childhood vaccination alone tells us nothing about the remaining risks of pregnancy."
+    }
+  ]
+}
