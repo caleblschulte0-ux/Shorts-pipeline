@@ -29769,13 +29769,57 @@
       "ts": "2026-12-24T11:38:28.532936+00:00"
     },
     "clip-20261224-2": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-9b1d91b95656ec83",
-      "streamer": "hachubby",
+      "url": "https://youtube.com/shorts/N2_cgdtlTGc",
       "title": "HAchubby shares her cancer diagnosis and the good news",
       "kind": "story",
-      "ts": "2026-12-24T11:57:45.616927+00:00",
+      "ts": "2026-12-24T11:57:57.392246+00:00",
+      "uploaded_at": "2026-12-24T11:57:57.392262+00:00",
+      "publish_at": "2026-12-24T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261224-hachubby-shares-her-cancer-diagnosis-and-the-goo-3e9d193a",
+        "tiktok": "queued for 2026-12-24T18:30:00Z"
+      },
+      "story_key": "story-9b1d91b95656ec83",
+      "member_keys": [
+        "vodmine://2961584105/504-744",
+        "https://www.twitch.tv/hachubby/clip/BigCallousGuanacoFreakinStinkin-yWJmb-wtreFcNrSY"
+      ],
+      "streamer": "hachubby",
+      "who": [
+        "hachubby"
+      ],
+      "series": "extended",
+      "experiment_arm": "extended",
+      "structure": "extended",
+      "actual_structure": "extended",
+      "n_beats": 2,
+      "story_structure": "chronological",
+      "duration_s": 47.0,
+      "narrative_score": 0,
+      "narrative_summary": "Streaming from the hospital, Hachubby tells viewers she has a type of lymphoma, then explains why the stage is very good news to her.",
+      "revision_count": 0,
+      "used_vod_expansion": true,
+      "used_narration": false,
+      "context_overlay_count": 1,
+      "replay_count": 0
+    },
+    "rejected-antediluvianhealthysaladdxcat-xzrlw9mpuuhyernd": {
+      "source_url": "https://www.twitch.tv/shroud/clip/AntediluvianHealthySaladDxCat-XZRLW9mPUuhyeRnd",
+      "streamer": "shroud",
+      "title": "i love fornite",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (routine Fortnite gameplay, no payoff)",
+      "ts": "2026-12-24T11:59:47.157324+00:00"
+    },
+    "clip-20261224-3": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/michou/clip/CrypticHandsomeLlamaPeteZarollTie-1eZnC98bIxcUAYmI",
+      "story_key": null,
+      "streamer": "michou",
+      "title": "Michou Goes For The GTA Platinum Trophy In A 24 Hour Stream",
+      "kind": "twitch_clip",
+      "ts": "2026-12-24T12:04:44.775785+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
