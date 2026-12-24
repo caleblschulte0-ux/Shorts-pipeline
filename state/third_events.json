@@ -7776,6 +7776,52 @@
       ],
       "published_versions": [],
       "last_updated": "2026-12-23"
+    },
+    "2xrakai-crash-move-2026w51": {
+      "event_id": "2xrakai-crash-move-2026w51",
+      "people": [
+        "2xrakai"
+      ],
+      "actions": [
+        "crash",
+        "move",
+        "night",
+        "rakai"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-24",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2962537590/9033-9273",
+        "https://www.twitch.tv/2xrakai/clip/HomelyArtisticTirePJSugar-FhoXfgn1KF13naV5",
+        "vodmine://2962537590/9303-9543"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-24"
+    },
+    "hachubby-canc-concern-2026w51": {
+      "event_id": "hachubby-canc-concern-2026w51",
+      "people": [
+        "hachubby"
+      ],
+      "actions": [
+        "canc",
+        "concern",
+        "give",
+        "hachubby"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-24",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2961584105/504-744",
+        "https://www.twitch.tv/hachubby/clip/BigCallousGuanacoFreakinStinkin-yWJmb-wtreFcNrSY",
+        "vodmine://2961584105/774-1014"
+      ],
+      "published_versions": [
+        "story-9b1d91b95656ec83"
+      ],
+      "last_updated": "2026-12-24"
     }
   }
 }
