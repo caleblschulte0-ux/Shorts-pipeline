@@ -3,318 +3,6 @@
     {
       "date": "20261219",
       "dry_run": false,
-      "ts": "2026-12-19T20:31:02+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 12,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 170,
-        "with_retention": 101,
-        "with_curve": 8,
-        "fetched_at": "2026-12-19T15:57:38.097990+00:00"
-      },
-      "brain": {
-        "ok": 22,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:kaysan": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261219-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261219-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261219-3",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "Vague title, famous streamer",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "GTA 6 police chase, visible action",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Jerma985 Shotgun Clip: Posting Any Available Units To Keep Lotto"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.7,
-              "problems": [
-                "Webcam frames at about 7.1s and 10.2s are dark, with the face partly out of frame",
-                "The hook caption sits low over the gameplay and slightly overlaps the van, but it doesn't cover the main action",
-                "The 'AVAILABLE UNITS TO' word caption appears once and is isolated"
-              ]
-            }
-          },
-          "took_s": 208.2
-        },
-        {
-          "slug": "clip-20261219-4",
-          "ok": true,
-          "render_level": "full",
-          "self_healed": true,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 142,
-                "refused_shown": 9,
-                "scouted": [
-                  {
-                    "premise": "Kai Cenat's Marvel stream: Kevin Feige sits down on his stream, then Robert Downey Jr. as Dr. Doom clicks and tries to e",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Kai Cenat announces a no-ads Marvel movie marathon, and xQc blows up at viewers and then rants about react content becom",
-                    "shape": "multi_streamer",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Mandy, the GTA 6 character, turns up in streamer after streamer's game, fixing sinks, scrolling profiles and demanding m",
-                    "shape": "multi_streamer",
-                    "n": 4
-                  },
-                  {
-                    "premise": "CaseOh's GTA 6 stream: Kyle in the barn, then Lucia helping him, then an unexpected cutscene.",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "xQc's GTA 6 verdicts: the relationship lock-in, his final 9.1 rating, and the gender-violence take.",
-                    "shape": "multi_stream",
-                    "n": 3
-                  }
-                ],
-                "vod_arcs": 315,
-                "moments": 40,
-                "candidates": 520,
-                "pool": 2943,
-                "pool_with_vod": 2042,
-                "arc_sizes": [
-                  4,
-                  2,
-                  5,
-                  4,
-                  2,
-                  3,
-                  2,
-                  3,
-                  2,
-                  2
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "scout:ohnepixel/ohnepixel-bikini-hand-2026w40",
-                  "outcome": "duration",
-                  "why": "21s outside 25-90s"
-                },
-                {
-                  "cluster": "scout:kaicenat/kaicenat-cast-cenat-2026w51",
-                  "outcome": "narrative_failed",
-                  "why": "scores [66, 68, 68] after 2 revision(s) \u2014 @48s pacing: The cut ends mid-sentence on 'stop. Don't'. Trim the end of the last clip to a clean break, or extend it a second or two so the line finishes.; @39s confusing: The final beat has no setup for why Downey is clicking or what he clicked. Add a shor"
-                },
-                {
-                  "cluster": "caseoh@momententertainingartisticpuffinjkanstyle-sa4sq_vfsuz",
-                  "outcome": "already_refused",
-                  "why": "2026-12-15: director judged: not a story \u2014 The footage shows CaseOh playing a story-driven game with a sudden shift from a luxury hotel scene to a stark parenting flashback"
-                },
-                {
-                  "cluster": "kaicenat@vod2956741889/kaicenat-about-asks-2026w50",
-                  "outcome": "narrative_failed",
-                  "why": "scores [72, 74, 72] after 2 revision(s) \u2014 @77s other: The cut ends mid-sentence on 'No, no stop don't'. Extend the last clip to the end of that exchange, or trim to the end of a complete line, so it doesn't stop on a dangling word.; @29s confusing: The moth/mask exchange is hard to follow ('got bit."
-                }
-              ]
-            },
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.4,
-              "why": "Portuguese, unclear game stunt",
-              "blind": false
-            },
-            "content": {
-              "score": 0.66,
-              "why": "GTA 6 dodo throw fail, funny",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "TvgNobrega Tries To Sell A Dodo That Can't Fly In Game"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "The sharp picture is a thin 16:9 strip, about 30% of the canvas height, well under the intended three quarters. Subjects",
-                "The streamer's facecam and the QR/ad overlay sit in the corner of the game footage, and the source's own tiny subtitles ",
-                "The hook text 'Told them dodos fly' sits on the blurred padding, so it covers no face. It is also on screen for the whol"
-              ]
-            },
-            "first_render": {
-              "reframe": "cameras",
-              "layout": "cameras",
-              "problems": [
-                "vision: From about 9s to 20s the sharp picture shrinks to a thin strip in the middle of the canvas. The characters are tiny and ",
-                "vision: At 6.5s the shot is mostly empty foliage and a dark void, with no clear subject.",
-                "vision: At 6.5s the hook text 'Told them dodos fly' runs across the streamer's facecam, over his face.",
-                "vision: At 22.2s and 24.9s the facecam is cut off at the right edge of the frame.",
-                "vision: Framing is inconsistent. It jumps between full-height crops and a thin letterboxed strip, and it does not look intention"
-              ]
-            }
-          },
-          "took_s": 441.6
-        },
-        {
-          "slug": "clip-20261219-5",
-          "ok": true,
-          "render_level": "full",
-          "layout": "action",
-          "self_healed": false,
-          "judges": {
-            "story_director": {
-              "clusters": [
-                {
-                  "cluster": "clip-20261219-5",
-                  "outcome": "story_budget",
-                  "why": "run past story_budget_min"
-                }
-              ]
-            },
-            "banger": {
-              "score": 0.6,
-              "why": "Searched name, GTA 6 reaction",
-              "blind": false
-            },
-            "content": {
-              "score": 0.5,
-              "why": "GTA 6 driving, wanted star, no payoff",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "IShowSpeed Drives A Busted Car To Unserly's House In GTA 6"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.75,
-              "problems": [
-                "The sharp picture fills most of the canvas, but the hook caption sits over the lower part of the gameplay in every frame",
-                "The 9.3s frame is a dark, near-empty map transition, and the map UI is hard to read on a phone. It is brief.",
-                "At 14.7s the on-screen 'Get Shirley's Rum' box is cut off at the right edge. This is the game's own UI, not our overlay."
-              ]
-            }
-          },
-          "took_s": 279.8
-        },
-        {
-          "slug": "clip-20261219-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
-      "date": "20261219",
-      "dry_run": false,
       "ts": "2026-12-19T20:34:43+00:00",
       "feedback": {
         "snapshot": true,
@@ -5228,6 +4916,441 @@
           "slug": "clip-20261224-6",
           "ok": true,
           "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261225",
+      "dry_run": false,
+      "ts": "2026-12-25T12:54:50+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 13,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 171,
+        "with_retention": 103,
+        "with_curve": 8,
+        "fetched_at": "2026-12-25T08:46:17.998566+00:00"
+      },
+      "brain": {
+        "ok": 46,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:tpain": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261225-1",
+          "ok": false,
+          "error": "RuntimeError: director: the clip ends mid-sentence on \"a\"",
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 150,
+                "refused_shown": 17,
+                "scouted": [],
+                "vod_arcs": 306,
+                "moments": 40,
+                "candidates": 40,
+                "pool": 2835,
+                "pool_with_vod": 1964,
+                "arc_sizes": [
+                  6,
+                  4,
+                  2,
+                  3,
+                  2,
+                  3,
+                  2,
+                  2,
+                  2,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "tastyteacups@momentchillywonderfulshallotwutface-7xx-umiug6f",
+                  "outcome": "already_refused",
+                  "why": "2026-12-24: director judged: not a story \u2014 There is only one gag here, the 'mustache you a question' (must ask you) pun, and the 10.5s clip already holds all of it. The str"
+                },
+                {
+                  "cluster": "2xrakai@momenthomelyartistictirepjsugar-fhoxfgn1kf13nav5",
+                  "outcome": "already_refused",
+                  "why": "2026-12-24: director judged: not a story \u2014 Neither the stream before nor after the clip shows what caused its moment or what came of it. The clip is a run of shouted \"no\" a"
+                },
+                {
+                  "cluster": "@momentattractiveprettycrocodilethisissparta-djokfi5csz-66gn",
+                  "outcome": "already_refused",
+                  "why": "2026-12-23: director judged: not a story \u2014 Neither the stream before nor the stream after gives the clip a cause or a consequence. The clip shows an orange helicopter near "
+                },
+                {
+                  "cluster": "@momentsuccessfulsparklyeeltbcheesepull-ydssgjnrbnmfqub3",
+                  "outcome": "already_refused",
+                  "why": "2026-12-23: director judged: not a story \u2014 The sources show no setup, change or payoff that can be stated plainly. The clip is a boat ride at night with a fragmented, repea"
+                },
+                {
+                  "cluster": "yonnajay@momentquaintlivelyamazonmorecowbell-q5o_omsaa5vd36j",
+                  "outcome": "structure_ok",
+                  "why": "kept"
+                },
+                {
+                  "cluster": "yonnajay@momentquaintlivelyamazonmorecowbell-q5o_omsaa5vd36j",
+                  "outcome": "qa_failed",
+                  "why": "vision: The opening has no visible subject: at 2.1s only the back of her head shows at the bottom edge, and at 6.4s there is onl; vision: Fr"
+                },
+                {
+                  "cluster": "morphilina@momentshortopenpancakethisissparta-2cd65b0igsec0r",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 There is no meaningful change and no payoff the sources can state plainly. The nearest thing to a setup is the earlier source saying 'I decided to show something. Are you ready?', but the transcript n"
+                },
+                {
+                  "cluster": "crvanilla@momentpricklyfamousbeartrihard-awoolkenollyamab",
+                  "outcome": "starved",
+                  "why": "<2 analyzable sources (1) \u2014 vod_before:unavailable; vod_after:unavailable"
+                },
+                {
+                  "cluster": "tastyteacups@momentdeafpoisedpassionfruitprimeme-cyvviuqgufc",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 Nothing meaningful changes across the three sources, and no moment would make a stranger laugh, gasp or cringe. The clip is a greeting, a new-follower thank-you (Jackmac555), a passing 'little goofbal"
+                },
+                {
+                  "cluster": "dangerlyoha@momentopenamorphouselephantonehand-ezwihl3fcaomk",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 Neither the stream before nor the stream after shows what caused the clip's moment or what came of it. The before source plays a video, thanks viewers, and then simply starts reading a printed 'confes"
+                },
+                {
+                  "cluster": "xqc@momentagiletallmacaroniallenhuhu-227f0guhb825vpe6/xqc-co",
+                  "outcome": "render_failed",
+                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 freeze: 3.6s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.7,
+              "why": "NFL star celebration, searchable",
+              "blind": false
+            },
+            "content": {
+              "score": 0.48,
+              "why": "Replayed NFL celly, weak reaction",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            }
+          },
+          "took_s": 41.0
+        },
+        {
+          "slug": "clip-20261225-2",
+          "ok": false,
+          "render_level": "full",
+          "layout": "wide",
+          "self_healed": false,
+          "error": "RuntimeError: qa_rejected: audio dead for 3.6s at 17.1s; render_qa: freeze: 2.9s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: Picture is a thin strip filling only about a third of the 9:16 canvas, with most",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "Unclear chess reference",
+              "blind": false
+            },
+            "content": {
+              "score": 0.45,
+              "why": "chess rant, little visibly happens",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Jynxzi Hates Chess: \"Bro's Not Bobby Fischer\" \u265f\ufe0f"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": [
+                "audio dead for 3.6s at 17.1s",
+                "render_qa: freeze: 2.9s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+              ]
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.8,
+              "problems": [
+                "Picture is a thin strip filling only about a third of the 9:16 canvas, with most of the frame blurred padding",
+                "Streamer's facecam, where the rage reaction happens, is tiny in the corner and hard to read on a phone; no crop or facec",
+                "Bobby Fischer picture card at ~25s covers the hook line, leaving the text half hidden behind it"
+              ]
+            },
+            "self_heal": {
+              "verdict": "skipped",
+              "why": "the first render was already the blur fill; the simple render is the same picture"
+            }
+          },
+          "took_s": 246.9
+        },
+        {
+          "slug": "clip-20261225-3",
+          "ok": false,
+          "render_level": "full",
+          "layout": "wide",
+          "self_healed": false,
+          "error": "RuntimeError: qa_rejected: vision: Sharp picture is a thin strip, about a third of the canvas, instead of about three quarters; vision: It shows the whole browser desktop (sidebar, chat, tabs), so the people talking are tiny an",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, content unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.48,
+              "why": "cringe flirting, tiny reaction cam",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Erobb221 Agnostic Religion Talk Ends In 'Oh My God'"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.85,
+              "problems": [
+                "Sharp picture is a thin strip, about a third of the canvas, instead of about three quarters",
+                "It shows the whole browser desktop (sidebar, chat, tabs), so the people talking are tiny and hard to read on a phone; cr",
+                "Captions inside the strip are very small on a phone",
+                "From about 18s the picture cuts to a game screen with a chat popup, with the people gone and no readable payoff for 'Oh ",
+                "Red blotch over the speaker's face at 10.5s (possibly in the source; check it)"
+              ]
+            },
+            "self_heal": {
+              "verdict": "skipped",
+              "why": "the first render was already the blur fill; the simple render is the same picture"
+            }
+          },
+          "took_s": 169.6
+        },
+        {
+          "slug": "clip-20261225-4",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not about three q; vision: Players are tiny and far away in most wide court shots (3.7s t",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, unknown content",
+              "blind": false
+            },
+            "content": {
+              "score": 0.66,
+              "why": "coach confronts, benches player mid-game",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Stable Ronaldo Basketball Airball Doesn't Even Hit The Backboard \ud83d\udc80"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.8,
+              "problems": [
+                "Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not about three q",
+                "Players are tiny and far away in most wide court shots (3.7s to 8.6s, 23.4s to 28.3s), so the airball action would be ha",
+                "Word captions sit on top of the source scorebug (1.2s, 6.1s, 8.6s, 11.1s)",
+                "Caption covers the source's replay transition text at 20.9s"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: Half the sampled frames (3.7\u20138.6s, 23.4\u201328.3s) are a thin strip filling about 30% of the canvas, with tiny players and a",
+                "vision: 13.5s: mostly empty wall and hoop, with a man cut off at the right edge",
+                "vision: 16.0s: tight crop on a player's armpit and jersey, no face or action",
+                "vision: 20.9s: replay transition fills the frame with cropped, cut-off text ('Replay' and a URL)",
+                "vision: Scoreboard is sliced at the frame edge in the cropped shots (1.2s, 11.1\u201318.4s)"
+              ]
+            }
+          },
+          "took_s": 405.2
+        },
+        {
+          "slug": "clip-20261225-5",
+          "ok": false,
+          "render_level": "full",
+          "layout": "wide",
+          "self_healed": false,
+          "error": "RuntimeError: qa_rejected: render_qa: freeze: 2.6s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: Picture is a thin strip filling only about a third of the 9:16 canvas instead of about three quarters; vision:",
+          "judges": {
+            "story_director": {
+              "clusters": [
+                {
+                  "cluster": "clip-20261225-5",
+                  "outcome": "story_budget",
+                  "why": "run past story_budget_min"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, moment unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.5,
+              "why": "Slow Discord start, borrowed TikTok",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "LosPollosTV Thinks This 'Go Little Rockstar' Moment Is AI \ud83d\ude2d"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": [
+                "render_qa: freeze: 2.6s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+              ]
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.88,
+              "problems": [
+                "Picture is a thin strip filling only about a third of the 9:16 canvas instead of about three quarters",
+                "The action (TikTok of a kid and dog) is a tiny vertical window between large black bars in the stream layout, hard to re",
+                "Opening 0-3s shows a tiny, unreadable Discord window with no visible subject, which is a weak and confusing hook",
+                "Streamer facecam is very small and his reaction is barely visible"
+              ]
+            },
+            "self_heal": {
+              "verdict": "skipped",
+              "why": "the first render was already the blur fill; the simple render is the same picture"
+            }
+          },
+          "took_s": 138.5
+        },
+        {
+          "slug": "clip-20261225-6",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, known name",
+              "blind": false
+            },
+            "content": {
+              "score": 0.55,
+              "why": "Cute cosplay height moment, mild",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Emiru Wears Heels And Finally Gets To Be Tall"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.85,
+              "problems": [
+                "17.9s: Emiru is half cut off at the right edge as they step out, with their head mostly out of frame",
+                "Stream chat on the right edge is cropped mid-word, a minor distraction"
+              ]
+            }
+          },
+          "took_s": 287.3
         }
       ]
     }
