@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r29",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "by": "chatgpt",
+  "written_at": "2026-12-25T12:19:58Z",
+  "title": "Malaria burden, tuberculosis treatment, and life expectancy can move in different directions",
+  "hook": "Congo’s reported malaria cases outnumber Mozambique’s by more than double.",
+  "closing": "Ask what each health measure counts before assuming the hardest-hit places are catching up.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "malaria burden",
+      "say": "Congo, Dem. Rep. reported 29.4 million malaria cases. The count shows the extent of illness, not how well patients recovered."
+    },
+    {
+      "topic": "tuberculosis treatment",
+      "say": "Tuberculosis treatment success reached 88 percent. Unlike the malaria tally, this tracks outcomes among patients with a different disease."
+    },
+    {
+      "topic": "life expectancy",
+      "say": "Life expectancy reached 73.5 years. An overall gain can coexist with a major burden from a specific disease."
+    }
+  ]
+}
