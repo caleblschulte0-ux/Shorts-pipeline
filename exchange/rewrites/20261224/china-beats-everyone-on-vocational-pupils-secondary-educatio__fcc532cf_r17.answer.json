@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r17",
+  "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
+  "by": "chatgpt",
+  "written_at": "2026-12-25T12:19:57Z",
+  "title": "Why school enrollment, arms imports, and tuberculosis detection cannot rank the same progress",
+  "hook": "Millions can attend vocational school while millions elsewhere miss primary school entirely.",
+  "closing": "Before calling a country ahead, ask whether the measure counts enrollment, transfers, or detection.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "primary school access",
+      "say": "Nigeria counted 9.1 million primary-age children out of school. This number gets bigger when more children are left out."
+    },
+    {
+      "topic": "vocational school enrollment",
+      "say": "China counted 15.9 million vocational pupils. Here a large number means many pupils are enrolled, the opposite of the first measure."
+    },
+    {
+      "topic": "arms imports",
+      "say": "Arms imports reached 33.327 billion in trend indicator values. That measure tracks weapons transfers, not how many people have access."
+    },
+    {
+      "topic": "tuberculosis detection",
+      "say": "Tuberculosis detection reached 78 percent. This figure is a share of cases, not a headcount or a measure of transfers."
+    }
+  ]
+}
