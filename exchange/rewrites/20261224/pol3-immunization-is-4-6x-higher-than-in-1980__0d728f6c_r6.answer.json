@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r6",
+  "slug": "pol3-immunization-is-4-6x-higher-than-in-1980",
+  "by": "chatgpt",
+  "written_at": "2026-12-25T12:19:56Z",
+  "title": "Immunization spread faster than anemia fell, even as death rates and maternal deaths declined",
+  "hook": "Vaccination spread fast, but childhood anemia didn’t fall nearly as fast.",
+  "closing": "Families need separate measures to see which health risks remain common.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "crude death rates",
+      "say": "The death rate fell to 7.55 per thousand people. That broad measure doesn’t show what illness children still face."
+    },
+    {
+      "topic": "anemia among children",
+      "say": "Anemia still affected 40.5 percent of young children. A lower death rate doesn’t mean childhood health problems have disappeared."
+    },
+    {
+      "topic": "childhood immunization",
+      "say": "Immunization reached 84.2 percent. The rise in vaccine coverage was much faster than the decline in the separate anemia measure."
+    },
+    {
+      "topic": "maternal deaths",
+      "say": "Maternal deaths fell to 260,000. Gains in childhood health alone don’t tell us how many people still die from maternal causes."
+    }
+  ]
+}
