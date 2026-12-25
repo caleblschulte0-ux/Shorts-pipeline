@@ -1,0 +1,145 @@
+{
+  "schema": "chatgpt-production-blocker/v1",
+  "date": "20261225",
+  "recorded_at": "2026-12-25T12:23:54Z",
+  "bundle": {
+    "identity": "d88914447ed48b844279c15cbfaac072683652b96631cee78c3dfb0c5daf2a65",
+    "source_commit": "1cd392c35bdf6ea04457850cfa1b2e652a26ede8",
+    "registry_sha256": "722972c1717d60a90d612052f9d3c523cb420a4b214d8545c09cd7f6e019bacd"
+  },
+  "status": "blocked",
+  "failed_step": "Verify the frozen December 25 Third and Trending production slate against accepted upload URLs.",
+  "attempts": [
+    "Read Third, Trending, and Explainer posted logs from main. Third had two QA/content rejections and no accepted URL for the 20261225 slate. Two clip-20261224 entries had December 25 UTC publish times but belong to the previous production slate.",
+    "Read sports_report.json for December 25: want=3, pool=0, slots=[]; no accepted sports moment URL in the posted log for the day.",
+    "Read Phase B report and job log: 7 Explainer edits applied, 0 rejected, render dispatch returned HTTP 204; not upload proof.",
+    "Read all three mailbox indexes twice, answered the eligible requests, and inspected claim workflow status. Final claim results were not yet available."
+  ],
+  "channels": {
+    "explainer": {
+      "required": 0,
+      "verified_posted": 0,
+      "pending": 0,
+      "editorial_applied": 7,
+      "editorial_rejected": 0
+    },
+    "third": {
+      "required": 6,
+      "verified_posted": 0,
+      "pending": 6,
+      "rejections": [
+        {
+          "id": "rejected-animatedcleartofugowskull-ciflveddzvlpkjat",
+          "rejected": true,
+          "stage": "qa",
+          "reason": "vision: Picture is a thin strip, only about a third of the canvas height instead of about three quarters; the rest is blurred pa; vision: The ChatGPT reply bubble that carries the clip, and the trolley question, are too small to read on a phone; vision: xQc's facecam is tiny in the top-left corner, "
+        },
+        {
+          "id": "rejected-tenuousplayfulcasetteceilingcat-mw5ntuysejsqr8-8",
+          "rejected": true,
+          "stage": "content gate",
+          "reason": "0.32 < 0.35 (Dashcam react, no visible crash)"
+        }
+      ],
+      "previous_slate_carryover": [
+        {
+          "id": "clip-20261224-6",
+          "url": "https://youtube.com/shorts/JzxwXPBdfls",
+          "publish_at": "2026-12-25T02:00:00Z",
+          "kind": "twitch_clip"
+        },
+        {
+          "id": "clip-20261224-1",
+          "url": "https://youtube.com/shorts/satkm2NCAP4",
+          "publish_at": "2026-12-25T03:30:00Z",
+          "kind": "twitch_clip"
+        }
+      ]
+    },
+    "trending": {
+      "required": 3,
+      "verified_posted": 0,
+      "pending": 3,
+      "sports_report": {
+        "date": "2026-12-25",
+        "pool": 0,
+        "slots": 0,
+        "want": 3
+      }
+    }
+  },
+  "mailboxes": {
+    "round_1": {
+      "reviews": {
+        "open": 0,
+        "answered": 0,
+        "skipped": 0
+      },
+      "asks": {
+        "open": 56,
+        "answered": 0,
+        "reused": 20,
+        "skipped": 36,
+        "reason": "section 7 cap"
+      },
+      "rewrites": {
+        "open": 79,
+        "answered": 10,
+        "reused": 0,
+        "skipped": 69,
+        "reason": "section 7 cap"
+      }
+    },
+    "round_2": {
+      "reviews": {
+        "open": 0,
+        "answered": 0,
+        "skipped": 0
+      },
+      "asks": {
+        "open": 56,
+        "answered": 0,
+        "reused": 20,
+        "skipped": 36,
+        "reason": "section 7 cap"
+      },
+      "rewrites": {
+        "open": 79,
+        "answered": 1,
+        "reused": 9,
+        "skipped": 69,
+        "reason": "section 7 cap"
+      }
+    },
+    "latest_indexes": {
+      "reviews": 0,
+      "asks": 56,
+      "rewrites": 79
+    },
+    "answer_commits": [
+      "9f1602fa72f3fbe126c9d4d49e26b611b3989d3f",
+      "87b9e966189113b73f05ee26939a6e7fbc87ceea",
+      "54db0228ea29b25aca0915707d650aee8e102135",
+      "869e7c6e231e922a94248446bd96c46eaa0cb164",
+      "2e38f04946774f472c2f1fed508413cea8cec5c1",
+      "405b7e74a6c9ce01470ef073fb696624db6f9b1a",
+      "33a35f9c7d00ee1ebba9ad37f70ed0b0fea99065",
+      "193066d860aa2183491bdba3a960dd85df7e98b0",
+      "9083452c5b5ed772d839920fe052d6715b08a2ee",
+      "4b3e4c635a37af8502a046afa0f4968a2b6991d5",
+      "22f3d530576d259ab955c92bc93363b8445b7450"
+    ]
+  },
+  "phase_b_run": 51784158385,
+  "claim_runs": [
+    51784071255,
+    51784399913
+  ],
+  "remaining_shortfall": {
+    "third": 6,
+    "trending": 3,
+    "total": 9
+  },
+  "workers_disabled_by_this_run": false,
+  "day_closed": false
+}
