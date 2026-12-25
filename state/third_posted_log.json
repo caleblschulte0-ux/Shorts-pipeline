@@ -30013,6 +30013,115 @@
       "rejected_by": "content gate",
       "rejected_why": "0.32 < 0.35 (Dashcam react, no visible crash)",
       "ts": "2026-12-25T00:31:06.795473+00:00"
+    },
+    "rejected-saltysavagelarkplanking-zqr9iyzyrx3ps__q": {
+      "source_url": "https://www.twitch.tv/joe_bartolozzi/clip/SaltySavageLarkPlanking-zQR9iYzyrX3Ps__q",
+      "streamer": "joe_bartolozzi",
+      "title": "luddy shit talking pge and lenny",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.15 < 0.35 (Just game talk in menu)",
+      "ts": "2026-12-25T12:20:35.042866+00:00"
+    },
+    "rejected-healthypatientwoodcockjebaited-mcam97bzxgowdyxh": {
+      "source_url": "https://www.twitch.tv/plaqueboymax/clip/HealthyPatientWoodcockJebaited-mCaM97bZxGoWDYXH",
+      "streamer": "plaqueboymax",
+      "title": "5star celly from Justin Jefferson\u2b50\ufe0f",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "the clip ends mid-sentence on \"a\"",
+      "ts": "2026-12-25T12:22:18.937498+00:00"
+    },
+    "rejected-tawdrymushypangolindoggo-krban3hx1wvyuamq": {
+      "source_url": "https://www.twitch.tv/caseoh_/clip/TawdryMushyPangolinDoggo-KRban3hX1wvYUaMQ",
+      "streamer": "caseoh_",
+      "title": "W DEVS CASEOH CAMEO IN GAME\ud83d\udd25\ud83d\ude02\ud83d\ude02",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.10 < 0.35 (Paused menu, empty chair mostly)",
+      "ts": "2026-12-25T12:23:19.496398+00:00"
+    },
+    "rejected-amazinghotchimpanzeenomnom-5-ozcogqkuqw-y8g": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/AmazingHotChimpanzeeNomNom-5-ozcOGqkuQW-Y8g",
+      "streamer": "jynxzi",
+      "title": "Jynxzi Hates Chess: \"Bro's Not Bobby Fischer\" \u265f\ufe0f",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "audio dead for 3.6s at 17.1s; render_qa: freeze: 2.9s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: Picture is a thin strip filling only about a third of the 9:16 canvas, with most of the frame blurred padding; vision: Streamer's facecam, where the rage reaction happens, is tiny ",
+      "ts": "2026-12-25T12:27:26.349525+00:00"
+    },
+    "rejected-tsunderebumblinglyrebirdssssss-jypzo6td56rpgyuv": {
+      "source_url": "https://www.twitch.tv/silky/clip/TsundereBumblingLyrebirdSSSsss-jyPzo6tD56RPGYuV",
+      "streamer": "silky",
+      "title": "mail",
+      "qa_rejected": true,
+      "rejected_by": "preflight",
+      "rejected_why": "source only 5.0s \u2014 too short to edit",
+      "ts": "2026-12-25T12:27:38.436089+00:00"
+    },
+    "rejected-dreamyimpartialconsole4head-wpxpvav7grjris2x": {
+      "source_url": "https://www.twitch.tv/erobb221/clip/DreamyImpartialConsole4Head-wPXPvAV7GrJRis2X",
+      "streamer": "erobb221",
+      "title": "Erobb221 Agnostic Religion Talk Ends In 'Oh My God'",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Sharp picture is a thin strip, about a third of the canvas, instead of about three quarters; vision: It shows the whole browser desktop (sidebar, chat, tabs), so the people talking are tiny and hard to read on a phone; cr; vision: Captions inside the strip are very small on a phone; vision: ",
+      "ts": "2026-12-25T12:31:05.868846+00:00"
+    },
+    "rejected-goodknottyciderpicomause-q7-atpvv_n9wnsmu": {
+      "source_url": "https://www.twitch.tv/lacy/clip/GoodKnottyCiderPicoMause-q7-aTpVV_n9wNSmU",
+      "streamer": "lacy",
+      "title": "Lacy Tells Luke To Be Smart Then Yells Back Up \ud83d\ude33",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not about three q; vision: Faces are small and dim on a phone, although chat on the left and the empty seat on the right leave room to crop in on t; vision: Opening frame (1.2s) is nearly b",
+      "ts": "2026-12-25T12:38:06.535733+00:00"
+    },
+    "rejected-vibrantarbitrarylorisprimeme-iyf6x8biksxos-pi": {
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/VibrantArbitraryLorisPrimeMe-Iyf6x8BikSxoS-pi",
+      "streamer": "stableronaldo",
+      "title": "Stable Ronaldo Basketball Airball Doesn't Even Hit The Backboard \ud83d\udc80",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not about three q; vision: Players are tiny and far away in most wide court shots (3.7s to 8.6s, 23.4s to 28.3s), so the airball action would be ha; vision: Word captions sit on top of the ",
+      "ts": "2026-12-25T12:44:51.732306+00:00"
+    },
+    "rejected-concernedcalmiguanaaliens-jd3pz1pbryx5d7c6": {
+      "source_url": "https://www.twitch.tv/shylily/clip/ConcernedCalmIguanaAliens-jd3PZ1pBRYX5D7C6",
+      "streamer": "shylily",
+      "title": "\ud83e\udd90 GTA 6 TIME! CHAPTER 4 - LIFE IS FINALLY GOOD! \ud83e\ude77 VCard set 4 out now @ !GG - Code: Orca for 10% off \ud83d\udde3\ufe0f\ud83d\udce2",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.05 < 0.35 (explicit sex scene, age-restrictable)",
+      "ts": "2026-12-25T12:45:33.680695+00:00"
+    },
+    "rejected-moralgoldenappledxabomb-euieacgdp2d9hxex": {
+      "source_url": "https://www.twitch.tv/lospollostv/clip/MoralGoldenAppleDxAbomb-EuiEACGdP2d9HxEx",
+      "streamer": "lospollostv",
+      "title": "LosPollosTV Thinks This 'Go Little Rockstar' Moment Is AI \ud83d\ude2d",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "render_qa: freeze: 2.6s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: Picture is a thin strip filling only about a third of the 9:16 canvas instead of about three quarters; vision: The action (TikTok of a kid and dog) is a tiny vertical window between large black bars in the stre",
+      "ts": "2026-12-25T12:48:28.277486+00:00"
+    },
+    "rejected-adventurousjazzyfrogbloodtrail-kvxhhif6en1hdzkq": {
+      "source_url": "https://www.twitch.tv/erobb221/clip/AdventurousJazzyFrogBloodTrail-KvxhHIf6en1hDZKq",
+      "streamer": "erobb221",
+      "title": "4kids",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.10 < 0.35 (frozen pause menu, nothing happens)",
+      "ts": "2026-12-25T12:50:02.858937+00:00"
+    },
+    "clip-20261225-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/emiru/clip/LivelyDepressedTigerBlargNaut-8cjaZSQeytBKHNkj",
+      "story_key": null,
+      "streamer": "emiru",
+      "title": "Emiru Wears Heels And Finally Gets To Be Tall",
+      "kind": "twitch_clip",
+      "ts": "2026-12-25T12:54:38.244563+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
