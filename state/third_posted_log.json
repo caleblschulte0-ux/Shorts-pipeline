@@ -30215,14 +30215,32 @@
       "ts": "2026-12-25T13:39:31.158609+00:00"
     },
     "clip-20261225-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/kaicenat/clip/VibrantThirstyAntDogFace-J9GsFGK7RLNvPj-v",
-      "story_key": null,
-      "streamer": "kaicenat",
+      "url": "https://youtube.com/shorts/FMOw9Pm5xZE",
       "title": "Kai Cenat Hears About Becoming The Most Powerful Man On Twitch \ud83e\udd23",
       "kind": "twitch_clip",
-      "ts": "2026-12-25T13:43:39.284804+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-25T13:43:52.160125+00:00",
+      "uploaded_at": "2026-12-25T13:43:52.160140+00:00",
+      "publish_at": "2026-12-26T05:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261225-kai-cenat-hears-about-becoming-the-most-powerful-17d6d8c6",
+        "tiktok": "queued for 2026-12-26T05:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/kaicenat/clip/VibrantThirstyAntDogFace-J9GsFGK7RLNvPj-v",
+      "streamer": "kaicenat",
+      "series": "chaos",
+      "hook": "What is this guy talking about \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3548,
+      "banger": 0.5,
+      "cut": {
+        "start": 9.7,
+        "end": 22.4
+      },
+      "director_cut": true
     }
   }
 }

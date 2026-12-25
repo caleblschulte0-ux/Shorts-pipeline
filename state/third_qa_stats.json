@@ -3,58 +3,6 @@
     {
       "date": "20261219",
       "dry_run": false,
-      "ts": "2026-12-19T20:34:43+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 12,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 170,
-        "with_retention": 101,
-        "with_curve": 8,
-        "fetched_at": "2026-12-19T15:57:38.097990+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261219-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261219-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261219-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261219-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261219-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261219-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
-      "date": "20261219",
-      "dry_run": false,
       "ts": "2026-12-19T22:06:53+00:00",
       "feedback": {
         "snapshot": true,
@@ -5351,6 +5299,292 @@
             }
           },
           "took_s": 287.3
+        }
+      ]
+    },
+    {
+      "date": "20261225",
+      "dry_run": false,
+      "ts": "2026-12-25T13:43:52+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 13,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 171,
+        "with_retention": 103,
+        "with_curve": 8,
+        "fetched_at": "2026-12-25T08:46:17.998566+00:00"
+      },
+      "brain": {
+        "ok": 23,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:tpain": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261225-1",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 150,
+                "refused_shown": 17,
+                "scouted": [],
+                "vod_arcs": 305,
+                "moments": 40,
+                "candidates": 40,
+                "pool": 2834,
+                "pool_with_vod": 1971,
+                "arc_sizes": [
+                  6,
+                  4,
+                  2,
+                  3,
+                  2,
+                  3,
+                  2,
+                  2,
+                  2,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "tastyteacups@momentchillywonderfulshallotwutface-7xx-umiug6f",
+                  "outcome": "already_refused",
+                  "why": "2026-12-24: director judged: not a story \u2014 There is only one gag here, the 'mustache you a question' (must ask you) pun, and the 10.5s clip already holds all of it. The str"
+                },
+                {
+                  "cluster": "2xrakai@momenthomelyartistictirepjsugar-fhoxfgn1kf13nav5",
+                  "outcome": "already_refused",
+                  "why": "2026-12-24: director judged: not a story \u2014 Neither the stream before nor after the clip shows what caused its moment or what came of it. The clip is a run of shouted \"no\" a"
+                },
+                {
+                  "cluster": "@momentattractiveprettycrocodilethisissparta-djokfi5csz-66gn",
+                  "outcome": "already_refused",
+                  "why": "2026-12-23: director judged: not a story \u2014 Neither the stream before nor the stream after gives the clip a cause or a consequence. The clip shows an orange helicopter near "
+                },
+                {
+                  "cluster": "@momentsuccessfulsparklyeeltbcheesepull-ydssgjnrbnmfqub3",
+                  "outcome": "already_refused",
+                  "why": "2026-12-23: director judged: not a story \u2014 The sources show no setup, change or payoff that can be stated plainly. The clip is a boat ride at night with a fragmented, repea"
+                },
+                {
+                  "cluster": "yonnajay@momentquaintlivelyamazonmorecowbell-q5o_omsaa5vd36j",
+                  "outcome": "structure_ok",
+                  "why": "kept"
+                },
+                {
+                  "cluster": "yonnajay@momentquaintlivelyamazonmorecowbell-q5o_omsaa5vd36j",
+                  "outcome": "qa_failed",
+                  "why": "vision: First ~12s show mostly ceiling and wall: at 2.4s only the top of her hair is visible, at 7.2s no person at all (black pa; vision: Sh"
+                },
+                {
+                  "cluster": "morphilina@momentshortopenpancakethisissparta-2cd65b0igsec0r",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 There is no story in this footage. The only setup is the line just before the clip, about deciding to show something: \"Are you ready?\" The clip then shows her standing up in her outfit, with almost no"
+                },
+                {
+                  "cluster": "crvanilla@momentpricklyfamousbeartrihard-awoolkenollyamab",
+                  "outcome": "starved",
+                  "why": "<2 analyzable sources (1) \u2014 vod_before:unavailable; vod_after:unavailable"
+                },
+                {
+                  "cluster": "tastyteacups@momentdeafpoisedpassionfruitprimeme-cyvviuqgufc",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 Nothing changes across the three sources. The streamer asks if they look handsome enough, gets a new follower, , goes back to the grind and starts a TFT match. No answer to the question, reaction or c"
+                },
+                {
+                  "cluster": "dangerlyoha@momentopenamorphouselephantonehand-ezwihl3fcaomk",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 There is no setup, turn or payoff that can be stated plainly. In the clip, the streamer reads a printed list of labels about themselves (including 'abuser' and 'tyrant'), but the transcript is garbled"
+                },
+                {
+                  "cluster": "xqc@momentagiletallmacaroniallenhuhu-227f0guhb825vpe6/xqc-co",
+                  "outcome": "render_failed",
+                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 freeze: 3.6s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.55,
+              "why": "victim implies reaction, unclear",
+              "blind": false
+            },
+            "content": {
+              "score": 0.76,
+              "why": "GTA 6 chase ends in crash",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "PatStaresAt Tries To Lose A Cop And Ends Up On The Highway \ud83d\ude33"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.65,
+              "problems": [
+                "Hook line sits on the player's car, the main action in the gameplay panel, for most of the clip",
+                "Word captions ('gonna be Trivial', 'no!') sit very low on the bottom banner, where the Shorts UI would likely hide them",
+                "Gameplay is very dark at dusk and harder to read on a phone",
+                "Cropped 'Pa\u2026' promo banner strip at the bottom looks like leftover stream overlay"
+              ]
+            }
+          },
+          "took_s": 330.6
+        },
+        {
+          "slug": "clip-20261225-2",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.22 < 0.35 (Routine Fortnite; dies, title contradict)",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "Visible win, but gameplay-only for stran",
+              "blind": false
+            },
+            "content": {
+              "score": 0.22,
+              "why": "Routine Fortnite; dies, title contradict",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 47.5
+        },
+        {
+          "slug": "clip-20261225-3",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, event unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.4,
+              "why": "Store chatter, no clear payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Kai Cenat Hears About Becoming The Most Powerful Man On Twitch \ud83e\udd23"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.6,
+              "problems": [
+                "In the wide shots (about 1.6-3.7s and 6.9-10.1s) the sharp picture is a strip about a third of the canvas, not three qua",
+                "At 5.8s Kai's face is pushed against the left edge and partly cropped.",
+                "The source's burned-in captions in the wide shots are tiny, and their size and position don't match the large captions i",
+                "At 1.6s, 6.9s and 11.1s camera whip-pans leave the frame motion-blurred with no clear subject."
+              ]
+            }
+          },
+          "took_s": 210.2
+        },
+        {
+          "slug": "clip-20261225-4",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261225-5",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261225-6",
+          "ok": true,
+          "skipped": "already posted"
         }
       ]
     }
