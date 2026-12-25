@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "feet-are-getting-bigger__2eff01d1_r3",
+  "slug": "feet-are-getting-bigger",
+  "by": "chatgpt",
+  "written_at": "2026-12-25T12:19:53Z",
+  "title": "Why shoe size misses widening feet and what England’s weight figures cannot explain",
+  "hook": "An old pair of shoes can pinch even when the length fits.",
+  "closing": "Check the width before buying a longer shoe just to get more room.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "shoe size",
+      "say": "The average UK men’s shoe size reached 10. The old average would now be too short for the average wearer."
+    },
+    {
+      "topic": "feet grew wider",
+      "say": "Among women surveyed, 67 percent said their feet widened in adulthood. Buying a longer shoe doesn’t necessarily solve that fit problem."
+    },
+    {
+      "topic": "weight in England",
+      "say": "In England, 66 percent of adults were overweight or obese. That separate survey cannot tell us why anyone’s shoes got tighter."
+    }
+  ]
+}
