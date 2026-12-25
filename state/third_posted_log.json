@@ -30151,13 +30151,77 @@
       "ts": "2026-12-25T13:26:56.179521+00:00"
     },
     "clip-20261225-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/patstaresat/clip/ImportantEndearingDinosaurKeyboardCat-WdetaYtrULV4vSI8",
-      "story_key": null,
-      "streamer": "patstaresat",
+      "url": "https://youtube.com/shorts/2-80i-dBQ7g",
       "title": "PatStaresAt Tries To Lose A Cop And Ends Up On The Highway \ud83d\ude33",
       "kind": "twitch_clip",
-      "ts": "2026-12-25T13:32:15.412902+00:00",
+      "ts": "2026-12-25T13:32:26.810955+00:00",
+      "uploaded_at": "2026-12-25T13:32:26.810970+00:00",
+      "publish_at": "2026-12-26T02:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261225-patstaresat-tries-to-lose-a-cop-and-ends-up-on-t-9034d84e",
+        "tiktok": "queued for 2026-12-26T02:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/patstaresat/clip/ImportantEndearingDinosaurKeyboardCat-WdetaYtrULV4vSI8",
+      "streamer": "patstaresat",
+      "series": "chaos",
+      "hook": "Pat thinks there's a cop behind \ud83d\ude33",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1409,
+      "banger": 0.55,
+      "cut": {
+        "start": 0.0,
+        "end": 42.2
+      },
+      "director_cut": true
+    },
+    "rejected-jazzyshychowderhoneybadger-sgfnqsr3nbalmha-": {
+      "source_url": "https://www.twitch.tv/lacy/clip/JazzyShyChowderHoneyBadger-SGfNQsR3nbAlmHa-",
+      "streamer": "lacy",
+      "title": "a",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.15 < 0.35 (Slur pun on screen; page-reading)",
+      "ts": "2026-12-25T13:33:14.960200+00:00"
+    },
+    "rejected-elatedlachrymosebasenjimorecowbell-oy8cd3jwtmiijgek": {
+      "source_url": "https://www.twitch.tv/hasanabi/clip/ElatedLachrymoseBasenjiMoreCowbell-Oy8Cd3jwtMIijgeK",
+      "streamer": "hasanabi",
+      "title": "HasanAbi Stops His Rant About Workers: \"What Was That?\"",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "audio dead for 8.2s at 7.1s; audio dead for 8.1s at 16.0s",
+      "ts": "2026-12-25T13:37:53.562736+00:00"
+    },
+    "rejected-encouragingathleticcormorantaliens-g66w-fnq1fgiwoef": {
+      "source_url": "https://www.twitch.tv/clix/clip/EncouragingAthleticCormorantAliens-G66W-FnQ1fGiWOEF",
+      "streamer": "clix",
+      "title": "Wiping a whole squad in the $100K tournament",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.22 < 0.35 (Routine Fortnite; dies, title contradict)",
+      "ts": "2026-12-25T13:38:41.057393+00:00"
+    },
+    "rejected-astutemoldysparrowjkanstyle-ptnmfmvbc8bqhwna": {
+      "source_url": "https://www.twitch.tv/ludwig/clip/AstuteMoldySparrowJKanStyle-ptNMfMvBc8bQhWnA",
+      "streamer": "ludwig",
+      "title": "top right",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Routine CS2 buying and running)",
+      "ts": "2026-12-25T13:39:31.158609+00:00"
+    },
+    "clip-20261225-3": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/kaicenat/clip/VibrantThirstyAntDogFace-J9GsFGK7RLNvPj-v",
+      "story_key": null,
+      "streamer": "kaicenat",
+      "title": "Kai Cenat Hears About Becoming The Most Powerful Man On Twitch \ud83e\udd23",
+      "kind": "twitch_clip",
+      "ts": "2026-12-25T13:43:39.284804+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
