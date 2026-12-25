@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261224",
-  "generated_at": "2026-12-24T23:31:03Z",
+  "generated_at": "2026-12-25T00:31:04Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -36,7 +36,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 91.76,
+          "days": 91.8,
           "samples": 5,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -1627,10 +1627,12 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "e52dbd4b",
-    "commits_since": "2026-12-23",
+    "head": "b78fa8d3",
+    "commits_since": "2026-12-24",
     "commit_count": 50,
     "commits": [
+      "b78fa8d3 claim: mailbox verdicts 2026-12-24T23:48Z [skip ci]",
+      "ccb6a8b4 retro: brief + triage for 20261224 [skip ci]",
       "e52dbd4b claim: mailbox verdicts 2026-12-24T23:11Z [skip ci]",
       "7c5ec3f2 claim: mailbox verdicts 2026-12-24T22:49Z [skip ci]",
       "02847aab claim: mailbox verdicts 2026-12-24T21:48Z [skip ci]",
@@ -1668,9 +1670,7 @@
       "d15bcae4 claim: mailbox verdicts 2026-12-24T12:48Z [skip ci]",
       "041b0bdf watchdog: chatgpt task verdicts 20261224 [skip ci]",
       "37f57b45 doctor: evidence pack + backlog 2026-12-24 [skip ci]",
-      "b0a3a37e claim: mailbox verdicts 2026-12-24T12:21Z [skip ci]",
-      "6102b9e0 claim: mailbox verdicts 2026-12-24T12:18Z [skip ci]",
-      "add628a8 exchange: record 20261224 channel output blocker"
+      "b0a3a37e claim: mailbox verdicts 2026-12-24T12:21Z [skip ci]"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
