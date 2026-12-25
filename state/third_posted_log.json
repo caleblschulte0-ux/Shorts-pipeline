@@ -30280,13 +30280,59 @@
       "ts": "2026-12-25T19:37:55.665499+00:00"
     },
     "clip-20261225-4": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/qtcinderella/clip/FamousCreativeCurryArsonNoSexy-yrmaTKhBfbvKiMS2",
-      "story_key": null,
-      "streamer": "qtcinderella",
+      "url": "https://youtube.com/shorts/aqDsjE40MfU",
       "title": "QTCinderella Stream Hits $52K And Now Someone Has To Sing \ud83d\ude2d",
       "kind": "twitch_clip",
-      "ts": "2026-12-25T19:43:57.743575+00:00",
+      "ts": "2026-12-25T19:44:04.830006+00:00",
+      "uploaded_at": "2026-12-25T19:44:04.830019+00:00",
+      "publish_at": "2026-12-26T08:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261225-qtcinderella-stream-hits-52k-and-now-someone-has-ee8f72e8",
+        "tiktok": "queued for 2026-12-26T08:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/qtcinderella/clip/FamousCreativeCurryArsonNoSexy-yrmaTKhBfbvKiMS2",
+      "streamer": "qtcinderella",
+      "series": "chaos",
+      "hook": "52K means someone has to sing now \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 4770,
+      "banger": 0.6,
+      "cut": {
+        "start": 2.0,
+        "end": 30.2
+      },
+      "director_cut": true
+    },
+    "rejected-superenchantingdeerampenergy-ihsu7piin39sxzcm": {
+      "source_url": "https://www.twitch.tv/thebrog/clip/SuperEnchantingDeerAMPEnergy-ihsu7PiIN39sXZcM",
+      "streamer": "thebrog",
+      "title": "How to get the best sex scene in GTA 6",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.10 < 0.35 (explicit nude sex scene, age-restrict)",
+      "ts": "2026-12-25T20:27:13.454662+00:00"
+    },
+    "rejected-tenuouscuriousnoodlepetezaroll-ccvpgpfjwefnc4th": {
+      "source_url": "https://www.twitch.tv/agent00/clip/TenuousCuriousNoodlePeteZaroll-ccVpGPFjWEFnc4tH",
+      "streamer": "agent00",
+      "title": "intro",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Stream intro, agenda talk, no event)",
+      "ts": "2026-12-25T20:28:00.000234+00:00"
+    },
+    "clip-20261225-5": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/jynxzi/clip/BlushingCuriousCardPeteZaroll-AXu2Ptd-aXUW89rl",
+      "story_key": null,
+      "streamer": "jynxzi",
+      "title": "Jynxzi Christmas Eve Phone Call Starts With \"What Do You Want\" \ud83d\ude02",
+      "kind": "twitch_clip",
+      "ts": "2026-12-25T20:31:05.850211+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
