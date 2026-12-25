@@ -3,256 +3,6 @@
     {
       "date": "20261220",
       "dry_run": false,
-      "ts": "2026-12-20T11:49:10+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 12,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 171,
-        "with_retention": 101,
-        "with_curve": 7,
-        "fetched_at": "2026-12-20T08:46:29.247479+00:00"
-      },
-      "brain": {
-        "ok": 24,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:tpain": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:brucedropemoff": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:connoreatspants": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:tenz": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:pokimane": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:fuslie": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:valkyrae": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "kick:adinross": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261220-1",
-          "ok": true,
-          "render_level": "full",
-          "layout": "action",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.62,
-              "why": "visible stunt landing or failing",
-              "blind": false
-            },
-            "content": {
-              "score": 0.68,
-              "why": "GTA6 scooter crash into car, visible fai",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "ZoReee Rents A Scooter To Do Tricks And Jump Off It"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.8,
-              "problems": [
-                "The hook card sits over the source game's HUD icons at the top of the sharp area, but it doesn't cover the character or ",
-                "The sharp region is a little short of three quarters of the canvas, but the subject stays clear and readable."
-              ]
-            }
-          },
-          "took_s": 171.6
-        },
-        {
-          "slug": "clip-20261220-2",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.6,
-              "why": "visible fail, funny bad landing",
-              "blind": false
-            },
-            "content": {
-              "score": 0.45,
-              "why": "GTA6 plane crash, dark, unknown Portugue",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "TvgNobrega Teaches The Wrong Way To Land In Flight Sim, Ends Up In The Water"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.7,
-              "problems": [
-                "Gameplay is very dark, so the action is hard to read in places (a flight sim night scene, so this comes from the source ",
-                "The hook caption sits mid-frame over the gameplay half and the word captions stack close above it. This is slightly clut"
-              ]
-            }
-          },
-          "took_s": 234.4
-        },
-        {
-          "slug": "clip-20261220-3",
-          "ok": true,
-          "render_level": "full",
-          "layout": "action",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "vague title, possible emotional moment",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "GTA 6, wholesome snake reunion, mild",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "ZoReee Finds Her Missing Snake And It Might Have Eggs"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.72,
-              "problems": [
-                "Frame at 18.4s is almost black, with no clear subject, for a moment",
-                "The game's own subtitles are clipped at the frame edges (11.1s, 20.9s, 23.4s)",
-                "Our captions and the game's subtitles sit close together at 8.6s",
-                "The hook text sits over the game HUD, which is minor"
-              ]
-            }
-          },
-          "took_s": 215.5
-        },
-        {
-          "slug": "clip-20261220-4",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261220-5",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261220-6",
-          "ok": false,
-          "skipped": "next wave"
-        }
-      ]
-    },
-    {
-      "date": "20261220",
-      "dry_run": false,
       "ts": "2026-12-20T12:23:32+00:00",
       "feedback": {
         "snapshot": true,
@@ -5580,6 +5330,320 @@
           "slug": "clip-20261225-5",
           "ok": false,
           "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261225-6",
+          "ok": true,
+          "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261225",
+      "dry_run": false,
+      "ts": "2026-12-25T20:31:17+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 13,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 170,
+        "with_retention": 102,
+        "with_curve": 8,
+        "fetched_at": "2026-12-25T17:40:18.710045+00:00"
+      },
+      "brain": {
+        "ok": 20,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:tpain": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261225-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261225-2",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.62,
+              "why": "GTA 6 ending, searched now",
+              "blind": false
+            },
+            "content": {
+              "score": 0.82,
+              "why": "Speed watches GTA 6 ending shootout",
+              "floor": 0.7,
+              "aspirational": 0.7,
+              "attempt": 1,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "IShowSpeed GTA 6 Ending Part 3 Reaction"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.85,
+              "problems": [
+                "Minor: the top of Speed's hair is slightly cropped by the frame edge",
+                "Minor: the hook line crosses the in-game characters' torsos but leaves faces and the main action clear",
+                "Note: the gameplay shows graphic, bloody gunshot violence (GTA 6 footage), which could risk limited reach or age restric"
+              ]
+            }
+          },
+          "took_s": 224.0
+        },
+        {
+          "slug": "clip-20261225-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261225-4",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.6,
+              "why": "something happening he's ignoring",
+              "blind": false
+            },
+            "content": {
+              "score": 0.52,
+              "why": "Group charity banter, weak payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "QTCinderella Stream Hits $52K And Now Someone Has To Sing \ud83d\ude2d"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.6,
+              "problems": [
+                "From about 10s to 23s the sharp picture is a small 16:9 strip (about a third of the frame), so faces are small on a phon",
+                "15.3s: the group shot is motion-blurred and hard to read",
+                "24.7s: the hook text sits over the foreground man's face",
+                "Caption 'A TO PRAYER.' at 22.3s looks like a transcription error"
+              ]
+            }
+          },
+          "took_s": 308.0
+        },
+        {
+          "slug": "clip-20261225-5",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 150,
+                "refused_shown": 15,
+                "scouted": [
+                  {
+                    "premise": "CaseOh's GTA 6 driving keeps going wrong: a wrecked getaway, then a cement mixer he drives while asking what's happening",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "ohnepixel keeps getting caught out while playing a suggestive dating game on stream.",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "GTA 6 streamers can't stay safe on the road: one insists they don't crash, another nearly goes under a truck's wheel, an",
+                    "shape": "multi_streamer",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Kai Cenat reads Reggie's late-night messages, says Reggie is lying about a 2:32 AM call, then demands proof of the accus",
+                    "shape": "multi_streamer",
+                    "n": 5
+                  },
+                  {
+                    "premise": "Vanilla goes from bewildered by the Orange Gang's pushing to scolding them all that everything is their own fault.",
+                    "shape": "one_stream",
+                    "n": 2
+                  }
+                ],
+                "vod_arcs": 301,
+                "moments": 40,
+                "candidates": 485,
+                "pool": 2838,
+                "pool_with_vod": 1976,
+                "arc_sizes": [
+                  6,
+                  2,
+                  4,
+                  3,
+                  3,
+                  2,
+                  2,
+                  2,
+                  3,
+                  5
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel",
+                  "outcome": "already_refused",
+                  "why": "2026-12-22: the approved edit, rendered: rendered 21s, outside the 25-90s story band"
+                },
+                {
+                  "cluster": "scout:caseoh/caseoh-caseoh-charact-2026w49",
+                  "outcome": "render_failed",
+                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 black tail: final frames from 22.1s are solid black \u2014 broken output; freeze: 4.5s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+                },
+                {
+                  "cluster": "tastyteacups@momentchillywonderfulshallotwutface-7xx-umiug6f",
+                  "outcome": "already_refused",
+                  "why": "2026-12-24: director judged: not a story \u2014 There is only one gag here, the 'mustache you a question' (must ask you) pun, and the 10.5s clip already holds all of it. The str"
+                },
+                {
+                  "cluster": "kaicenat@vod2888642092/kaicenat-call-camera-2026w40",
+                  "outcome": "narrative_failed",
+                  "why": "scores [72, 76, 79] after 2 revision(s) \u2014 @33s confusing: The call story breaks off at 'I mean if you look' and runs straight into 'just lying'. End the third beat on 'no no, don't mean that' so the walk-back lands cleanly before the jump to the evidence ran; @36s missing_context: 'He said part two,"
+                },
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-bikini-close-2026w41",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The two clips do share one bit (ohnepixel squirming through the same game, ending on 'I may actually get tapped on YouTube'), but almost all of both is sexualized close-ups of a body in a bikini and t"
+                },
+                {
+                  "cluster": "2xrakai@momenthomelyartistictirepjsugar-fhoxfgn1kf13nav5",
+                  "outcome": "already_refused",
+                  "why": "2026-12-24: director judged: not a story \u2014 Neither the stream before nor after the clip shows what caused its moment or what came of it. The clip is a run of shouted \"no\" a"
+                },
+                {
+                  "cluster": "2xrakai@vod2962537590/2xrakai-appear-behind-2026w51",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 Both clips are shouting in a parked or moving car at night, and neither shows what caused it. In the first, the cries of 'stop' come with no visible impact or cause, and the camera ends up on the ceil"
+                },
+                {
+                  "cluster": "scout:joebartolozzi+mcpieoff+yourragegaming/joebartolozzi-mc",
+                  "outcome": "narrative_failed",
+                  "why": "scores [66, 56, 76] after 2 revision(s) \u2014 @17s confusing: Joe says \"He run over me\", but the sampled frames show only his face, a dark panel and a phone, never the hit. Start this beat on the source second where the vehicle strikes him, so the line is a reac; @13s confusing: The McPieOff beat has Ru"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.5,
+              "why": "no title, unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.52,
+              "why": "Christmas call banter, weak payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Jynxzi Christmas Eve Phone Call Starts With \"What Do You Want\" \ud83d\ude02"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.75,
+              "problems": [
+                "Around 4.2s to 5.4s the other caller's camera is badly out of focus, and the face is unreadable at 4.2s. It looks like s",
+                "At 12.5s the streamer leans out of frame and the face is mostly hidden. This is brief."
+              ]
+            }
+          },
+          "took_s": 197.6
         },
         {
           "slug": "clip-20261225-6",

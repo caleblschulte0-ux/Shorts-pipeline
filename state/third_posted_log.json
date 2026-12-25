@@ -30326,14 +30326,32 @@
       "ts": "2026-12-25T20:28:00.000234+00:00"
     },
     "clip-20261225-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/jynxzi/clip/BlushingCuriousCardPeteZaroll-AXu2Ptd-aXUW89rl",
-      "story_key": null,
-      "streamer": "jynxzi",
+      "url": "https://youtube.com/shorts/6d2Ap5n2Kzc",
       "title": "Jynxzi Christmas Eve Phone Call Starts With \"What Do You Want\" \ud83d\ude02",
       "kind": "twitch_clip",
-      "ts": "2026-12-25T20:31:05.850211+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-25T20:31:17.644125+00:00",
+      "uploaded_at": "2026-12-25T20:31:17.644138+00:00",
+      "publish_at": "2026-12-26T09:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261225-jynxzi-christmas-eve-phone-call-starts-with-what-8fb246fa",
+        "tiktok": "queued for 2026-12-26T09:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/jynxzi/clip/BlushingCuriousCardPeteZaroll-AXu2Ptd-aXUW89rl",
+      "streamer": "jynxzi",
+      "series": "chaos",
+      "hook": "Jynxzi's Christmas Eve call started rough \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3807,
+      "banger": 0.5,
+      "cut": {
+        "start": 4.5,
+        "end": 18.8
+      },
+      "director_cut": true
     }
   }
 }
