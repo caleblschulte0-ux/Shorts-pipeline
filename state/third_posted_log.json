@@ -30140,6 +30140,25 @@
         "end": 30.0
       },
       "director_cut": true
+    },
+    "rejected-victoriousabnegatelampbirb-brhvsp0hjrlrdkqw": {
+      "source_url": "https://www.twitch.tv/xqc/clip/VictoriousAbnegateLampBIRB-brhVSp0HjRLRdkQW",
+      "streamer": "xqc",
+      "title": "Xqc wants affirmation from AI",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.32 < 0.35 (Ranting at AI, static diagram)",
+      "ts": "2026-12-25T13:26:56.179521+00:00"
+    },
+    "clip-20261225-1": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/patstaresat/clip/ImportantEndearingDinosaurKeyboardCat-WdetaYtrULV4vSI8",
+      "story_key": null,
+      "streamer": "patstaresat",
+      "title": "PatStaresAt Tries To Lose A Cop And Ends Up On The Highway \ud83d\ude33",
+      "kind": "twitch_clip",
+      "ts": "2026-12-25T13:32:15.412902+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
