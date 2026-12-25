@@ -3,7 +3,7 @@
   "content_series": {
     "chaos": {
       "n": 72,
-      "median_vph": 0.005
+      "median_vph": 0.01
     },
     "fail": {
       "n": 29,
@@ -22,7 +22,7 @@
       "median_vph": 0.01
     },
     "drama": {
-      "n": 7,
+      "n": 6,
       "median_vph": 0.0
     },
     "argument": {
@@ -35,7 +35,7 @@
     },
     "clutch": {
       "n": 2,
-      "median_vph": 0.145
+      "median_vph": 0.14
     }
   },
   "excluded": {
