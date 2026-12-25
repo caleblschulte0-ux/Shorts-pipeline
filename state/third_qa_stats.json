@@ -3,153 +3,6 @@
     {
       "date": "20261219",
       "dry_run": false,
-      "ts": "2026-12-19T15:57:31+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 12,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 170,
-        "with_retention": 101,
-        "with_curve": 8,
-        "fetched_at": "2026-12-19T14:28:24.246066+00:00"
-      },
-      "brain": {
-        "ok": 6,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:kaysan": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261219-1",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.3,
-              "why": "Portuguese, vague, no visible event",
-              "blind": false
-            },
-            "content": {
-              "score": 0.68,
-              "why": "GTA 6 Jason chokes vet, visible",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "TvgNobrega M\u00e9dico Ia Colocar o Jason Para Mimi"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.8,
-              "problems": [
-                "The hook caption sits across the middle of the gameplay for the whole clip. It never covers a face, but it does overlap ",
-                "The facecam panel is fairly small, with a lot of the streamer's background and chair showing."
-              ]
-            }
-          },
-          "took_s": 278.9
-        },
-        {
-          "slug": "clip-20261219-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261219-3",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261219-4",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261219-5",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261219-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
-      "date": "20261219",
-      "dry_run": false,
       "ts": "2026-12-19T20:31:02+00:00",
       "feedback": {
         "snapshot": true,
@@ -5152,6 +5005,224 @@
             }
           },
           "took_s": 306.4
+        },
+        {
+          "slug": "clip-20261224-6",
+          "ok": true,
+          "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261224",
+      "dry_run": false,
+      "ts": "2026-12-25T00:31:06+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 13,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 172,
+        "with_retention": 105,
+        "with_curve": 8,
+        "fetched_at": "2026-12-24T21:33:48.061527+00:00"
+      },
+      "brain": {
+        "ok": 8,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261224-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261224-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261224-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261224-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261224-5",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.32 < 0.35 (Dashcam react, no visible crash)",
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 152,
+                "refused_shown": 15,
+                "scouted": [
+                  {
+                    "premise": "Kai Cenat answers an accusation from Reggie: he says he caught Reggie lying about a 2:32 AM call, then, later in the sam",
+                    "shape": "one_stream",
+                    "n": 5
+                  },
+                  {
+                    "premise": "CaseOh's GTA 6 driving keeps going wrong: a wreck and a frantic getaway, then gridlock and a failed timed drive, then a ",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "GTA 6 wildlife and swamps turn on streamers: SypherPK says he saw Bigfoot, loses his truck in the water and gets eaten b",
+                    "shape": "multi_streamer",
+                    "n": 2
+                  },
+                  {
+                    "premise": "Jynxzi's GTA 6 playthrough is one mishap after another: an early crash-out, driving through a fence, joking that a throw",
+                    "shape": "multi_stream",
+                    "n": 4
+                  },
+                  {
+                    "premise": "ohnepixel keeps getting caught out while playing the dating game Five Hearts Under One Roof 2.",
+                    "shape": "multi_stream",
+                    "n": 3
+                  }
+                ],
+                "vod_arcs": 307,
+                "moments": 40,
+                "candidates": 497,
+                "pool": 2833,
+                "pool_with_vod": 1973,
+                "arc_sizes": [
+                  4,
+                  2,
+                  3,
+                  2,
+                  2,
+                  3,
+                  2,
+                  2,
+                  2,
+                  5
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel",
+                  "outcome": "already_refused",
+                  "why": "2026-12-22: the approved edit, rendered: rendered 21s, outside the 25-90s story band"
+                },
+                {
+                  "cluster": "scout:fredtalksfighting+fruitjamztv+kaicenat+zylok/fredtalks",
+                  "outcome": "narrative_failed",
+                  "why": "scores [66, 79, 79] after 2 revision(s) \u2014 @38s other: The call log is the proof, but the crop cuts off its timestamp at the right edge (only '9/25/26 \u00b7 2:3' shows). Reframe or shrink the shot for 34-42s so the whole '2:32' entry is readable, and move the; @20s pacing: Trim the repeated 'Reggie Reggi"
+                },
+                {
+                  "cluster": "2xrakai@momenthomelyartistictirepjsugar-fhoxfgn1kf13nav5",
+                  "outcome": "already_refused",
+                  "why": "2026-12-24: director judged: not a story \u2014 Neither the stream before nor after the clip shows what caused its moment or what came of it. The clip is a run of shouted \"no\" a"
+                },
+                {
+                  "cluster": "sypherpk@vod2940627025",
+                  "outcome": "already_refused",
+                  "why": "2026-12-24: rendered; critic scored 54 after 2 revision(s) \u2014 @26s confusing: The cut stops mid-sentence on \"It's\" after jumping to an unrelated driving shot. End the last b"
+                },
+                {
+                  "cluster": "scout:caseoh/caseoh-caseoh-cement-2026w49",
+                  "outcome": "render_failed",
+                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 black tail: final frames from 40.6s are solid black \u2014 broken output; freeze: 2.1s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+                },
+                {
+                  "cluster": "tastyteacups@momentchillywonderfulshallotwutface-7xx-umiug6f",
+                  "outcome": "already_refused",
+                  "why": "2026-12-24: director judged: not a story \u2014 There is only one gag here, the 'mustache you a question' (must ask you) pun, and the 10.5s clip already holds all of it. The str"
+                },
+                {
+                  "cluster": "kaicenat@vod2888642092/kaicenat-about-call-2026w40",
+                  "outcome": "narrative_failed",
+                  "why": "scores [64, 54, 58] after 2 revision(s) \u2014 @0s missing_context: The caption says Kai answers Reggie's accusation, but the cut never says what Reggie accused him of. 'He tried to manipulate my cameraman' sounds like Kai accusing Reggie. Include the moment where Kai; @7s confusing: Kai switches between"
+                },
+                {
+                  "cluster": "scout:ishowspeed+sypherpk/ishowspeed-sypherpk-alligator-almo",
+                  "outcome": "narrative_failed",
+                  "why": "scores [74, 76, 70] after 2 revision(s) \u2014 @0s confusing: The opening line starts mid-thought ('But I'm losing control') over a calm streamer and a stuck boat, while he talks about a car. Start on a complete line, or open on the moment an alligator is visibl; @8s weak_payoff: No alligator is clearly "
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.7,
+              "why": "visible weird crash, clear moment",
+              "blind": false
+            },
+            "content": {
+              "score": 0.32,
+              "why": "Dashcam react, no visible crash",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 19.8
         },
         {
           "slug": "clip-20261224-6",

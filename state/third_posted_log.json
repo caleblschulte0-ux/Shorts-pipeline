@@ -29995,6 +29995,24 @@
       "rejected_by": "qa",
       "rejected_why": "vision: Word captions are printed on top of the footage's own captions, leaving unreadable jumbles ('Really RETIRE. retired' at ; vision: Sharp picture fills only about a third of the canvas, not the intended three quarters; faces are still readable, but it ",
       "ts": "2026-12-24T21:33:37.683506+00:00"
+    },
+    "rejected-animatedcleartofugowskull-ciflveddzvlpkjat": {
+      "source_url": "https://www.twitch.tv/xqc/clip/AnimatedClearTofuGOWSkull-CIFLVEdDZvLPkJAt",
+      "streamer": "xqc",
+      "title": "xQc Picks A Human Over Conscious ChatGPT Agents \ud83e\udd16",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Picture is a thin strip, only about a third of the canvas height instead of about three quarters; the rest is blurred pa; vision: The ChatGPT reply bubble that carries the clip, and the trolley question, are too small to read on a phone; vision: xQc's facecam is tiny in the top-left corner, ",
+      "ts": "2026-12-25T00:30:25.889757+00:00"
+    },
+    "rejected-tenuousplayfulcasetteceilingcat-mw5ntuysejsqr8-8": {
+      "source_url": "https://www.twitch.tv/caseoh_/clip/TenuousPlayfulCasetteCeilingCat-mw5ntUYsEjSqr8-8",
+      "streamer": "caseoh_",
+      "title": "weird car accident",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.32 < 0.35 (Dashcam react, no visible crash)",
+      "ts": "2026-12-25T00:31:06.795473+00:00"
     }
   }
 }
