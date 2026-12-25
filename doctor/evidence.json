@@ -1,22 +1,32 @@
 {
   "schema": "shorts-doctor-evidence/v1",
-  "date": "20261224",
-  "judged_date": "20261223",
+  "date": "20261225",
+  "judged_date": "20261224",
   "alarm": {
-    "date": "20261223",
+    "date": "20261224",
     "ok": false,
     "alarms": [
       {
+        "code": "short_slate_third",
+        "severity": "warning",
+        "detail": "third: 5/6 posted for 20261224.",
+        "fix": "Some slots failed or were skipped. The per-video reason is in that day's run log."
+      },
+      {
+        "code": "no_posts_trending",
+        "severity": "critical",
+        "detail": "trending: ZERO videos posted for 20261224 (registry wants 3).",
+        "fix": "Check the trending workflow run for 20261224. A day that ships nothing has never once turned a check red \u2014 that is why this alarm exists."
+      },
+      {
         "code": "doctor_reviewer_silent",
         "severity": "critical",
-        "detail": "No doctor findings filed since 20260908 (106 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
+        "detail": "No doctor findings filed since 20260908 (107 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
         "fix": "An empty backlog looks identical whether every finding was ruled or nobody filed one. Check the doctor scheduled task in the ChatGPT app; it writes doctor/reports/<date>.json. The repo side is waiting and needs no changes."
       }
     ],
     "notes": [
-      "chatgpt finalizer: artifact present",
-      "third: 7/6 posted",
-      "trending: 3/3 posted"
+      "chatgpt finalizer: artifact present"
     ],
     "deferred": false
   },
@@ -4414,13 +4424,12 @@
     }
   },
   "recent_commits": [
-    "b0a3a37 2026-12-24 claim: mailbox verdicts 2026-12-24T12:21Z [skip ci]",
-    "6102b9e 2026-12-24 claim: mailbox verdicts 2026-12-24T12:18Z [skip ci]"
+    "aaaad46 2026-12-25 claim: mailbox verdicts 2026-12-25T04:48Z [skip ci]",
+    "e21843c 2026-12-25 claim: mailbox verdicts 2026-12-25T03:48Z [skip ci]"
   ],
   "channel_performance": {
     "trending": {
       "posted_by_day_14d": {
-        "2026-12-10": 6,
         "2026-12-11": 6,
         "2026-12-12": 6,
         "2026-12-13": 6,
@@ -4452,7 +4461,6 @@
     },
     "third": {
       "posted_by_day_14d": {
-        "2026-12-10": 8,
         "2026-12-11": 5,
         "2026-12-12": 6,
         "2026-12-13": 3,
@@ -4466,11 +4474,12 @@
         "2026-12-21": 5,
         "2026-12-22": 5,
         "2026-12-23": 7,
-        "2026-12-24": 5
+        "2026-12-24": 5,
+        "2026-12-25": 2
       },
-      "total_posted": 770,
-      "attempted": 2014,
-      "rejected_or_pending": 1244
+      "total_posted": 772,
+      "attempted": 2026,
+      "rejected_or_pending": 1254
     },
     "analytics_curiosity": {
       "videos": 1,
@@ -4515,40 +4524,40 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 172,
+      "videos": 170,
       "top_by_vph": [
         {
           "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-          "vph": 3.87,
-          "views": 231
+          "vph": 3.22,
+          "views": 232
         },
         {
           "title": "ohnePixel Thinks The Game Is Doing It On Purpose \ud83d\ude2d",
-          "vph": 0.62,
-          "views": 12
-        },
-        {
-          "title": "CaseOh Yells \"What Are You Doing\" At Goo Goo Gaga Baby Talk \ud83d\ude2d",
-          "vph": 0.36,
-          "views": 15
+          "vph": 0.63,
+          "views": 20
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.35,
+          "vph": 0.34,
           "views": 175
         },
         {
           "title": "Jynxzi Reacts To Mbappe Goal After He Breaks Defender's Ankles",
-          "vph": 0.32,
-          "views": 50
+          "vph": 0.31,
+          "views": 52
+        },
+        {
+          "title": "CaseOh Yells \"What Are You Doing\" At Goo Goo Gaga Baby Talk \ud83d\ude2d",
+          "vph": 0.28,
+          "views": 15
         }
       ],
       "full_data": "state/analytics_third/latest.json"
     },
     "retro_briefs": [
-      "retro/20261221/brief.json",
       "retro/20261222/brief.json",
-      "retro/20261223/brief.json"
+      "retro/20261223/brief.json",
+      "retro/20261224/brief.json"
     ],
     "format_scoreboard": "python scripts/format_scoreboard.py",
     "longform": {
