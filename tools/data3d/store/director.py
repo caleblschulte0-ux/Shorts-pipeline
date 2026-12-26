@@ -70,6 +70,9 @@ def _ease(u):
     u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
 
 
+RECOIL_EDGE = 0.16      # a recoil never leaves him closer than this share of the width to either edge
+
+
 class Shot:
     def __init__(self, G, place):
         """G: the harness's globals (a story's shots.py passes globals()); place: this beat's name in script.json 'sets'"""
@@ -717,6 +720,20 @@ class Shot:
                 p0, yaw_keep = d._obj_loc(t)[0], d._obj_loc(t)[1]
                 t1 = t + (hold if hold is not None else max(0.45, 0.9 * math.hypot(*self._lens_xy(arg)[:2])))
                 q = self._lens_xy(arg); n = 8                       # knocked back on his heels: he never turns away (a walk turned him and whipped his head)
+                # HE STAYS IN THE PICTURE (preview judge 2026-12-23, of a 0.4 m recoil from a mark a third of the way
+                # in: "against the left edge, partly cropped"). The throw is shortened until his body is still
+                # RECOIL_EDGE inside the frame at the lens of that moment; the event moves him, it does not lose him.
+                try:
+                    from bpy_extras.object_utils import world_to_camera_view as _w2c_
+                    f_ = self.sc.frame_current; self.sc.frame_set(_F(t1)); bpy.context.view_layer.update()
+                    k_ = 1.0
+                    for _ in range(8):
+                        u_ = _w2c_(self.sc, self.cam, Vector((p0.x + q.x * k_, p0.y + q.y * k_, 0.25))).x
+                        if RECOIL_EDGE <= u_ <= 1.0 - RECOIL_EDGE: break
+                        k_ *= 0.7
+                    self.sc.frame_set(f_)
+                    if k_ < 1.0: print(f"RECOIL: shortened to {k_:.2f} of {tuple(arg)} so he stays in frame (u {u_:.2f})", flush=True); q = q * k_
+                except Exception as ex_: print(f"RECOIL: frame check skipped ({ex_})", flush=True)
                 for k in range(n + 1):
                     u = k / n; e = 1.0 - (1.0 - u) ** 2.2
                     d._kobj(t + (t1 - t) * u, loc=(p0.x + q.x * e, p0.y + q.y * e), rot=yaw_keep)
