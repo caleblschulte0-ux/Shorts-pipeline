@@ -539,7 +539,7 @@ def shot5():
     s.hero(u=0.25, height=0.42, yaw=42)
     rt, fh, yc = basis(s)
     s.enter((-0.3, 0.1), t1=0.12)
-    lev = K.cyl("jack handle", (0, 0, 0.5), 0.013, 0.34, steel("jack handle steel"), rot=(0, RAD(90), math.atan2(rt.y, rt.x)), v=14)
+    lev = K.cyl("jack handle", (0, 0, 0.5), 0.009, 0.34, steel("jack handle steel"), rot=(0, RAD(90), math.atan2(rt.y, rt.x)), v=14)
     s.lever(lev, 0.3, throw=0.13)
     bpy.context.view_layer.update()
     f = Vector((rt.x, rt.y, 0)).normalized()
