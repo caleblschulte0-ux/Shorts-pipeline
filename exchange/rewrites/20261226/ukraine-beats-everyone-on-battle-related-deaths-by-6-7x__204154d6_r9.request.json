@@ -1,7 +1,7 @@
 {
  "schema": "shorts-rewrite-request/v1",
  "id": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x__204154d6_r9",
- "filed": "2026-12-26T12:23:08Z",
+ "filed": "2026-12-26T12:25:56Z",
  "status": "open",
  "channel": "explainer",
  "slug": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x",
@@ -147,8 +147,8 @@
  ],
  "judge": null,
  "prior_rejection": [
-  "still held by the gate: thesis: seg1 ('battle deaths') does not continue the story of the headline ('Homicides fell, but battle deaths and heating days tell different stories') — brain: Does not follow from beat 0; it's just another unrelated metric, not a consequence.",
-  "still held by the gate: thesis: seg2 ('heating degree days') does not continue the story of the headline ('Homicides fell, but battle deaths and heating days tell different stories') — brain: Does not follow from beat 1; introduces a separate metric without causal link."
+  "still held by the gate: thesis: seg1 ('battle deaths') does not continue the story of the headline ('Homicides fell, but battle deaths and heating days tell different stories') — brain: Does not follow from beat 0; it's a separate fact rather than a consequence or contrast tied to the homicide decline",
+  "still held by the gate: thesis: seg2 ('heating degree days') does not continue the story of the headline ('Homicides fell, but battle deaths and heating days tell different stories') — brain: Does not follow from beat 1; introduces an unrelated metric without a logical link to the previous beat"
  ],
  "rules": [
   "The PREMISE must be CONCRETE: the TITLE or HOOK names the story's own subject plainly (a word its topics or data are labelled with) and promises a specific surprise, threat or scale the viewer can picture. The video says the number; the hook says what it means.",
