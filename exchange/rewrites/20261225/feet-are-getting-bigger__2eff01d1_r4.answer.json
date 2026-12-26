@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "feet-are-getting-bigger__2eff01d1_r4",
+  "slug": "feet-are-getting-bigger",
+  "by": "chatgpt",
+  "written_at": "2026-12-26T12:21:08Z",
+  "title": "Why larger shoes can still pinch: foot length, foot width, and what adult weight cannot explain",
+  "hook": "The old average shoe size would now pinch the average wearer’s toes.",
+  "closing": "If the length fits but the sides pinch, try a wider shoe instead of guessing at the cause.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "foot length",
+      "say": "The average UK men’s shoe size reached 10. That is longer than the old average, so the same size won’t fit everyone."
+    },
+    {
+      "topic": "foot width",
+      "say": "Among women surveyed, 67 percent said their feet widened in adulthood. A bigger size won’t necessarily fix a narrow fit."
+    },
+    {
+      "topic": "adult weight",
+      "say": "In England, 66 percent of adults were overweight or obese. That population figure does not show what caused anyone’s feet to widen."
+    }
+  ]
+}
