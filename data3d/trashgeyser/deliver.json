@@ -1,18 +1,15 @@
 {
   "deliver": false,
-  "why": "78 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "why": "74 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
   "fixes": [
-    "Reframe seg0 so the whole rig is visible, spin and lower the auger into the hill, and have Data run it",
-    "Move the hook title above or below the vent so the plume and flying trash are unobstructed from the first frame",
-    "Place the hook's spoken caption on the road area, clear of Data's face",
-    "Have Data flinch, duck or drop the bag when the hill erupts in the hook",
-    "In seg1 use a spreading glow with bubbling and a kettle that boils over in his hands to land the boiling-water comparison",
-    "In seg2 have Data strain to hold the cover or valve shut as the dome lifts it",
-    "Add texture, debris and sharper edges to the eruption plume in the closing shot"
+    "seg2: give the cover liner seams and tie-downs, begin the bulge immediately, and have Data fight to hold it down.",
+    "Hook: move the title clear of the plume or shrink it, and brighten the vent so flying trash reads at once.",
+    "seg1: bring Data closer to camera, turn him toward the heat, and make the kettle visibly boil over.",
+    "Closing: thin the foreground trash and brighten the gas pocket so the drill strike is the clear focal point."
   ],
   "best_take": {
-    "run": "51877902489",
+    "run": "51921224668",
     "verdict": "ship",
-    "score": 78
+    "score": 74
   }
 }

@@ -1,9 +1,9 @@
 {
-  "score": 78,
+  "score": 74,
   "verdict": "ship",
   "dimensions": {
     "hook": 3,
-    "data_demo": 4,
+    "data_demo": 3,
     "mascot": 2,
     "craft": 2,
     "pace": 2,
@@ -14,27 +14,27 @@
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "Every frame is the same rendered landfill world (bags, bins, drill rig, buried trash); nothing off topic in hook@0.3 through payoff@-0.4."
+      "evidence": "Every frame is a built 3D scene of the landfill, rig and buried trash; no stock or AI cutouts in hook@0.3 through payoff@-0.4."
     },
     "decorative_mascot": {
       "present": false,
-      "evidence": "Borderline: he mostly stands and reacts in seg0 and seg2, but he probes the ground with a thermometer (seg0:start), carries a kettle past the heat for the boiling-water line (seg1:mid), and works a red-handled control as the trash blows (payoff@-1.8)."
+      "evidence": "He has a job in most scenes: probing the ground with a thermometer that steams (seg0:mid to end), carrying a kettle past the heat (seg1:mid), and working a red-handled control underground as the trash blows (payoff@-1.8). seg2 is the weakest, with one hand resting on a pipe."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No number cards; each beat is a staged physical scene, e.g. the glowing reaction growing through the trash in seg1:start to seg1:end."
+      "evidence": "No number cards; heat is a growing fireball (seg1:start to end) and pressure is a swelling cover (seg2:end)."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest static stretch is 0.0s; steam builds across seg0, the fireball grows across seg1, and the dome swells across seg2."
+      "evidence": "Measured longest static is 0.0s and the longest hold is 2.58s; steam, fireball, dome and debris all change between frames."
     },
     "empty_void": {
       "present": false,
-      "evidence": "Frames are filled with hills, trash, rig and sky; dark_fraction is 0.0. The lower road in hook@0.3 is plain but not a void."
+      "evidence": "Frames are filled with trash, hills and machinery; seg1 is dark brown but packed with debris, and the measured dark fraction is 0.0."
     },
     "unreadable": {
       "present": false,
-      "evidence": "Captions and title are large white text with a black outline and read clearly in every frame, e.g. hook@1.5 and seg1:mid. The dome covers the 'DRY GARBAGE' dumpster sign in seg2:end, but that is an incidental prop."
+      "evidence": "White outlined captions stay legible in every frame, including over the busy plume in hook@1.5 and the debris in payoff@-1.8; none are cut off or overlapped."
     }
   },
   "motion": {
@@ -45,8 +45,8 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.167,
-    "effective_fps": 20.0,
+    "duplicate_ratio": 0.157,
+    "effective_fps": 20.2,
     "max_dup_run": 14,
     "measured": true,
     "frozen_ratio": 0.025,
@@ -54,72 +54,67 @@
     "max_frozen_run": 6,
     "judder_ratio": 0.0,
     "judder_fps": 24.0,
-    "held_s": 2.88,
+    "held_s": 2.58,
     "max_dup_at_s": 21.92,
     "duration_s": 28.25
   },
   "judge": "headless-claude",
   "weakest_scene": {
-    "id": "seg0",
-    "index": 0,
+    "id": "seg2",
+    "index": 2,
     "failure_class": "weak_demonstration",
-    "visible_evidence": "seg0:start, seg0:mid and seg0:end hold the same framing: Data stands beside a tilted thermometer while steam drifts over a rig cropped at the right edge. No crew is visible, the drill does not visibly descend, and the caption covers part of the thermometer in seg0:mid.",
-    "root_cause": "The narration is about a crew sent up to cool the hill, but the scene shows only a parked rig and a reaction shot, so the action in the line is never performed.",
-    "repair_goal": "Bring the whole rig into frame with the auger visibly turning and biting into the hill, have Data operate it or lead the crew up, and keep the caption clear of the thermometer so its rising reading can be seen."
+    "visible_evidence": "At seg2:start and seg2:mid Data stands with a hand on a stub of pipe while a low grey shape sits at the right edge; only by seg2:end has it become a big plain dark dome with a black puddle in front.",
+    "root_cause": "The cover reads as a featureless grey ball rather than a landfill liner under pressure, its swelling comes late, and Data's hand on the pipe has no clear link to it.",
+    "repair_goal": "Make the cover recognisable as a stretched liner with seams, straps or weights, start it bulging from the first second, and have Data visibly struggle to hold it down or plug the leaking pipe as black liquid spurts out."
   },
   "depictions": [
     {
       "id": "seg0",
       "kind": "bespoke",
       "bespoke": 2,
-      "proves_claim": 1,
-      "note": "A real landfill set with a rig and thermometer, but the drilling and cooling are not acted out; only steam changes."
+      "proves_claim": 2,
+      "note": "Drill rig on the dump with steam building as Data probes the ground with a thermometer; the setting is specific, but the thermometer is a generic heat cue and its reading is not legible."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
       "bespoke": 3,
       "proves_claim": 2,
-      "note": "A glowing reaction spreads through buried trash in cross-section, so cooking from the inside reads at once; it looks more like an explosion than boiling-water heat, with the kettle as the only temperature cue."
+      "note": "Cutaway of buried trash with a glowing reaction spreading through it and a steaming kettle; shows cooking from inside, though the fireball looks more like an explosion than slow heat."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
-      "bespoke": 3,
-      "proves_claim": 3,
-      "note": "The cover swells into a huge dome while black liquid pools out below, so trapped pressure reads without words."
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "Cover inflates into a dome and black liquid pools out; the idea is right, but the dome is plain and hard to identify as a landfill cover."
     },
     {
       "id": "closing",
       "kind": "bespoke",
       "bespoke": 3,
       "proves_claim": 3,
-      "note": "A cutaway shows the pipe in the buried trash and a brown plume hurling bins into the sky; cause and effect are in one shot."
+      "note": "Split surface and underground view, with the drill pipe reaching a glowing gas pocket and trash and dark plume blasting upward; cause and effect are in one picture."
     }
   ],
-  "one_line": "A clear cause-and-effect story told in bespoke landfill scenes with a strong eruption payoff, held back by a static drill-crew beat and a mascot who mostly watches.",
+  "one_line": "A clear cause-and-effect story told with subject-made 3D scenes, opening on the eruption and ending on why it happened; the trapped-gas beat is the soft spot.",
   "problems": [
-    "seg0: the drill crew is never shown and the rig is cropped at the right edge, so the beat is Data standing by a thermometer while steam drifts",
-    "hook@0.3 to hook@2.2: the title sits over the vent where the plume leaves the hill, hiding the eruption's most important point",
-    "hook@0.3 to hook@2.2: the spoken caption runs across Data's face and covers most of his head by hook@2.2",
-    "hook: Data walks a small bag toward a pickup with no visible reaction to the eruption behind him",
-    "seg1: the heat reads as a fireball explosion rather than a slow cook at boiling-water temperature",
-    "seg2: Data only rests a hand on a pipe while the dome swells, so he is not causing or fighting the pressure",
-    "payoff@-1.8 and payoff@-0.4: the brown plume is a soft, blurry column that looks less finished than the detailed trash around it"
+    "seg2: the swelling cover is a featureless grey dome that is hard to identify, and it stays small until late in the beat.",
+    "seg2: Data mostly stands with a hand on a pipe, with no clear effect on the pressure building beside him.",
+    "hook@0.3 to hook@2.2: the large title and the caption sit over the erupting trash and plume, and trees and shadow darken the vent, so the eruption is less striking than it should be.",
+    "seg1: Data walks past facing away from the fireball, so his kettle gag is small and easy to miss.",
+    "payoff@-1.8: the closing frame is crowded and dark, and the gas pocket at the drill tip competes with similar green-lit trash."
   ],
   "fixes": [
-    "Reframe seg0 so the whole rig is visible, spin and lower the auger into the hill, and have Data run it",
-    "Move the hook title above or below the vent so the plume and flying trash are unobstructed from the first frame",
-    "Place the hook's spoken caption on the road area, clear of Data's face",
-    "Have Data flinch, duck or drop the bag when the hill erupts in the hook",
-    "In seg1 use a spreading glow with bubbling and a kettle that boils over in his hands to land the boiling-water comparison",
-    "In seg2 have Data strain to hold the cover or valve shut as the dome lifts it",
-    "Add texture, debris and sharper edges to the eruption plume in the closing shot"
+    "seg2: give the cover liner seams and tie-downs, begin the bulge immediately, and have Data fight to hold it down.",
+    "Hook: move the title clear of the plume or shrink it, and brighten the vent so flying trash reads at once.",
+    "seg1: bring Data closer to camera, turn him toward the heat, and make the kettle visibly boil over.",
+    "Closing: thin the foreground trash and brighten the gas pocket so the drill strike is the clear focal point."
   ],
-  "run": "51877902489",
+  "run": "51921224668",
   "best_take": {
-    "run": "51877902489",
+    "run": "51921224668",
     "verdict": "ship",
-    "score": 78
+    "score": 74
   }
 }
