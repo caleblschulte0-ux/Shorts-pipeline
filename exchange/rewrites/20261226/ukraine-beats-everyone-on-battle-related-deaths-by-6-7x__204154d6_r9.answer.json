@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x__204154d6_r9",
+  "slug": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x",
+  "by": "chatgpt",
+  "written_at": "2026-12-26T12:24:06Z",
+  "title": "Homicide Rates, Battle Deaths, and Heating Days: How a Bar Chart Can Mislead",
+  "hook": "On the wrong chart, a heating bar can tower over a homicide rate.",
+  "closing": "Before comparing bar heights, look for the missing unit. It can reverse the impression.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "homicide rates",
+      "say": "The rate fell to 5.2 homicides per hundred thousand people. Strip away the denominator and that bar suddenly looks like a tiny death toll."
+    },
+    {
+      "topic": "battle deaths",
+      "say": "Ukraine led with 68,097 battle deaths. Beside the unlabeled homicide bar, the total dwarfs a rate it can’t actually be compared with."
+    },
+    {
+      "topic": "heating degree days",
+      "say": "Now add Greece’s 23,795 heating degree days. It towers over the homicide rate too, even though nobody is counting lives."
+    }
+  ]
+}
