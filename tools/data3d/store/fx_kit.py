@@ -2098,13 +2098,14 @@ def spill(name, centre, r=1.0, col="#0B0A09", rough=0.05, seed=0, z=0.03):
 
 @element("water", "open water: a dark, glossy surface with two scales of moving waves that mirrors the real sky "
                   "(sea, harbour, lake); never a flat blue plane")
-def water(area=(-20, 20, 4, 60), z=0.0, col="#0E2A30", wave=0.5, rough=0.06, drift=(0.15, 0.05), name="water", swell=None):
+def water(area=(-20, 20, 4, 60), z=0.0, col="#0E2A30", wave=0.5, rough=0.06, drift=(0.15, 0.05), name="water", swell=None, foam=1.0):
     """a sheet of water over area (x0, x1, y0, y1) at height z. wave: how rough the surface is (0 a pond, 1 a choppy
     sea). It needs a FX.sky to mirror. Returns dict(water, mat)."""
     m = bpy.data.materials.new(name + " mat"); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes["Principled BSDF"]
     N = nt.nodes.new; L = nt.links.new
     bs.inputs["Base Color"].default_value = (*K.lin(col), 1); bs.inputs["Roughness"].default_value = rough
     bs.inputs["IOR"].default_value = 1.33; bs.inputs["Specular IOR Level"].default_value = 0.6
+    foam_k = foam
     rough = min(rough, 0.07); bs.inputs["Roughness"].default_value = rough   # water mirrors its sky and banks; a matt sheet reads as paint
     tc = N("ShaderNodeTexCoord"); mp = N("ShaderNodeMapping"); mp.name = "water drift"; L(tc.outputs["Object"], mp.inputs["Vector"])
     big = N("ShaderNodeTexNoise"); big.noise_dimensions = '4D'; big.inputs["Scale"].default_value = 0.9; big.inputs["Detail"].default_value = 3; big.inputs["Roughness"].default_value = 0.55
@@ -2132,7 +2133,7 @@ def water(area=(-20, 20, 4, 60), z=0.0, col="#0E2A30", wave=0.5, rough=0.06, dri
     near = N("ShaderNodeMapRange"); near.clamp = True; near.inputs[1].default_value = 0.97; near.inputs[2].default_value = 0.55; near.inputs[3].default_value = 0.0; near.inputs[4].default_value = 1.0
     L(ao.outputs["AO"], near.inputs[0])
     shal = N("ShaderNodeMixRGB"); shal.inputs[2].default_value = (0.85, 0.88, 0.84, 1); L(cur.outputs[0], shal.inputs[1])
-    sh = N("ShaderNodeMath"); sh.operation = 'MULTIPLY'; sh.inputs[1].default_value = 0.32; L(near.outputs[0], sh.inputs[0]); L(sh.outputs[0], shal.inputs[0])
+    sh = N("ShaderNodeMath"); sh.operation = 'MULTIPLY'; sh.inputs[1].default_value = 0.32 * min(1.0, foam_k + 0.25); L(near.outputs[0], sh.inputs[0]); L(sh.outputs[0], shal.inputs[0])
     fn = N("ShaderNodeTexNoise"); fn.noise_dimensions = '4D'; fn.inputs["Scale"].default_value = 16.0; fn.inputs["Detail"].default_value = 4; L(mp.outputs["Vector"], fn.inputs["Vector"])
     edge = N("ShaderNodeMath"); edge.operation = 'MULTIPLY_ADD'; edge.inputs[1].default_value = 1.7; edge.inputs[2].default_value = -0.95; L(near.outputs[0], edge.inputs[0])
     lace = N("ShaderNodeMath"); lace.operation = 'ADD'; L(edge.outputs[0], lace.inputs[0]); L(fn.outputs["Fac"], lace.inputs[1])
@@ -2140,7 +2141,8 @@ def water(area=(-20, 20, 4, 60), z=0.0, col="#0E2A30", wave=0.5, rough=0.06, dri
     crest = N("ShaderNodeMapRange"); crest.clamp = True; crest.inputs[1].default_value = 0.98 - 0.12 * wave; crest.inputs[2].default_value = 1.08 - 0.12 * wave; crest.inputs[4].default_value = 0.2 + 0.6 * wave
     L(hsum.outputs[0], crest.inputs[0])
     foam = N("ShaderNodeMath"); foam.operation = 'MAXIMUM'; foam.name = "water foam"; L(ef.outputs[0], foam.inputs[0]); L(crest.outputs[0], foam.inputs[1])
-    fc = N("ShaderNodeMixRGB"); fc.inputs[2].default_value = (0.9, 0.9, 0.87, 1); L(foam.outputs[0], fc.inputs[0]); L(shal.outputs[0], fc.inputs[1])
+    fk = N("ShaderNodeMath"); fk.operation = 'MULTIPLY'; fk.inputs[1].default_value = foam_k; L(foam.outputs[0], fk.inputs[0])   # a still pool has no surf at its shore
+    fc = N("ShaderNodeMixRGB"); fc.inputs[2].default_value = (0.9, 0.9, 0.87, 1); L(fk.outputs[0], fc.inputs[0]); L(shal.outputs[0], fc.inputs[1])
     L(fc.outputs[0], bs.inputs["Base Color"])
     fr = N("ShaderNodeMapRange"); fr.inputs[3].default_value = rough; fr.inputs[4].default_value = 0.6; L(foam.outputs[0], fr.inputs[0]); L(fr.outputs[0], bs.inputs["Roughness"])
     for f in (1, _nf() + 1):
