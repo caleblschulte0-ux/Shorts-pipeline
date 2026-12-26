@@ -30516,6 +30516,16 @@
       "rejected_by": "content gate",
       "rejected_why": "0.32 < 0.35 (mall crowd chatter, no payoff)",
       "ts": "2026-12-26T12:39:20.552772+00:00"
+    },
+    "clip-20261226-1": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/5opka/clip/TubularMoralTofuMau5-gaBS3wiOIO0u5Coi",
+      "story_key": null,
+      "streamer": "5opka",
+      "title": "5opka Shows The Top 5 Bugs In GTA 6",
+      "kind": "twitch_clip",
+      "ts": "2026-12-26T12:48:59.228165+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
