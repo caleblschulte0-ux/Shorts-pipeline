@@ -10,7 +10,7 @@
 | drama | 6 | 0.0 |
 | argument | 4 | 0.025 |
 | jumpscare | 3 | 0.0 |
-| clutch | 2 | 0.13 |
+| clutch | 2 | 0.125 |
 | win | 1 | 0.0 |
 
 Excluded from the content-mix comparison (unclassified / non-series structure):
