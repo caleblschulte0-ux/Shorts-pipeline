@@ -494,10 +494,13 @@ def shot3():
     hit = lf * 0.44 + f * 0.2; hit.z = 0.42
     FX.billow("frost dust", [tuple(hit)], (0.0, 0.0, 0.4), D._F(s.T(t0)), D._F(s.T(t0 + 0.2)), n=12, size=0.045, life=24,
               col=(0.92, 0.95, 0.98), rise=0.25, spread=0.16, seed=4, grow=1.8, dense=0.6)
-    caused(s, pk, pm)
+    chip = s.real("ice_seracs", at=(64, 64, 0), yaw=0, height=0.07, name="ice chip proto")
+    chips = FX.fling([chip], tuple(hit), D._F(s.T(t0)), D._F(s.T(t0)) + 3, n=14, up=(0.25, 0.7), out=(0.25, 0.9), size=(0.6, 1.4), flight=(12, 20), seed=3,
+                     lean=tuple((-lf * 0.5)[:2]), name="ice chip")
+    caused(s, pk, pm, *chips)
     s.subject(hit, 0.6)
     s.act([(0.05, "face", "determined"), (t0 + 0.03, "face", "surprised", 1.2)])
-    nm = ["tundra ground", "frozen ground ice", "buried ice", "village house", "pickaxe", "frost dust", "cutaway", "ground", "Data"]
+    nm = ["tundra ground", "frozen ground ice", "buried ice", "village house", "pickaxe", "frost dust", "ice chip", "cutaway", "ground", "Data"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("under two wooden houses, in front of ground cut open to show dark frozen soil with blocks of blue-white ice in it, Data swings a pickaxe into the frozen wall and it bounces off with a puff of frost",
               [pk], 0.1, 0.95, moves=[pk])
@@ -516,17 +519,22 @@ def shot4():
     for c in cut["fill"]:
         _keyscale(s, c, [(0.0, tuple(c.scale)), (0.18, tuple(c.scale)), (0.7, tuple(v * 0.12 for v in c.scale)), (1.0, tuple(v * 0.05 for v in c.scale))])
     foot = cut["P"](0.0, 0.0) - fh * 0.5
-    mud = FX.mire((foot.x, foot.y), r=4.0, level=-0.2, seed=9, name="thaw mud")
+    mud = FX.mire((foot.x, foot.y), r=4.0, level=-0.2, seed=9, name="thaw mud", tint="#33251A", wet=0.62)
     for t_, lv in ((0.0, -0.2), (0.2, -0.2), (0.7, 0.05), (1.0, 0.1)):
         mud.location.z = lv; mud.keyframe_insert("location", frame=D._F(s.T(t_)))
     tq = cut["P"](1.3, 1.7) + fh * 0.6
     tipped(s, tops[1], tq, [(0.0, 0.0, 0.0), (0.3, 0.0, 0.0), (0.8, 14.0, 0.5), (1.0, 19.0, 0.75)], name="village tip")
-    caused(s, mud, *cut["fill"])
-    s.act([(0.05, "face", "worried"), (0.5, "recoil", (0.0, -0.2)), (0.4, "face", "alarmed", 1.4)])
-    nm = ["tundra ground", "frozen ground ice", "buried ice", "village house", "village tip", "thaw mud", "cutaway", "ground", "Data"]
+    blk = s.real("ice_seracs", at=(0, 0, 0.3), yaw=30, height=0.2, name="frozen block")
+    s.haul(blk, (0.04, -0.26), 0.15, 0.6)
+    sc0 = tuple(blk.scale)
+    for t_, k in ((0.0, 1.0), (0.2, 1.0), (0.6, 0.45), (0.85, 0.06), (1.0, 0.01)):
+        blk.scale = tuple(v * k for v in sc0); blk.keyframe_insert("scale", frame=D._F(s.T(t_)))
+    caused(s, mud, blk, *cut["fill"])
+    s.act([(0.05, "face", "worried"), (0.55, "face", "alarmed", 1.4)])
+    nm = ["tundra ground", "frozen ground ice", "buried ice", "village house", "village tip", "thaw mud", "frozen block", "cutaway", "ground", "Data"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("at the foot of ground cut open under two wooden houses, the blocks of ice in the dark soil shrink away, wet brown mud wells up around Data's feet and drives him back, and a house on top tips over",
-              [mud], 0.1, 0.95)
+    s.happens("at the foot of ground cut open under two wooden houses, the blocks of ice in the dark soil shrink away, a block of the ice Data carries in both arms melts away, wet brown mud wells up around his feet, and a house on top tips over",
+              [blk], 0.1, 0.95, moves=[blk])
     return s.done()
 
 
@@ -539,15 +547,15 @@ def shot5():
     s.hero(u=0.25, height=0.42, yaw=42)
     rt, fh, yc = basis(s)
     s.enter((-0.3, 0.1), t1=0.12)
-    lev = K.cyl("jack handle", (0, 0, 0.5), 0.009, 0.34, steel("jack handle steel"), rot=(0, RAD(90), math.atan2(rt.y, rt.x)), v=14)
+    lev = K.cyl("jack handle", (0, 0, 0.5), 0.009, 0.24, steel("jack handle steel"), rot=(0, RAD(90), math.atan2(rt.y, rt.x)), v=14)
     s.lever(lev, 0.3, throw=0.13)
     bpy.context.view_layer.update()
     f = Vector((rt.x, rt.y, 0)).normalized()
-    jq = Vector((lev.location.x, lev.location.y, 0.0)) + f * 0.2
-    jack = s.real("bottle_jack", at=(jq.x, jq.y, 0.0), yaw=math.degrees(yc) + 30, height=0.95, name="bottle jack")
+    jq = Vector((lev.location.x, lev.location.y, 0.0)) + f * 0.15
+    jack = s.real("bottle_jack", at=(jq.x, jq.y, 0.0), yaw=math.degrees(yc) + 30, height=1.1, name="bottle jack")
     house = s.real("house", at=(0, 0, 0), yaw=math.degrees(yc) - 12, pick=0, height=3.4, name="twitchell house")
     cs = s._extent(house); near = min(c.dot(f) for c in cs); lo = min(c.dot(fh) for c in cs)
-    shift = f * (jq.dot(f) - 0.12 - near) + fh * (jq.dot(fh) + 0.06 - lo)
+    shift = f * (jq.dot(f) - 0.24 - near) + fh * (jq.dot(fh) + 0.06 - lo)
     house.location = Vector(house.location) + Vector((shift.x, shift.y, 0)); bpy.context.view_layer.update()
     hollow = jq + f * 0.6 - fh * 0.1
     z = tundra(s, rt, fh, yc, seed=21, sink=hollow, sr=0.9, sd=0.22)
