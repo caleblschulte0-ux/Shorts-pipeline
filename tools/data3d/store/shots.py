@@ -432,17 +432,23 @@ from bpy_extras.object_utils import world_to_camera_view as _w2c
 # THE CAPTION NEVER COVERS WHAT THE SHOT IS ABOUT (store/director.py SUBJECTS; caaleb 2026-12-21). Where his head and
 # the shot's subjects sit on screen is measured over the shot; of the bands story/assemble.py can use, the one they
 # touch least is stamped into every frame's metadata ("caps=low" / "caps=high"), and the assembler reads it there.
-CAP_BANDS = {"low": (0.275, 0.385), "high": (0.75, 0.85)}   # share of the frame's height, from the BOTTOM
+CAP_BANDS = {"low": (0.275, 0.385), "high": (0.75, 0.85), "mid": (0.46, 0.56)}   # share of the frame's height, from the BOTTOM
+# "mid" is only for the FIRST line of a story with a hook title: the title holds the high band, and in a wide opening
+# his small face sits in the low one (preview judge 2026-12-26: "the spoken caption runs across Data's face and covers
+# most of his head"). The stamp then also says "hook=mid".
 def _caption_band():
     _dir = sys.modules.get("director"); subj = list(getattr(_dir, "SUBJECTS", [])) if _dir else []
-    hb = data.arm.pose.bones.get("head"); score = {k: 0.0 for k in CAP_BANDS}; _f0 = sc.frame_current
+    hb = data.arm.pose.bones.get("head"); score = {k: 0.0 for k in CAP_BANDS}; face = {"low": 0.0, "mid": 0.0}; _f0 = sc.frame_current
     for f in sorted({1 + round((NF - 1) * i / 9) for i in range(10)}):
         sc.frame_set(f); bpy.context.view_layer.update(); spans = []
         if hb is not None:
             ys = [_w2c(sc, sc.camera, data.arm.matrix_world @ v) for v in (hb.head, hb.tail)]
             if all(q.z > 0 for q in ys):
                 lo_, hi_ = min(q.y for q in ys), max(q.y for q in ys); pad = (hi_ - lo_) * 0.35
-                if 0.1 < (ys[0].x + ys[1].x) / 2 < 0.9: spans.append((lo_ - pad, hi_ + pad, 1.0))
+                if 0.1 < (ys[0].x + ys[1].x) / 2 < 0.9:
+                    spans.append((lo_ - pad, hi_ + pad, 1.0))
+                    for k_ in ("low", "mid"):
+                        face[k_] += max(0.0, min(CAP_BANDS[k_][1], hi_ + pad) - max(CAP_BANDS[k_][0], lo_ - pad)) / (CAP_BANDS[k_][1] - CAP_BANDS[k_][0])
         for what, w in subj:
             try: q = _w2c(sc, sc.camera, what.matrix_world.translation if hasattr(what, "matrix_world") else what)
             except ReferenceError: continue
@@ -451,7 +457,8 @@ def _caption_band():
             score[k] += sum(w * max(0.0, min(b1, hi_) - max(b0, lo_)) / (b1 - b0) for lo_, hi_, w in spans)
     sc.frame_set(_f0)
     band = "high" if score["low"] > score["high"] + 0.5 else "low"   # the usual band unless it is clearly the busier one
-    print(f"CAPTIONS shot {SHOT}: {band} (covered: low {score['low']:.1f}, high {score['high']:.1f}; {len(subj)} subject(s))", flush=True)
+    if face["low"] > 1.0 and face["mid"] < face["low"]: band += " hook=mid"     # his FACE decides the first line's band: a caption over the heap is fine, one over his head is not
+    print(f"CAPTIONS shot {SHOT}: {band} (covered: low {score['low']:.1f}, mid {score['mid']:.1f}, high {score['high']:.1f}; {len(subj)} subject(s))", flush=True)
     return band
 try:
     sc.render.use_stamp_note = True; sc.render.stamp_note_text = "caps=" + _caption_band(); sc.render.use_stamp = False

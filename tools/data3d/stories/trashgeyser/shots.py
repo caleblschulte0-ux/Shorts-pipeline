@@ -436,7 +436,7 @@ def shot1():
     suburb(s, rt, fh, yc, houses=0, seed=2)
     for k, (r_, pk) in enumerate(((-9.0, 0), (11.0, 2))):               # the houses stand ASIDE: the hill is the picture
         s.real("house", at=tuple(W(rt, fh, r_, 13.0, 0.0)), yaw=math.degrees(yc), pick=pk, name=f"house {k}")
-    HH, HW = 6.0, 5.0
+    HH, HW = 2.7, 5.0                                   # the vent sits BELOW the hook title: the title covered where the plume leaves the hill
     top = hill(rt, fh, 1.0, 24.0, h=HH, w=HW)
     s.far_clear = [(top.x, top.y, 22.0)]
     big = trash(s, rt, fh, h=1.5, tag="hill")
@@ -445,15 +445,15 @@ def shot1():
     geyser(s, "dump gas smoke geyser", top, -0.6, 0.99, rt * 1.6, size=0.7, n=190, up=9.0, seed=1, life=85, col=(0.2, 0.15, 0.11))
     FX.fling(big, top, -45, D._F(s.T(0.95)), n=110, up=(3.0, 7.0), out=(1.0, 5.0), size=(1.4, 2.4), flight=(40, 64), seed=2, name="debris hill trash")
     s.real("pickup", at=tuple(W(rt, fh, 2.2, 0.2)), yaw=math.degrees(yc) + 90, height=1.5, name="his pickup")
-    bag = s.real("sack", at=(0, 0, 0.3), yaw=20, height=0.3, name="packed sack")
-    s.haul(bag, (0.9, 0.0), 0.2, 0.62)
-    s.follow(0.6, 0.2, 0.62)
+    # the blast MOVES him (preview judge 2026-12-26: "Data walks a small bag toward a pickup with no visible reaction
+    # to the eruption behind him"): he is walking to his truck with free hands, spins to the hill and is driven back
+    s.enter((-0.4, 0.0), t1=0.14)
     s.subject(top, 2.0)
-    s.act([(0.05, "face", "worried"), (0.66, "look", top), (0.74, "face", "alarmed", 1.0)])
-    nm = ["street", "pavement", "lawn", "house", "street tree", "dump hill", "dump gas smoke", "debris", "trash", "hill", "his pickup", "packed sack", "debris"]
+    s.act([(0.0, "face", "worried"), (0.16, "turn", 15), (0.3, "recoil", (0.05, -0.32)), (0.34, "look", top)])
+    nm = ["street", "pavement", "lawn", "house", "street tree", "dump hill", "dump gas smoke", "debris", "trash", "hill", "his pickup", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("on a street of houses under a garbage hill, Data carries a full sack in both hands to a pickup truck while a brown geyser of gas blasts from the top of the hill behind the houses",
-              [bag], 0.1, 0.95, moves=[bag])
+    s.happens("on a street of houses under a garbage hill, Data walks to his pickup truck, spins round and is thrown back on his heels as a brown geyser of gas and garbage blasts from the top of the hill behind the houses",
+              [], 0.1, 0.95)
     return s.done()
 
 
@@ -467,7 +467,7 @@ def shot2():
     rt, fh, yc = basis(s)
     s.enter((0.15, 0.6), t1=0.16)                       # he comes up out of the depth of the shot, toward the lens
     dump(s, rt, fh, yc, seed=1, bags=((-1.6, 2.2, 0.6, 20), (1.9, 3.0, 0.7, 110), (-0.6, 4.4, 0.6, 60), (3.2, 1.8, 0.5, 200)),
-         things=(("drill_rig", 1.25, 3.0, 3.6, -20), ("firefighter", 0.75, 2.3, 1.0, 150), ("farmer", 1.9, 2.0, 1.0, 200), ("trap_gate", -1.9, 3.2, 1.3, 10)))
+         things=(("drill_rig", 0.85, 4.6, 3.6, -20), ("firefighter", -1.15, 2.7, 1.0, 150), ("farmer", -1.75, 3.3, 1.0, 200), ("trap_gate", -2.6, 4.4, 1.3, 10)))   # the whole rig in frame, the crew seen
     # the rig is WORKING: its drill string turns down into the cover and throws up dirt where it bites
     rig = next(o for o in bpy.data.objects if o.name.startswith("dump drill_rig"))
     bpy.context.view_layer.update(); rq = rig.matrix_world.translation; dq = Vector((rq.x, rq.y, 0)) - rt * 0.55 - fh * 0.35
@@ -504,10 +504,10 @@ def shot3():
     cut = FX.cutaway(trash(s, rt, fh, h=0.5, tag="buried"), rt, fh, f0=1.15, H=H, width=12.0, n=620, cover=0.4, seed=11, name="dump buried", rise=True)
     dump(s, rt, fh, yc, seed=5, bags=(), things=(), cut=cut["zfn"])
     ck = cut["P"](-0.9, 1.3, out=0.14)
-    core = FX.ember("pit glow core", ck, r=1.7, strength=3.5, seed=2, normal="wall", yaw=yc)
+    core = FX.ember("pit glow core", ck, r=1.25, strength=0.7, seed=2, normal="wall", yaw=yc, cols=((0.1, 0.0, 0.0), (0.75, 0.07, 0.01), (1.0, 0.42, 0.08)))   # a slow cook, not a fireball
     for t_, k in ((0.0, 0.55), (0.5, 0.8), (1.0, 1.1)):                # and it is spreading
         core.scale = (k, k, 1); core.keyframe_insert("scale", frame=D._F(s.T(t_)))
-    for k, (dx, dz, pw) in enumerate(((0.0, 0.0, 160.0), (0.5, 0.4, 80.0), (-0.5, -0.3, 80.0))):
+    for k, (dx, dz, pw) in enumerate(((0.0, 0.0, 40.0), (0.5, 0.4, 20.0), (-0.5, -0.3, 20.0))):
         s.glow(ck + rt * dx + Vector((0, 0, dz)) - fh * 0.9, power=pw, col=(1.0, 0.25, 0.04), r=0.2, name=f"pit glow {k}")
     FX.billow("pit smoke", [tuple(ck + Vector((0, 0, 0.6)) - fh * 0.1), tuple(ck + rt * 0.5 + Vector((0, 0, 0.8)) - fh * 0.1)], (0.0, 0.0, 1.5), 1, D._F(s.T(0.99)), n=50, size=0.08, life=60,
               col=(0.8, 0.8, 0.8), rise=1.1, spread=0.07, seed=4, grow=2.0, dense=0.6)
@@ -607,8 +607,8 @@ def shot5():
                  (0.46, Vector((top.x, top.y, deep + L / 2)), None), (1.0, Vector((top.x, top.y, deep + L / 2)), None)], by="machine")
     out = -rt * 0.7 - fh * 0.7
     mouth = cut["P"](hr_, H + 0.1, out=0.25)                           # the blast leaves by the hole the drill made, up into the open sky
-    FX.billow("drill hole gas smoke geyser", [tuple(mouth), tuple(pk - fh * 0.1)], tuple(out * 0.3 + Vector((0, 0, 1.6))), D._F(s.T(0.46)), D._F(s.T(0.99)), n=110, size=0.24, life=46,
-              col=BROWN, rise=0.8, spread=0.22, seed=3, grow=2.4)
+    FX.billow("drill hole gas smoke geyser", [tuple(mouth), tuple(pk - fh * 0.1)], tuple(out * 0.3 + Vector((0, 0, 1.6))), D._F(s.T(0.46)), D._F(s.T(0.99)), n=210, size=0.15, life=46,
+              col=(0.2, 0.15, 0.11), rise=0.8, spread=0.2, seed=3, grow=2.2, dense=1.3)   # many small dense puffs: a column with lumps and an edge, not one soft cloud
     FX.fling(trash(s, rt, fh, h=0.34, tag="geyser"), mouth, D._F(s.T(0.47)), D._F(s.T(0.97)), n=120, up=(1.0, 2.6), out=(0.3, 1.6), size=(1.0, 1.7), flight=(26, 46), seed=6,
              lean=(-rt.x * 0.7 - fh.x * 0.5, -rt.y * 0.7 - fh.y * 0.5), name="debris geyser trash")
     caused(s, lev, bit)

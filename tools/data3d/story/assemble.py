@@ -77,12 +77,14 @@ SAFE_L, SAFE_R = 100, 190          # px from the left / right edge
 HOOK_TOP = 270                     # px from the top to the hook's first line
 CAP_BOTTOM = 560                   # px from the bottom to the caption's baseline: the caption ends at y ~1360
 CAP_HIGH_TOP = 300                 # px from the top to the caption when a shot's subject sits in the usual band
+CAP_MID_TOP = 870                  # px from the top to the first line's caption when his face sits in the usual band under the hook title
 ass = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "", "[V4+ Styles]",
        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
        f"Style: Title,DejaVu Sans,112,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,9,3,8,{SAFE_L},{SAFE_R},{HOOK_TOP},1",
        f"Style: Hook,DejaVu Sans,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,8,{SAFE_L},{SAFE_R},{HOOK_TOP},1",
        f"Style: Cap,DejaVu Sans,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,2,{SAFE_L},{SAFE_R},{CAP_BOTTOM},1",
        f"Style: CapHi,DejaVu Sans,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,8,{SAFE_L},{SAFE_R},{CAP_HIGH_TOP},1",
+       f"Style: CapMid,DejaVu Sans,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,8,{SAFE_L},{SAFE_R},{CAP_MID_TOP},1",
        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 # THE OPENING (operator 2026-12-02, "everyone swipes away"; daily/opening.py). A story with `hook_text` puts THOSE
 # words on screen from frame one, big, for the hook line's whole window, and the first line is captioned below like
@@ -130,10 +132,10 @@ for i, w in enumerate(hw):
 # The first line stays low under the hook title. A frame with no stamp (an older render) gets the usual band.
 _frames_sorted = sorted(frames.glob("f*.png"))
 def cap_style(a0, a1):
-    if HOOK_TEXT and (a0, a1) == tuple(win[0]): return "Cap"
     try:
         note = Image.open(_frames_sorted[min(len(_frames_sorted) - 1, int((a0 + a1) / 2 * FPS))]).text.get("Note", "")
     except Exception: note = ""
+    if HOOK_TEXT and (a0, a1) == tuple(win[0]): return "CapMid" if "hook=mid" in note else "Cap"
     return "CapHi" if "caps=high" in note else "Cap"
 # every other line: chunks of up to three words, timed by their length
 _k = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
