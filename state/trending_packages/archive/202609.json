@@ -11555,5 +11555,527 @@
       ],
       "music_vibe": "cinematic"
     }
+  },
+  "20260926": {
+    "01_graph-wind-solar-passed-coal.json": {
+      "format": "graph_race",
+      "slug": "graph-wind-solar-passed-coal",
+      "title": "Wind And Solar Finally Passed Coal",
+      "hook": "Coal lost its lead.",
+      "y_label": "U.S. electricity generated per year (TWh)",
+      "duration": 13,
+      "source": "U.S. Energy Information Administration, Electric Power Annual: annual U.S. generation by energy source, selected years 2010-2024. Wind plus total solar includes utility-scale and small-scale solar; approximate TWh.",
+      "years": [
+        2010,
+        2012,
+        2014,
+        2016,
+        2018,
+        2020,
+        2022,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Wind + solar",
+          "color": "#F9A825",
+          "icon": "EIA",
+          "values": [
+            96,
+            145,
+            200,
+            263,
+            339,
+            427,
+            580,
+            757
+          ]
+        },
+        {
+          "name": "Coal",
+          "color": "#455A64",
+          "icon": "EIA",
+          "values": [
+            1847,
+            1514,
+            1582,
+            1239,
+            1146,
+            774,
+            828,
+            652
+          ]
+        }
+      ],
+      "hashtags": [
+        "wind",
+        "solar",
+        "coal",
+        "electricity",
+        "energy",
+        "renewables",
+        "eia",
+        "data",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto",
+      "_authored_by": "chatgpt-takeover"
+    },
+    "02_graph-streaming-music-buried-cds.json": {
+      "format": "graph_race",
+      "slug": "graph-streaming-music-buried-cds",
+      "title": "Streaming Music Buried The CD",
+      "hook": "The disc stopped spinning.",
+      "y_label": "U.S. recorded-music revenue (billions USD)",
+      "duration": 13,
+      "source": "Recording Industry Association of America U.S. Sales Database and annual revenue reports: nominal estimated retail revenue by format, selected years 2010-2024. Streaming includes paid subscriptions, ad-supported on-demand and related streaming categories; approximate billions.",
+      "years": [
+        2010,
+        2012,
+        2014,
+        2016,
+        2018,
+        2020,
+        2022,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Streaming",
+          "color": "#00C853",
+          "icon": "Spotify",
+          "values": [
+            0.5,
+            1,
+            1.9,
+            4,
+            7.4,
+            10.1,
+            13.3,
+            14.9
+          ]
+        },
+        {
+          "name": "CDs",
+          "color": "#7E57C2",
+          "icon": "RIAA",
+          "values": [
+            3.4,
+            2.5,
+            1.9,
+            1.2,
+            0.7,
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "hashtags": [
+        "streaming",
+        "cd",
+        "music",
+        "spotify",
+        "recording",
+        "riaa",
+        "technology",
+        "data",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "electronic",
+      "bottom_theme": "auto",
+      "_authored_by": "chatgpt-takeover"
+    },
+    "03_graph-online-world-passed-offline.json": {
+      "format": "graph_race",
+      "slug": "graph-online-world-passed-offline",
+      "title": "The Online World Passed The Offline World",
+      "hook": "The internet became majority.",
+      "y_label": "World population (billions)",
+      "duration": 13,
+      "source": "International Telecommunication Union Facts and Figures and World Telecommunication/ICT Indicators, combined with United Nations World Population Prospects: people using the Internet versus population not using it, selected years 2000-2024. Approximate billions.",
+      "years": [
+        2000,
+        2005,
+        2010,
+        2015,
+        2019,
+        2021,
+        2023,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Online",
+          "color": "#1E88E5",
+          "icon": "ITU",
+          "values": [
+            0.4,
+            1,
+            2,
+            3.2,
+            4.1,
+            4.9,
+            5.4,
+            5.5
+          ]
+        },
+        {
+          "name": "Offline",
+          "color": "#6D4C41",
+          "icon": "UN",
+          "values": [
+            5.7,
+            5.5,
+            4.9,
+            4.2,
+            3.6,
+            3,
+            2.6,
+            2.7
+          ]
+        }
+      ],
+      "hashtags": [
+        "internet",
+        "online",
+        "technology",
+        "population",
+        "digital",
+        "itu",
+        "unitednations",
+        "data",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "electronic",
+      "bottom_theme": "auto",
+      "_authored_by": "chatgpt-takeover"
+    },
+    "04_graph-mobile-broadband-left-fixed-behind.json": {
+      "format": "graph_race",
+      "slug": "graph-mobile-broadband-left-fixed-behind",
+      "title": "Mobile Broadband Left Fixed Lines Behind",
+      "hook": "Broadband escaped the wall.",
+      "y_label": "Global subscriptions per 100 people",
+      "duration": 13,
+      "source": "International Telecommunication Union World Telecommunication/ICT Indicators and Facts and Figures 2024: active mobile-broadband and fixed-broadband subscriptions per 100 inhabitants, selected years 2010-2024. Approximate.",
+      "years": [
+        2010,
+        2012,
+        2014,
+        2016,
+        2018,
+        2020,
+        2022,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Mobile broadband",
+          "color": "#00ACC1",
+          "icon": "ITU",
+          "values": [
+            11.5,
+            22.1,
+            32,
+            49.4,
+            69.3,
+            83.2,
+            87.7,
+            95
+          ]
+        },
+        {
+          "name": "Fixed broadband",
+          "color": "#5E35B1",
+          "icon": "ITU",
+          "values": [
+            7.6,
+            9.2,
+            10.4,
+            12.3,
+            14.1,
+            15.8,
+            17.6,
+            19
+          ]
+        }
+      ],
+      "hashtags": [
+        "mobile",
+        "broadband",
+        "internet",
+        "wifi",
+        "telecom",
+        "itu",
+        "technology",
+        "data",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "hiphop",
+      "bottom_theme": "auto",
+      "_authored_by": "chatgpt-takeover"
+    },
+    "05_hoa-garden-property-line.json": {
+      "subreddit": "MaliciousCompliance",
+      "slug": "hoa-garden-property-line",
+      "title": "They Fined My Garden. Their Own Map Canceled It.",
+      "hashtags": [
+        "maliciouscompliance",
+        "hoa",
+        "garden",
+        "property",
+        "neighbors",
+        "receipts",
+        "karma",
+        "shorts"
+      ],
+      "script": "My HOA sent me a $75 fine because my vegetable beds were supposedly in a shared green space. I checked the community map and noticed the green space ended exactly at my fence. The board president still told me to remove everything by Friday. Fine. I requested a formal hearing and brought the plat, my survey, and the same map attached to their violation notice. At the meeting, she insisted the rule was obvious until the property manager enlarged the boundary on the projector. My garden was private. Her decorative stone path, however, crossed three feet into the shared area. The manager asked whether enforcement should be consistent. I said absolutely. The board canceled my fine and gave her thirty days to move the path she had installed without approval. The next newsletter reminded everyone to verify property lines before filing complaints. My tomatoes remained dangerously stationary.",
+      "shots": [
+        {
+          "phrase": "My HOA sent me a $75 fine",
+          "query": "homeowner holding HOA violation letter beside vegetable garden",
+          "image_url": "https://drive.google.com/uc?export=download&id=1NXRRhnBpYVM6jPl-A8-IBm5ghSWL2J3F",
+          "media_origin": "chatgpt_authored",
+          "media_file_id": "1NXRRhnBpYVM6jPl-A8-IBm5ghSWL2J3F",
+          "media_sha256": "e6a57960d4ecbd7b7753247ea539a4b3310786b6548d521bbe64da671da361b4",
+          "media_bytes": 2391646
+        },
+        {
+          "phrase": "the green space ended exactly at my fence",
+          "query": "backyard fence boundary beside raised vegetable beds",
+          "image_url": "https://drive.google.com/uc?export=download&id=1S7flopjok7QsIbBFvX2ocZbdUJvjSmV9",
+          "media_origin": "chatgpt_authored",
+          "media_file_id": "1S7flopjok7QsIbBFvX2ocZbdUJvjSmV9",
+          "media_sha256": "369d61c8e00201274dc3fac7715597e094950eb89d17137c5d4cd232e32961c3",
+          "media_bytes": 3061378
+        },
+        {
+          "phrase": "brought the plat, my survey, and the same map",
+          "query": "property survey and neighborhood plat spread on table",
+          "image_url": "https://drive.google.com/uc?export=download&id=1maB9DETFuwO39io8q4AMnh4lNwm212dv",
+          "media_origin": "chatgpt_authored",
+          "media_file_id": "1maB9DETFuwO39io8q4AMnh4lNwm212dv",
+          "media_sha256": "94dbe7d16e95760522642aa881d848fd94a3e4ee0c8c0452dc1eeaef3f71cb65",
+          "media_bytes": 2409806
+        },
+        {
+          "phrase": "enlarged the boundary on the projector",
+          "query": "community board meeting with property map projected",
+          "image_url": "https://drive.google.com/uc?export=download&id=1lc9IkrlrAEd0szQtymAJaZqVegfxlk_Z",
+          "media_origin": "chatgpt_authored",
+          "media_file_id": "1lc9IkrlrAEd0szQtymAJaZqVegfxlk_Z",
+          "media_sha256": "9fd3ed18bd63ec0d8a2d768b54f6b632f51e67d343ddcf2ffe41cd2bfc90f9c1",
+          "media_bytes": 1868761
+        },
+        {
+          "phrase": "decorative stone path, however, crossed three feet",
+          "query": "decorative stone path crossing lawn property boundary",
+          "image_url": "https://drive.google.com/uc?export=download&id=1RbojL1CkgNHPAgjitbX2bHnalZu_iNjN",
+          "media_origin": "chatgpt_authored",
+          "media_file_id": "1RbojL1CkgNHPAgjitbX2bHnalZu_iNjN",
+          "media_sha256": "a4f79ac2df25e44198b41b3c7b3efc695dde0fbb30047a70a901599a81650e89",
+          "media_bytes": 3320753
+        },
+        {
+          "phrase": "My tomatoes remained dangerously stationary",
+          "query": "healthy tomato plants in raised backyard garden",
+          "image_url": "https://drive.google.com/uc?export=download&id=1A5Q7KXCfvzLv539B-9EibEZImn742g8B",
+          "media_origin": "chatgpt_authored",
+          "media_file_id": "1A5Q7KXCfvzLv539B-9EibEZImn742g8B",
+          "media_sha256": "bf0412e3f06c5d57fc603a88a04998d1aa27bd5951dd2daa1f0c2cc6242552b9",
+          "media_bytes": 2943661
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "$75 fine",
+          "text": "$75 FINE",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "My garden was private",
+          "text": "PRIVATE PROPERTY",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "crossed three feet",
+          "text": "HER PATH CROSSED",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "canceled my fine",
+          "text": "FINE CANCELED",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "tense",
+      "_authored_by": "chatgpt-takeover"
+    },
+    "06_chair-chargeback-marketplace-listing.json": {
+      "subreddit": "TalesFromTheCustomer",
+      "slug": "chair-chargeback-marketplace-listing",
+      "title": "He Said The Chair Vanished. Then He Listed It.",
+      "hashtags": [
+        "customerservice",
+        "chargeback",
+        "furniture",
+        "marketplace",
+        "receipts",
+        "scam",
+        "karma",
+        "shorts"
+      ],
+      "script": "I managed customer pickups at a small furniture store. A man bought a $1,200 leather chair, loaded it himself, then filed a chargeback claiming he never received it. Our signed receipt helped, but he said the signature was forged. Then our salesperson recognized the chair in his public marketplace listing, photographed in the same garage shown on his ID. The listing even said purchased yesterday, changed my mind. Useful detail. We saved screenshots, the loading-dock video, his vehicle plate, and the message where he offered delivery for extra cash. The bank denied the chargeback within two days. He deleted the listing and called us thieves for keeping his payment. My manager offered to accept a normal return under the posted policy. He refused because someone had already bought the chair. So the chair was missing, except for the buyer, the listing, the sale, and the money. A remarkably crowded disappearance.",
+      "shots": [
+        {
+          "phrase": "bought a $1,200 leather chair",
+          "query": "brown leather armchair in small furniture showroom",
+          "pin_query": "leather chair",
+          "pin_context": "furniture store leather chair $1200",
+          "news_query": "leather chair",
+          "news_angle": "The $1,200 leather chair was bought, loaded by the buyer, and later shown in his online listing.",
+          "image_url": "https://drive.google.com/uc?export=download&id=1OZChJTgdnmtpm_59sJvt54Nz8lOrWTiI",
+          "media_evidence": {
+            "content_type": "image/jpeg",
+            "height": 0,
+            "provider": "live.staticflickr.com",
+            "query": "furniture store leather chair $1200",
+            "resolved_by": "entity_media",
+            "source_class": "unverified",
+            "title": "leather chair",
+            "url": "https://live.staticflickr.com/8696/17107904465_5b9923f65b_b.jpg",
+            "verified_at": "2026-09-26T11:40:04Z",
+            "width": 0
+          },
+          "media_origin": "chatgpt_authored",
+          "media_file_id": "1OZChJTgdnmtpm_59sJvt54Nz8lOrWTiI",
+          "media_sha256": "3834427d49b20c363efebcdce3b0ef5522237b013215f79c8aafa79e9fcdac5a",
+          "media_bytes": 2267175
+        },
+        {
+          "phrase": "loaded it himself",
+          "query": "customer loading leather armchair into pickup truck",
+          "image_url": "https://drive.google.com/uc?export=download&id=1_bABrFKgXpMSEOF8VwSoZVAyYUcYLHiX",
+          "media_origin": "chatgpt_authored",
+          "media_file_id": "1_bABrFKgXpMSEOF8VwSoZVAyYUcYLHiX",
+          "media_sha256": "371c99eb05131a35eb0071262ca1905b48b6df547882e4b8b6ce119f46b04b97",
+          "media_bytes": 2145585
+        },
+        {
+          "phrase": "filed a chargeback claiming he never received it",
+          "query": "chargeback dispute on laptop beside furniture receipt",
+          "image_url": "https://drive.google.com/uc?export=download&id=11BeEikUCtIZzLkSAfJF-mFy-8CKMHQwR",
+          "media_origin": "chatgpt_authored",
+          "media_file_id": "11BeEikUCtIZzLkSAfJF-mFy-8CKMHQwR",
+          "media_sha256": "ded9cec3950371c795bfc89a357bd6b41e91c2482c976b38945fd4b30ee0212b",
+          "media_bytes": 1790761
+        },
+        {
+          "phrase": "chair in his public marketplace listing",
+          "query": "leather armchair photographed in residential garage for sale",
+          "pin_query": "public marketplace listing",
+          "pin_context": "online marketplace garage photo listing",
+          "news_query": "public marketplace listing",
+          "news_angle": "The salesperson identified the chair in the buyer's public marketplace listing, which included a photo of the same garage shown on his ID.",
+          "image_url": "https://drive.google.com/uc?export=download&id=1YZX8t9a283Ut4vkjoRDDqL0FjnPUUIib",
+          "media_evidence": {
+            "content_type": "image/jpeg",
+            "height": 0,
+            "provider": "live.staticflickr.com",
+            "query": "online marketplace garage photo listing",
+            "resolved_by": "entity_media",
+            "source_class": "unverified",
+            "title": "public marketplace listing",
+            "url": "https://live.staticflickr.com/4059/4558333143_77e8602a39_b.jpg",
+            "verified_at": "2026-09-26T11:40:20Z",
+            "width": 0
+          },
+          "media_origin": "chatgpt_authored",
+          "media_file_id": "1YZX8t9a283Ut4vkjoRDDqL0FjnPUUIib",
+          "media_sha256": "268c04262e24121ffb259cecd3c15d295433479d662a9589cfbc937baccbf24d",
+          "media_bytes": 2401989
+        },
+        {
+          "phrase": "saved screenshots, the loading-dock video, his vehicle plate",
+          "query": "retail fraud evidence screenshots and loading dock security monitor",
+          "pin_query": "vehicle plate",
+          "pin_context": "license plate car photo evidence",
+          "news_query": "vehicle plate",
+          "news_angle": "The buyer's vehicle plate was captured in the loading-dock video as evidence of his possession of the chair.",
+          "image_url": "https://drive.google.com/uc?export=download&id=1YJdc79jTKHy-foPpUi0GiQ-YfMF0fE20",
+          "media_evidence": {
+            "content_type": "image/jpeg",
+            "height": 0,
+            "provider": "wikimedia",
+            "query": "license plate car photo evidence",
+            "resolved_by": "entity_media",
+            "source_class": "open_or_licensed",
+            "title": "vehicle plate",
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Japanese_car_accident.jpg/1280px-Japanese_car_accident.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "verified_at": "2026-09-26T11:40:34Z",
+            "width": 0
+          },
+          "media_origin": "chatgpt_authored",
+          "media_file_id": "1YJdc79jTKHy-foPpUi0GiQ-YfMF0fE20",
+          "media_sha256": "f04779ab9e4ac66ffa0b819a72d84ad1d81bb9d8a572a25afdae0bfa6d3959e6",
+          "media_bytes": 2078589
+        },
+        {
+          "phrase": "The bank denied the chargeback",
+          "query": "store manager reading successful chargeback decision on computer",
+          "pin_query": "bank",
+          "pin_context": "bank chargeback department",
+          "news_query": "bank",
+          "news_angle": "The bank denied the buyer's chargeback request within two days after reviewing the evidence.",
+          "image_url": "https://drive.google.com/uc?export=download&id=1CVz09V5suNG2s46dVJGMu4wrXiym5HYn",
+          "media_evidence": {
+            "content_type": "image/jpeg",
+            "height": 0,
+            "provider": "wikimedia",
+            "query": "bank chargeback department",
+            "resolved_by": "entity_media",
+            "source_class": "open_or_licensed",
+            "title": "bank",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/London.bankofengland.arp.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+            "verified_at": "2026-09-26T11:40:49Z",
+            "width": 0
+          },
+          "media_origin": "chatgpt_authored",
+          "media_file_id": "1CVz09V5suNG2s46dVJGMu4wrXiym5HYn",
+          "media_sha256": "d4d2cde89ce82429e207a8aa95c70760580958b2d3b899eef8a92da3401cd3bd",
+          "media_bytes": 1870507
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "$1,200 leather chair",
+          "text": "$1,200 CHAIR",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "never received it",
+          "text": "NEVER RECEIVED",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "public marketplace listing",
+          "text": "LISTED FOR SALE",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "denied the chargeback",
+          "text": "CHARGEBACK DENIED",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "deadpan",
+      "_authored_by": "chatgpt-takeover"
+    }
   }
 }
