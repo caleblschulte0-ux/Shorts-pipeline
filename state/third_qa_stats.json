@@ -3,205 +3,6 @@
     {
       "date": "20261221",
       "dry_run": false,
-      "ts": "2026-12-21T19:50:16+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 13,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 171,
-        "with_retention": 99,
-        "with_curve": 7,
-        "fetched_at": "2026-12-21T18:06:14.911506+00:00"
-      },
-      "brain": {
-        "ok": 22,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:nmplol": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261221-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261221-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261221-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261221-4",
-          "ok": false,
-          "render_level": "full",
-          "layout": "wide",
-          "self_healed": false,
-          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin 16:9 strip, about one third of the 9:16 canvas, not the roughly three quarters expected. Mos; vision: After the first ~5s, Jinnytty is no longer visible. The frames",
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "vague reaction, IRL streamer",
-              "blind": false
-            },
-            "content": {
-              "score": 0.45,
-              "why": "Relatable Uber rant, mild payoff",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Jinnytty's Uber Cancels After 10 Minute Wait On Way To Airport"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.62,
-              "problems": [
-                "The sharp picture is a thin 16:9 strip, about one third of the 9:16 canvas, not the roughly three quarters expected. Mos",
-                "After the first ~5s, Jinnytty is no longer visible. The frames show a distant street, dumpsters and passers-by, with no ",
-                "Her face is the only readable subject, and it is in the first two frames only.",
-                "The tiny stream chat overlay and watermark sit inside the strip and are unreadable.",
-                "The hook caption sits in the blurred top band and doesn't cover any face. The strip framing is consistent, but it is not"
-              ]
-            },
-            "self_heal": {
-              "verdict": "skipped",
-              "why": "the first render was already the blur fill; the simple render is the same picture"
-            }
-          },
-          "took_s": 268.2
-        },
-        {
-          "slug": "clip-20261221-5",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "vague title, likely game moment, searche",
-              "blind": false
-            },
-            "content": {
-              "score": 0.55,
-              "why": "GTA 6 robbery, no visible payoff",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Fuslie Accidentally Shoots Hairdresser In The Head In Heist Game"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.7,
-              "problems": [
-                "The hook caption sits low over the gameplay and covers some of the game UI in a few frames.",
-                "The word captions sit directly above the hook line and crowd it.",
-                "At 2.5s, 7.4s and 12.4s the facecam is on top while the game is on the bottom. The pistol/shoot moment isn't clearly vis"
-              ]
-            }
-          },
-          "took_s": 510.8
-        },
-        {
-          "slug": "clip-20261221-6",
-          "ok": false,
-          "error": "RuntimeError: director: clip incomplete (no setup / payoff cut off)",
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "GTA 6 favored, but challenge setup uncle",
-              "blind": false
-            },
-            "content": {
-              "score": 0.6,
-              "why": "GTA 6 challenge, searchable streamer, un",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            }
-          },
-          "took_s": 23.6
-        }
-      ]
-    },
-    {
-      "date": "20261221",
-      "dry_run": false,
       "ts": "2026-12-21T20:25:55+00:00",
       "feedback": {
         "snapshot": true,
@@ -5600,6 +5401,190 @@
             }
           },
           "took_s": 169.2
+        }
+      ]
+    },
+    {
+      "date": "20261226",
+      "dry_run": false,
+      "ts": "2026-12-26T22:56:55+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 15,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 172,
+        "with_retention": 104,
+        "with_curve": 8,
+        "fetched_at": "2026-12-26T19:49:02.779253+00:00"
+      },
+      "brain": {
+        "ok": 16,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:tpain": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:alinity": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261226-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261226-2",
+          "ok": false,
+          "render_level": "full",
+          "layout": "wide",
+          "self_healed": false,
+          "error": "RuntimeError: qa_rejected: render_qa: freeze: 3.7s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: Framing failed: the sharp picture is a landscape strip filling only about a third of the canvas, far short of ",
+          "judges": {
+            "banger": {
+              "score": 0.56,
+              "why": "Visible handshake, mild stakes",
+              "blind": false
+            },
+            "content": {
+              "score": 0.48,
+              "why": "Replayed NBA handshake, rambling comment",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "LosPollosTV Feels Bad For The Man In The LaMelo Handshake"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": [
+                "render_qa: freeze: 3.7s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+              ]
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.72,
+              "problems": [
+                "Framing failed: the sharp picture is a landscape strip filling only about a third of the canvas, far short of three quar",
+                "The strip wastes width on black side margins and the chat column instead of cropping to the handshake, leaving the man i",
+                "LosPollosTV's facecam is a tiny corner box, so the reaction the title promises can't be seen",
+                "Caption mistranscribes the name as \"oh that's Lowe's\" at about 22.6s, which undercuts the 'this man is Los' joke",
+                "Word captions are tiny and barely readable on a phone"
+              ]
+            },
+            "self_heal": {
+              "verdict": "skipped",
+              "why": "the first render was already the blur fill; the simple render is the same picture"
+            }
+          },
+          "took_s": 206.8
+        },
+        {
+          "slug": "clip-20261226-3",
+          "ok": false,
+          "error": "RuntimeError: director: the clip ends mid-sentence on \"to\"",
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.42,
+              "why": "Car flip fail, unknown streamer",
+              "blind": false
+            },
+            "content": {
+              "score": 0.48,
+              "why": "GTA 6 tow fail, too dark",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            }
+          },
+          "took_s": 38.2
+        },
+        {
+          "slug": "clip-20261226-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261226-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261226-6",
+          "ok": true,
+          "skipped": "already posted"
         }
       ]
     }

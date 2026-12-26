@@ -30599,6 +30599,42 @@
         "end": 30.0
       },
       "director_cut": true
+    },
+    "rejected-mildcoldmarjoramarsonnosexy-ewp1o1v20ft3ynxw": {
+      "source_url": "https://www.twitch.tv/valkyrae/clip/MildColdMarjoramArsonNoSexy-EWP1o1V20Ft3ynxw",
+      "streamer": "valkyrae",
+      "title": "Rae respond to Chattys Crashout",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Insider GTA RP talk, nothing happens)",
+      "ts": "2026-12-26T22:51:12.690915+00:00"
+    },
+    "rejected-brainyminiatureskunkprchase-tfqwd_sliytrsrjt": {
+      "source_url": "https://www.twitch.tv/lospollostv/clip/BrainyMiniatureSkunkPRChase-tfQWD_SLIYtRSRJT",
+      "streamer": "lospollostv",
+      "title": "LosPollosTV Feels Bad For The Man In The LaMelo Handshake",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "render_qa: freeze: 3.7s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: Framing failed: the sharp picture is a landscape strip filling only about a third of the canvas, far short of three quar; vision: The strip wastes width on black side margins and the chat column instead of crop",
+      "ts": "2026-12-26T22:54:39.536230+00:00"
+    },
+    "rejected-philanthropicalivefungusosfrog-gul76lu03rnjsvl0": {
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/PhilanthropicAliveFungusOSfrog-GUL76lu03rNJSvl0",
+      "streamer": "stableronaldo",
+      "title": "out of context\ud83d\ude29\ud83d\ude4f",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.22 < 0.35 (Just eating and chatting in car)",
+      "ts": "2026-12-26T22:55:17.756637+00:00"
+    },
+    "rejected-jollybillowingjaguarsmorc-5zrnq4z9xkh5nlfy": {
+      "source_url": "https://www.twitch.tv/tvgnobrega/clip/JollyBillowingJaguarSMOrc-5ZrNQ4z9xkh5nlFY",
+      "streamer": "tvgnobrega",
+      "title": "Capotei o Guicho ruim demais isso hehehe",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "the clip ends mid-sentence on \"to\"",
+      "ts": "2026-12-26T22:56:55.097879+00:00"
     }
   }
 }
