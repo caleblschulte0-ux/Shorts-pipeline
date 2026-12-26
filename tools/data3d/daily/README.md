@@ -444,3 +444,13 @@ story whose first line is quiet.
 `FX.heap` builds the mound itself (packed earth to just under the skin, `core="mud"`) and lays the things on it. Without
 it a tall heap of few things was a shell with daylight under it ("hangs in mid-air in an arch"). `core=None` when the
 heap already sits on a hill made for it.
+
+## Thawed or soaked ground is mud, not a pond: `FX.mire` (2026-12-26)
+
+A stranger's look at a house sinking into meltwater said "the ground reads as a pond, so the house looks flooded,
+not sinking into the ground". Water (`FX.water`) is for rivers, lakes and floods. Ground that has gone soft is
+`FX.mire(centre, r, level)`: a sheet of the scanned mud itself, darker, lumpy and wet enough to shine. Lay it in a
+hollow of the set's ground and key its `location.z` up so it wells up and spreads, or key a thing's z down through
+it so the thing is swallowed. Name it in `caused()`: the thaw moves it, not a hand.
+`FX.cutaway(..., bed=(lo, hi))` sets how deep the fill sits in the face; ice blocks at the default stood proud and
+read as "chunks hanging in mid-air", `bed=(-0.34, -0.14)` beds them.

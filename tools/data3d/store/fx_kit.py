@@ -796,6 +796,28 @@ def ground(kind="gravel", area=(-8, 8, -6, 12), zfn=None, relief=0.06, seed=0, s
     return dict(objects=[g], ground=g, zfn=z, fallback=fallback)
 
 
+def mire(centre, r=3.0, level=0.0, tint="#5A4630", wet=0.22, lumps=0.07, seed=0, name="mire"):
+    """THAWED GROUND IS MUD, NOT A POND (the look, 2026-12-26, of a house sinking into meltwater: "the ground reads as
+    a pond, so the house looks flooded, not sinking into the ground"). A sheet of the scanned mud itself, darker, wet
+    enough to shine and lumpy (`lumps` metres of slump and clod), `r` across at `centre`, lying at height `level`.
+    It is ground, so it takes the sun like the land around it and hides nothing behind a mirror. Lay it in a hollow
+    and key its location.z up (it wells up and spreads to wherever the ground meets it) or key a thing's z down
+    through it (it is swallowed). The set's own ground stays the country (LAND is put back). Returns the object."""
+    land = dict(LAND)
+    def z(x, y):
+        return lumps * (fbm(x * 1.7, y * 1.7, seed) + 0.5 * fbm(x * 5.3, y * 5.3, seed + 7))
+    g = ground("mud", area=(centre[0] - r, centre[0] + r, centre[1] - r, centre[1] + r), zfn=z, seed=seed, step=max(0.05, r / 60.0), tint=tint, name=name)["ground"]
+    LAND.update(land)
+    m = g.data.materials[0].copy(); m.name = name + " wet"; g.data.materials[0] = m
+    bs = m.node_tree.nodes.get("Principled BSDF")
+    if bs is not None:
+        for l in list(bs.inputs["Roughness"].links): m.node_tree.links.remove(l)
+        bs.inputs["Roughness"].default_value = wet
+        if "Specular IOR Level" in bs.inputs: bs.inputs["Specular IOR Level"].default_value = 0.7
+    g.location.z = level
+    return g
+
+
 def heap(protos, centre, n=40, radius=1.6, height=1.2, seed=0, size=(0.8, 1.25), name="heap", zfn=None, core="mud", tint="#6E665A"):
     """A REAL HEAP OF REAL THINGS: n copies of the scanned models in `protos` (the roots s.real() returns) tumbled into
     a mound at `centre`, each turned and tipped its own way, sharing the scans' meshes so a hundred cost what one
@@ -1982,7 +2004,7 @@ def lava_fountain(base=(0, 0, 0), h=12.0, w=1.6, length=0.0, yaw=0.0, clots=900,
 
 
 # ================================================================ WATER
-def cutaway(protos, rt, fh, f0=-0.45, H=5.0, width=14.0, n=260, cover=0.4, seed=0, name="cutaway", rise=False):
+def cutaway(protos, rt, fh, f0=-0.45, H=5.0, width=14.0, n=260, cover=0.4, seed=0, name="cutaway", rise=False, bed=(-0.16, 0.03)):
     """WHAT IS UNDERGROUND IS SHOWN BY CUTTING THE GROUND OPEN (the look, twice, 2026-12-21, of a landfill cooking
     from the inside: "the inside of the hill is never shown, so 'deep' and 'from the inside' have no picture"). He
     stands at the lip of a face cut straight down H metres, `f0` in front of him along the lens's own axes (rt across
@@ -2008,7 +2030,7 @@ def cutaway(protos, rt, fh, f0=-0.45, H=5.0, width=14.0, n=260, cover=0.4, seed=
         c = dup(protos[k % len(protos)]); c.name = f"{name} fill {k}"
         r = rnd.uniform(-width / 2, width / 2); z = -cover - (H - cover) * rnd.random() ** 0.85
         if rise: z += H
-        q = P(r, z, out=rnd.uniform(-0.16, 0.03)); c.location = q              # BEDDED in the face (proud of it, a wall of things read as "bags hanging in the air in front of the wall")
+        q = P(r, z, out=rnd.uniform(*bed)); c.location = q              # BEDDED in the face (proud of it, a wall of things read as "bags hanging in the air in front of the wall")
         kk = rnd.uniform(0.8, 1.3); c.scale = tuple(v * kk for v in c.scale)
         c.rotation_mode = 'XYZ'; c.rotation_euler = (rnd.uniform(0, 6.28), rnd.uniform(0, 6.28), rnd.uniform(0, 6.28)); out.append(c)
     return dict(zfn=zfn, P=P, fill=out)
