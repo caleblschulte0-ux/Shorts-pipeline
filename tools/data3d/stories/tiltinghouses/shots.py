@@ -483,13 +483,15 @@ def shot3():
     s.hero(u=0.36, height=0.42, yaw=35)
     rt, fh, yc = basis(s)
     s.enter((-0.35, 0.0), t1=0.14)
-    cut, tops = frozen_wall(s, rt, fh, yc, 5, f0=1.8)
-    t0 = 0.56; rest = (0.6, 0.4, 0.05); strike = (0.8, 0.4, -0.25)
-    pk, pm = held(s, "pickaxe", [(0.0, rest), (t0 - 0.36, rest), (t0 - 0.17, (0.5, 0.5, 0.28)), (t0, strike), (t0 + 0.08, strike), (t0 + 0.34, rest), (1.0, rest)],
-                  height=0.95, yaw=90, name="pickaxe", side="L", lead=1.1)
-    _keyrot(s, pm, [(0.0, (-10, 0, 90)), (t0 - 0.36, (-10, 0, 90)), (t0 - 0.17, (25, 0, 90)), (t0, (-70, 0, 90)), (t0 + 0.08, (-70, 0, 90)), (t0 + 0.34, (-10, 0, 90)), (1.0, (-10, 0, 90))])
     f = Vector(s.data.forward()); f = Vector((f[0], f[1], 0)).normalized()
-    hit = f * 0.42; hit.z = 0.03
+    lf = Vector((-f.y, f.x, 0)); side = "L"
+    if lf.dot(fh) < 0: lf, side = -lf, "R"                # the wall stands on the side of him that is AWAY from the lens
+    cut, tops = frozen_wall(s, f, lf, yc, 5, f0=0.5)        # ... an arm's length off: the pick lands IN it
+    t0 = 0.56; rest = (0.6, 0.35, 0.05); strike = (0.5, 0.95, 0.3)
+    pk, pm = held(s, "pickaxe", [(0.0, rest), (t0 - 0.36, rest), (t0 - 0.17, (0.6, 0.7, 0.28)), (t0, strike), (t0 + 0.08, strike), (t0 + 0.34, rest), (1.0, rest)],
+                  height=0.95, yaw=90, name="pickaxe", side=side, lead=1.1)
+    _keyrot(s, pm, [(0.0, (-10, 0, 90)), (t0 - 0.36, (-10, 0, 90)), (t0 - 0.17, (25, 0, 90)), (t0, (-70, 0, 90)), (t0 + 0.08, (-70, 0, 90)), (t0 + 0.34, (-10, 0, 90)), (1.0, (-10, 0, 90))])
+    hit = lf * 0.44 + f * 0.2; hit.z = 0.42
     FX.billow("frost dust", [tuple(hit)], (0.0, 0.0, 0.4), D._F(s.T(t0)), D._F(s.T(t0 + 0.2)), n=12, size=0.045, life=24,
               col=(0.92, 0.95, 0.98), rise=0.25, spread=0.16, seed=4, grow=1.8, dense=0.6)
     caused(s, pk, pm)
@@ -497,7 +499,7 @@ def shot3():
     s.act([(0.05, "face", "determined"), (t0 + 0.03, "face", "surprised", 1.2)])
     nm = ["tundra ground", "frozen ground ice", "buried ice", "village house", "pickaxe", "frost dust", "cutaway", "ground", "Data"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("under two wooden houses, in front of ground cut open to show dark frozen soil with blocks of blue-white ice in it, Data swings a pickaxe down into the ground and it bounces off with a puff of frost",
+    s.happens("under two wooden houses, in front of ground cut open to show dark frozen soil with blocks of blue-white ice in it, Data swings a pickaxe into the frozen wall and it bounces off with a puff of frost",
               [pk], 0.1, 0.95, moves=[pk])
     return s.done()
 
@@ -542,7 +544,7 @@ def shot5():
     bpy.context.view_layer.update()
     f = Vector((rt.x, rt.y, 0)).normalized()
     jq = Vector((lev.location.x, lev.location.y, 0.0)) + f * 0.2
-    jack = s.real("bottle_jack", at=(jq.x, jq.y, 0.0), yaw=math.degrees(yc) + 30, height=1.25, name="bottle jack")
+    jack = s.real("bottle_jack", at=(jq.x, jq.y, 0.0), yaw=math.degrees(yc) + 30, height=0.95, name="bottle jack")
     house = s.real("house", at=(0, 0, 0), yaw=math.degrees(yc) - 12, pick=0, height=3.4, name="twitchell house")
     cs = s._extent(house); near = min(c.dot(f) for c in cs); lo = min(c.dot(fh) for c in cs)
     shift = f * (jq.dot(f) - 0.12 - near) + fh * (jq.dot(fh) + 0.06 - lo)
@@ -551,7 +553,7 @@ def shot5():
     z = tundra(s, rt, fh, yc, seed=21, sink=hollow, sr=0.9, sd=0.22)
     tipped(s, house, jq + f * 0.1, [(0.0, -8.0, 0.45), (0.34, -8.0, 0.45), (1.0, -13.0, 0.75)])
     j0 = Vector(jack.location)
-    for t_, dz in ((0.0, 0.0), (0.34, 0.0), (0.7, 0.22), (1.0, 0.42)):
+    for t_, dz in ((0.0, 0.0), (0.34, 0.0), (0.7, 0.16), (1.0, 0.3)):
         jack.location = (j0.x, j0.y, j0.z - dz); jack.keyframe_insert("location", frame=D._F(s.T(t_)))
     mud = meltwater(s, hollow, [(0.0, -0.2), (0.34, -0.18), (1.0, 0.03)], r=4.0)
     caused(s, lev, jack, mud, house)
