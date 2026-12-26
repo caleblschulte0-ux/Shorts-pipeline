@@ -1,0 +1,130 @@
+{
+  "slug": "glaciervolc",
+  "pipeline": "daily",
+  "title": "Why Melting Glaciers Could Wake Up Volcanoes",
+  "hook_text": "MELTING ICE IS WAKING VOLCANOES",
+  "cold_open_shot": 4,
+  "voice": "am_fenrir",
+  "note": "Daily-pipeline 3D short, 2026-12-16. The stranger's pick from the second 2026-12-16 batch. Facts: University of Wisconsin-Madison study presented by Pablo Moreno-Yaeger at Goldschmidt 2025 (Prague, July 8 2025), via EurekAlert and Smithsonian. Checked 2026-12-16.",
+  "pick": {
+    "date": "2026-12-16.b",
+    "id": "glacier_volcanoes",
+    "why": "A link I didn't know existed, with a 2-6x number and a strong eruption picture.",
+    "why_not_first": ""
+  },
+  "brief": {
+    "belief": "ice and fire cancel out: a volcano under a glacier is a volcano kept cold and quiet",
+    "surprise": "the ice is a lid; its weight holds the magma down, and when it melts away the volcanoes erupt more often and harder",
+    "question": "why would melting ice make volcanoes erupt?",
+    "payoff": "thick ice pressed on the magma like a lid; when the ice age ice melted off Chile's volcanoes the pressure dropped and eruptions came two to six times as often",
+    "payoff_line": 4,
+    "hooks": [
+      "Melting glaciers in Chile could wake up the volcanoes buried underneath them.",
+      "The ice on top of these volcanoes was the only thing holding them down.",
+      "Take the ice off a volcano and it erupts more. Scientists just proved it.",
+      "Scientists found the glaciers were a lid on Chile's volcanoes. The lid is melting.",
+      "Glaciers are melting. Under some of them, volcanoes are waiting."
+    ],
+    "hook_pick": "the first: it names the thing and the threat in plain words and leaves the why for line 3"
+  },
+  "learns": [
+    "melting glaciers can make the volcanoes under them erupt more",
+    "scientists in Chile read the layers of old lava and found eruptions nearly stopped during the ice age",
+    "while thick ice age ice sat on them, its weight held the magma down and eruptions stayed rare",
+    "when the ice melted the pressure dropped and eruptions came two to six times as often",
+    "dozens of volcanoes sit under Antarctica's ice, which is melting now"
+  ],
+  "lines": [
+    "Melting glaciers could wake up the volcanoes buried underneath them.",
+    "In 2025, scientists in Chile chipped through layers of old lava and found eruptions nearly stopped during the ice age.",
+    "Thick glaciers sat on top of the volcanoes, and their weight pressed the magma down like a lid.",
+    "When the ice melted, the lid came off, and the magma blasted out harder than before.",
+    "Now the ice is thinning over volcanoes buried in Antarctica. Would you keep a research station parked on top of one?"
+  ],
+  "links": [
+    "so",
+    "but",
+    "so",
+    "so"
+  ],
+  "context": {
+    "who": "scientists",
+    "what": "Melting glaciers could wake up the volcanoes buried underneath them",
+    "when": "In 2025",
+    "where": "In Chile",
+    "why": "their weight pressed the magma down like a lid"
+  },
+  "data": {
+    "finding": "As the ice age glaciers over southern Chile retreated, volcanic activity rose two to six times.",
+    "source": "https://www.eurekalert.org/news-releases/1089948"
+  },
+  "sources": [
+    {
+      "url": "https://www.eurekalert.org/news-releases/1089948",
+      "says": "Researchers from the University of Wisconsin-Madison dated eruptions from six volcanoes in southern Chile, including the now-dormant Mocho-Choshuenco, using argon dating and crystal analysis; thick ice suppressed eruptions, and as the glaciers retreated the release of pressure triggered more explosive eruptions."
+    },
+    {
+      "url": "https://www.smithsonianmag.com/smart-news/melting-glaciers-will-likely-lead-to-more-volcanic-eruptions-study-suggests-now-all-eyes-are-on-antarctica-180986945/",
+      "says": "As the Earth warmed after the last ice age, volcanic activity increased two to six times; at least 100 subglacial volcanoes have been identified in West Antarctica."
+    },
+    {
+      "url": "https://sciencedaily.com/releases/2025/07/250708045654.htm",
+      "says": "The work was presented by Pablo Moreno-Yaeger at the Goldschmidt Conference in Prague in July 2025."
+    }
+  ],
+  "sets": [
+    "andes_volcano_field_camp",
+    "lava_layer_outcrop_sampling",
+    "ice_age_lid_cutaway",
+    "melting_lid_magma_rising",
+    "glacier_blowout_penguin_station"
+  ],
+  "sets_why": "a field camp below a snowy Chilean volcano where the first steam breaks the ice, an outcrop of stacked old lava layers he chips samples from, a cutaway of a mountain with a magma chamber under a thick ice lid, the same cutaway as the lid melts and the magma swells, and an Antarctic research station where a volcano blasts up through the ice beside penguins",
+  "world": {
+    "logline": "Data is a volcano watcher: he plants a seismometer as steam breaks a Chilean glacier, chips old lava layers to date them, piles the ice age lid onto a glowing magma chamber, hauls the melting lid off and watches the magma swell, and flees an Antarctic station with the penguins as a volcano blasts up through the ice",
+    "place": "southern Chile's volcanoes, then Antarctica",
+    "hero": "Data as a volcano watcher",
+    "goal": "show why melting ice makes volcanoes erupt",
+    "time": "now, and the end of the last ice age",
+    "weather": "cold, clear mountain air; steam and ash",
+    "path": [
+      "andes_volcano_field_camp",
+      "lava_layer_outcrop_sampling",
+      "ice_age_lid_cutaway",
+      "melting_lid_magma_rising",
+      "glacier_blowout_penguin_station"
+    ],
+    "continuity": {
+      "the magma": "the same orange-glowing magma in every cutaway and blast"
+    }
+  },
+  "score": [
+    "mystery",
+    "wonder",
+    "dread",
+    "danger",
+    "epic"
+  ],
+  "draft_windows": [
+    [
+      0,
+      4.0
+    ],
+    [
+      4.0,
+      10.2
+    ],
+    [
+      10.2,
+      15.6
+    ],
+    [
+      15.6,
+      21.6
+    ],
+    [
+      21.6,
+      29.0
+    ]
+  ]
+}

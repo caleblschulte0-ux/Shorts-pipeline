@@ -1,0 +1,152 @@
+{
+ "slug": "orange",
+ "pipeline": "daily",
+ "title": "Why Alaska's Rivers Are Turning Orange",
+ "hook_text": "ALASKA'S RIVERS TURNED ORANGE",
+ "cold_open_shot": 3,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-10 (the 15:17 Central run). The stranger's 2026-12-10 ranking put orange_rivers in its order after yamal_craters, which the 07:17 run made. Facts from the National Park Service article on the 2024 Communications Earth & Environment study and CBS News.",
+ "pick": {
+  "date": "2026-12-10",
+  "id": "orange_rivers",
+  "why": "the stranger: a clear river turning bright rust orange is strange and easy to see, and the five steps (thaw, rust, acid, fish leave) teach a real cause with a real number",
+  "why_not_first": "the first in the order, yamal_craters, was made by this morning's run"
+ },
+ "lines": [
+  "Alaska's mountain rivers ran clear for centuries. Now they're turning bright orange.",
+  "In 2018 park scientist Jon O'Donnell hauled his fish trap out of one, and it came up empty.",
+  "As the Arctic warms, the frozen ground along the banks thaws, and whole banks slump into the water.",
+  "That uncovers buried rock full of iron, and the air rusts it bright orange, like a nail left in the rain.",
+  "That rusty water drove the fish out, and it flows on toward villages that drink it. Would you?"
+ ],
+ "links": [
+  "so",
+  "so",
+  "so",
+  "so"
+ ],
+ "context": {
+  "who": "Park scientist Jon O'Donnell",
+  "what": "they're turning bright orange",
+  "when": "In 2018",
+  "where": "Alaska's mountain rivers",
+  "why": "the frozen ground along the banks thaws"
+ },
+ "data": {
+  "finding": "more than 75 Brooks Range streams turned orange in the last decade as permafrost thawed and exposed sulfide minerals; some samples measured pH 2.3 against an average river's 8, and two fish species vanished from the Akillik River (NPS / Communications Earth & Environment 2024)",
+  "source": "https://www.nps.gov/articles/000/new-research-shows-why-arctic-streams-are-turning-orange.htm"
+ },
+ "sources": [
+  {
+   "claim": "clear rivers in Alaska's mountains are turning orange",
+   "says": "they compiled observations of more than 75 orange streams that span more than 600 miles (1,000 km) of remote terrain in Alaska's Brooks Range.",
+   "url": "https://www.nps.gov/articles/000/new-research-shows-why-arctic-streams-are-turning-orange.htm",
+   "publisher": "National Park Service (O'Donnell et al., Communications Earth & Environment, 2024)",
+   "year": 2024
+  },
+  {
+   "claim": "suddenly orange: clear until the last decade",
+   "says": "most orange streams were clear up until the last decade",
+   "url": "https://www.nps.gov/articles/000/new-research-shows-why-arctic-streams-are-turning-orange.htm",
+   "publisher": "National Park Service (O'Donnell et al., Communications Earth & Environment, 2024)",
+   "year": 2024
+  },
+  {
+   "claim": "Jon O'Donnell, a park scientist, first spotted one in 2018",
+   "says": "We first noticed an orange stream in 2018 during regular Arctic stream monitoring",
+   "url": "https://www.nps.gov/articles/000/new-research-shows-why-arctic-streams-are-turning-orange.htm",
+   "publisher": "National Park Service (O'Donnell et al., Communications Earth & Environment, 2024)",
+   "year": 2024
+  },
+  {
+   "claim": "his fish trap came up empty: the fish were gone",
+   "says": "it completely lost two fish species, juvenile Dolly Varden and slimy sculpin.",
+   "url": "https://www.nps.gov/articles/000/new-research-shows-why-arctic-streams-are-turning-orange.htm",
+   "publisher": "National Park Service (O'Donnell et al., Communications Earth & Environment, 2024)",
+   "year": 2024
+  },
+  {
+   "claim": "as the Arctic warms, the frozen ground thaws",
+   "says": "Warmer temperatures are causing permafrost to thaw and release substances",
+   "url": "https://www.nps.gov/articles/000/new-research-shows-why-arctic-streams-are-turning-orange.htm",
+   "publisher": "National Park Service (O'Donnell et al., Communications Earth & Environment, 2024)",
+   "year": 2024
+  },
+  {
+   "claim": "buried rock full of iron rusts orange in the air",
+   "says": "The metal ores were exposed to water and oxygen, causing them to release acid and metals.",
+   "url": "https://www.cbsnews.com/news/why-alaska-rivers-are-turning-orange",
+   "publisher": "CBS News",
+   "year": 2024
+  },
+  {
+   "claim": "rusting iron turns it orange",
+   "says": "oxidized iron is what's turning them orange",
+   "url": "https://www.nps.gov/articles/000/new-research-shows-why-arctic-streams-are-turning-orange.htm",
+   "publisher": "National Park Service (O'Donnell et al., Communications Earth & Environment, 2024)",
+   "year": 2024
+  },
+  {
+   "claim": "it flows toward villages that drink from these rivers",
+   "says": "could also contaminate drinking water supplies for nearby villages",
+   "url": "https://www.nps.gov/articles/000/new-research-shows-why-arctic-streams-are-turning-orange.htm",
+   "publisher": "National Park Service (O'Donnell et al., Communications Earth & Environment, 2024)",
+   "year": 2024
+  },
+  {
+   "claim": "that rusty water drove the fish out",
+   "says": "stream discoloration was associated with dramatic declines in macroinvertebrate diversity and fish abundance.",
+   "url": "https://www.cbsnews.com/news/why-alaska-rivers-are-turning-orange",
+   "publisher": "CBS News",
+   "year": 2024
+  }
+ ],
+ "sets": [
+  "brooks_range_stream_orange_front",
+  "orange_creek_fish_trap",
+  "thawing_riverbank_slump",
+  "rusting_iron_rock_shelf",
+  "village_river_hand_pump"
+ ],
+ "sets_why": "a clear mountain stream in a green-gold Brooks Range valley where an orange tide comes down it, a plank dock on a narrow orange creek under spruce with a winch and a fish trap, a tall frozen riverbank of mud and ice wedges under a hot low sun, a grey rock shelf under a cut of peat where buried rock rusts, and a village of small houses on a wide river with a hand pump at the shore: five different grounds, skies and lights",
+ "world": {
+  "logline": "In a clear Brooks Range stream an orange tide rolls down past Data and he jumps back; on a creek dock he winches up his fish trap and it comes up orange and empty; on a thawing bank the frozen mud slumps into the river beside him; he lifts a slab of peat off buried grey rock and it rusts orange before his eyes; at a village on the river he works the hand pump and orange water gushes into the bucket",
+  "place": "the Brooks Range in Arctic Alaska, mountain valleys of clear streams over frozen ground",
+  "hero": "Data as a river detective: watches the orange come, tests it on fish, finds the thawing bank, uncovers the rusting rock, and pours the result into a glass.",
+  "goal": "show why Alaska's rivers are turning orange",
+  "time": "2018 to now",
+  "weather": "clear Arctic summer light, low sun",
+  "path": [
+   "brooks_range_stream_orange_front",
+   "orange_creek_fish_trap",
+   "thawing_riverbank_slump",
+   "rusting_iron_rock_shelf",
+   "village_river_hand_pump"
+  ],
+  "continuity": {
+   "the stream": "the same clear-to-orange mountain stream in the outdoor shots"
+  }
+ },
+ "draft_windows": [
+  [
+   0,
+   5.0
+  ],
+  [
+   5.0,
+   11.0
+  ],
+  [
+   11.0,
+   16.8
+  ],
+  [
+   16.8,
+   23.0
+  ],
+  [
+   23.0,
+   30.0
+  ]
+ ]
+}

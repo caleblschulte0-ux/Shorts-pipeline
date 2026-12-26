@@ -1,0 +1,109 @@
+{
+ "retell": "Phoenix pavement got so hot in summer 2023 that burn patients jumped by more than half, mostly older men who fell and couldn't get up. The city painted streets pale grey to cool them, but they still hit over 150 degrees, hot enough to burn anyone who falls.",
+ "twist": "The burns weren't from bare feet but from older men who fell and couldn't get back up. Then the pale-grey fix made walkers feel hotter, and the streets still burn.",
+ "payoff": "Mostly yes. The title promises pavement burning people, and the last line, before its question, says even the 'cooled' streets are still over 150 degrees and still burn anyone who falls. That closes the loop on the fallen men from line 2. It lands as 'the fix didn't fix it' rather than a new revelation, so it echoes line 4 more than it escalates past it.",
+ "chain": "1 sets the threat. 2 follows from it (who got burned). 3 explains WHY, which follows from 1, but it steps back from the people of line 2 and is close to 'here is another fact'. 4 follows (so the city tried a fix). It also turns against itself (cooler, but hotter for walkers). 5 turns against 4 (still burns). Line 3 is the weakest link.",
+ "cut": [],
+ "physical": [
+  3,
+  4
+ ],
+ "pictures": [
+  "A sunlit Phoenix street at midday with heat shimmer. A hand touches the asphalt, and a red mark blooms instantly on the skin.",
+  "The same burn-center ward twice, side by side: last summer, 6 beds filled; summer 2023, 10 beds filled. Each new bed holds an older man.",
+  "A cutaway of a black asphalt street under a blazing sun. Sunlight pours in and none bounces back, while an egg fries on the surface beside a pale sidewalk where nothing happens.",
+  "Two Phoenix streets side by side: one black, one sealed pale grey. Glare off the grey street hits a squinting walker who is sweating harder.",
+  "The pale grey street, where an older man has fallen and is lying on it with heat shimmer rising around him. He can't get up."
+ ],
+ "unshowable": [
+  3,
+  4,
+  5
+ ],
+ "stiff": [
+  2,
+  5
+ ],
+ "context": {
+  "who": "Phoenix residents, mostly older men who fell and couldn't get back up",
+  "what": "Pavement got hot enough to burn skin, and burn-center patients rose by more than half; pale-grey sealing cooled streets only slightly",
+  "when": "Summer 2023",
+  "where": "Phoenix",
+  "why": "Black asphalt absorbs almost all sunlight and reaches 170 degrees, so a fall onto it burns, and the grey fix still leaves it above 150"
+ },
+ "learned": "Black asphalt absorbs almost all sunlight and can reach 170°F on a summer afternoon. Sealing it pale grey cools it only 12 degrees, so it still burns at over 150°F.",
+ "score": 70,
+ "pass": false,
+ "problems": [
+  "Lines 3, 4 and 5 hang on temperatures (170, 12, 150 degrees) that only a readout can show. No frame shows a count or a familiar size for a degree.",
+  "Line 3 explains how the heat works but steps away from the people. It reads as 'and here is why asphalt is hot' rather than following from the fallen men.",
+  "Line 2: 'the city's burn center saw its patients jump by more than half' is report-speak. A person would say 'twice as many... ' or 'half again as many people showed up burned'.",
+  "Line 5 opens on 'And' as filler, and 'over 150 degrees' is a third temperature in three lines.",
+  "The payoff restates line 4's failure instead of escalating. The strongest image, an older man who can't get up off the street, appears in line 2 and is never shown again until the last line's abstract 'anyone who falls'."
+ ],
+ "scores": [
+  68,
+  70,
+  72
+ ],
+ "panel": [
+  {
+   "score": 68,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "unshowable": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "stiff": [
+    4,
+    5
+   ]
+  },
+  {
+   "score": 70,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    3,
+    4
+   ],
+   "unshowable": [
+    3,
+    4,
+    5
+   ],
+   "stiff": [
+    2,
+    5
+   ]
+  },
+  {
+   "score": 72,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    3,
+    4
+   ],
+   "unshowable": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "stiff": [
+    5
+   ]
+  }
+ ],
+ "key": "2affa8954ddb651c"
+}

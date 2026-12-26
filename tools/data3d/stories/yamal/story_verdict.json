@@ -1,0 +1,82 @@
+{
+ "retell": "Holes seventy meters wide keep blasting open in Siberia, and it turns out plain snowmelt is the trigger: it seeps down, hits salty pockets that swell, pressure cracks the ground, and the frozen methane blows it open.",
+ "twist": "The cause of giant explosions is something as ordinary as snowmelt.",
+ "payoff": "Yes. The title asks why the ground explodes, and line 1 shows a blast. By line 5 the chain has reached the blast itself: the methane lets go and blows the ground open. The question that ends line 5 is the channel's comment prompt and doesn't count against the payoff.",
+ "chain": "It mostly holds. Line 2 gives the cause. Line 3 happens because of it (the meltwater reaches the salt pockets). Line 4 follows from 3 (they swell and pressure builds), and line 5 follows from 4 (the cracks release the methane). Line 2 opens on a citation ('Since 2014, scientists...') before the story moves on, but it is not a loose fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A ground-level shot of the Siberian tundra with a fresh round crater, dirt and ice chunks still falling. A row of about fifteen buses parked along its rim shows it is seventy meters across.",
+  "A cutaway through the tundra: snow melting on top and meltwater trickling down through cracks into a band of gray, softening ice.",
+  "The same cutaway deeper down: the trickle reaches a dark pocket of salty water, and the pocket bulges and stretches against the ice around it.",
+  "The cutaway again: the swollen pocket presses upward and jagged cracks race up through the ice toward the grass on top, which starts to heave.",
+  "The tundra surface bursts upward in a plume of earth, ice and gas, leaving the open crater."
+ ],
+ "unshowable": [
+  2
+ ],
+ "stiff": [
+  2
+ ],
+ "context": {
+  "who": "Scientists studying the Siberian tundra (not named)",
+  "what": "The frozen ground is blowing out craters up to seventy meters wide",
+  "when": "Since 2014",
+  "where": "Siberia",
+  "why": "Snowmelt seeping into warming ice hits salt-water pockets, pressure builds and cracks the ground, and the trapped methane blows it open"
+ },
+ "learned": "Snowmelt seeping into warming permafrost can build up enough pressure to set off methane blasts that leave craters seventy meters wide.",
+ "score": 74,
+ "pass": false,
+ "problems": [
+  "Line 2 trips the ear: 'Since 2014' doesn't fit with 'found', and 'scientists racing out there found the cause:' sounds like a press release. Try something like 'Scientists have been racing out there since 2014, and the cause turned out to be plain snowmelt.'",
+  "Line 2's 'since 2014' is a date only the voice can state, so no single frame shows it.",
+  "'Who' is only 'scientists', with no team or country, so it is thin.",
+  "'Why it matters' is only hinted at by the word 'warming'. No line says the blasts are spreading or getting more frequent, which would raise the stakes.",
+  "Line 3 says the pockets 'swell like balloons' but never says what swells them (gas or freezing pressure), so the mechanism goes vague just where it should be clearest."
+ ],
+ "scores": [
+  72,
+  74,
+  74
+ ],
+ "panel": [
+  {
+   "score": 72,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [
+    2
+   ],
+   "stiff": [
+    2
+   ]
+  },
+  {
+   "score": 74,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [
+    2
+   ],
+   "stiff": [
+    2
+   ]
+  },
+  {
+   "score": 74,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [
+    2
+   ],
+   "stiff": [
+    2
+   ]
+  }
+ ],
+ "key": "4b6cbb93bb0db12e"
+}

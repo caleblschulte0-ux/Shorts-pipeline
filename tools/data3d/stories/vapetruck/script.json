@@ -1,0 +1,159 @@
+{
+ "slug": "vapetruck",
+ "pipeline": "daily",
+ "title": "Why Garbage Trucks Keep Catching Fire",
+ "hook_text": "GARBAGE TRUCKS KEEP CATCHING FIRE",
+ "cold_open_shot": 2,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-19 (13:17Z run). The stranger's first pick of the 2026-12-19 batch. Facts kept to what was re-read today: Boise State Public Radio, April 22, 2026 (a Republic Services driver ejected a burning load in a Boise parking lot on January 22, 2026 after a lithium-ion battery ignited it; ten truck fires in two years, eight from batteries, five trucks destroyed; the most recent caused by a battery in a vape pen; batteries get hot, bulge and can catch fire before they are even crushed; take them to hazardous waste or battery recycling, never household trash) and Resource Recycling, September 23, 2026 (Fire Rover: August 2026 tied a ten-year high for facility fires; vapes are driving a good number). The candidate's yearly total of 448 could not be re-read today (the page redirected) and is NOT said in the lines.",
+ "pick": {
+  "date": "2026-12-19",
+  "id": "vape_truck_fires",
+  "why": "A burning garbage truck dumping its load in a street is a picture that stops your thumb, it starts with your own kitchen bin, it explains the battery physics, and it comes with a record number that keeps climbing.",
+  "why_not_first": ""
+ },
+ "brief": {
+  "belief": "a dead vape is just trash",
+  "surprise": "the garbage truck itself turns its battery into a fire",
+  "question": "what tiny thing keeps setting garbage trucks on fire, and how?",
+  "payoff": "a dead vape pen: the truck squeezes the trash until its battery heats, bulges and bursts into flame",
+  "payoff_line": 4,
+  "hooks": [
+   "A garbage truck burst into flames, and the cause fits in your pocket.",
+   "One dead vape in the trash can set a whole garbage truck on fire.",
+   "A driver dumped his whole burning load in a parking lot because of one battery.",
+   "Your dead vape is not trash. It is a fire waiting for a garbage truck.",
+   "Something tiny in the trash is destroying garbage trucks."
+  ],
+  "hook_pick": "the first: it shows the shock and holds back the cause, so the viewer waits for line 3 to name it and line 4 to explain it"
+ },
+ "learns": [
+  "a garbage truck caught fire from something pocket-sized",
+  "in Boise in January 2026 the driver dumped the burning load in a parking lot",
+  "it started the night before with a dead battery thrown out in the kitchen trash",
+  "the battery was in a vape pen: the truck squeezes the trash until it heats, bulges and bursts into flame",
+  "the same hauler has had five trucks burn up in two years"
+ ],
+ "lines": [
+  "A garbage truck burst into flames, and the cause fits in your pocket.",
+  "In January 2026 in Boise, Idaho, the driver had to dump the whole burning load in a parking lot.",
+  "It began the night before, when a dead battery went out with somebody's kitchen trash.",
+  "It was inside a vape pen. The truck squeezed the trash until that battery heated up, bulged, and burst into flame.",
+  "Five of that company's trucks have burned up in two years. Where does your dead vape go?"
+ ],
+ "links": [
+  "so",
+  "but",
+  "so",
+  "so"
+ ],
+ "context": {
+  "who": "the driver",
+  "what": "burst into flames",
+  "when": "January 2026",
+  "where": "Boise, Idaho",
+  "why": "that battery heated up, bulged, and burst into flame"
+ },
+ "data": {
+  "finding": "Republic Services told Boise State Public Radio that 10 of its trucks caught fire in two years, 8 of them because of rechargeable batteries in the trash, destroying 5 trucks at more than $400,000 each; on January 22, 2026 a driver ejected a burning load in a Boise parking lot.",
+  "source": "https://www.boisestatepublicradio.org/news/2026-04-22/trash-rechargable-batteries-fire"
+ },
+ "sources": [
+  {
+   "url": "https://www.boisestatepublicradio.org/news/2026-04-22/trash-rechargable-batteries-fire",
+   "says": "A Republic Services driver ejected a load of trash in a Boise parking lot January 22, 2026, after it ignited inside the garbage truck because of a lithium-ion battery."
+  },
+  {
+   "url": "https://www.boisestatepublicradio.org/news/2026-04-22/trash-rechargable-batteries-fire",
+   "says": "Eight were because of rechargeable batteries, which should not be disposed of in household trash."
+  },
+  {
+   "url": "https://www.boisestatepublicradio.org/news/2026-04-22/trash-rechargable-batteries-fire",
+   "says": "Eight fires were caused by batteries thrown in the trash; the most recent was caused by a battery in a vape pen"
+  },
+  {
+   "url": "https://www.boisestatepublicradio.org/news/2026-04-22/trash-rechargable-batteries-fire",
+   "says": "If they get hot and they bulge and they bump into each other they can easily catch on fire before they're even crushed,"
+  },
+  {
+   "url": "https://www.boisestatepublicradio.org/news/2026-04-22/trash-rechargable-batteries-fire",
+   "says": "Klein said the 10 fires in two years have destroyed five trucks, at a replacement cost of more than $400,000 each."
+  },
+  {
+   "url": "https://www.boisestatepublicradio.org/news/2026-04-22/trash-rechargable-batteries-fire",
+   "says": "Items with lithium-ion batteries are considered hazardous waste, and should be disposed of through local hazardous waste or battery recycling programs, never in household trash."
+  },
+  {
+   "url": "https://resource-recycling.com/e-scrap/2026/09/23/facility-fires-remain-high-across-us-canada-in-august/",
+   "says": "Fogelman said the data shows that vapes are driving a good number of incidents."
+  },
+  {
+   "url": "https://www.boisestatepublicradio.org/news/2026-04-22/trash-rechargable-batteries-fire",
+   "says": "Republic has had 10 ten of its trucks catch fire in the last two years."
+  }
+ ],
+ "sets": [
+  "suburb_kerb_truck_fire_jet",
+  "parking_lot_dumped_burning_load",
+  "kerb_cart_vape_drop",
+  "cut_hopper_blade_battery_burst",
+  "truck_yard_five_burnt_hulks"
+ ],
+ "sets_why": "a suburban street where a blue garbage truck rolls up with fire pouring out of its hopper as Data walks up and stops dead, a parking lot where he yanks the dump lever on the truck's own flank and the smoking load pours out beside him, a kerbside trash cart at dusk where he drops a dead battery cell in, the truck's hopper cut open where he shoves the packer blade into the bags with both hands until the battery bursts, and a hauler's yard of five burnt trucks with a red BATTERIES ONLY box",
+ "world": {
+  "logline": "Data follows one dead vape into a garbage truck and out again as a fire: a truck in flames rolls up as he walks the street, in a parking lot he yanks the truck's dump lever and the smoking load pours out, we see the dead battery he dropped in the cart the night before, he shoves the packer blade into the bags himself until the battery bursts, and in a yard of five burnt trucks he drops the next vape into a battery box instead.",
+  "place": "a suburb of Boise, Idaho: a street of houses, a parking lot, the hauler's yard",
+  "hero": "Data as the neighbour whose trash it was",
+  "goal": "find out why the garbage truck caught fire",
+  "time": "one collection morning, the evening before it, then days later",
+  "weather": "clear and dry",
+  "path": [
+   "suburb_kerb_truck_fire_jet",
+   "parking_lot_dumped_burning_load",
+   "kerb_cart_vape_drop",
+   "cut_hopper_blade_battery_burst",
+   "truck_yard_five_burnt_hulks"
+  ],
+  "continuity": {
+   "the truck": "the same blue front-load garbage truck",
+   "the vape": "the same white box vape",
+   "the fire": "the same white-orange battery fire"
+  }
+ },
+ "score": [
+  "dread",
+  "dread",
+  "curiosity",
+  "unease",
+  "curiosity"
+ ],
+ "draft_windows": [
+  [
+   0,
+   5.0
+  ],
+  [
+   5.0,
+   11.5
+  ],
+  [
+   11.5,
+   16.5
+  ],
+  [
+   16.5,
+   24.0
+  ],
+  [
+   24.0,
+   31.0
+  ]
+ ],
+ "storyboard": [
+  "A suburban street of houses on collection morning. A blue garbage truck brakes at the kerb beside Data and a fireball of white-orange flame and black smoke bursts up out of its hopper; he walks up the pavement and stops dead.",
+  "A parking lot. Data stands at the side of the smoking truck and yanks down the red dump lever on its flank; right beside him the tailgate swings up and the whole load of black bags pours out onto the asphalt in a smoking, glowing heap.",
+  "Close at the kerb the night before: an open trash cart with a tied black bag in it. Data walks up holding a fat green battery cell and drops it onto the bag.",
+  "The truck's blue hopper cut open to the lens, full of black bags, with a white box vape standing among them. Data puts both hands on the yellow packer blade and shoves it into the bags himself; they squash against the far wall, and the vape swells, glows red and bursts into a small jet of flame.",
+  "A hauler's yard with five of the blue trucks burnt black in a row. Data walks up from them, holds up a vape and drops it into a red box marked BATTERIES ONLY."
+ ]
+}

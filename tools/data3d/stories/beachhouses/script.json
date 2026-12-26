@@ -1,0 +1,134 @@
+{
+  "slug": "beachhouses",
+  "pipeline": "daily",
+  "title": "Beach Houses in North Carolina Keep Falling Into the Ocean",
+  "hook_text": "HOUSES KEEP FALLING INTO THE SEA",
+  "cold_open_shot": 2,
+  "voice": "am_fenrir",
+  "note": "Daily-pipeline 3D short, 2026-12-16 (the 12-16 fires). The stranger's first pick for 2026-12-16. Facts: AP via CBS News (Aug 2025: at least 11 Rodanthe houses toppled in five years per the National Park Service; two more near collapse as Hurricane Erin's waves hit); NPS physical scientist Michael Flynn via ABC/AP (average erosion 1998-2022 of 9 to 12 feet a year in parts of Rodanthe Beach); barrier islands migrate toward the mainland, sped by sea-level rise (Smithsonian). Checked 2026-12-16.",
+  "pick": {
+    "date": "2026-12-16",
+    "id": "rodanthe_houses_falling",
+    "why": "A whole house tipping into the waves stops your thumb in the first frame, and the barrier-island 'conveyor' gives a real, visible why with a number.",
+    "why_not_first": ""
+  },
+  "brief": {
+    "belief": "a beach house sits on solid ground and the beach in front of it stays put",
+    "surprise": "the whole island is sand rolling toward the mainland, so houses built far back from the water end up standing in the surf",
+    "question": "why does the ocean keep reaching houses that were built far from it?",
+    "payoff": "the Outer Banks are barrier islands that creep toward the mainland, and the sea has eaten two hundred feet of Rodanthe's beach in twenty years, so the shoreline walked out from under the houses",
+    "payoff_line": 4,
+    "hooks": [
+      "Beach houses in North Carolina keep falling into the ocean, one after another.",
+      "These houses were built far from the waves. Now they stand in them.",
+      "Wide dry beach when they were built. Open ocean under them now.",
+      "A family watched their beach house fall into the Atlantic.",
+      "You think the beach stays put. On the Outer Banks it walks away."
+    ],
+    "hook_pick": "the first: it names the thing and the threat, and leaves open why the ocean keeps reaching them until line 4"
+  },
+  "learns": [
+    "beach houses in North Carolina are collapsing into the ocean",
+    "in Rodanthe on the Outer Banks the Park Service has seen eleven fall since 2020",
+    "the houses were built on dry sand far back from the water",
+    "the island is drifting sand: this beach has slid back two hundred feet in twenty years",
+    "the next houses are already standing in the storm surf, and towns must choose whether to keep building"
+  ],
+  "lines": [
+    "Beach houses in North Carolina keep falling into the ocean, one after another.",
+    "In Rodanthe, on the Outer Banks, the Park Service has watched eleven topple into the surf since 2020.",
+    "When families built them, the stilts stood on wide dry sand, far back from the waves.",
+    "But the island is just drifting sand, and this beach has slid back two hundred feet in twenty years.",
+    "Now every storm swell reaches the stilts of the next house in line. Should towns keep building on sand that's walking away?"
+  ],
+  "links": [
+    "so",
+    "so",
+    "but",
+    "so"
+  ],
+  "context": {
+    "who": "the Park Service",
+    "what": "Beach houses in North Carolina keep falling into the ocean",
+    "when": "since 2020",
+    "where": "In Rodanthe, on the Outer Banks",
+    "why": "the island is just drifting sand, and this beach has slid back"
+  },
+  "data": {
+    "finding": "At least eleven Rodanthe houses have toppled into the surf in five years; parts of the beach have retreated over 200 feet in two decades.",
+    "source": "https://www.cbsnews.com/news/photos-rodanthe-homes-near-collapse-outer-banks-hurricane-erin"
+  },
+  "sources": [
+    {
+      "url": "https://www.cbsnews.com/news/photos-rodanthe-homes-near-collapse-outer-banks-hurricane-erin",
+      "says": "At least 11 other houses have toppled into the surf in Rodanthe in the past five years, according to the National Park Service."
+    },
+    {
+      "url": "https://abcnews.go.com/US/wireStory/10-homes-collapsed-carolina-surf-destruction-decades-making-114166949",
+      "says": "Michael Flynn, a physical scientist for the Cape Hatteras National Seashore, said the average annual rate of erosion between 1998 and 2022 ranged from 9 to 12 feet in areas of Rodanthe Beach."
+    },
+    {
+      "url": "https://www.smithsonianmag.com/smart-news/why-homes-are-collapsing-on-cape-hatteras-national-seashore-180980077/",
+      "says": "Barrier islands naturally migrate toward the mainland, and rising seas and storms speed the erosion of their ocean side."
+    },
+    {
+      "url": "https://e360.yale.edu/features/outer-banks-climate-change-flooding",
+      "says": "Areas of Rodanthe have retreated over 200 feet in the last two decades, and are currently losing about 13 feet of beach per year, according to estimates by the National Park Service."
+    }
+  ],
+  "sets": [
+    "rodanthe_stilt_house_surf",
+    "outer_banks_beach_row",
+    "dune_build_day_dry_sand",
+    "barrier_island_cutaway",
+    "storm_swell_next_house"
+  ],
+  "sets_why": "the surf under a stilt house as it tips, the Rodanthe beach row with gaps where houses were, the wide dry sand on the day a house went up, a cutaway of the island rolling toward the mainland, a storm swell climbing the next house's stilts",
+  "world": {
+    "logline": "Data is a beach-house inspector on the Outer Banks: he props a sagging stilt as the surf takes the house anyway, counts the gaps along the beach row, plants a stake on the wide dry sand of build day, cranks the island along like a conveyor in a cutaway, and sandbags the next house as a swell climbs its stilts",
+    "place": "Rodanthe, Outer Banks, North Carolina",
+    "hero": "Data as a beach-house inspector",
+    "goal": "show why the ocean keeps reaching houses built far from it",
+    "time": "a stormy autumn on the Outer Banks",
+    "weather": "grey skies, heavy surf",
+    "path": [
+      "rodanthe_stilt_house_surf",
+      "outer_banks_beach_row",
+      "dune_build_day_dry_sand",
+      "barrier_island_cutaway",
+      "storm_swell_next_house"
+    ],
+    "continuity": {
+      "the houses": "the same grey-shingled stilt houses in every shot"
+    }
+  },
+  "score": [
+    "danger",
+    "dread",
+    "wonder",
+    "mystery",
+    "epic"
+  ],
+  "draft_windows": [
+    [
+      0,
+      4.0
+    ],
+    [
+      4.0,
+      10.5
+    ],
+    [
+      10.5,
+      15.8
+    ],
+    [
+      15.8,
+      21.4
+    ],
+    [
+      21.4,
+      29.0
+    ]
+  ]
+}

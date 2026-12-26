@@ -1,0 +1,333 @@
+{
+ "date": "2026-12-16",
+ "note": "Fourth batch for 2026-12-16 (21:17Z run; earlier batches gave beachhouses, glaciervolc and mexicosink). Six new; michigan_ice_shove, sargassum_record, tornado_alley_east and phoenix_twin_haboobs carried from the earlier batches. konya_sinkholes is groundwater pumping like mexicosink (not yet posted): if picked, stage it as collapse, not subsidence. Scoreboard: posted 3D shorts mostly STALLED near the median; amazon_hot_lake is most like vibrio/brainplastic (warm-water threat, 78/87), konya like sinkhole (74), salt lake like chicagodust, dubai like kipnuk; none most like a FLOP.",
+ "candidates": [
+  {
+   "id": "amazon_hot_lake",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "An Amazon lake got so hot it boiled its own dolphins.",
+   "story": "In the 2023 drought Lake Tefé in Brazil shrank by three quarters and its water reached about 41 C, hotter than a hot tub, all the way to the bottom; more than 150 pink and grey river dolphins died in a week. A Science study in November 2025 found why: shallow water, hard sun, murky water that soaks up heat, and no wind to mix it, and Amazon lakes are warming about 0.6 C a decade.",
+   "seen": "Pink river dolphins circling in a steaming, shrunken brown lake under a blazing sun.",
+   "question": "How did an Amazon lake get hot enough to kill dolphins?",
+   "data": {
+    "finding": "Lake Tefé reached about 41 C (105 F) through its whole two-metre depth in the 2023 drought; more than 150 river dolphins died within a week, and 24 Amazon lakes warmed about 0.6 C a decade over 30 years (Science, November 2025).",
+    "publisher": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/smart-news/water-temperatures-in-amazonian-lakes-hit-hot-tub-levels-killing-fish-and-dolphins-180987672/"
+   },
+   "w5": {
+    "who": "River dolphins of Lake Tefé and the scientists who measured it",
+    "what": "A lake heated to hot-tub temperature and killed its dolphins",
+    "when": "the 2023 drought, study November 2025",
+    "where": "Lake Tefé, Amazonas, Brazil",
+    "why": "Shallow, murky water under strong sun with no wind to mix it heats right to the bottom"
+   },
+   "sources": [
+    "https://www.smithsonianmag.com/smart-news/water-temperatures-in-amazonian-lakes-hit-hot-tub-levels-killing-fish-and-dolphins-180987672/",
+    "https://news.ucsb.edu/2025/022213/hotter-your-average-spa-rising-temps-amazon-lakes-sound-alarm-over-climate-change",
+    "https://www.cbsnews.com/news/dolphins-dead-amazon-lake-water-hotter-jacuzzi-study"
+   ],
+   "beats": [
+    "Dolphins swim in circles in a steaming lake",
+    "The lake shrinks to a quarter, boats stuck on sand",
+    "The sun pours heat into murky shallow water",
+    "The wind dies and nothing mixes the heat",
+    "A thermometer at 41 C, hotter than a hot tub"
+   ]
+  },
+  {
+   "id": "konya_sinkholes",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Turkey's wheat fields are being swallowed by giant holes, nearly seven hundred of them.",
+   "story": "In Turkey's Konya plain, the country's breadbasket, farmers keep finding craters opening overnight in their fields, some deep enough to swallow a house; by December 2025 the disaster agency AFAD had mapped about 700. The why: drought plus thousands of wells pumping groundwater for thirsty crops, so the water that held up caves in the soft limestone below drains away and the roofs fall in.",
+   "seen": "A round crater dozens of metres deep opening in a green wheat field beside a tractor.",
+   "question": "Why are hundreds of giant sinkholes opening in Turkey's farmland?",
+   "data": {
+    "finding": "Turkey's disaster agency AFAD has identified 684 sinkholes in the Konya Basin, driven by drought and groundwater pumping for irrigation (December 2025).",
+    "publisher": "The Star (Reuters)",
+    "url": "https://www.thestar.com.my/news/world/2025/12/23/sinkholes-in-turkey039s-agricultural-heartland-fuel-farmers039-concerns"
+   },
+   "w5": {
+    "who": "Wheat farmers of the Konya plain such as Mustafa Sik",
+    "what": "Hundreds of sinkholes swallowing farmland",
+    "when": "2025",
+    "where": "Konya plain, central Turkey",
+    "why": "Wells drain the groundwater that holds up caves in soluble limestone and the roofs collapse"
+   },
+   "sources": [
+    "https://www.thestar.com.my/news/world/2025/12/23/sinkholes-in-turkey039s-agricultural-heartland-fuel-farmers039-concerns",
+    "https://unu.edu/inweh/article/massive-sinkholes-open-across-turkiye-it-struggles-drought-and-climate-change",
+    "https://www.intellinews.com/number-of-mapped-sinkholes-in-turkey-s-konya-basin-reaches-739-462578/"
+   ],
+   "beats": [
+    "A crater opens in a wheat field next to a tractor",
+    "A farmer's well pumps water out of the ground",
+    "A cutaway: water drains out of a limestone cave",
+    "The cave roof cracks and falls",
+    "A map of the plain dotted with hundreds of holes"
+   ]
+  },
+  {
+   "id": "caspian_shrinking",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "The biggest lake on Earth just hit its lowest level ever, and ports are running out of sea.",
+   "story": "In July 2025 Russian scientists said the Caspian Sea had fallen below its lowest level ever measured, dropping up to 30 cm a year since 2020; ports like Aktau and Baku now dredge to stay open, ships load light, and seals lose their ice-edge breeding grounds. The why: hotter summers evaporate more of it while the Volga, which supplies most of its water, brings less.",
+   "seen": "A cargo ship sitting on cracked dry seabed far from the water at a port.",
+   "question": "Why is the world's biggest lake shrinking so fast?",
+   "data": {
+    "finding": "The Caspian Sea fell to a record low of about 29 metres below sea level in 2025, dropping up to 30 cm a year since 2020; Aktau's depth is about 4.5 m against the 6.5-7 m needed.",
+    "publisher": "The Astana Times",
+    "url": "https://astanatimes.com/2026/01/caspian-seas-decline-hits-economy-infrastructure-and-health/"
+   },
+   "w5": {
+    "who": "Port workers in Aktau and Baku, and the Caspian's seals",
+    "what": "The Caspian Sea at its lowest level ever recorded",
+    "when": "July 2025",
+    "where": "the Caspian Sea, Kazakhstan and Azerbaijan",
+    "why": "More evaporation in hotter summers and less water from the Volga"
+   },
+   "sources": [
+    "https://astanatimes.com/2026/01/caspian-seas-decline-hits-economy-infrastructure-and-health/",
+    "https://www.thestar.com.my/news/world/2025/08/21/azerbaijan-sounds-the-alarm-over-shallowing-of-caspian-sea",
+    "https://www.maritime-executive.com/editorials/why-is-the-world-s-biggest-inland-sea-shrinking"
+   ],
+   "beats": [
+    "A ship grounded far from the water",
+    "The shoreline retreats past a pier",
+    "Heat lifts the sea into the air",
+    "The Volga's flow dwindles into the delta",
+    "Seals lose their breeding ice"
+   ]
+  },
+  {
+   "id": "salt_lake_poison_dust",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Salt Lake City's lake is drying into a cloud of arsenic dust.",
+   "story": "As the Great Salt Lake shrinks, hundreds of square miles of old lakebed are exposed, and University of Utah scientists found arsenic above EPA concern levels in every lakebed sample; wind lifts it into dust storms over two million people. The why: decades of drought and rivers diverted to farms and cities before they reach the lake.",
+   "seen": "A brown dust storm blowing off a white dry lakebed toward the Salt Lake City skyline.",
+   "question": "Why is the Great Salt Lake turning into poison dust?",
+   "data": {
+    "finding": "Every arsenic measurement over 800 square miles of exposed Great Salt Lake bed exceeded what the EPA deems healthy (University of Utah, 2025).",
+    "publisher": "University of Utah",
+    "url": "https://science.utah.edu/faculty/faculty-research/gsl-dust/"
+   },
+   "w5": {
+    "who": "University of Utah scientists and the two million people near the lake",
+    "what": "The drying Great Salt Lake throwing arsenic dust over the city",
+    "when": "2025",
+    "where": "Salt Lake City, Utah",
+    "why": "Drought and rivers diverted before they reach the lake expose its bed to the wind"
+   },
+   "sources": [
+    "https://science.utah.edu/faculty/faculty-research/gsl-dust/",
+    "https://www.usu.edu/ilwa/reports/2022/great-salt-lake/5d-toxic-dust",
+    "https://thinkglobalhealth.org/article/shrinking-shores-rising-risks-great-salt-lake"
+   ],
+   "beats": [
+    "A dust wall rolls off the lakebed onto the city",
+    "The shoreline backs away from a marina",
+    "Rivers are diverted to fields before the lake",
+    "Wind lifts crust off the dry bed",
+    "A sample jar of lakebed dust over the EPA line"
+   ]
+  },
+  {
+   "id": "dubai_year_of_rain",
+   "stake": "extreme",
+   "when": 2024,
+   "hook": "The desert city of Dubai got a year and a half of rain in a single day.",
+   "story": "On 16 April 2024 the UAE recorded its heaviest rain since records began, about 254 mm at one station, more than a year's worth; Dubai airport's runways flooded and cars floated on its highways. People blamed cloud seeding; scientists said no seeding targeted the storm, and that warmer air holds more water, so a normal storm dumped far more.",
+   "seen": "A jumbo jet taxiing through a runway turned into a lake.",
+   "question": "Why did a desert city get a year of rain in one day?",
+   "data": {
+    "finding": "The UAE recorded its heaviest rainfall in 75 years of records on 16 April 2024; experts said no cloud seeding targeted the storm and warmer air holding more water made it heavier.",
+    "publisher": "Al Jazeera",
+    "url": "https://www.aljazeera.com/news/2024/4/18/was-cloud-seeding-responsible-for-the-floodings-in-dubai"
+   },
+   "w5": {
+    "who": "Dubai residents and travellers, and weather scientists",
+    "what": "A year and more of rain in one day flooding Dubai",
+    "when": "16 April 2024",
+    "where": "Dubai, United Arab Emirates",
+    "why": "Warmer air holds more water, so the storm dumped far more rain"
+   },
+   "sources": [
+    "https://www.aljazeera.com/news/2024/4/18/was-cloud-seeding-responsible-for-the-floodings-in-dubai",
+    "https://reading.ac.uk/news/2024/Expert-Comment/Cloud-seeding-did-not-cause-Dubai-floods-expert-says",
+    "https://www.cbsnews.com/news/what-is-cloud-seeding-and-did-it-impact-dubai-floods"
+   ],
+   "beats": [
+    "A jet taxis through a flooded runway",
+    "Cars float on a desert highway",
+    "A cloud-seeding plane that never flew",
+    "Warm air soaks up sea water like a sponge",
+    "A rain gauge overflows past a year's line"
+   ]
+  },
+  {
+   "id": "iceland_mosquitoes",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Iceland was the last mosquito-free country on Earth, until this October.",
+   "story": "In October 2025 insect watcher Björn Hjaltason caught three mosquitoes on wine-soaked ropes at a farm in Kjós, the first ever found living wild in Iceland; the Natural Science Institute confirmed them. The why: Iceland is warming about four times faster than the rest of the northern hemisphere, long enough for mosquito larvae to survive.",
+   "seen": "A mosquito landing on a wine-soaked rope at night in front of a snowy Icelandic farm.",
+   "question": "How did mosquitoes reach the last country without them?",
+   "data": {
+    "finding": "Three Culiseta annulata mosquitoes found in Kjós in October 2025 were the first confirmed in the wild in Iceland, which is warming about four times faster than the northern hemisphere.",
+    "publisher": "NPR",
+    "url": "https://www.npr.org/2025/10/22/nx-s1-5582748/iceland-mosquitoes-first-time"
+   },
+   "w5": {
+    "who": "Björn Hjaltason and Iceland's Natural Science Institute",
+    "what": "The first wild mosquitoes in Iceland",
+    "when": "October 2025",
+    "where": "Kjós, north of Reykjavík, Iceland",
+    "why": "Iceland is warming about four times faster than the rest of the northern hemisphere"
+   },
+   "sources": [
+    "https://www.npr.org/2025/10/22/nx-s1-5582748/iceland-mosquitoes-first-time",
+    "https://e360.yale.edu/digest/iceland-mosquitoes",
+    "https://www.opb.org/article/2025/10/23/mosquitoes-appear-in-iceland-for-the-first-time/"
+   ],
+   "beats": [
+    "A mosquito lands on a wine-soaked rope at night",
+    "A jar with three mosquitoes on a lab bench",
+    "A frozen pond thaws earlier every spring",
+    "Larvae wriggle in warm water that used to freeze",
+    "A cellar where they will wait out the winter"
+   ]
+  },
+  {
+   "id": "michigan_ice_shove",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "In Michigan the frozen lake climbed out of the water and smashed into people's houses.",
+   "story": "In April 2026, after heavy rain and snowmelt flooded Cheboygan County, wind drove the breaking lake ice of Black Lake and Mullett Lake onto shore. The sheets piled into walls of ice that rammed through windows, doors and walls of lakeside homes, in places as high as the roof; one woman's house was damaged beyond repair. The why: a lake's ice sheet is a raft miles wide; when a thaw loosens it from the shore and floodwater lifts it, a steady wind pushes the whole sheet, and the shore is where it has to go.",
+   "seen": "A wall of broken lake ice grinding up a lawn and punching through the side of a lake cottage.",
+   "question": "How does a frozen lake crawl into people's houses?",
+   "data": {
+    "finding": "In April 2026 wind-driven ice shoves on Black Lake and Mullett Lake pushed ice into homes, in places reaching rooftop height, after nearly every waterway in Cheboygan County overflowed.",
+    "publisher": "Associated Press (via WTOP)",
+    "url": "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/"
+   },
+   "w5": {
+    "who": "Lakeside homeowners in Cheboygan County, Michigan",
+    "what": "Ice shoves: lake ice pushed ashore into houses",
+    "when": "April 2026",
+    "where": "Black Lake and Mullett Lake, northern Michigan",
+    "why": "Floodwater lifted and loosened the ice sheet and the wind shoved the whole sheet ashore"
+   },
+   "sources": [
+    "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/",
+    "https://bridgemi.com/michigan-environment-watch/after-floods-ice-chunks-battering-homes-in-northern-michigan/",
+    "https://fortune.com/2026/04/23/its-raining-ice-in-michigan-theyre-mini-glaciers-if-you-will/"
+   ],
+   "beats": [
+    "A wall of ice punches through a lake cottage",
+    "Rain and snowmelt flood the lake and lift the ice",
+    "The ice sheet breaks free of the shore",
+    "Wind shoves the whole sheet up the lawn",
+    "Ice stacks as high as the roof"
+   ]
+  },
+  {
+   "id": "sargassum_record",
+   "stake": "extreme",
+   "when": 2026,
+   "hook": "A seaweed blob bigger than the US is rotting on beaches and gassing tourists.",
+   "story": "In June 2026 about 34 million tons of sargassum floated in the Atlantic belt, and the Gulf of Mexico had almost twice its previous June record. It piles meters high on beaches from Florida to Mexico; as it rots it gives off hydrogen sulfide, the rotten-egg gas. The Great Atlantic Sargassum Belt has grown since 2011, fed by warm water and nutrient-rich currents, and last year's record bloom left enough behind to seed this one.",
+   "seen": "A beach buried under a brown wall of seaweed, waves pushing more in.",
+   "question": "Why is a giant seaweed belt burying beaches every summer now?",
+   "data": {
+    "finding": "About 34 million metric tons of sargassum in June 2026; Gulf June levels almost twice the previous June record.",
+    "publisher": "Associated Press",
+    "url": "https://abcnews.com/International/wireStory/caribbean-gulf-mexico-beaches-swathed-record-levels-seaweed-135269046"
+   },
+   "w5": {
+    "who": "Beachgoers and towns from Florida to Mexico",
+    "what": "Record seaweed piles rotting on beaches",
+    "when": "Summer 2026",
+    "where": "Caribbean and Gulf of Mexico coasts",
+    "why": "Warm water and nutrient-rich currents feed a belt that has grown since 2011"
+   },
+   "sources": [
+    "https://abcnews.com/International/wireStory/caribbean-gulf-mexico-beaches-swathed-record-levels-seaweed-135269046",
+    "https://www.wlrn.org/2026-06-09/record-sargassum-bloom-makes-landfall-along-coastlines-from-florida-to-texas"
+   ],
+   "beats": [
+    "Waves dump a wall of seaweed on a resort beach",
+    "The floating belt stretches across the ocean from space",
+    "Warm river water full of fertilizer feeds it",
+    "Rotting piles bubble rotten-egg gas",
+    "Bulldozers push mountains of it off the sand"
+   ]
+  },
+  {
+   "id": "tornado_alley_east",
+   "stake": "you",
+   "when": 2024,
+   "hook": "Tornado Alley is moving, and it is heading for more people.",
+   "story": "A 2024 study in the Journal of Applied Meteorology and Climatology found tornadoes rising most in southern Mississippi, middle Tennessee and southwestern Kentucky and falling most in northern Texas and southern Oklahoma, with the gain in the cold season. The new zone has more trees, more mobile homes and more storms after dark, when people are asleep.",
+   "seen": "A tornado tearing through a wooded Tennessee town at night, far from the open plains.",
+   "question": "Why is Tornado Alley moving east?",
+   "data": {
+    "finding": "Summer tornadoes fell by 37% while the most new tornadoes turned up east, in southern Mississippi, middle Tennessee and southwestern Kentucky.",
+    "publisher": "Journal of Applied Meteorology and Climatology (via PBS NewsHour)",
+    "url": "https://www.axios.com/2024/06/10/weather-tornado-alley-east"
+   },
+   "w5": {
+    "who": "Tornado researchers and the families in the new alley",
+    "what": "Tornado Alley shifting east",
+    "when": "Study published 2024",
+    "where": "From the Texas plains to Mississippi, Tennessee and Kentucky",
+    "why": "Warm moist air now meets storm winds farther east and in the cold season"
+   },
+   "sources": [
+    "https://www.pbs.org/newshour/nation/tornadoes-are-spinning-up-farther-east-in-u-s-study-finds",
+    "https://www.axios.com/2024/06/10/weather-tornado-alley-east"
+   ],
+   "beats": [
+    "A tornado hits a wooded town at night",
+    "The old alley on the plains goes quiet",
+    "Warm air meets storm winds farther east",
+    "Trees and darkness hide the funnel",
+    "Is your town in the new alley?"
+   ]
+  },
+  {
+   "id": "phoenix_twin_haboobs",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Two walls of dust swallowed Phoenix in one week, and that never happened before.",
+   "story": "In August 2026 two Category 5 haboobs hit Phoenix days apart, with 50 mph winds and a dust wall that turned noon dark; one lasted a record 16 hours. Researchers at Arizona State say it was unprecedented in their records: only the fifth and sixth Category 5 dust storms in 16 years. A storm's cold downdraft slams into dry ground and shoves the dust ahead of it as a wall, and the drier the desert, the more dust it lifts. Drought and heavier storms are expected to make them worse.",
+   "seen": "A brown wall of dust a mile high rolling over Phoenix's freeways and swallowing the skyline.",
+   "question": "How does a thunderstorm build a mile-high wall of dust?",
+   "data": {
+    "finding": "Two Category 5 haboobs struck Phoenix in one week in August 2026, only the fifth and sixth in 16 years; one lasted a record 16 hours.",
+    "publisher": "Associated Press",
+    "url": "https://abcnews.com/US/wireStory/unusually-intense-haboob-dust-storms-strike-phoenix-week-135437676"
+   },
+   "w5": {
+    "who": "Drivers and residents of Phoenix",
+    "what": "Two Category 5 dust storms blacked out the city",
+    "when": "August 2026",
+    "where": "Phoenix, Arizona",
+    "why": "A storm's downdraft hits bone-dry ground and pushes the dust ahead as a wall"
+   },
+   "sources": [
+    "https://abcnews.com/US/wireStory/unusually-intense-haboob-dust-storms-strike-phoenix-week-135437676",
+    "https://ktar.com/arizona-weather-news/twin-category-5-haboobs-a-first"
+   ],
+   "beats": [
+    "A dust wall rolls over a Phoenix freeway and turns noon dark",
+    "A thunderstorm's cold air crashes down and spreads along the ground",
+    "Dry cracked desert dirt is ripped up into the wind",
+    "A car's headlights vanish a few feet ahead in the brown-out",
+    "A second wall comes back days later, bigger"
+   ]
+  }
+ ]
+}

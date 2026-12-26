@@ -1,0 +1,158 @@
+{
+ "slug": "tiltinghouses",
+ "pipeline": "daily",
+ "title": "Why Houses in Alaska Are Sinking Into the Ground",
+ "hook_text": "THIS HOUSE IS SINKING",
+ "cold_open_shot": 1,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-26: the second of the 12-21 blind ranking, taken after trashgeyser (the first) was made and stalled at 74-78. Staged so Data's own hands do the event in every shot. Facts: NPR, 3 Apr 2024 (Wilson Twitchell's house in Kasigluk, a Yup'ik village of about 450, is sinking, one side so far that neighbours' knees are at the kitchen window; 'We try to jack up the house, but there's no solid'; permafrost once frozen year-round has begun to thaw, a frozen mixture of ice, rock and dirt; formerly solid ground has turned swampy); Alaska Beacon via KYUK, 12 May 2025 (permafrost thaw to cost Alaska roads and buildings $37 to $51 billion through mid-century, Manos, Communications Earth & Environment; 'what has already occurred or what is occurring in the moment').",
+ "pick": {
+  "date": "2026-12-21",
+  "id": "tilting_houses",
+  "why": "A house tipping into meltwater is a strange picture that keeps getting worse, which is the kind of why the owner likes. The pictures are varied and physical and there's a bill you can repeat.",
+  "why_not_first": "the first of the ranking, trash_geyser, was made (four takes, 69 to 78) and is not being made again; this is the next the stranger would stop for"
+ },
+ "brief": {
+  "belief": "a house sinks because it was built badly, and you fix it by jacking it up",
+  "surprise": "the ground itself was only solid because it was frozen, and it is turning to mush under whole villages",
+  "question": "why is his house sinking, and why can't he just lift it?",
+  "payoff": "the ground was only hard because it was frozen; the ice is melting out of it, so even the jack has nothing to stand on",
+  "payoff_line": 5,
+  "hooks": [
+   "In Alaska, Wilson Twitchell's house is sinking into the ground, one side first.",
+   "The ground under Alaska was hard as rock for thousands of years. It is turning to mush.",
+   "A man in Alaska jacks his house up every year and every year it sinks again.",
+   "His kitchen window used to look at the neighbours' faces. Now it looks at their knees.",
+   "Everyone thinks the ground is the one thing that stays put. In Alaska it doesn't."
+  ],
+  "hook_pick": "the first: one picture said in one breath, and it leaves open why a house would sink one side first"
+ },
+ "learns": [
+  "Wilson Twitchell's house in Alaska is sinking, one side first",
+  "two years ago it had already sunk so far that people passing his kitchen window were only knees",
+  "his village Kasigluk was built on ground frozen hard as rock all year",
+  "Alaska is warming and that ground is thawing: the ice melts, drains and leaves mush",
+  "so the jack he lifts the house with sinks too: nothing solid is left under it"
+ ],
+ "lines": [
+  "In Alaska, Wilson Twitchell's house is sinking into the ground, one side first.",
+  "Two years ago that side was already so low that anyone walking past his kitchen window was just a pair of knees.",
+  "His village, Kasigluk, was built on ground that stayed frozen hard as rock all year round.",
+  "Alaska is warming, and that ground is thawing. The ice in it melts and drains off, and what it leaves is mush.",
+  "So when Wilson jacks his house up, the jack sinks too. There is nothing solid left to push on. Would you jack yours up again, or leave?"
+ ],
+ "links": [
+  "so",
+  "but",
+  "but",
+  "so"
+ ],
+ "context": {
+  "who": "Wilson Twitchell",
+  "what": "house is sinking into the ground",
+  "when": "Two years ago",
+  "where": "In Alaska",
+  "why": "The ice in it melts and drains off"
+ },
+ "data": {
+  "finding": "Permafrost thaw is expected to cost Alaska roads and buildings $37 billion to $51 billion through the middle of the century, and the lead author says the figure reflects damage that has already occurred or is occurring (Manos et al., Communications Earth & Environment, 2025).",
+  "source": "https://www.kyuk.org/science-and-environment/2025-05-12/cost-estimates-rising-for-permafrost-related-damage-to-alaska-roads-and-buildings"
+ },
+ "sources": [
+  {
+   "url": "https://www.nhpr.org/2024-04-03/thawing-permafrost-threatens-alaskas-rural-villages-and-time-is-running-out",
+   "says": "Wilson Twitchell's house is sinking."
+  },
+  {
+   "url": "https://www.nhpr.org/2024-04-03/thawing-permafrost-threatens-alaskas-rural-villages-and-time-is-running-out",
+   "says": "We try to jack up the house, but there's no solid"
+  },
+  {
+   "url": "https://www.nhpr.org/2024-04-03/thawing-permafrost-threatens-alaskas-rural-villages-and-time-is-running-out",
+   "says": "Beneath the village, a layer of permafrost, once frozen year-round, has begun to thaw."
+  },
+  {
+   "url": "https://www.nhpr.org/2024-04-03/thawing-permafrost-threatens-alaskas-rural-villages-and-time-is-running-out",
+   "says": "Formerly solid ground has turned swampy."
+  },
+  {
+   "url": "https://www.nhpr.org/2024-04-03/thawing-permafrost-threatens-alaskas-rural-villages-and-time-is-running-out",
+   "says": "Everything is turning into mush."
+  },
+  {
+   "url": "https://www.kyuk.org/science-and-environment/2025-05-12/cost-estimates-rising-for-permafrost-related-damage-to-alaska-roads-and-buildings",
+   "says": "Permafrost thaw is expected to impose costs of $37 billion to $51 billion to Alaska roads and buildings"
+  },
+  {
+   "url": "https://www.kyuk.org/science-and-environment/2025-05-12/cost-estimates-rising-for-permafrost-related-damage-to-alaska-roads-and-buildings",
+   "says": "This number is what has already occurred or what is occurring in the moment"
+  },
+  {
+   "url": "https://www.nhpr.org/2024-04-03/thawing-permafrost-threatens-alaskas-rural-villages-and-time-is-running-out",
+   "says": "thawing the frozen mixture of ice, rock and dirt that underlies much of the landscape"
+  }
+ ],
+ "sets": [
+  "tundra_house_sinking_corner_braced",
+  "kitchen_window_at_knee_height",
+  "frozen_ground_cut_rod_stops_dead",
+  "thawed_block_slumps_in_his_arms",
+  "house_corner_jack_sinks_in_mud"
+ ],
+ "sets_why": "the low corner of a wooden house on the tundra where he braces the wall as it goes down into meltwater, the boardwalk outside its kitchen window where he hauls the sunken window frame clear of the mud, a cut in the frozen ground where the steel rod he drives stops dead on ice, the sunny bank where the frozen block he carried slumps to mud in his arms, and under the house corner where the jack he cranks sinks into the mud",
+ "world": {
+  "logline": "Data lives in a wooden house on the tundra: he braces its corner as it sinks into meltwater, wipes the mud line off a kitchen window that is down at knee height, and then finds out why: he drives a rod into a cut of the frozen ground and it stops dead on ice, he carries a block of that ground into the sun and it slumps to mud in his arms, and when he cranks a jack under the corner the jack only sinks too",
+  "place": "Kasigluk, a village on the tundra of Southwest Alaska",
+  "hero": "Data, who lives in the sinking house",
+  "goal": "get his house level again, then find out why he cannot",
+  "time": "one long summer day",
+  "weather": "clear, low northern sun",
+  "path": [
+   "tundra_house_sinking_corner_braced",
+   "kitchen_window_at_knee_height",
+   "frozen_ground_cut_rod_stops_dead",
+   "thawed_block_slumps_in_his_arms",
+   "house_corner_jack_sinks_in_mud"
+  ],
+  "continuity": {
+   "the house": "the same grey wooden house in shots 1, 2 and 5",
+   "the ground": "the same dark wet tundra soil in every shot"
+  }
+ },
+ "score": [
+  "dread",
+  "unease",
+  "curiosity",
+  "unease",
+  "frustration"
+ ],
+ "draft_windows": [
+  [
+   0,
+   4.5
+  ],
+  [
+   4.5,
+   11.5
+  ],
+  [
+   11.5,
+   17.5
+  ],
+  [
+   17.5,
+   24.5
+  ],
+  [
+   24.5,
+   33.0
+  ]
+ ],
+ "storyboard": [
+  "A grey wooden cabin on the tundra, whole in frame, tipping down by one corner. Data has both hands on the low corner and it keeps going down as dark wet mud wells up around it.",
+  "Along the sunk side of the house: the kitchen window is down at knee height. Data walks past it and the sill is level with his knees; he stops and stares down at it.",
+  "The ground cut open like a slice of cake under two village houses: dark frozen soil with blocks of ice in it. Close on Data swinging a pickaxe into the ground; it bounces off in a puff of frost.",
+  "The same cut ground: the ice in it shrinks and is gone, thick brown mud wells up round Data's shins and drives him back, and a house on top tips over.",
+  "Close under the low corner of the house: Data pumps the handle of a red bottle jack. The house does not rise; the jack is swallowed by the mud to its neck and the corner comes down."
+ ]
+}

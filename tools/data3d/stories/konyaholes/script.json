@@ -1,0 +1,171 @@
+{
+ "slug": "konyaholes",
+ "pipeline": "daily",
+ "title": "Why Giant Holes Keep Swallowing Turkey's Farms",
+ "hook_text": "GIANT HOLES ARE EATING TURKEY'S FARMS",
+ "cold_open_shot": 4,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-17 (13:17Z run). The stranger's first pick of the 2026-12-17 batch. Facts: Reuters via The Star, 23 Dec 2025 (farmer Mustafa Sik of Karapinar: two sinkholes on his land in two years, his brother a short distance away in August 2024, geologists found two more areas where sinkholes could form, 'it is not possible to predict when'; Prof. Fetullah Arik, Konya Technical University: groundwater falling 4 to 5 metres a year against half a metre in the 2000s, about 120,000 unlicensed wells and 40,000 licensed; crops maize, wheat, sugar beet); IntelliNews 20 Aug 2026 (AFAD has mapped 739 sinkholes in the Konya closed basin; limestone caverns lose their strength as the water level drops and the surface collapses); UN University 30 Oct 2026 (limestone dissolved by groundwater; sinkholes tens of metres wide and deep). Checked 2026-12-17. Most like slidingtown and mexicosink on the scoreboard (ground failing because of water); the yard sinkhole short (sinkhole) used a tape measure and a tyre, neither is reused.",
+ "pick": {
+  "date": "2026-12-17",
+  "id": "konya_sinkholes",
+  "why": "Craters swallowing a breadbasket's fields have a real why (groundwater pumping) and a big number, close to the owner's liked sinking-cities topic, but it happens to farmers far away.",
+  "why_not_first": ""
+ },
+ "brief": {
+  "belief": "a farm field is solid ground",
+  "surprise": "under Turkey's wheat there are water-filled limestone caves, and the farmers' own wells are draining the water that holds the roofs up",
+  "question": "what is making hundreds of giant holes open under the fields?",
+  "payoff": "the wells pumped out the groundwater that was propping up limestone caves, so their roofs fall in under the crops",
+  "payoff_line": 4,
+  "hooks": [
+   "Giant holes keep opening under Turkey's farms, some big enough to swallow a house.",
+   "Turkish farmers are watering their crops into a hole in the ground, literally.",
+   "Twenty years ago these fields were flat. Now they have seven hundred craters.",
+   "A farmer in Turkey watched the ground open a short walk from his brother.",
+   "Everyone thinks a sinkhole is bad luck. In Turkey the farmers are drilling them."
+  ],
+  "hook_pick": "the first: it names the thing, the place and the size in thirteen words and leaves the why for the middle"
+ },
+ "learns": [
+  "giant holes, some big enough to swallow a house, keep opening under Turkey's farms",
+  "one farmer, Mustafa Sik, has had two on his own land, one close to his brother",
+  "when the rain failed, farmers drilled wells all over the plain for thirsty crops",
+  "the pumped water was holding up limestone caves, and as it drains their roofs collapse",
+  "geologists found two more weak spots under his fields and cannot say when they will go"
+ ],
+ "lines": [
+  "Giant holes keep opening under Turkey's farms, some big enough to swallow a house.",
+  "One opened on Mustafa Sik's farm near Karapinar in 2024, just steps from where his brother was working. Then another one opened.",
+  "It started with drought. When the rain failed, farmers drilled wells all over the plain to keep thirsty corn and sugar beets alive.",
+  "But that water was holding up limestone caves under the fields. Drain it, and the roofs fall in.",
+  "Geologists found two more weak spots under Mustafa's fields, and nobody can say when they'll go. Would you still plow them?"
+ ],
+ "links": [
+  "so",
+  "so",
+  "but",
+  "so"
+ ],
+ "context": {
+  "who": "Mustafa Sik",
+  "what": "Giant holes keep opening under Turkey's farms",
+  "when": "in 2024",
+  "where": "near Karapinar",
+  "why": "that water was holding up limestone caves under the fields"
+ },
+ "data": {
+  "finding": "Turkey's disaster agency AFAD has mapped 739 sinkholes in the Konya basin (August 2026); groundwater there is falling 4 to 5 metres a year, against half a metre a year in the 2000s, pumped by about 160,000 wells, three quarters of them unlicensed (Reuters, December 2025).",
+  "source": "https://www.thestar.com.my/news/world/2025/12/23/sinkholes-in-turkey039s-agricultural-heartland-fuel-farmers039-concerns"
+ },
+ "sources": [
+  {
+   "url": "https://www.intellinews.com/number-of-mapped-sinkholes-in-turkey-s-konya-basin-reaches-739-462578/",
+   "says": "has mapped a total of 739 sinkholes across the Konya closed basin"
+  },
+  {
+   "url": "https://www.thestar.com.my/news/world/2025/12/23/sinkholes-in-turkey039s-agricultural-heartland-fuel-farmers039-concerns",
+   "says": "Two sinkholes opened up in the farmland belonging to Mustafa Sik, a farmer in Karapinar, in the past two years."
+  },
+  {
+   "url": "https://www.thestar.com.my/news/world/2025/12/23/sinkholes-in-turkey039s-agricultural-heartland-fuel-farmers039-concerns",
+   "says": "His brother was only a short distance away, working on the farm in August 2024"
+  },
+  {
+   "url": "https://www.thestar.com.my/news/world/2025/12/23/sinkholes-in-turkey039s-agricultural-heartland-fuel-farmers039-concerns",
+   "says": "Hundreds of sinkholes have emerged in Turkey's central agricultural region due to dwindling rainfall"
+  },
+  {
+   "url": "https://www.thestar.com.my/news/world/2025/12/23/sinkholes-in-turkey039s-agricultural-heartland-fuel-farmers039-concerns",
+   "says": "there are around 120,000 unlicensed wells, compared to some 40,000 licensed ones."
+  },
+  {
+   "url": "https://www.thestar.com.my/news/world/2025/12/23/sinkholes-in-turkey039s-agricultural-heartland-fuel-farmers039-concerns",
+   "says": "Gaping sinkholes pockmark farmland producing maize, wheat and sugar beet in Karapinar in Konya province"
+  },
+  {
+   "url": "https://www.intellinews.com/number-of-mapped-sinkholes-in-turkey-s-konya-basin-reaches-739-462578/",
+   "says": "As water levels in underground limestone caverns drop precipitously, the hollowed-out subterranean geology loses its structural integrity"
+  },
+  {
+   "url": "https://www.thestar.com.my/news/world/2025/12/23/sinkholes-in-turkey039s-agricultural-heartland-fuel-farmers039-concerns",
+   "says": "has reached 4 to 5 metres per year, compared to half a metre per year in the 2000s"
+  },
+  {
+   "url": "https://www.thestar.com.my/news/world/2025/12/23/sinkholes-in-turkey039s-agricultural-heartland-fuel-farmers039-concerns",
+   "says": "A survey by geologists in Sik's land found two more areas where sinkholes could form"
+  },
+  {
+   "url": "https://www.thestar.com.my/news/world/2025/12/23/sinkholes-in-turkey039s-agricultural-heartland-fuel-farmers039-concerns",
+   "says": "it is not possible to predict when it will happen."
+  },
+  {
+   "url": "https://unu.edu/inweh/article/massive-sinkholes-open-across-turkiye-it-struggles-drought-and-climate-change",
+   "says": "some tens of metres wide and deep, have appeared across the Konya basin"
+  }
+ ],
+ "sets": [
+  "wheat_field_crater_tractor",
+  "karapinar_beet_rows_brother_hoe",
+  "corn_field_forest_of_well_pumps",
+  "flooded_limestone_cave_under_the_wheat",
+  "sunset_stubble_survey_flags_scarecrow"
+ ],
+ "sets_why": "a green wheat field on the Konya plain where a round crater drops open beside a tractor, the beet rows at Karapinar where the ground opens a few steps from Mustafa's brother at his hoe, a corn field crowded with well pumps where Data starts a drill rig and more well heads keep popping up, the flooded limestone cave under the wheat where a canoe sinks with the water and the roof falls in, and the stubble at sunset where he plants survey flags on the weak spots and a scarecrow starts to sink",
+ "world": {
+  "logline": "Data is a geologist on Turkey's Konya plain: a crater opens beside his tractor in the wheat, the ground drops a few steps from a farmer's brother, he pumps a well among a forest of wells, rides a boat down inside the draining limestone cave until its roof falls in, and flags two more weak spots at sunset while a scarecrow sinks",
+  "place": "the Konya plain near Karapinar, the flat farm heart of central Turkey",
+  "hero": "Data as a field geologist: he surveys the ground the farms stand on",
+  "goal": "find out why the fields keep falling in",
+  "time": "a dry summer, from morning to sunset",
+  "weather": "dry, cloudless, dusty",
+  "path": [
+   "wheat_field_crater_tractor",
+   "karapinar_beet_rows_brother_hoe",
+   "corn_field_forest_of_well_pumps",
+   "flooded_limestone_cave_under_the_wheat",
+   "sunset_stubble_survey_flags_scarecrow"
+  ],
+  "continuity": {
+   "the craters": "the same round, sheer-walled crater in pale soil in shots 1, 2, 4 and 5",
+   "the crops": "flat fields of wheat, beet and corn to a far line of low hills in shots 1, 2, 3 and 5",
+   "the limestone": "the same pale layered limestone in the crater walls and the cave"
+  }
+ },
+ "score": [
+  "danger",
+  "dread",
+  "curiosity",
+  "dread",
+  "unease"
+ ],
+ "draft_windows": [
+  [
+   0,
+   4.6
+  ],
+  [
+   4.6,
+   11.8
+  ],
+  [
+   11.8,
+   19.4
+  ],
+  [
+   19.4,
+   27.4
+  ],
+  [
+   27.4,
+   34.6
+  ]
+ ],
+ "storyboard": [
+  "In a wheat field Data pushes a soil probe into the ground and the earth beside him drops away into a round crater; a whole farmhouse tilts and sinks into it until only its roof shows.",
+  "Between rows of sugar beet Data pulls up a beet while a farmer swings his hoe; a few steps behind the farmer the ground falls in and his beet crate drops over the edge, he leaps clear, and a second hole opens in the rows.",
+  "In a dry corn field Data presses the green start button of an orange drill rig; the rig shudders and water gushes from it, while old cast-iron hand pumps pop up out of the ground one after another all over the plain.",
+  "Under the wheat, inside a flooded limestone cave, Data stands on a rock ledge with a lantern beside a canoe; the water sinks and takes the canoe down, and the roof's boulders fall in to let daylight through.",
+  "At sunset on the stubble he plants a second red survey flag; a red tractor rolls up to the first flag and stops, and the marked ground under that flag sags a hand's depth without falling in."
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "retell": "Canada's 2023 wildfires never really went out: they smouldered all winter in moss that a record dry summer had baked, and in May one came back out of the melting snow and drove the whole town of Fort Nelson out.",
+ "twist": "Fire survives a Canadian winter under the snow, and months later one comes back out and empties a town.",
+ "payoff": "Yes. The title promises fires hidden under snow. Line 3 shows one coming back out and emptying a town, line 4 explains how it survived down there, and line 5 says crews now hunt for these fires all winter. That pays off both the title and line 1.",
+ "chain": "Line 2 proves line 1 (still smoking in midwinter). Line 3 follows from it (one of those fires bursts out). Line 4 goes back to explain why (the dry summer made the moss burnable), which works as a 'here's how' but comes after the event. Line 5 follows from all of it ('so now crews hunt them'). No line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A snowy boreal forest in winter with a thin wisp of smoke rising straight out of the white snow between the spruce trees.",
+  "The same snowy forest from above on New Year's Day: four smoke columns rising from the snow, beside a smaller frame of a normal winter with only one.",
+  "Spring melt with patchy snow, flames breaking out of the forest edge, and a line of cars and trucks streaming out of a small northern town's main road under an orange sky.",
+  "A cutaway through the ground: snow on top, then a thick layer of dark, dried moss glowing orange from within as embers creep slowly through it.",
+  "A crew in orange jackets on snowshoes holding a heat camera, whose screen shows bright glowing spots under a forest floor that looks plain white to the eye."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "BC's fire service, and the people of Fort Nelson",
+  "what": "Wildfires smouldered under the snow all winter, and one came back out and forced the town to evacuate",
+  "when": "Winter 2023 to May 2024",
+  "where": "British Columbia, Canada, near Fort Nelson",
+  "why": "A record dry summer baked the deep moss so it could keep burning under the snow; it matters because a hidden fire can come back and empty a town"
+ },
+ "learned": "After a record dry summer, fires can smoulder all winter in deep dry moss under the snow and flare up again in spring. BC had four of them still burning on New Year's Day, where a normal winter has one.",
+ "loop": "How can a wildfire hide under snow without going out?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 78,
+ "pass": true,
+ "problems": [
+  "The answer to line 1's question (the dry moss) waits until line 4, after the payoff in line 3. Putting the mechanism before the Fort Nelson escape would build toward the escape instead of explaining it afterwards.",
+  "Check the number: winter 2023-24 was widely reported to have around a hundred fires still burning in BC. 'Four where a normal winter has one' may be a ratio read as a count, and 'four fires' sounds smaller than the story needs.",
+  "'Deep, rotten moss' is vague; saying 'peat' or 'old dead moss underground' would make the cutaway in line 4 clearer.",
+  "The closing question is tied to this story, but it is a plain yes/no rather than a real dilemma."
+ ],
+ "scores": [
+  72,
+  78,
+  79
+ ],
+ "panel": [
+  {
+   "score": 72,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    5
+   ],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How can a fire stay alive under snow all winter?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": true
+  },
+  {
+   "score": 78,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How can a wildfire hide under snow without going out?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 79,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How can a wildfire hide under snow and not go out?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "d4313fb4a8605f28"
+}

@@ -1,0 +1,99 @@
+{
+ "retell": "Last July in Las Vegas it was so hot that a full jet couldn't take off, so the crew walked passengers off row by row and offered one woman $2,500 to leave, because hot, thin air gives the wings too little lift to get a heavy plane off the runway.",
+ "twist": "Nothing was wrong with the plane. The heat itself grounded the passengers, because hot air is too thin to lift a full jet.",
+ "payoff": "Mostly yes. The title promises that heat got half a plane kicked off. Line 4 explains how that works, and line 5's 'walk enough people off, and the same jet finally lifts' closes the loop. It is weaker than it should be because the story never confirms the 'half' or gives a number for how many people got off, and it never says how hot it was.",
+ "chain": "Lines 1 to 4 chain well: the passengers are walked off, the cash offer leads to 'the jet was fine, the heat wasn't', and that leads to why heat matters. Line 5 follows from line 4 (fewer people means the jet lifts). No line is just another fact.",
+ "cut": [],
+ "physical": [
+  4
+ ],
+ "pictures": [
+  "A packed jet's cabin at a sunbaked Las Vegas gate, with heat shimmer outside the window and every other row of seats emptying as people stand and leave.",
+  "Inside a full jet, a crew member leads one row of passengers, then the next, up the aisle and out the door toward the gate.",
+  "A woman in a jet aisle being handed a fanned-out wad of hundred-dollar bills, while out the window the jet's wing and engines look spotless and the tarmac shimmers with heat.",
+  "A heavy jet thundering down a shimmering desert runway, nose still down, with the end of the runway and the sand coming up fast.",
+  "The same jet, now with visibly empty window rows, lifting cleanly off the same runway with plenty of runway left."
+ ],
+ "unshowable": [
+  4
+ ],
+ "stiff": [
+  4
+ ],
+ "context": {
+  "who": "The crew and passengers of a full jet, including one woman offered cash to leave (the airline is not named)",
+  "what": "Passengers were walked off the plane, half of them according to the title, because the jet was too heavy to take off in the heat",
+  "when": "Last July",
+  "where": "Las Vegas",
+  "why": "Hot air is thin, so the wings get too little lift and a heavy jet runs out of runway before it can take off"
+ },
+ "learned": "Hot air is thin, so a jet's wings make less lift in it, and on a hot day a full plane may have to shed weight (passengers) to take off before the runway runs out. No number goes with it: the temperature and the amount of weight removed are never given.",
+ "loop": "How can heat be the reason passengers get thrown off a plane?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 72,
+ "pass": false,
+ "problems": [
+  "The heat is never given a number. The story is about 'so hot' but never says how hot (for example 115°F), which leaves the hook without a yardstick and 'learned' without a number.",
+  "'Half a plane' is promised in the title and line 1, but no later line confirms it or counts the people removed. Line 5's 'walk enough people off' is vague.",
+  "Line 4's mechanism (thin air, too little lift) can't be shown physically without arrows or diagrams. Thin air is invisible, and a jet running out of runway only shows the result, not the cause. Showing it would need something like heat shimmer thinning visible haze over the wing.",
+  "Line 4 is stiff: 'the wings can't grab enough' leaves the listener asking 'enough what?' A person would say 'can't grab enough air'.",
+  "Line 3's $2,500 can only be shown as a wad of cash, and a viewer can't tell that amount at a glance."
+ ],
+ "scores": [
+  72,
+  72,
+  74
+ ],
+ "panel": [
+  {
+   "score": 72,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    4
+   ],
+   "unshowable": [
+    3,
+    4
+   ],
+   "stiff": [],
+   "loop": "How can heat get half the passengers kicked off a plane?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 72,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    4
+   ],
+   "unshowable": [
+    4
+   ],
+   "stiff": [
+    4
+   ],
+   "loop": "How can heat be the reason passengers get thrown off a plane?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 74,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why would heat get half a plane kicked off?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "fc4672056e9d27d5"
+}

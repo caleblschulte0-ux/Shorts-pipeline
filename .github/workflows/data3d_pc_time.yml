@@ -1,0 +1,65 @@
+name: Data 3D - time a short render on the PC (progress readable mid-run)
+
+# Coordinator 2026-12-13, after two PC previews ran 2-9 hours with nothing to show: time ONE short PC render shot by
+# shot, with per-frame progress readable while it runs, and find why it is slow. tools/data3d/store/pc_time.py renders
+# the first N frames of every shot of a story, as the ship job's preview does, with the final's finer light (hq), and with persistent data, and pushes
+# progress.json to the branch data3d-progress every minute:  git fetch origin data3d-progress && git show FETCH_HEAD:progress.json
+#
+# .github/triggers/data3d_pc_time:  story=<folder>  n=<frames a shot, default 6>  spp=<default 128>  variants=base hq persist
+# Push events of this repo's own branches only; never add pull_request (public repo, self-hosted runner).
+on:
+  push:
+    branches: ['claude/data3d-video2']
+    paths: ['.github/triggers/data3d_pc_time']
+
+permissions:
+  contents: write   # the data3d-progress branch only
+
+concurrency:
+  group: data3d-pc-time
+  cancel-in-progress: true
+
+jobs:
+  time:
+    if: ${{ github.event_name == 'push' && github.repository == 'caleblschulte0-ux/Shorts-pipeline' }}
+    runs-on: [self-hosted, data3d-gpu]
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {fetch-depth: 1}
+      - name: Assets (kept on the PC between runs, one folder per asset commit)
+        run: |
+          ASSETS_SHA=$(git ls-remote --exit-code origin refs/heads/data3d-assets | cut -f1)
+          keep="$HOME/data3d-cache/$ASSETS_SHA"
+          if [ ! -d "$keep/polyhaven" ]; then
+            mkdir -p "$keep"
+            git fetch -q --depth 1 origin "$ASSETS_SHA" && git archive FETCH_HEAD polyhaven | tar -x -C "$keep"
+          fi
+          echo "POLYHAVEN_DIR=$keep/polyhaven" >> "$GITHUB_ENV"
+          python -c "import bpy, numpy; print('bpy', bpy.app.version_string)"
+      - name: Time the render, shot by shot
+        env:
+          LOOK: NYC
+          STAGING: 'on'
+          MEASURE_STAGING: '0'
+          CLIPPING: report
+          CYCLES_DEVICE: OPTIX
+          PYTHONUTF8: '1'
+          PC_SHARE: '0.5'   # caaleb 2026-12-12: half the PC
+        run: |
+          cfg=.github/triggers/data3d_pc_time
+          export STORY=$(sed -n 's/^story=//p' $cfg | tr -cd 'a-z0-9_')
+          N=$(sed -n 's/^n=//p' $cfg | tr -cd '0-9'); export N=${N:-6}
+          SPP=$(sed -n 's/^spp=//p' $cfg | tr -cd '0-9'); export SPP=${SPP:-128}
+          V=$(sed -n 's/^variants=//p' $cfg); export VARIANTS="${V:-base hq persist}"
+          cd tools/data3d/store
+          python -u pc_time.py "$GITHUB_WORKSPACE/timing"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: pc-timing
+          path: timing/**
+          retention-days: 3

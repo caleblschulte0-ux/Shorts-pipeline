@@ -1,0 +1,85 @@
+{
+ "retell": "A closed dump outside Los Angeles was secretly cooking itself from a chemical reaction deep inside, and when a crew drilled down to let the trapped gas out, they hit a pocket and blew trash into the sky like a volcano.",
+ "twist": "The eruption was set off by the crew sent to fix it: their drill hit a trapped gas pocket (line 5).",
+ "payoff": "Yes. The title and line 1 promise why a garbage hill erupted; line 5 answers it: the hill was full of trapped gas from an underground reaction, and the drill punched into a pocket of it. The question after that is the comment prompt and is not counted against it.",
+ "chain": "Mostly a chain: 3 explains why the crew in 2 was sent, 4 happens because of 3, 5 happens because of 4 and turns against the crew's goal. Line 2 comes slightly before the reason it needs (line 3), so it is a small step back rather than a 'because', but no line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A brown hill of half-buried garbage beside a freeway at dusk, its top bursting open with a plume of trash and dark smoke like a small volcano.",
+  "A drill rig and a few workers in hard hats on the top of a capped, grassy dump with a 'Chiquita Canyon' entrance sign at the foot of the hill.",
+  "A cutaway through the hill: layers of buried trash glowing hot at the bottom, steam rising and bubbling like a boiling pot.",
+  "The same cutaway: the hot trash melting into black liquid pooling at the bottom and swelling gas bubbles pushing up against a tight cover that bulges.",
+  "The drill bit going down a shaft as deep as a 15-storey building drawn beside the hill, hitting a gas bubble, and garbage blasting up out of the hole into the sky above the crew."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "A drill crew at the closed Chiquita Canyon dump",
+  "what": "Drilling to vent the overheating landfill hit a gas pocket and blew trash into the sky",
+  "when": "This November",
+  "where": "Chiquita Canyon dump, outside Los Angeles",
+  "why": "A chemical reaction deep in the buried trash heated it to boiling, turning it into gas and black liquid trapped under the cover"
+ },
+ "learned": "Buried garbage can react chemically and heat up to the temperature of boiling water, turning into gas and liquid that builds up pressure under a landfill's cover.",
+ "loop": "How does a hill of garbage erupt like a volcano?",
+ "answered_at": 5,
+ "repeats": [],
+ "generic_question": false,
+ "score": 78,
+ "pass": true,
+ "problems": [
+  "Line 5 carries the drilling, the depth, the gas pocket, the eruption and the question: too much for one six-second line; the climax deserves its own beat.",
+  "Line 2 says the crew was sent to 'cool it down' but line 5 says they drilled to 'let it out'; the mission should be stated one way.",
+  "Line 1 gives away the eruption up front, so the only surprise left is the cause; line 2 could hint that the fix is the danger to build tension."
+ ],
+ "scores": [
+  71,
+  78,
+  80
+ ],
+ "panel": [
+  {
+   "score": 71,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [
+    3
+   ],
+   "stiff": [
+    3,
+    5
+   ],
+   "loop": "How does a hill of garbage erupt like a volcano?",
+   "answered_at": 5,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 78,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How does a hill of garbage erupt like a volcano?",
+   "answered_at": 5,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why did a hill of garbage erupt like a volcano?",
+   "answered_at": 5,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "c36f2aabbc87631e"
+}

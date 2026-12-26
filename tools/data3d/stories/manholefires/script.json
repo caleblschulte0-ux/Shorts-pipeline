@@ -1,0 +1,171 @@
+{
+ "slug": "manholefires",
+ "pipeline": "daily",
+ "title": "Why New York's Streets Keep Exploding",
+ "hook_text": "NEW YORK'S STREETS KEEP EXPLODING",
+ "cold_open_shot": 4,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-18 (13:17Z run). First in the stranger's order for the second 2026-12-18 batch. Facts: CBS New York, updated 5 Aug 2026 (FDNY manhole fire reports 1,300 in 2023, 2,800 in 2024, 4,400 in 2025; 2026 on pace for the most since 2015; Con Ed: top cause is the salt used to treat snow, which corrodes wires; stronger cables, thermal cameras, grated covers, latches); News 12 (98 manhole fire emergencies in Brooklyn 'since Friday', displayed 28 Dec 2025, after a significant snowstorm); CBS News 2015 (covers weigh as much as 300 pounds; salt reaches copper, a spark ignites trapped gases; vented covers); Renewable Energy World 2023 (smouldering insulation makes flammable gas).",
+ "pick": {
+  "date": "2026-12-18",
+  "id": "manhole_fires_salt",
+  "why": "A 100 kg lid flying on a column of fire is a picture that stops your thumb, the salt-to-copper-arc chain is a real physical why you never knew, and it happens every winter in any old city you might walk through.",
+  "why_not_first": ""
+ },
+ "brief": {
+  "belief": "a manhole lid is the most solid, boring thing in a street",
+  "surprise": "in New York they blow into the air by the thousand, and the cause is the salt spread to make the street safe",
+  "question": "what is it that we spread on purpose that makes streets explode?",
+  "payoff": "road salt: the power company says salty meltwater eats the old cables until they spark, gas builds and throws the lid",
+  "payoff_line": 4,
+  "hooks": [
+   "New York's streets keep exploding, and we spread the thing that sets them off.",
+   "A three-hundred-pound iron lid can fly out of a New York street without warning.",
+   "You'd think road salt makes a winter street safer. Under New York it starts fires.",
+   "Brooklyn firefighters were called to ninety-eight manhole fires in one weekend.",
+   "Three years ago New York had thirteen hundred manhole fires a year. Last year it had forty-four hundred."
+  ],
+  "hook_pick": "the first: it names the place and the shock and opens the loop (what do we spread on purpose?) that line 3 answers and line 4 pays off"
+ },
+ "learns": [
+  "streets in New York explode, and something people spread on purpose sets them off",
+  "after one snowstorm last December Brooklyn firefighters spent a weekend racing between burning manholes",
+  "old power cables run under every lid, and meltwater drains down onto them",
+  "the power company blames road salt: salty water eats the wires until they spark, gas builds and throws a three-hundred-pound lid",
+  "the fix is vented lids that let the gas out, but the salt returns every winter"
+ ],
+ "lines": [
+  "New York's streets keep exploding, and we spread the thing that sets them off.",
+  "After one snowstorm last December, Brooklyn firefighters spent a whole weekend racing from one burning manhole to the next.",
+  "Under every lid run old power cables, and each time the snow melts, the water drains straight down onto them.",
+  "The power company blames road salt. Salty water eats the wires until they spark, gas builds, and a three-hundred-pound lid goes flying.",
+  "Now the lids are getting vents so the gas leaks out. But the salt is back every winter. Would you give up salted roads to stop it?"
+ ],
+ "links": [
+  "so",
+  "so",
+  "so",
+  "but"
+ ],
+ "context": {
+  "who": "Brooklyn firefighters",
+  "what": "racing from one burning manhole to the next",
+  "when": "After one snowstorm last December",
+  "where": "Brooklyn",
+  "why": "Salty water eats the wires until they spark, gas builds"
+ },
+ "data": {
+  "finding": "New York's fire department answered 1,300 manhole fire reports in 2023, 2,800 in 2024 and 4,400 in 2025, and 2026 is on pace for the most since 2015; Con Edison says the top cause is the salt used to treat snow, which corrodes electrical wires.",
+  "source": "https://www.cbsnews.com/newyork/news/nyc-manhole-fires/"
+ },
+ "sources": [
+  {
+   "url": "https://www.cbsnews.com/newyork/news/nyc-manhole-fires/",
+   "says": "This year is on pace for the most manhole fires or smoking manholes in the city since 2015."
+  },
+  {
+   "url": "https://www.cbsnews.com/newyork/news/nyc-manhole-fires/",
+   "says": "Back in 2023, firefighters responded to just 1,300 manhole fire reports all year. That number climbed to 2,800 in 2024, then 4,400 in 2025."
+  },
+  {
+   "url": "https://www.cbsnews.com/newyork/news/nyc-manhole-fires/",
+   "says": "According to Con Ed, the top cause of manhole fires is the salt used to treat snow, which corrodes electrical wires."
+  },
+  {
+   "url": "https://www.cbsnews.com/newyork/news/nyc-manhole-fires/",
+   "says": "The company says it's been using stronger cables, thermal cameras and grated covers to try to prevent fires"
+  },
+  {
+   "url": "https://brooklyn.news12.com/100-manhole-fires-across-brooklyn-the-bronx-as-salted-roads-cause-flare-ups",
+   "says": "In Brooklyn alone, the FDNY responded to 98 manhole fire emergencies since Friday"
+  },
+  {
+   "url": "https://brooklyn.news12.com/100-manhole-fires-across-brooklyn-the-bronx-as-salted-roads-cause-flare-ups",
+   "says": "When salt mixes with melting snow, the brine can seep underground and corrode electrical equipment, including wiring."
+  },
+  {
+   "url": "https://www.cbsnews.com/news/snow-ice-often-to-blame-for-manhole-explosions",
+   "says": "The metal manhole covers can weigh as much as 300 pounds."
+  },
+  {
+   "url": "https://www.cbsnews.com/news/snow-ice-often-to-blame-for-manhole-explosions",
+   "says": "If any cable has faulty insulation, the salt can come into contact with the copper wiring, causing a spark that could ignite trapped gases."
+  },
+  {
+   "url": "https://www.cbsnews.com/news/snow-ice-often-to-blame-for-manhole-explosions",
+   "says": "He said that, five years ago, the utility began installing vented covers that enable trapped gasses to escape, but it's not a perfect solution."
+  },
+  {
+   "url": "https://www.renewableenergyworld.com/executive-insight/understanding-and-preventing-manhole-explosions/",
+   "says": "More common, however, are explosions fueled by combustible gasses but sparked by a cable fault."
+  },
+  {
+   "url": "https://abc7ny.com/post/melting-snow-rock-salt-brooklyn-sparks-power-problems-hundreds/18523627/",
+   "says": "Officials say road salt mixing with melting snow can seep underground and damage electrical equipment."
+  }
+ ],
+ "sets": [
+  "dusk_street_glowing_lid",
+  "brownstone_block_smoking_lids",
+  "snowy_curb_salt_bucket",
+  "cutaway_cable_vault_blast",
+  "vented_lid_crosswalk"
+ ],
+ "sets_why": "a dusk street where a glowing lid spits sparks when Data pokes it, a brownstone block where lids smoke one after another as he stamps them, a snowy curb where the salt he throws melts the snow into slush that drains down a lid, a street cut open to show the cable vault where the drip sparks and the lid blasts up on fire, and a crosswalk where he seats a vented lid that only smokes gently",
+ "world": {
+  "logline": "Data is a street worker on one snowy Brooklyn block: a glowing lid spits sparks at his wrench, lids smoke one after another as he stamps them down, the salt he throws melts the snow into slush that drains underground, the street is cut open to show the drip spark a cable and blast the lid past him onto a car, and he seats a vented lid that only smokes and still steps over it",
+  "place": "a block of brownstone houses in Brooklyn, New York",
+  "hero": "Data as a city street worker with a salt bucket",
+  "goal": "find out why the lids on his block keep blowing",
+  "time": "one winter evening, dusk into night",
+  "weather": "cold, clear, old snow on the ground",
+  "path": [
+   "dusk_street_glowing_lid",
+   "brownstone_block_smoking_lids",
+   "snowy_curb_salt_bucket",
+   "cutaway_cable_vault_blast",
+   "vented_lid_crosswalk"
+  ],
+  "continuity": {
+   "the lid": "the same round iron manhole lid in every shot",
+   "the block": "brownstone houses, snow at the curbs and a parked car",
+   "the salt bucket": "the same bucket in shots 3 and 4"
+  }
+ },
+ "score": [
+  "dread",
+  "unease",
+  "curiosity",
+  "dread",
+  "curiosity"
+ ],
+ "draft_windows": [
+  [
+   0,
+   5.8
+  ],
+  [
+   5.8,
+   12.2
+  ],
+  [
+   12.2,
+   18.2
+  ],
+  [
+   18.2,
+   24.8
+  ],
+  [
+   24.8,
+   31.6
+  ]
+ ],
+ "storyboard": [
+  "At dusk on a snowy city street a round iron manhole lid glows orange at its holes and rattles in a ring of melted snow; Data pokes it with a long wrench and a burst of sparks and smoke jumps out of the holes, and he jumps back.",
+  "On a snowy block of brownstone houses with a firefighter and a parked car, Data stamps a smoking manhole lid flat with a broom; smoke pops out of the next lid down the street, then the next, one after another like a fairground game, and he spins to look at each.",
+  "At a snowy curb Data swings a bucket and throws white road salt over the snow around a manhole lid; the snow melts back into a spreading pool of grey slush, and the slush runs to the lid and drains down its holes.",
+  "The street is cut open like a cake: under the road a brick vault holds fat old cables. Salt water drips from the lid onto a cable, the cable sparks, the vault fills with orange glow, and the iron lid blasts up out of the street on a column of fire past Data, who stands beside it holding his salt bucket, and it lands on the roof of a parked car.",
+  "At a crosswalk Data lowers a new iron lid full of vent slots into the manhole with a hook; a thin harmless plume of smoke rises through the slots instead of a blast; he lifts one foot to step on it, thinks again and takes one huge step over it."
+ ]
+}

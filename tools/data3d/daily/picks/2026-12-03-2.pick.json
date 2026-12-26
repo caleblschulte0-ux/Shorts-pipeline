@@ -1,0 +1,125 @@
+{
+ "ok": true,
+ "pick": "bear_locked_in_car",
+ "order": [
+  "bear_locked_in_car",
+  "tarantulas_in_socks",
+  "truck_rams_card_shop",
+  "stuck_in_drain_pipe"
+ ],
+ "ranking": [
+  {
+   "id": "bear_locked_in_car",
+   "stop": 8,
+   "send": 8,
+   "pictures": 8,
+   "so_what": false,
+   "message_to_friend": "a BEAR locked itself in a subaru and honked until the cops came \ud83d\ude2d",
+   "why": "A bear in the driver's seat stops your thumb with the sound off, and every picture after it is a new beat: in, trapped, wrecking, rope, escape.",
+   "score": 16,
+   "one_gag": false
+  },
+  {
+   "id": "tarantulas_in_socks",
+   "stop": 8,
+   "send": 8,
+   "pictures": 8,
+   "so_what": false,
+   "message_to_friend": "3000 tarantulas in dirty socks in someone's suitcase. never flying again",
+   "why": "A tarantula crawling out of a sock is skin-crawling enough to stop you, the pictures build from the X-ray to the moving pile to the arrest, and it plays on fear of airports.",
+   "score": 16,
+   "one_gag": false
+  },
+  {
+   "id": "truck_rams_card_shop",
+   "stop": 7,
+   "send": 7,
+   "pictures": 8,
+   "so_what": false,
+   "message_to_friend": "they rammed a truck through a card shop for pokemon cards. TWICE",
+   "why": "A truck smashing through a door gives you a crime, a villain to be angry at and a crowd of Pokemon fans to send it to, and every picture is a different action.",
+   "score": 14,
+   "one_gag": false
+  },
+  {
+   "id": "stuck_in_drain_pipe",
+   "stop": 7,
+   "send": 6,
+   "pictures": 7,
+   "so_what": false,
+   "message_to_friend": "3 days stuck in an 18 inch pipe, i can't breathe just reading that",
+   "why": "Claustrophobic dread hits fast and the stopped train is a strong extra beat, but the first frame of shoes sticking out of a pipe isn't extreme enough by itself.",
+   "score": 13,
+   "one_gag": false
+  },
+  {
+   "id": "nine_days_in_the_tunnel",
+   "stop": 6,
+   "send": 6,
+   "pictures": 7,
+   "so_what": false,
+   "message_to_friend": "buried 9 days in a flooded tunnel drinking water off the rock and they lived",
+   "why": "Strong survival stakes, but the key frame is mostly darkness, which reads as muddy and weak with the sound off.",
+   "score": 12,
+   "one_gag": false
+  },
+  {
+   "id": "atm_jackpot",
+   "stop": 6,
+   "send": 6,
+   "pictures": 6,
+   "so_what": false,
+   "message_to_friend": "people are making ATMs just spit out all the cash lol",
+   "why": "An ATM spraying cash is a good picture, but it isn't anyone's own money, and the map at the end is a weak finish.",
+   "score": 12,
+   "one_gag": false
+  },
+  {
+   "id": "waves_hit_homes",
+   "stop": 6,
+   "send": 4,
+   "pictures": 6,
+   "so_what": false,
+   "message_to_friend": "",
+   "why": "The wave over the window is a strong picture, but storm footage feels like weather news with nobody to blame, and the pictures fade out with a crack and a closed pier.",
+   "score": 10,
+   "one_gag": false
+  },
+  {
+   "id": "tornado_drops_hotel_sign",
+   "stop": 5,
+   "send": 4,
+   "pictures": 6,
+   "so_what": true,
+   "message_to_friend": "",
+   "why": "A sign falling on cars is decent wreckage, but the stakes are just crushed rental cars and 'rare November tornado' leaves you asking so what.",
+   "score": 9,
+   "one_gag": false
+  },
+  {
+   "id": "lobster_truck_impostors",
+   "stop": 4,
+   "send": 4,
+   "pictures": 5,
+   "so_what": true,
+   "message_to_friend": "",
+   "why": "A clever scam but there is nothing to see: a slightly wrong logo, an email on a screen and an empty seafood case won't stop a thumb.",
+   "score": 8,
+   "one_gag": true
+  },
+  {
+   "id": "tequila_double_truck",
+   "stop": 3,
+   "send": 3,
+   "pictures": 4,
+   "so_what": true,
+   "message_to_friend": "",
+   "why": "The main picture is a dot on a map and a laptop, it is the same kind of freight scam as the lobster video, and a celebrity's tequila is nothing to the viewer.",
+   "score": 6,
+   "one_gag": true
+  }
+ ],
+ "note": "The batch has strong animal and crime spectacle but nothing that threatens the viewer's own money or safety, and three logistics or weather videos have no picture strong enough to stop a thumb.",
+ "why_not": "",
+ "date": "2026-12-03-2"
+}

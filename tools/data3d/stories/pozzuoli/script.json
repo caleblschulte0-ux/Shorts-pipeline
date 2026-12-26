@@ -1,0 +1,137 @@
+{
+ "slug": "pozzuoli",
+ "pipeline": "daily",
+ "title": "The Ground Under This Italian Town Is Rising",
+ "hook_text": "BOATS STRANDED BY RISING GROUND",
+ "cold_open_shot": 4,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-11 (the 15:17 Central run). Second in the stranger's 2026-12-11 order; the first, jellyfish_reactor, was made by this morning's run. Facts from NPR (Ruth Sherlock, 25 Nov 2025, via OPB) and INGV.",
+ "pick": {
+  "date": "2026-12-11",
+  "id": "pozzuoli_rising",
+  "why": "the stranger: boats stranded on a harbour that rose out of the sea is an unmistakable first frame, and every picture is new; you learn the real mechanism with a number, and the supervolcano gives it stakes",
+  "why_not_first": "the first in the order, jellyfish_reactor, was made by this morning's run"
+ },
+ "lines": [
+  "Fishermen's boats in an Italian town now sit in grass. The ground rose.",
+  "Since 2005, Pozzuoli, a port beside Naples, has risen four and a half feet.",
+  "Under it sits a supervolcano. Its gas heats water and shoves it up, so the ground swells.",
+  "Then in June 2025 the rock cracked. A record quake split walls and sent families running.",
+  "Some families still can't go home, and the ground under them is still rising. Would you stay?"
+ ],
+ "links": [
+  "so",
+  "so",
+  "but",
+  "so"
+ ],
+ "context": {
+  "who": "Fishermen",
+  "what": "boats in an Italian town now sit in grass. The ground rose",
+  "when": "Since 2005",
+  "where": "Pozzuoli, a port beside Naples",
+  "why": "Its gas heats water and shoves it up, so the ground swells"
+ },
+ "data": {
+  "finding": "the ground at Pozzuoli has risen about 144 cm (4.6 feet) since 2005, at up to 30 mm a month, and the rate is getting faster (INGV; NPR)",
+  "source": "https://www.ingv.it/en/campi-flegrei"
+ },
+ "sources": [
+  {
+   "claim": "boats at the old port now sit in grass on land risen from the sea",
+   "says": "At the old port in Pozzuoli, boats now stand nestled in long grass, marooned on new land that has risen out of the sea.",
+   "url": "https://www.opb.org/article/2025/11/25/italy-s-campi-flegrei-supervolcano-is-stirring-could-it-erupt/",
+   "publisher": "OPB / NPR (Ruth Sherlock, 25 November 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "risen four and a half feet since 2005",
+   "says": "Now it's steadily rising again — up by 4.6 feet since 2005, and the rate at which it's swelling is getting faster.",
+   "url": "https://www.opb.org/article/2025/11/25/italy-s-campi-flegrei-supervolcano-is-stirring-could-it-erupt/",
+   "publisher": "OPB / NPR (Ruth Sherlock, 25 November 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "about 144 cm of uplift by April 2025, from 2005",
+   "says": "From 2005 to today, a new phase of bradyseism has been underway which in April 2025 produced an uplift of about 144 centimeters",
+   "url": "https://www.ingv.it/en/campi-flegrei",
+   "publisher": "INGV, Italy's National Institute of Geophysics and Volcanology",
+   "year": 2025
+  },
+  {
+   "claim": "its gas shoves hot water up through the earth",
+   "says": "the tremors are more the result of gases pushing superheated water up through the earth, rather than magma rising.",
+   "url": "https://www.opb.org/article/2025/11/25/italy-s-campi-flegrei-supervolcano-is-stirring-could-it-erupt/",
+   "publisher": "OPB / NPR (Ruth Sherlock, 25 November 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "gas from magma heats water under Campi Flegrei",
+   "says": "Beneath the Campi Flegrei, at a shallow depth between 1 and 3 km, there is a hydrothermal system:",
+   "url": "https://www.opb.org/article/2025/11/25/italy-s-campi-flegrei-supervolcano-is-stirring-could-it-erupt/",
+   "publisher": "OPB / NPR (Ruth Sherlock, 25 November 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "the ground swells",
+   "says": "These earthquakes are coupled with bradyseism — a phenomenon in which the ground swells, slowly rising beneath people's feet.",
+   "url": "https://www.opb.org/article/2025/11/25/italy-s-campi-flegrei-supervolcano-is-stirring-could-it-erupt/",
+   "publisher": "OPB / NPR (Ruth Sherlock, 25 November 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "June 2025 unprecedented quake cracked walls and sent people fleeing",
+   "says": "June saw an unprecedented 4.6-magnitude earthquake — enough to crack walls and send people fleeing from their homes.",
+   "url": "https://www.opb.org/article/2025/11/25/italy-s-campi-flegrei-supervolcano-is-stirring-could-it-erupt/",
+   "publisher": "OPB / NPR (Ruth Sherlock, 25 November 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "families cannot return home",
+   "says": "there are tens of families that can’t return to their homes because of the damage.",
+   "url": "https://www.opb.org/article/2025/11/25/italy-s-campi-flegrei-supervolcano-is-stirring-could-it-erupt/",
+   "publisher": "OPB / NPR (Ruth Sherlock, 25 November 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "the ground is still rising",
+   "says": "Now it's steadily rising again — up by 4.6 feet since 2005, and the rate at which it's swelling is getting faster.",
+   "url": "https://www.opb.org/article/2025/11/25/italy-s-campi-flegrei-supervolcano-is-stirring-could-it-erupt/",
+   "publisher": "OPB / NPR (Ruth Sherlock, 25 November 2025)",
+   "year": 2025
+  }
+ ],
+ "sets": [
+  "pozzuoli_dry_harbour_boats_in_grass",
+  "old_port_quay_wall_tide_line",
+  "volcano_cutaway_steam_valve_chamber",
+  "cracking_lane_of_painted_houses",
+  "red_zone_park_tents_at_night"
+ ],
+ "sets_why": "a sunny harbour floor of mud and long grass with blue-and-white fishing boats heeled over on it and the sea pulled back; a stone quay wall at noon with an old green slime line far above the water and a rusty ladder whose rungs end in air; a dark underground cutaway of layered rock with a glowing magma glow far below, a hot water chamber and a steel valve wheel on a pipe; a narrow sloping lane of ochre and pink houses with washing lines at dusk; a town park at night with blue tents under orange street lamps and a volcano crater rim on the skyline",
+ "world": {
+  "logline": "On a harbour floor the ground heaves up out of the sea and tips the fishing boats over onto grass beside Data; at the old quay he lowers a weighted measuring tape from the old sea line down to the water far below; underground he spins open a valve wheel and hot gas from magma drives boiling water up and bulges the rock lid above; in a narrow lane the quake splits the street and the house walls while he grips a swaying lamppost; in a park at night he hauls a family's tent up by its guy rope under the red-zone sky."
+ },
+ "draft_windows": [
+  [
+   0,
+   4.6
+  ],
+  [
+   4.6,
+   11.0
+  ],
+  [
+   11.0,
+   17.4
+  ],
+  [
+   17.4,
+   23.6
+  ],
+  [
+   23.6,
+   30.0
+  ]
+ ]
+}

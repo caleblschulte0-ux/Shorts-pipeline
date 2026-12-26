@@ -1,0 +1,334 @@
+{
+ "date": "2026-12-19",
+ "note": "Batch for 2026-12-19. Eight new candidates and two carried from 2026-12-18.b that the stranger scored 15 but that missed one floor each (vape_truck_fires on RARE, japan_bears on WHY). Nearest posted for the new ones: kilauea_fountains is nearest the Grindavik lava walls short; juneau_glacier_flood nearest the Greenland ice lake and Kipnuk shorts; none of the rest has a near neighbour in used.json.",
+ "candidates": [
+  {
+   "id": "kilauea_fountains",
+   "stake": "extreme",
+   "when": 2026,
+   "hook": "Hawaii's volcano has shot lava three Statues of Liberty high, 58 times in a row.",
+   "story": "Since December 2024 Kilauea has erupted in bursts: the crater goes quiet for days, then a fountain of lava roars up for a few hours and dies within minutes. In July 2026 episode 51 reached about 950 feet, and on December 14, 2026 episode 58 threw lava 500 feet up. The why: as magma rises, the gas dissolved in it comes out as bubbles, exactly like opening a shaken bottle of soda, and the foam blasts out of a narrow vent; then the chamber has to refill before it can do it again.",
+   "seen": "A roaring orange fountain of lava three times taller than the Statue of Liberty standing out of a black crater at night, glowing rock raining down around it.",
+   "question": "Why does Kilauea keep shooting lava a thousand feet into the air and then stopping?",
+   "data": {
+    "finding": "USGS measured Kilauea's episode 51 fountain at about 950 feet (290 m) in July 2026; episode 58 on December 14, 2026 reached about 500 feet. USGS says gas coming out of the rising magma as bubbles, like opening a bottle of soda, is a major driving force of the fountains.",
+    "publisher": "USGS Hawaiian Volcano Observatory",
+    "url": "https://www.usgs.gov/observatories/hvo/news/volcano-watch-when-have-lava-fountains-formed-kilauea-and-what-are-their"
+   },
+   "w5": {
+    "who": "Scientists at the USGS Hawaiian Volcano Observatory and visitors on the crater rim",
+    "what": "58 separate lava fountain episodes from one crater, up to about 950 feet high",
+    "when": "December 2024 to December 2026, the latest on December 14, 2026",
+    "where": "Halemaumau crater, Kilauea, Hawaii",
+    "why": "Gas bubbles out of rising magma like a shaken soda and blasts foam through a narrow vent, then the chamber refills"
+   },
+   "sources": [
+    "https://www.usgs.gov/observatories/hvo/news/volcano-watch-when-have-lava-fountains-formed-kilauea-and-what-are-their",
+    "https://volcanoes.usgs.gov/hans-public/notice/DOI-USGS-HVO-2026-07-16T03:55:25+00:00",
+    "https://mauinow.com/2026/12/14/episode-58-of-kilauea-summit-eruption-brings-500-foot-lava-fountains-ends-after-6-hours/"
+   ],
+   "beats": [
+    "A lava fountain taller than three Statues of Liberty roars out of a black crater",
+    "A giant shaken soda bottle is opened and foam blasts out of its narrow neck",
+    "Underground: bubbles swell in rising magma and squeeze up a thin pipe",
+    "The fountain dies in minutes and glowing lava drains back down the vent like a bathtub",
+    "Golden glass hair and light black pebbles rain on a car park as the counter clicks to 58"
+   ]
+  },
+  {
+   "id": "juneau_glacier_flood",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Every August a lake hidden behind a glacier empties into an Alaskan city.",
+   "story": "Above Juneau, Alaska, the shrinking Mendenhall Glacier left an empty side valley, and every summer it fills with meltwater and rain until the ice holding it back lifts and the whole lake drains under the glacier in a day or two. In August 2025 the river hit a record 16.65 feet; in August 2026 it came again, the governor declared a disaster, and a new wall of giant sand-filled baskets along the river held at 14.7 feet.",
+   "seen": "A grey river roaring level with the top of a wall of giant sand baskets, houses dry on one side and whole spruce trees racing past on the other.",
+   "question": "Why does a glacier flood the same city every single August?",
+   "data": {
+    "finding": "The Mendenhall River crested at a record 16.65 feet on August 13, 2025 after Suicide Basin drained under the glacier; in August 2026 it crested at 14.7 feet and HESCO barriers protected the neighborhoods.",
+    "publisher": "National Weather Service Juneau / Alaska Public Media",
+    "url": "https://www.weather.gov/ajk/SuicideBasin"
+   },
+   "w5": {
+    "who": "Families in Juneau's Mendenhall Valley",
+    "what": "A glacier-dammed lake bursts and floods the city's river",
+    "when": "Every August since 2023's damage; record in August 2025, again on August 13, 2026",
+    "where": "Juneau, Alaska",
+    "why": "The glacier retreated and left a basin that fills with meltwater until the ice dam floats and the lake drains under it"
+   },
+   "sources": [
+    "https://www.weather.gov/ajk/SuicideBasin",
+    "https://eos.org/research-and-developments/glacial-lake-outburst-causes-record-river-crest-in-juneau",
+    "https://alaskapublic.org/news/2026-08-14/a-big-sense-of-relief-juneau-neighborhoods-spared-major-damage-in-glacial-outburst-flood",
+    "https://www.accuweather.com/en/climate/mendenhall-glacier-flooding/1805070"
+   ],
+   "beats": [
+    "A river runs level with the top of a wall of giant sand baskets beside dry houses",
+    "High on the glacier's side a hidden valley fills with blue water and floating ice",
+    "The ice dam lifts like a cork and the lake vanishes down a hole under the glacier",
+    "Whole spruce trees and a shed race down the brown river through the suburb",
+    "A neighbour tops up the last basket as the gauge stops just under the rim"
+   ]
+  },
+  {
+   "id": "exploding_trees",
+   "stake": "you",
+   "when": 2026,
+   "hook": "In January's deep freeze, trees across the Midwest started going off like gunshots.",
+   "story": "During the January 2026 arctic blast people from Minnesota to Ontario heard bangs in the night and found trunks split from top to bottom. The why: sap is mostly water and stays liquid well below freezing, then when the temperature drops fast it freezes all at once, swells, and the trunk bursts along its length with a crack like a rifle. Thin-barked maples and lindens go first.",
+   "seen": "A maple trunk in a snowy back garden splitting open top to bottom with a bang, bark and ice flying, at night.",
+   "question": "Why do trees explode when it gets cold enough?",
+   "data": {
+    "finding": "Arborists told NPR in January 2026 that sap freezes and expands inside the trunk during a sharp temperature drop, building pressure until the wood splits with a sound like a gunshot (a frost crack).",
+    "publisher": "NPR / university extension services",
+    "url": "https://www.npr.org/2026/01/24/nx-s1-5685264/what-is-frost-crack-and-how-does-it-affects-trees"
+   },
+   "w5": {
+    "who": "Homeowners across the US Midwest and Ontario",
+    "what": "Tree trunks splitting open with loud bangs",
+    "when": "The January 2026 cold snap",
+    "where": "Minnesota, Michigan, Illinois and Ontario",
+    "why": "Supercooled sap freezes all at once, expands, and bursts the trunk"
+   },
+   "sources": [
+    "https://www.npr.org/2026/01/24/nx-s1-5685264/what-is-frost-crack-and-how-does-it-affects-trees",
+    "https://www.cbsnews.com/detroit/news/exploding-trees-cold-weather-michigan",
+    "https://extension.illinois.edu/blogs/good-growing/2026-01-30-exploding-trees-closer-look-frost-cracking"
+   ],
+   "beats": [
+    "A maple splits top to bottom with a bang in a snowy garden at night",
+    "A thermometer on the porch plunges and the mercury drops off the bottom",
+    "Inside the trunk: clear sap flashes to white ice and swells",
+    "A bottle of water left on the step bursts the same way",
+    "Next morning a squirrel stares out of a trunk that now has a door-sized crack"
+   ]
+  },
+  {
+   "id": "horned_rabbits",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "Rabbits in Colorado grew black horns and face tentacles, and it is a virus.",
+   "story": "In August 2025 people in Fort Collins, Colorado photographed wild cottontails with black spikes growing from their heads and mouths. The why: the Shope papillomavirus, carried between rabbits by summer ticks and fleas, makes skin cells pile up into hard keratin horns; most rabbits beat it and the horns fall off. It cannot infect people, and studying it is how scientists learned that viruses can cause cancer.",
+   "seen": "A wild rabbit on a suburban lawn with a crown of black horns growing out of its face.",
+   "question": "Why are rabbits growing horns?",
+   "data": {
+    "finding": "Colorado Parks and Wildlife said the growths are caused by the Shope papillomavirus, first identified in 1933 and spread by the fleas and ticks that are most active in summer; it affects only rabbits and hares.",
+    "publisher": "CBS News / Colorado Parks and Wildlife",
+    "url": "https://www.cbsnews.com/news/rabbits-horns-colorado-shope-papillomavirus"
+   },
+   "w5": {
+    "who": "Residents of Fort Collins and Colorado Parks and Wildlife",
+    "what": "Wild rabbits with horn-like growths on their heads",
+    "when": "August 2025",
+    "where": "Fort Collins, Colorado",
+    "why": "A rabbit virus carried by ticks and fleas makes skin grow into keratin horns"
+   },
+   "sources": [
+    "https://www.cbsnews.com/news/rabbits-horns-colorado-shope-papillomavirus",
+    "https://www.scientificamerican.com/article/why-are-rabbits-sprouting-tentacles/",
+    "https://www.nbcnews.com/news/us-news/rabbits-horns-colorado-are-called-frankenstein-bunnies-rcna224941"
+   ],
+   "beats": [
+    "A horned rabbit hops across a lawn and a jogger stops dead",
+    "A tick drops from long grass onto a rabbit's ear",
+    "Under the skin: cells stack up like bricks into a black spike",
+    "The horn snaps off and the rabbit is fine",
+    "A jackalope on a souvenir shop sign winks"
+   ]
+  },
+  {
+   "id": "seoul_lovebugs",
+   "stake": "you",
+   "when": 2025,
+   "hook": "A mountain near Seoul turned black with insects stuck together in pairs.",
+   "story": "In late June 2025 hikers on Gyeyangsan, a peak beside Seoul, waded through drifts of lovebugs, flies that fly joined tail to tail; crews shovelled dead ones off the stairs. They were first found in South Korea in 2015, came in large numbers in 2022, and experts tie the surge to the region's warming and the city's heat island, which suit an insect from southern China.",
+   "seen": "A mountain staircase and its handrails buried ankle-deep in black insects, a hiker wiping them off his face.",
+   "question": "Why is Seoul being buried in lovebugs every summer?",
+   "data": {
+    "finding": "South Korea's environment ministry said hot, humid conditions on the peak likely drove the 2025 surge; many experts link the insect's spread from southern China to warming temperatures.",
+    "publisher": "PBS NewsHour / AP",
+    "url": "https://www.pbs.org/newshour/world/lovebugs-swarm-south-korea-blanketing-a-mountain-peak"
+   },
+   "w5": {
+    "who": "Hikers and city crews in Incheon and Seoul",
+    "what": "Swarms of lovebugs blanketing a mountain peak",
+    "when": "Late June and July 2025",
+    "where": "Gyeyangsan mountain, beside Seoul, South Korea",
+    "why": "A warming, humid city suits an insect that arrived from southern China"
+   },
+   "sources": [
+    "https://www.pbs.org/newshour/world/lovebugs-swarm-south-korea-blanketing-a-mountain-peak",
+    "https://www.taipeitimes.com/News/feat/archives/2025/07/10/2003840037"
+   ],
+   "beats": [
+    "A hiker reaches a summit deck that is black and moving",
+    "Two bugs fly past joined tail to tail",
+    "A city thermometer glows hotter than the fields around it",
+    "Crews shovel insects into sacks",
+    "A sticky trap the size of a billboard fills in seconds"
+   ]
+  },
+  {
+   "id": "starlink_falling",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "One or two satellites now fall out of the sky every single day.",
+   "story": "Astronomer Jonathan McDowell counted in October 2025: one to two Starlink satellites burn up over Earth every day, and people keep filming the fireballs. The why: each satellite is built to last about five years and is then steered down on purpose, and with thousands launched the retirements now come daily; he expects about five a day once the big constellations are complete.",
+   "seen": "A string of bright fireballs breaking apart across the night sky over a quiet street while a man films on his phone.",
+   "question": "Why are satellites falling out of the sky every day now?",
+   "data": {
+    "finding": "Smithsonian astrophysicist Jonathan McDowell said one to two Starlink satellites are reentering every day, and about five a day could reenter once planned constellations reach about 30,000 satellites.",
+    "publisher": "EarthSky",
+    "url": "https://earthsky.org/human-world/1-to-2-starlink-satellites-falling-back-to-earth-each-day/"
+   },
+   "w5": {
+    "who": "Astronomer Jonathan McDowell and people filming fireballs",
+    "what": "Satellites burning up in the atmosphere daily",
+    "when": "Counted in October 2025, rising since May 2024",
+    "where": "Low Earth orbit, seen worldwide",
+    "why": "Satellites last about five years and are deorbited on purpose, and there are now thousands"
+   },
+   "sources": [
+    "https://earthsky.org/human-world/1-to-2-starlink-satellites-falling-back-to-earth-each-day/",
+    "https://www.theregister.com/2025/10/06/starlink_vaporizes_satellites_daily/"
+   ],
+   "beats": [
+    "A fireball breaks into a string of sparks over a suburb",
+    "A rocket fairing opens and a stack of flat satellites fans out",
+    "A satellite's clock hits five years and its thruster turns it down",
+    "It glows, melts and trails metal smoke",
+    "A tally board flips to two today"
+   ]
+  },
+  {
+   "id": "batagaika_megaslump",
+   "stake": "extreme",
+   "when": 2024,
+   "hook": "A hole in Siberia called the gateway to hell grows by a million cubic metres a year.",
+   "story": "The Batagay megaslump is a kilometre-long scar where the frozen ground has caved in, and a 2024 study measured it for the first time: it loses about a million cubic metres of ice and soil a year, and its 55 metre cliff retreats up to 12 metres a year. The why: once the forest was cleared and the sun reached the ice-rich ground, each summer's thaw exposes more ice, which melts and collapses in turn.",
+   "seen": "A tadpole-shaped canyon in green forest with a cliff of dark ice calving muddy blocks into it.",
+   "question": "Why is a crater in Siberia growing every year?",
+   "data": {
+    "finding": "A study in Geomorphology (Kizyakov et al., 2024) found the Batagay megaslump grows by about 1 million cubic metres a year, its headwall retreating up to 37 feet a year.",
+    "publisher": "Live Science / Geomorphology",
+    "url": "https://www.livescience.com/planet-earth/arctic/siberias-gateway-to-the-underworld-is-growing-a-staggering-amount-each-year"
+   },
+   "w5": {
+    "who": "Permafrost scientists and villagers of Batagay",
+    "what": "A giant thaw crater widening",
+    "when": "Measured in a 2024 study",
+    "where": "Yakutia, Siberia",
+    "why": "Exposed ice-rich permafrost melts each summer and the cliff collapses"
+   },
+   "sources": [
+    "https://www.livescience.com/planet-earth/arctic/siberias-gateway-to-the-underworld-is-growing-a-staggering-amount-each-year",
+    "https://www.popsci.com/science/batagaika-crater-gateway-to-hell/"
+   ],
+   "beats": [
+    "A cliff of dark ice calves into a canyon in the forest",
+    "Trees at the rim tip in one by one",
+    "Sun hits buried ice and it runs as mud",
+    "A frozen ancient horse slides out of the wall",
+    "The rim reaches the next valley"
+   ]
+  },
+  {
+   "id": "car_carrier_fires",
+   "stake": "money",
+   "when": 2025,
+   "hook": "A ship carrying 3,000 new cars burned for three weeks and sank.",
+   "story": "In June 2025 the Morning Midas caught fire in the North Pacific with about 3,000 cars aboard, hundreds of them electric or hybrid; the 22 crew abandoned ship and it sank on June 23. Investigators have not confirmed what started it, but battery fires feed themselves and cannot be put out with a ship's usual systems, and cars are parked bumper to bumper on a dozen decks.",
+   "seen": "A car carrier the size of an apartment block pouring smoke on a grey ocean, lifeboat pulling away.",
+   "question": "Why do ships full of new cars keep burning and sinking?",
+   "data": {
+    "finding": "The Morning Midas, carrying about 3,000 vehicles including roughly 800 electric and hybrid cars, caught fire on June 3, 2025 and sank on June 23; the cause was not confirmed.",
+    "publisher": "Bloomberg / Transport Topics",
+    "url": "https://www.ttnews.com/articles/ev-carrying-ship-sinks"
+   },
+   "w5": {
+    "who": "The 22 crew of the Morning Midas",
+    "what": "A car carrier burned and sank",
+    "when": "June 2025",
+    "where": "North Pacific, off Alaska",
+    "why": "Battery fires feed themselves and tightly packed car decks cannot be reached"
+   },
+   "sources": [
+    "https://www.ttnews.com/articles/ev-carrying-ship-sinks",
+    "https://www.popsci.com/technology/an-abandoned-ship-full-of-evs-is-burning-in-the-pacific/"
+   ],
+   "beats": [
+    "Smoke pours from a huge car carrier at sea",
+    "Cars parked mirror to mirror on a dark deck",
+    "One battery vents a jet of flame",
+    "The crew row away",
+    "The ship slides under"
+   ]
+  },
+  {
+   "id": "vape_truck_fires",
+   "stake": "you",
+   "when": 2026,
+   "hook": "One vape in the trash can burn a garbage truck down to its frame.",
+   "story": "Ten years ago this kind of fire barely existed. In 2025 waste and recycling plants in the US and Canada burned 448 times, the most ever counted, and August 2026 tied the record month; one hauler lost five trucks at four hundred thousand dollars each, and drivers now dump burning loads in the street to save the cab. The why: a throwaway vape hides a lithium battery, the truck's blade crushes it, the layers inside touch, and it heats itself until it jets flame into a hopper full of paper.",
+   "seen": "A garbage truck rolling down a suburban street with a jet of white fire shooting out of its back, then tipping the whole burning load onto the road.",
+   "question": "Why are garbage trucks suddenly bursting into flames?",
+   "data": {
+    "finding": "Fire Rover counted 448 fires at US and Canadian waste and recycling facilities in 2025, the highest yearly total since its count began in 2016, and blames lithium batteries, above all disposable vapes.",
+    "publisher": "Resource Recycling / Fire Rover",
+    "url": "https://resource-recycling.com/e-scrap/2025/12/10/vape-fires-cost-waste-recycling-sector-2-5b-yearly"
+   },
+   "w5": {
+    "who": "Garbage truck drivers and recycling plant crews, and anyone who throws a vape in the bin",
+    "what": "Record numbers of truck and plant fires started by crushed lithium batteries",
+    "when": "2025 record year; August 2026 tied the record month",
+    "where": "Across the United States and Canada",
+    "why": "A crushed lithium battery shorts inside and heats itself until it bursts into flame in a truck full of paper and plastic"
+   },
+   "sources": [
+    "https://resource-recycling.com/e-scrap/2025/12/10/vape-fires-cost-waste-recycling-sector-2-5b-yearly",
+    "https://resource-recycling.com/e-scrap/2026/09/23/facility-fires-remain-high-across-us-canada-in-august/",
+    "https://www.roseville.ca.us/news/what_s_happening_in_roseville/three_truck_fires__one_cause__batteries",
+    "https://www.boisestatepublicradio.org/news/2026-04-22/trash-rechargable-batteries-fire"
+   ],
+   "beats": [
+    "A hand drops a spent vape into a kitchen bin full of paper",
+    "A garbage truck's blade comes down and a white jet of flame shoots out of the hopper",
+    "A cut-open battery: the thin layers touch, glow and the cell swells like a balloon",
+    "The driver tips the whole burning load onto the street and a fire crew hoses it",
+    "A recycling plant's conveyor: one vape among the cans, and a sprinkler robot swings to it"
+   ]
+  },
+  {
+   "id": "japan_bears",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Japan's forests ran out of acorns, so the bears went shopping.",
+   "story": "The oaks and beeches in northern Japan's mountains dropped almost no nuts in 2025, and the farm villages that used to stand between forest and town have emptied of people, so hungry bears walked straight down into the streets: sightings in Akita rose six-fold to more than 8,000, a record 13 people were killed, one bear walked into a supermarket, and in November the army was sent in to set traps. 2026 opened with record sightings again.",
+   "seen": "A black bear pushing a shopping trolley aside in a supermarket aisle while soldiers carry a steel box trap past the door.",
+   "question": "Why are bears suddenly walking into Japan's supermarkets?",
+   "data": {
+    "finding": "Japan's Environment Ministry counted a record 13 people killed by bears in the year from April 2025, more than double the old record of six; Akita's sightings rose six-fold to over 8,000, and the ministry blames a poor acorn crop.",
+    "publisher": "NPR / Japan Ministry of the Environment",
+    "url": "https://www.npr.org/2025/11/06/nx-s1-5600582/japan-bear-attacks"
+   },
+   "w5": {
+    "who": "People in the towns of Akita and Iwate, northern Japan",
+    "what": "Record bear attacks in streets, homes and shops; soldiers sent to trap them",
+    "when": "Autumn 2025, with record sightings again in 2026",
+    "where": "Akita and Iwate prefectures, Japan",
+    "why": "The mountain acorn crop failed and the emptying villages no longer keep bears away from towns"
+   },
+   "sources": [
+    "https://www.npr.org/2025/11/06/nx-s1-5600582/japan-bear-attacks",
+    "https://www.nbcnews.com/world/asia/japan-bear-attacks-troops-deployed-akita-record-sightings-rcna242058",
+    "https://www.popsci.com/environment/japan-deploys-army-bears/"
+   ],
+   "beats": [
+    "A bear walks into a supermarket aisle and shoppers scatter",
+    "Up the mountain the oaks are bare: a thin bear shakes a tree and not one acorn falls",
+    "The bear strolls down through an abandoned farm village, eating persimmons off a tree nobody picks",
+    "Soldiers haul a steel box trap baited with honey into town",
+    "A bear rings a doorbell as the sightings board spins past 8,000"
+   ]
+  }
+ ]
+}

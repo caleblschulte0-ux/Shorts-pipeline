@@ -1,0 +1,80 @@
+{
+ "retell": "Salt Lake City is breathing arsenic dust off its own shrinking lake, and the twist is that it isn't drought: the rivers that should fill the lake are pumped onto farms and lawns first.",
+ "twist": "Line 4: the lake isn't drying up because of drought. The water is being taken on purpose for farms and green lawns before it gets there.",
+ "payoff": "Yes. The title and line 1 promise to explain why a lake is becoming poison dust that blows onto a city. Line 3 gives the mechanism (arsenic mud under a crust that crumbles in the wind), line 4 gives the real cause (river water taken for farms and lawns), and line 5 gives the fix (let the river through, the crust stays wet, the poison stays down). The closing question turns that fix into a choice the viewer has to make.",
+ "chain": "Each line follows from the one before. 1 is the hook (poison dust on the city). 2 follows from it: the lake dropped, so the lakebed is exposed. 3 follows from 2: the exposed bed is arsenic mud under a crust that the wind breaks up. 4 turns against what the viewer assumed: it isn't drought, the water is being diverted. 5 follows from 4: send the water back and the problem stops. No line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A brown dust storm rolling off a pale, cracked lakebed toward the Salt Lake City skyline and the Wasatch mountains, with the haze swallowing the buildings.",
+  "Boats sitting on cracked dry ground next to a marina dock that ends in the air, with the old waterline marked on the rocks high above a person standing below for scale, about four people tall.",
+  "A cutaway through the lakebed: a thin white salt crust over dark grey mud. The crust crumbles, wind lifts the grey dust in a visible plume, and the plume heads toward the city on the horizon.",
+  "A river splitting into canals: most of the water goes onto green crop fields and sprinkler-watered suburban lawns, and only a dry trickle in a cracked channel reaches the shrinking lake.",
+  "The same lakeshore twice: on the dry side the crust cracks and dust rises; on the wet side the river runs in, the crust is dark and damp, and the air is clear over the city."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "The Great Salt Lake, the people of Salt Lake City, and Utah scientists who have tracked it",
+  "what": "The lake has dropped more than twenty feet, exposing arsenic mud that storm winds blow into the city",
+  "when": "Since the 1980s",
+  "where": "Utah: the Great Salt Lake and Salt Lake City",
+  "why": "River water that should refill the lake is pumped onto farms and lawns first; it matters because the exposed lakebed blows poison dust onto the city"
+ },
+ "learned": "A lake can turn into a poison-dust source without any drought: taking its rivers for farms and lawns dropped the Great Salt Lake more than twenty feet since the 1980s and exposed arsenic mud that the wind carries into Salt Lake City.",
+ "loop": "Why is a lake turning into poison, and why is it blowing onto a city?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 84,
+ "pass": true,
+ "problems": [
+  "Arsenic can't be recognised by sight. Line 3's picture has to carry it as grey mud under a white crust becoming a dust plume, so the voice alone has to say 'arsenic'.",
+  "Line 4's 'But this isn't drought' answers an assumption the lines never state. It still works as spoken English because a viewer would assume drought, but having line 2 hint at 'no rain' would make the turn land harder.",
+  "Line 2 says 'this lake' and never names the Great Salt Lake out loud. Only the title does, so a viewer with the sound on who never reads the title only gets 'Salt Lake City' from line 1."
+ ],
+ "scores": [
+  82,
+  84,
+  84
+ ],
+ "panel": [
+  {
+   "score": 82,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why is a dried-up lake blowing poison onto a city, and where is the poison coming from?",
+   "answered_at": 3,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 84,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why is a lake turning into poison, and why is it blowing onto a city?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 84,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "What poison is a dried-up lake blowing onto Salt Lake City, and why did the lake dry up?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "2258f473280a65b8"
+}

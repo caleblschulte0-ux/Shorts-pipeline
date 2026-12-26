@@ -1,0 +1,335 @@
+{
+ "date": "2026-12-21",
+ "note": "Five new WHY candidates whose hero object is at least Data's size and whose five beats are each something his hands do (README 'His hands do the event'), plus five sourced candidates from the 12-18/12-19 batches that were never built. Most like on the scoreboard: tilting_houses and ghost_forests are like rustrivers (posted on the operator's word); orca_yachts is the only animal villain; canal_thirst is like mexicosink.",
+ "candidates": [
+  {
+   "id": "tilting_houses",
+   "stake": "money",
+   "when": 2025,
+   "hook": "In Alaska, houses are tipping over because the ground under them is melting.",
+   "story": "Whole towns in Alaska were built on permafrost, ground that had been frozen hard as rock for thousands of years. Now it is thawing, and the ice inside it is turning to water and draining away, so the ground slumps: houses tip, roads buckle into waves, and the spruce forests lean like drunks. A 2025 study counted every road and building from satellite images and put the bill at 37 to 51 billion dollars by mid-century, twice the old estimate, and its author says the damage has already started.",
+   "seen": "A wooden house on a tundra street tips slowly to one side as the ground under one corner sinks into a pool of meltwater, and the spruces behind it lean every which way.",
+   "question": "Why are houses in Alaska tipping over?",
+   "data": {
+    "finding": "Permafrost thaw is projected to cost Alaska 37 to 51 billion dollars in damage to roads and buildings by mid-century, about twice earlier estimates, and the damage is already under way (Manos et al., Communications Earth & Environment, 2025).",
+    "publisher": "Communications Earth & Environment / Alaska Beacon",
+    "url": "https://alaskabeacon.com/2025/05/09/cost-estimates-rising-for-permafrost-related-damage-to-alaska-roads-and-buildings/"
+   },
+   "w5": {
+    "who": "People in Alaska towns built on frozen ground",
+    "what": "Houses tip, roads buckle and forests lean as the ground slumps",
+    "when": "Now; the 2025 study doubled the cost estimate",
+    "where": "Interior and western Alaska",
+    "why": "The permafrost is thawing, the ice in it melts and drains, and the ground loses its strength and sinks"
+   },
+   "sources": [
+    "https://alaskabeacon.com/2025/05/09/cost-estimates-rising-for-permafrost-related-damage-to-alaska-roads-and-buildings/",
+    "https://natural-resources.canada.ca/stories/simply-science/curious-case-drunke-trees-northern-canada"
+   ],
+   "beats": [
+    "A man leans his whole weight against the corner of a tipping wooden house and it keeps sinking into a meltwater pool",
+    "He drives a steel rod into the ground with both hands: it stops dead on frozen ground, then at the next spot slides in to the handle",
+    "He lifts a block of frozen soil out of a pit and carries it into the sun, where it slumps into mud and water in his arms",
+    "He pushes a leaning spruce upright and it tips back the other way, and the whole row behind leans like drunks",
+    "He cranks a house jack under the porch and the house comes level as the road beside it buckles into waves"
+   ]
+  },
+  {
+   "id": "ghost_forests",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Along the East Coast, whole forests are dying standing up, and the killer is the sea.",
+   "story": "From Maine to Florida, stands of dead grey trees are spreading inland from the shore. They call them ghost forests. The sea is rising, and storms and droughts now push salt water up the creeks and into the soil; the salt builds up until the roots cannot drink, and the trees die where they stand. On one North Carolina peninsula satellites showed a tenth of the forest turned to ghosts since 1985, most of it in sudden jumps after a hurricane, and nothing grows back because the salt stays.",
+   "seen": "A green pine forest at the edge of a marsh turns grey and bare, tree by tree, as dark salt water creeps up through the roots.",
+   "question": "Why are forests along the East Coast dying standing up?",
+   "data": {
+    "finding": "Satellite images of a 245,000-acre area of North Carolina's Albemarle-Pamlico Peninsula show 11% of its tree cover became ghost forest between 1985 and 2019, mostly abruptly after hurricanes and droughts (Ury et al., Ecological Applications, 2021).",
+    "publisher": "Duke University",
+    "url": "https://today.duke.edu/2021/04/mapping-north-carolinas-ghost-forests-430-miles"
+   },
+   "w5": {
+    "who": "Coastal towns and forests from Maine to Florida",
+    "what": "Living forests turn into stands of dead grey trunks",
+    "when": "Since 1985, in jumps after each big storm, and still spreading",
+    "where": "The Atlantic coast, worst in North Carolina and the Chesapeake Bay",
+    "why": "Rising seas and storm surge push salt into the soil until tree roots can no longer take up water"
+   },
+   "sources": [
+    "https://today.duke.edu/2021/04/mapping-north-carolinas-ghost-forests-430-miles",
+    "https://www.cbsnews.com/news/ghost-forests-chesapeake-bay-us-coasts-climate-change",
+    "https://earthsky.org/earth/sea-level-rise-ghost-forests-us-east-coast"
+   ],
+   "beats": [
+    "A man walks out of green pines into a stand of bare grey trunks standing in black water",
+    "He opens a sluice gate with both hands and sea water runs up a creek into the forest floor",
+    "He tips a sack of salt around a young pine and its needles go brown and drop as he watches",
+    "He shoves a dead trunk and it topples into the marsh with a splash",
+    "He plants a seedling in the grey mud and it wilts flat before he lets go"
+   ]
+  },
+  {
+   "id": "watermelon_snow",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "Mountain snow is turning pink, and the pink is eating the glaciers.",
+   "story": "Hikers keep finding snowfields stained pink, like someone spilled watermelon juice across the mountain. It is alive: a snow algae that makes a red pigment as sunscreen. White snow bounces sunlight away, but pink snow soaks it up, so it melts faster, and the meltwater is exactly what the algae needs to spread. On an Alaska icefield the algae caused about a sixth of the melt where it grew, and satellites found it on some North American glaciers across two thirds of their surface in one summer.",
+   "seen": "A white snowfield under a blue sky blushes pink in spreading patches, and where it is pink the snow sinks into running meltwater.",
+   "question": "Why is mountain snow turning pink?",
+   "data": {
+    "finding": "Red snow algae accounted for about 17% of snowmelt in algae-covered areas of Alaska's Harding Icefield (Ganey et al., Nature Geoscience 2017); a satellite survey of north-western North America found blooms on up to 65% of individual glaciers' area in one season (Engstrom and Quarmby, Science Advances).",
+    "publisher": "Science News",
+    "url": "https://www.sciencenews.org/article/now-we-know-how-much-glacial-melting-watermelon-snow-can-cause"
+   },
+   "w5": {
+    "who": "Glaciers and the towns that drink their meltwater",
+    "what": "Snow turns pink with algae and melts faster",
+    "when": "Every summer, mapped by satellite from 2019 to 2022",
+    "where": "Alaska, the Rockies and the Pacific Northwest",
+    "why": "The algae's red pigment darkens the snow so it absorbs sunlight; the melt feeds more algae"
+   },
+   "sources": [
+    "https://www.sciencenews.org/article/now-we-know-how-much-glacial-melting-watermelon-snow-can-cause",
+    "https://amp.cbc.ca/news/canada/edmonton/algae-watermelon-snow-mountain-glacier-research-1.7074420"
+   ],
+   "beats": [
+    "A man drags a sledge across a white snowfield and stops at a great pink stain",
+    "He shovels a block of pink snow and a block of white snow onto two tables in the sun; the pink one slumps to water first",
+    "He pours a bucket of meltwater down the slope and the pink spreads along it",
+    "He rolls a white snowball through the pink and it comes out red and half the size",
+    "He plants a marker pole at the glacier's edge and the edge melts back past it"
+   ]
+  },
+  {
+   "id": "orca_yachts",
+   "stake": "villain",
+   "when": 2025,
+   "hook": "A gang of killer whales has rammed hundreds of boats, and scientists think they know why.",
+   "story": "Since 2020 a small group of orcas off Spain and Portugal has gone after sailing boats, more than six hundred of them. They go for the same part every time, the rudder, and snap it off; several yachts have sunk. It is not revenge. Scientists who studied it say it began with a few bored young orcas and spread through the pod like a fad, and a 2025 study argues the rudder is a toy for practising the hunt: they catch bluefin tuna by ramming, and the tuna came back.",
+   "seen": "A black and white orca comes up under a white sailing yacht and snaps its rudder off, and the boat spins helpless.",
+   "question": "Why do killer whales keep ramming yachts?",
+   "data": {
+    "finding": "Orcas off the Iberian Peninsula have interacted with at least 673 boats since 2020 and sunk several; a 2025 study in Ocean and Coastal Management proposes the rudders serve as practice targets for hunting bluefin tuna, a behaviour started by juveniles and spread by social learning.",
+    "publisher": "Live Science",
+    "url": "https://www.livescience.com/animals/orcas/orcas-may-be-ramming-boats-as-target-practice-toys-scientists-suggest"
+   },
+   "w5": {
+    "who": "About fifteen orcas of a small Iberian population, and the sailors they meet",
+    "what": "They ram sailing boats and break off the rudders",
+    "when": "Since 2020, with a new explanation in June 2025",
+    "where": "The Strait of Gibraltar and the coasts of Spain and Portugal",
+    "why": "Young orcas began playing with rudders and the habit spread; ramming a rudder is practice for hunting tuna"
+   },
+   "sources": [
+    "https://www.livescience.com/animals/orcas/orcas-may-be-ramming-boats-as-target-practice-toys-scientists-suggest",
+    "https://www.npr.org/2023/06/13/1181693759/orcas-killer-whales-boat-attacks",
+    "https://www.livescience.com/animals/orcas/orcas-have-sunk-3-boats-in-europe-and-appear-to-be-teaching-others-to-do-the-same-but-why"
+   ],
+   "beats": [
+    "A man at the wheel of a small yacht is spun round as an orca's back rises beside the stern",
+    "He hauls the wheel hard over with both hands and it goes slack: the rudder floats away behind",
+    "He lowers a tuna on a rope over the side and the orca rams it exactly as it rammed the rudder",
+    "A small orca copies the big one on a second boat while he watches over the rail",
+    "He bails with a bucket as the yacht settles, and the pod plays with the rudder like a ball"
+   ]
+  },
+  {
+   "id": "canal_thirst",
+   "stake": "money",
+   "when": 2025,
+   "hook": "The Panama Canal is running out of the one thing it runs on, and it is not money.",
+   "story": "Every ship that crosses the Panama Canal is lifted over the land in giant water steps, and each crossing flushes about fifty million gallons of fresh water out to sea. That water is rain, stored in one lake. In the drought of 2023 and 2024 the lake fell so low that the canal cut crossings by a third and more than a hundred and sixty ships sat waiting in line. Hotter air dries the lake faster and the rains come less reliably, so Panama now plans to dam a second river.",
+   "seen": "A giant container ship sits in a canal lock as the water under it drains away to the sea and the lake behind the gates shows a wide ring of dry mud.",
+   "question": "Why is the Panama Canal running out of water?",
+   "data": {
+    "finding": "Each transit of the Panama Canal's locks uses about 50 million gallons of fresh water from rain-fed Gatun Lake; in the 2023-24 drought monthly transits fell from 283 to 189 and as many as 161 ships queued.",
+    "publisher": "Live Science / FreightWaves",
+    "url": "https://www.livescience.com/planet-earth/climate-change/the-panama-canal-needs-a-staggering-amount-of-water-to-operate-climate-change-could-threaten-that-study-warns"
+   },
+   "w5": {
+    "who": "The Panama Canal, the ships that use it and everyone who buys what they carry",
+    "what": "The lake that feeds the locks fell too low and crossings were cut",
+    "when": "The drought of 2023 and 2024; a new dam is planned from 2027",
+    "where": "Gatun Lake, Panama",
+    "why": "Each crossing drains fresh rainwater to the sea, and hotter, drier years refill the lake less"
+   },
+   "sources": [
+    "https://www.livescience.com/planet-earth/climate-change/the-panama-canal-needs-a-staggering-amount-of-water-to-operate-climate-change-could-threaten-that-study-warns",
+    "https://www.freightwaves.com/news/panama-canal-authority-sees-rio-indio-project-as-answer-to-future-droughts",
+    "https://maritime-executive.com/article/panama-canal-plans-to-solve-its-water-woes-with-new-reservoir"
+   ],
+   "beats": [
+    "A man cranks a lock gate open with both hands and a container ship above him sinks as the water pours out to sea",
+    "He walks out across cracked dry mud to a boat left aground on the lake bed",
+    "He hauls a depth pole out of the lake and the wet mark is far below last year's paint mark",
+    "He shoves a floating barrier across the channel and a line of waiting ships stacks up behind it",
+    "He pulls a lever on a dam and a second river turns and runs into the lake"
+   ]
+  },
+  {
+   "id": "sargassum_wall",
+   "stake": "you",
+   "when": 2026,
+   "hook": "A belt of rotting seaweed wider than the Atlantic is burying beaches.",
+   "story": "Before 2011 this seaweed belt did not exist. Now it stretches from Africa to Mexico, and scientists say it has more than doubled every five years. In June 2026 the Gulf alone held five million tons, nearly double its old record. It lands on beaches in brown walls, and as it rots it gives off the gas that smells like rotten eggs. Mexico can only haul away about twelve hundred tons a day. The why: rivers carry farm fertilizer into the ocean, and the seaweed feeds on it.",
+   "seen": "A white Caribbean resort beach buried under a waist-high brown wall of seaweed, with a tractor trying to push it back.",
+   "question": "Why is a giant belt of seaweed burying beaches?",
+   "data": {
+    "finding": "University of South Florida satellite counts put the Gulf at 5 million metric tons of sargassum in June 2026, nearly double its previous record, and the Atlantic belt has more than doubled every five years since it appeared in 2011.",
+    "publisher": "NASA Earth Observatory / University of South Florida",
+    "url": "https://science.nasa.gov/earth/earth-observatory/sizing-up-the-sargassum-belt/"
+   },
+   "w5": {
+    "who": "Beach towns from the Caribbean to Florida and Mexico",
+    "what": "Record amounts of sargassum seaweed piling onto beaches and rotting",
+    "when": "Summer 2026; the belt first appeared in 2011",
+    "where": "The Atlantic, the Caribbean and the Gulf",
+    "why": "Fertilizer washed down rivers feeds the seaweed, and warm water lets it grow into a belt that currents push onto the shore"
+   },
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/sizing-up-the-sargassum-belt/",
+    "https://www.pbs.org/newshour/science/huge-blankets-of-seaweed-are-smothering-coastlines-from-the-caribbean-to-mexico",
+    "https://gizmodo.com/nasa-map-reveals-record-blob-of-vacation-wrecking-seaweed-2000792400",
+    "https://e360.yale.edu/features/sargassum-belt"
+   ],
+   "beats": [
+    "A brown wave rolls onto a white resort beach and leaves a waist-high wall of seaweed",
+    "From space: a brown belt stretching from Africa to Mexico",
+    "A river mouth pours green farm water into the sea and the seaweed swells",
+    "The pile rots, yellow gas rises and beach chairs empty",
+    "A tractor pushes the wall back while the next brown wave arrives behind it"
+   ]
+  },
+  {
+   "id": "trash_geyser",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "A landfill outside Los Angeles just erupted like a volcano made of trash.",
+   "story": "A closed landfill near Los Angeles has been cooking itself from the inside since 2022. Buried garbage got so hot it started to break down into gas and a black boiling liquid, and the heat keeps spreading under the cover. On November sixteenth, 2026, a crew drilled a new well to let the pressure out, hit a gas pocket a hundred and fifty feet down, and the hole blew a geyser of rotting trash into the sky. Six workers were hosed down by hazmat teams and the county told neighbors to go to hotels.",
+   "seen": "A drill rig on a tarp-covered hill of garbage, and a brown geyser of trash and gas blasting out of the hole high over the workers.",
+   "question": "Why did a landfill erupt like a volcano?",
+   "data": {
+    "finding": "Chiquita Canyon Landfill has had an underground heat-producing reaction since 2022 that liquefies trash and builds up gas; on Nov. 16, 2026 crews drilling a relief well hit a pressurized gas pocket about 150 feet down and it erupted, sending four workers to hospital and prompting an emergency health order.",
+    "publisher": "KTLA / U.S. EPA",
+    "url": "https://ktla.com/news/local-news/massive-geyser-of-rotting-trash-prompts-emergency-health-order-in-l-a-county/amp/"
+   },
+   "w5": {
+    "who": "Drill crews at Chiquita Canyon Landfill and the families living beside it in Castaic",
+    "what": "A relief well hit a gas pocket and a geyser of rotting trash and gas erupted",
+    "when": "November 16, 2026; the underground reaction began in 2022",
+    "where": "Castaic, Los Angeles County, California",
+    "why": "Buried trash is reacting and heating itself deep in the mound, turning garbage into trapped gas and boiling liquid until something lets the pressure out"
+   },
+   "sources": [
+    "https://ktla.com/news/local-news/massive-geyser-of-rotting-trash-prompts-emergency-health-order-in-l-a-county/amp/",
+    "https://www.bostonglobe.com/2026/11/30/nation/trash-geyser-is-latest-trouble-closed-california-landfill/",
+    "https://epa.gov/ca/chiquita-canyon-landfill",
+    "https://calepa.ca.gov/chiquita-canyon-response/"
+   ],
+   "beats": [
+    "A drill bites into a tarp-covered hill and a brown geyser of trash blasts out of the hole",
+    "Cut-open hill: deep inside, the garbage glows and smokes with no flame",
+    "A black liquid boils up a pipe and fills a row of tanks to the brim",
+    "The plastic cover over the hill swells into a giant bubble and splits",
+    "Neighbors' houses below the hill: a brown cloud rolls down and families load cars"
+   ]
+  },
+  {
+   "id": "kilauea_fountains",
+   "stake": "extreme",
+   "when": 2026,
+   "hook": "Hawaii's volcano has shot lava three Statues of Liberty high, 58 times in a row.",
+   "story": "Since December 2024 Kilauea has erupted in bursts: the crater goes quiet for days, then a fountain of lava roars up for a few hours and dies within minutes. In July 2026 episode 51 reached about 950 feet, and on December 14, 2026 episode 58 threw lava 500 feet up. The why: as magma rises, the gas dissolved in it comes out as bubbles, exactly like opening a shaken bottle of soda, and the foam blasts out of a narrow vent; then the chamber has to refill before it can do it again.",
+   "seen": "A roaring orange fountain of lava three times taller than the Statue of Liberty standing out of a black crater at night, glowing rock raining down around it.",
+   "question": "Why does Kilauea keep shooting lava a thousand feet into the air and then stopping?",
+   "data": {
+    "finding": "USGS measured Kilauea's episode 51 fountain at about 950 feet (290 m) in July 2026; episode 58 on December 14, 2026 reached about 500 feet. USGS says gas coming out of the rising magma as bubbles, like opening a bottle of soda, is a major driving force of the fountains.",
+    "publisher": "USGS Hawaiian Volcano Observatory",
+    "url": "https://www.usgs.gov/observatories/hvo/news/volcano-watch-when-have-lava-fountains-formed-kilauea-and-what-are-their"
+   },
+   "w5": {
+    "who": "Scientists at the USGS Hawaiian Volcano Observatory and visitors on the crater rim",
+    "what": "58 separate lava fountain episodes from one crater, up to about 950 feet high",
+    "when": "December 2024 to December 2026, the latest on December 14, 2026",
+    "where": "Halemaumau crater, Kilauea, Hawaii",
+    "why": "Gas bubbles out of rising magma like a shaken soda and blasts foam through a narrow vent, then the chamber refills"
+   },
+   "sources": [
+    "https://www.usgs.gov/observatories/hvo/news/volcano-watch-when-have-lava-fountains-formed-kilauea-and-what-are-their",
+    "https://volcanoes.usgs.gov/hans-public/notice/DOI-USGS-HVO-2026-07-16T03:55:25+00:00",
+    "https://mauinow.com/2026/12/14/episode-58-of-kilauea-summit-eruption-brings-500-foot-lava-fountains-ends-after-6-hours/"
+   ],
+   "beats": [
+    "A lava fountain taller than three Statues of Liberty roars out of a black crater",
+    "A giant shaken soda bottle is opened and foam blasts out of its narrow neck",
+    "Underground: bubbles swell in rising magma and squeeze up a thin pipe",
+    "The fountain dies in minutes and glowing lava drains back down the vent like a bathtub",
+    "Golden glass hair and light black pebbles rain on a car park as the counter clicks to 58"
+   ]
+  },
+  {
+   "id": "michigan_ice_shove",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "In Michigan the frozen lake climbed out of the water and smashed into people's houses.",
+   "story": "In April 2026, after heavy rain and snowmelt flooded Cheboygan County, wind drove the breaking lake ice of Black Lake and Mullett Lake onto shore. The sheets piled into walls of ice that rammed through windows, doors and walls of lakeside homes, in places as high as the roof; one woman's house was damaged beyond repair. The why: a lake's ice sheet is a raft miles wide; when a thaw loosens it from the shore and floodwater lifts it, a steady wind pushes the whole sheet, and the shore is where it has to go.",
+   "seen": "A wall of broken lake ice grinding up a lawn and punching through the side of a lake cottage.",
+   "question": "How does a frozen lake crawl into people's houses?",
+   "data": {
+    "finding": "In April 2026 wind-driven ice shoves on Black Lake and Mullett Lake pushed ice into homes, in places reaching rooftop height, after nearly every waterway in Cheboygan County overflowed.",
+    "publisher": "Associated Press (via WTOP)",
+    "url": "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/"
+   },
+   "w5": {
+    "who": "Lakeside homeowners in Cheboygan County, Michigan",
+    "what": "Ice shoves: lake ice pushed ashore into houses",
+    "when": "April 2026",
+    "where": "Black Lake and Mullett Lake, northern Michigan",
+    "why": "Floodwater lifted and loosened the ice sheet and the wind shoved the whole sheet ashore"
+   },
+   "sources": [
+    "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/",
+    "https://bridgemi.com/michigan-environment-watch/after-floods-ice-chunks-battering-homes-in-northern-michigan/",
+    "https://fortune.com/2026/04/23/its-raining-ice-in-michigan-theyre-mini-glaciers-if-you-will/"
+   ],
+   "beats": [
+    "A wall of ice punches through a lake cottage",
+    "Rain and snowmelt flood the lake and lift the ice",
+    "The ice sheet breaks free of the shore",
+    "Wind shoves the whole sheet up the lawn",
+    "Ice stacks as high as the roof"
+   ]
+  },
+  {
+   "id": "starlink_falling",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "One or two satellites now fall out of the sky every single day.",
+   "story": "Astronomer Jonathan McDowell counted in October 2025: one to two Starlink satellites burn up over Earth every day, and people keep filming the fireballs. The why: each satellite is built to last about five years and is then steered down on purpose, and with thousands launched the retirements now come daily; he expects about five a day once the big constellations are complete.",
+   "seen": "A string of bright fireballs breaking apart across the night sky over a quiet street while a man films on his phone.",
+   "question": "Why are satellites falling out of the sky every day now?",
+   "data": {
+    "finding": "Smithsonian astrophysicist Jonathan McDowell said one to two Starlink satellites are reentering every day, and about five a day could reenter once planned constellations reach about 30,000 satellites.",
+    "publisher": "EarthSky",
+    "url": "https://earthsky.org/human-world/1-to-2-starlink-satellites-falling-back-to-earth-each-day/"
+   },
+   "w5": {
+    "who": "Astronomer Jonathan McDowell and people filming fireballs",
+    "what": "Satellites burning up in the atmosphere daily",
+    "when": "Counted in October 2025, rising since May 2024",
+    "where": "Low Earth orbit, seen worldwide",
+    "why": "Satellites last about five years and are deorbited on purpose, and there are now thousands"
+   },
+   "sources": [
+    "https://earthsky.org/human-world/1-to-2-starlink-satellites-falling-back-to-earth-each-day/",
+    "https://www.theregister.com/2025/10/06/starlink_vaporizes_satellites_daily/"
+   ],
+   "beats": [
+    "A fireball breaks into a string of sparks over a suburb",
+    "A rocket fairing opens and a stack of flat satellites fans out",
+    "A satellite's clock hits five years and its thruster turns it down",
+    "It glows, melts and trails metal smoke",
+    "A tally board flips to two today"
+   ]
+  }
+ ]
+}

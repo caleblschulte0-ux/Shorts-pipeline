@@ -1,0 +1,298 @@
+index
+hdri kloofendal_48d_partly_cloudy_puresky 2k
+# lava short (2026-11-24): skies at dawn and dusk, the town's tin and asphalt, black lava rock, the harbour and works props
+hdri qwantani_dawn_puresky 2k
+hdri qwantani_sunrise_puresky 2k
+hdri qwantani_dusk_2_puresky 2k
+hdri industrial_sunset_puresky 2k
+hdri kloofendal_overcast_puresky 2k
+texture corrugated_iron_02 1k
+texture corrugated_iron_03 1k
+texture asphalt_02 1k
+texture aerial_rocks_02 1k
+texture rocky_trail 1k
+texture gray_rocks 1k
+texture burned_ground_01 1k
+texture concrete_wall_008 1k
+texture container_side 1k
+texture gravel_floor_02 1k
+texture black_painted_planks 1k
+texture blue_plaster_weathered 1k
+model rock_face_01 1k
+model boulder_01 1k
+model rock_moss_set_02 1k
+model coast_rocks_05 1k
+model flood_lights 1k
+model fire_hydrant 1k
+model modular_electricity_poles 1k
+model street_lamp_01 1k
+model Lantern_01 1k
+model lifebuoy 1k
+model barrel_03 1k
+model old_tyre 1k
+model cement_bag 1k
+model concrete_road_barrier 1k
+model modular_wooden_pier 1k
+model ocean_buoy 1k
+# one finish across the frame (look bible 2026-11-24): real worn materials on every prop Data touches
+texture rusty_painted_metal 1k
+texture green_metal_rust 1k
+texture metal_plate_02 1k
+texture rubberized_track 1k
+texture rust_coarse_01 1k
+texture weathered_planks 1k
+texture denim_fabric 1k
+# the shared realism kit (store/fx_kit.py, 2026-11-26): weathered roofs and walls so houses are not "Monopoly", real
+# grass, mud, sand and snow so no ground is one flat colour, a broken road, and skies for noon, afternoon and storm
+texture rusty_corrugated_iron 1k
+texture worn_corrugated_iron 1k
+texture box_profile_metal_sheet 1k
+texture weathered_plank_siding 1k
+texture wood_peeling_paint_weathered 1k
+texture white_rough_plaster 1k
+texture painted_plaster_wall 1k
+texture clay_roof_tiles_02 1k
+texture roof_slates_02 1k
+texture sparse_grass 1k
+texture leafy_grass 1k
+texture grass_path_2 1k
+texture brown_mud 1k
+texture coast_sand_rocks_02 1k
+texture snow_02 1k
+texture rocky_terrain_02 1k
+texture road_damaged 1k
+texture worn_asphalt 1k
+texture gravel_road 1k
+hdri qwantani_noon_puresky 2k
+hdri qwantani_afternoon_puresky 2k
+hdri wasteland_clouds_puresky 2k
+hdri belfast_sunset_puresky 2k
+# realism kit, second pass (2026-11-26): the only real car in the catalogue (parked under a tarp), a wheel rim, a night sky and a heavy overcast
+model covered_car 1k
+model rusted_wheel_rim_01 1k
+hdri qwantani_night_puresky 2k
+hdri mud_road_puresky 2k
+# realism kit, third pass (2026-11-26): the kit's "sand" and "mountain" grounds were grass on the test sheet; these are sand and bare rock
+texture sand_01 1k
+texture coast_sand_01 1k
+texture cliff_side 1k
+texture rock_face 1k
+# the daily pipeline (store/director.py, 2026-11-28): whole real PLACES behind the shot, and real scanned props in it
+env suburban_garden
+env preller_drive
+env lythwood_lounge
+env lebombo
+env small_empty_house
+env twilight_sunset
+env stuttgart_suburbs
+env suburban_parking_area
+env courtyard
+env courtyard_night
+env balcony
+env street_lamp
+env residential_garden
+env rooftop_night
+env pine_attic
+env relax_inn_seaview_suite
+model Sofa_01 1k
+model sofa_02 1k
+model sofa_03 1k
+model CoffeeTable_01 1k
+model modern_coffee_table_01 1k
+model Television_01 1k
+model television_02 1k
+model potted_plant_01 1k
+model potted_plant_02 1k
+model ladder_sectioned_01 1k
+model wooden_picnic_table 1k
+model plastic_monobloc_chair_01 1k
+model garden_gnome 1k
+model ArmChair_01 1k
+model modern_arm_chair_01 1k
+model side_table_01 1k
+model GothicBed_01 1k
+model painted_wooden_nightstand 1k
+model desk_lamp_arm_01 1k
+model cardboard_box_01 1k
+model metal_trash_can 1k
+model wooden_crate_01 1k
+model binoculars 1k
+model vintage_spacecraft_instrument 1k
+model magnifying_glass_01 1k
+model clipboard 1k
+model metal_toolbox 1k
+model plastic_broom 1k
+model dustpan 1k
+model shrub_01 1k
+model shrub_02 1k
+model shrub_03 1k
+
+model island_tree_01 1k
+
+model grass_medium_01 1k
+model planter_box_01 1k
+model garden_hose_wall_mounted_01 1k
+model exterior_aircon_unit 1k
+model mid_century_lounge_chair 1k
+model wall_clock 1k
+model hanging_picture_frame_01 1k
+model ceiling_fan 1k
+model modern_ceiling_lamp_01 1k
+model wooden_bookshelf_worn 1k
+model boombox 1k
+model football 1k
+texture wood_floor_deck 1k
+texture laminate_floor_02 1k
+texture wood_floor 1k
+texture beige_wall_001 1k
+texture plastered_wall 1k
+texture ceiling_interior 1k
+texture roof_09 1k
+texture red_brick_03 1k
+texture concrete_floor_02 1k
+texture brick_floor 1k
+texture forrest_ground_01 1k
+texture aerial_grass_rock 1k
+texture grass_ground 1k
+texture dirty_carpet 1k
+texture concrete_floor_worn_001 1k
+texture ceramic_roof_01 1k
+texture clay_roof_tiles 1k
+texture laminate_floor_02 1k
+texture wood_floor 1k
+texture herringbone_parquet 1k
+texture white_plaster_02 1k
+# jungle and ranch set kits (2026-12-12, caaleb: "our film brain sucks"; sphere trees out, real scanned plants in)
+model island_tree_02 1k
+model island_tree_03 1k
+model jacaranda_tree 1k
+model fern_02 1k
+model calathea_orbifolia_01 1k
+model anthurium_botany_01 1k
+model pachira_aquatica_01 1k
+model root_cluster_01 1k
+model root_cluster_02 1k
+model dead_tree_trunk_02 1k
+model moss_01 1k
+model grass_bermuda_01 1k
+model grass_medium_02 1k
+model rock_moss_set_01 1k
+model tree_small_02 1k
+model searsia_lucida 1k
+model wild_rooibos_bush 1k
+model shrub_04 1k
+texture forrest_ground_01 1k
+# rev 2026-12-12a
+ov e2678da920cc4be68dbc193727919ffb
+ov 892b2684fb37442299bfad9222cf331c
+ov aa0becb6e854422596cac6b21bf79787
+ov 5c17c582ef9549798f694b660feea42a
+ov 9dea494b447e442fafbddfc7eccbf158
+ov 2c2fcccdd96948aaa655f936aa325f0d
+ov 679354c151984747bb74310ec5af8995
+ov 6c48c94be8974dc7a5932f697c0ba68f
+ov 2b90d4b8ffa64ace97c293b770d00e48
+ov dc3fbd9205cf4027a4455d1f415e0478
+ov ef06bbc949b64e81a5016e18d3263416
+ov 042691a0afb8497798bc50174f633e68
+ov 39c5f9ac62a64259aa3478040339fa2a
+ov 29f7d53eae024e4d86d0d1360d32fa5d
+ov 52332b0f55f24c739215342954e49f54
+ov f714eba592754051a4fa4539e197cc12
+model pine_roots
+model root_cluster_01
+model root_cluster_02
+model grass_medium_01
+model dead_tree_trunk
+model dry_branches_medium_01
+ov 3eeb7a404c58491dbf3193d059599fed
+ov 4a056c19541d46288c267199d6fa7814
+ov e8c0ea53410947b0b7f20d33702f4098
+ov c7f7d5b7a65f4aec8fc7ad66deeee660
+ov c926d226298a449691e743298ae76319
+ov 39fc86a30e4745d080bbf69bcdc00cb2
+ov 5b1aa5d30f9645f382ce5c77669c3f01
+ov 5dd761507e3548b19f186207cde65fbb
+ov 3f6dee60aa044f4b8cbb3fc6d6d31fe5
+ov ccb33c49da2f47c78dbcb9ce02647f9c
+ov ab21217481094e9a84f989e71fd56a59
+ov a805e66f565a412682ac8ce45ab9ac3e
+ov 5e85cea18e0d453d878ce089da4b0a92
+ov 933b3c2ee51c48bb958d06655d1ff8bd
+ov dc7ae2194c504a79bbe20fa450be6ad6
+ov dd79fddb754f47caa3145e7d184e3e58
+ov f1de4fc390db4266a509b9739350512a
+ov fca9d2f2110c46b18444731c394920a7
+ov 17da41600fe64bcc9c5c79d4550a7cfa
+ov 1ed059cb4976440f9a595621949428f8
+ov eeccd33aab144e76937c1ebdbc1faa74
+ov 8f62a86c721946fda9a439b03b28a6f9
+ov 95f171f43a9149438988de80c30eaf35
+ov e388230e976246efb3a46c92fadad380
+ov 6486623945f44789ae1949e9add15268
+ov 5ef4251b270c4997aca6931a094f9621
+ov e8739d9809474fffb5df3656d05f5023
+ov d891c103cddd44b69d1357c832d9ad56
+ov 537a7926a30049e2b89a22e813a70f94
+ov 600e821c90e74cc8ae1bb078609327f0
+ov 9af93cb82a6b4804b61975c5b9975264
+# konyaholes (2026-12-17): tractor, scarecrow, farmer, cast iron well pump
+ov a4d4dc74c3d04053a4578f3b734aabaa
+ov fdd9a3b960994ee3938f3ae45c2bcb37
+ov 5c73c8653a584dee9ebb6d2956416afe
+ov 7239ceff0bbf4510afe08656553978e0
+ov 95baabcbc8634f6dace4376767a6024e
+ov 8fec0a56b946473dbe4b9fd7918c91fe
+ov b4cc15417d58445ebb698229d6161e61
+ov 3dc59560f2d24345bdbe65c44636453b
+ov 6468dd4d3eb240ef902b9057d9913606
+ov 6154a6180f804157a8c110a1b07a2de5
+ov 186c3d0657a44e2ca04ea9544c453437
+ov 0ded3f87ab694e7786bc9fbc7b35c032
+ov bc5b0e14e5454d1db4bfc5f8027bde6f
+ov 35bccb49e5c748008749c6c4300959b0
+ov 9691492c3f534afd91719a97c0ff84da
+ov 6ba38407b4ef48f4aac1890c2cc88b13
+ov f6c60d6813534fcbbb988dcd05686907
+ov 092280baed164280bcf0cb98be5fabfb
+ov adb2a798b502428d8cbe3a092b23aa74
+ov 522f068840be4b31b0a1b43a5e73ee31
+ov 7d65d348d5b345abb9836baaf3738ce9
+ov 5deb007a05a946d28ce6403616f9629b
+ov 5fa9a65e7b0141ee877ed18f4f42d953
+ov 48a6aed1dff24e57b6836ade47a46ead
+ov bbb050b237f747aa8684936649a46935
+ov c1e74f99560549739bcb17df3103b66d
+ov 726bd1041790439cba610fd8be337a42
+ov b2a5892c08074e7faa6c2840c77f0a26
+ov 5a3692f7df6c46548821a8ad29fdd3b9
+ov 1799012792c14460b1c42b03e08eda9e
+ov 4e0b0f865e7b4e6ebff58588dc8e769c
+ov 1d50f47636a444a68e5df401e50b920b
+ov e0fadd42bd3b448eaa0eb660764c170a
+ov a2645d543a7246b3aad9c352407f6456
+ov 0a1e47c63bf643fd9abdec7517dbd7e1
+ov fb404de6ce85413586548ce0fe5239e9
+ov 0264beb63c214817be93b57b23b6e6b3
+ov 2f894eb760ca49eca14c38c2d49058a1
+ov 70a87ad33b894a5eb5f49d15d534be9b
+ov 21d0c35687894e3aa2ee2814da21fcf2
+ov 431f57b5815749db89004a08cd8c9d5e
+ov 0ad3407cd8104ba58f71885c0e58ca9a
+ov 576e6bcadb764bb5ad91bf48d93a95a5
+ov bf200222d79d4411aade19ddf312f122
+ov f80a2a0af6924562be10be7354b7a72f
+ov e617cfd3d00a4492a2fdfaa488e2576c
+ov 5b384653539f4805ab44340b78e97953
+ov 232e1f60165342afb09a40230f7a469d
+ov beb69bc08a8f487ab8c5207fb155cbf2
+ov 3f4205a30a7d4adda50c775fb8cce06c
+texture bark_brown_02 1k
+texture bark_willow 1k
+texture snow_03 1k
+ov 74f60f70effb486faf645519b3dae1a9
+ov 63476db1a763402c94a8acfc92dc98e0
+ov bf455e7e9c434bd0abc2351fb3d24975
+ov 9dfbe65769c840a0ab366c67d8e6762d
+ov f5e69416bddc40fb8a152f05888bfe94
+ov f5e69416bddc40fb8a152f05888bfe94

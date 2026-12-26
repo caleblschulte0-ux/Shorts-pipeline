@@ -1,0 +1,65 @@
+{
+ "retell": "A pink swarm of jellyfish clogged the cooling-water filters at France's Gravelines nuclear plant and shut down four reactors, then a year later another swarm took out three more, and scientists blame the warming North Sea for turning a few jellyfish into huge swarms.",
+ "twist": "Line 4: it wasn't a one-off. A year later a new swarm knocked out half the plant again.",
+ "payoff": "Yes. The title promises jellyfish beating nuclear reactors. Line 3 shows how (they jam the filter drums and the reactors shut themselves off), line 4 shows it happening again, and line 5 gives the reason: the warming North Sea grows the swarms. The question that ends line 5 is the required comment prompt and isn't held against it.",
+ "chain": "It holds together. 2 sets the scene, 3 happens because of 2 (the swarm jams the drums), 4 turns against the idea that it was a one-off, and 5 explains why it keeps happening. No line is just another fact. Line 1 restates the title, but it works as the hook.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A coastal nuclear plant with four reactor domes beside a pink-tinted sea. All four steam plumes cut off at once while a jellyfish bobs at the water intake.",
+  "Engineers on a concrete intake walkway at the shoreline plant, staring down as a thick pink mass of jellyfish pours through the intake channel into the cooling water.",
+  "A huge rotating filter drum, taller than the engineers, packed solid with pink jellyfish and grinding to a stop. Behind it, four reactor domes go quiet one by one.",
+  "The same plant with six reactor buildings in a row and a new pink swarm at the intake. Three of the six go dark and still while the other three keep steaming.",
+  "The same stretch of North Sea twice: first a few jellyfish drifting in clear water, then that water packed shore to horizon with a pink swarm under a hot sun."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "Engineers at the Gravelines nuclear plant, and scientists explaining the swarms",
+  "what": "Jellyfish swarms jammed the plant's cooling-water filter drums and forced reactors to shut down, four the first time and three of six the second",
+  "when": "August 2025, then again one year later",
+  "where": "Gravelines nuclear plant, France, on the North Sea",
+  "why": "The warming North Sea turns a few jellyfish into giant swarms, and those swarms can clog a plant's cooling intake"
+ },
+ "learned": "A warming sea can grow jellyfish into swarms big enough to clog a nuclear plant's cooling filters: one swarm at Gravelines shut down four reactors, and the next took out three of its six.",
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "Line 5 says the North Sea is warming, but no frame can show the warming itself. The picture shows the few-versus-swarm change, while the cause is only spoken. It's still acceptable because the effect is shown in the same place at two sizes.",
+  "Line 5 says a warming sea 'turns' a few jellyfish into swarms but never says how (faster breeding, longer seasons), so the mechanism stays vague.",
+  "Line 1 repeats the title word for word, so a viewer reading the title gets nothing new from the first six seconds.",
+  "Line 4 dates the second shutdown to August 2026, 'one year later'. Check it against a source before posting, because the hook claims a number of reactors for each event."
+ ],
+ "scores": [
+  80,
+  80,
+  80
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  }
+ ],
+ "key": "93026154b0d1578f"
+}

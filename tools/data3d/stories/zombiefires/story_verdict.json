@@ -1,0 +1,81 @@
+{
+ "retell": "A wildfire in Alaska lost its flames in September 2015 but kept smouldering underground through the winter, insulated by the snow, and broke back out at the surface the next May.",
+ "twist": "The snow that should have put the fire out actually kept it alive, holding the heat in like a blanket until spring.",
+ "payoff": "Yes. The title and line 1 promise fire burning under snow, and line 5 shows it: the snow melts, air reaches the fire, and the same fire climbs back out. The question after that is the required comment prompt and is not counted against the payoff.",
+ "chain": "Every line follows from the one before. The flames die but the fire sinks into the ground (2), so it smoulders in the peat where water can't reach it (3). Snow buries it but turns against expectation by keeping it warm (4). That is why it can come back when the snow melts (5). No line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A snowy Alaskan spruce forest with thin threads of smoke rising through holes in the white snow.",
+  "A forest in autumn where the surface flames are going out, shown as a cutaway that reveals an orange glow sinking down into the dark ground beneath the burned trees.",
+  "A cutaway through the ground showing glowing embers creeping along thick peat and tangled tree roots with no flame, and rain soaking only the top layer above them.",
+  "The same cutaway with a thick layer of snow on top and the embers still glowing red beneath it, with icicles and a frozen landscape above to show it is deep winter.",
+  "The snow melting into puddles, then flames bursting back up out of the ground in the same spot among green spring shoots."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "NASA scientists tracking a fire in Alaska",
+  "what": "A wildfire's flames died, but it kept smouldering underground all winter under the snow and broke out again in spring",
+  "when": "From September 2015 to late May the next year",
+  "where": "Alaska, in deep peat and tree roots",
+  "why": "Peat and roots fuel a flameless fire out of water's reach, and snow traps its heat. That means one fire may have to be fought twice."
+ },
+ "learned": "A wildfire can smoulder underground in peat all winter under the snow, from September to May, about eight months, and then flare back up when the snow melts.",
+ "loop": "How can a fire keep burning under snow?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 82,
+ "pass": true,
+ "problems": [
+  "Line 4's 'all the way to April' is a span of time that only the voice can give. The frame shows that it is winter, not how long the fire lasted.",
+  "Line 2's colon setup ('NASA scientists tracked one in Alaska:') sounds slightly written. It is acceptable, but 'NASA tracked one in Alaska...' would sound more like speech."
+ ],
+ "scores": [
+  80,
+  82,
+  82
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [
+    2
+   ],
+   "stiff": [],
+   "loop": "How can a fire possibly keep burning under snow?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 82,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How can a fire keep burning under snow?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 82,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How can a fire keep burning under snow?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "73bb0d3841a8aef1"
+}

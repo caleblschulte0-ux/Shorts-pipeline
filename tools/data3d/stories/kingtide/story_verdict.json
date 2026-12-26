@@ -1,0 +1,80 @@
+{
+ "retell": "A king tide on the day before Thanksgiving tore part of Pacifica's pier into the sea, because the ocean now sits about nine inches higher than in 1880, so waves that used to pass under the deck now hit it.",
+ "twist": "It wasn't just one freak tide: the whole sea is about nine inches higher than it used to be, so the waves now reach a deck that was built above them.",
+ "payoff": "Yes. The title promises that a tide ripped apart a pier. Lines 3 and 4 give the two causes, the king tide and the higher sea, and line 5 explains how they did it: waves that once passed under the planks now hit them. The closing question comes after that and isn't counted against it.",
+ "chain": "Mostly a chain. Line 2 places line 1 and shows how it happened (waves hitting the deck from below). Line 3 says why the water was that high. Line 4 turns it from a one-day freak into a lasting change ('the sea itself sits higher now, too'). Line 5 follows from line 4 (so the waves now hit the planks). Line 2's opening, 'That was Pacifica, the day before Thanksgiving', partly restates line 1 with a place and date, but its second sentence moves the story forward.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "The Pacifica pier at grey dawn: a section of deck and railing breaking off and dropping into churning surf, with the rest of the pier still standing.",
+  "Low view from the beach under the pier: a wave slams up into the underside of the planks, and spray and splintered boards burst upward through the deck.",
+  "The seawall beside the pier with the usual high-tide line showing as a dark stain band; the king-tide water sits well above that band and laps near the top of the wall.",
+  "The same pier piling twice, side by side: a faded 1880 waterline, and today's waterline about nine inches higher, the height of a dinner plate standing on edge, with Data holding a plate against the gap for scale.",
+  "Side view: on the left, an old wave rolls clean under the planks with a gap of air above it; on the right, today's wave, starting higher, crashes into the boards and lifts them."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "The town of Pacifica and its pier",
+  "what": "A king tide pushed waves up into the pier's deck and ripped part of the pier into the sea",
+  "when": "The day before Thanksgiving, 2026",
+  "where": "Pacifica, California",
+  "why": "A king tide on top of a sea that NOAA says sits about nine inches higher than in 1880, so waves now reach the deck"
+ },
+ "learned": "NOAA says the sea is about nine inches higher than in 1880, so waves that used to pass under coastal structures now hit them.",
+ "loop": "How could a tide, not a storm, rip a pier apart?",
+ "answered_at": 5,
+ "repeats": [],
+ "generic_question": false,
+ "score": 77,
+ "pass": true,
+ "problems": [
+  "Line 2's opening, 'That was Pacifica, the day before Thanksgiving', mostly re-states line 1 with a place and date. Leading with the waves slamming the deck would land harder.",
+  "The twist in line 4 is quiet. 'The sea itself sits higher now, too' tells the viewer the cause instead of letting them feel it hit.",
+  "Line 4's then-and-now picture depends on showing the 1880 waterline on the same pilings. Drawn as a number on a card, it would stop being physical."
+ ],
+ "scores": [
+  76,
+  77,
+  78
+ ],
+ "panel": [
+  {
+   "score": 76,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How could a tide rip apart a pier that had stood for years?",
+   "answered_at": 5,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 77,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How could a tide, not a storm, rip a pier apart?",
+   "answered_at": 5,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 78,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How could a tide, which comes in every day, rip a pier apart?",
+   "answered_at": 5,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "db475bf22a41d0d7"
+}

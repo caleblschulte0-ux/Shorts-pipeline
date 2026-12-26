@@ -1,0 +1,37 @@
+{
+ "retell": "Thieves use two boxes: one by your front door picks up your key's signal through the wall, and one by your car repeats it, so the car unlocks, starts and drives off while your key sits on the table inside. A signal-blocking pouch stops it.",
+ "twist": "The car cannot tell an echo of its key from the key itself, so a second box repeating the signal is enough to unlock it and start it.",
+ "payoff": "Yes. The title promises to show how thieves steal a car without the key. Lines 2-4 show the method step by step, and line 5 turns it against the thieves with a pouch that leaves the box hearing nothing.",
+ "chain": "Every line follows from the one before. Line 2 explains line 1's mystery ('so'). Line 3 shows why it works ('but' the car cannot tell an echo). Line 4 is the result ('so'). Line 5 turns against it ('but' the pouch). No line is just another fact. The closing question 'Where is your key right now?' is a call to the viewer rather than a story beat, but it is short and fits.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "Night, a Dutch brick row house. A hooded thief drives a keyless car off the driveway. Through the lit front window, the car key sits on a hall table.",
+  "The same front door, close up. One thief crouches against it holding a small box, and the key is on the table just behind the wall.",
+  "On the driveway, a second thief holds a matching box beside the car. The car's indicator lights flash and the door handle pops out.",
+  "The car's dash lights up as it starts and rolls backward off the driveway. Through the window, the key is still on the table.",
+  "The owner zips the key into a black pouch on the table. Outside, the thief's box does nothing and the car sits dark and locked."
+ ],
+ "unshowable": [],
+ "context": {
+  "who": "Car thieves working in pairs, and owners of keyless cars",
+  "what": "Thieves relayed the key's signal from inside the house to the car, then unlocked it, started it and drove it away",
+  "when": "2025",
+  "where": "The Netherlands, at the owners' homes and driveways",
+  "why": "A keyless car cannot tell its real key from a relayed echo of the key's signal, so a repeated signal opens it and starts it"
+ },
+ "learned": "A keyless car will unlock and start for a relayed copy of its key's signal picked up through a wall, and a signal-blocking pouch stops the relay. The lines give no number.",
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "The short has no measured number: no count of thefts, no distance the signal carries, no share of cars at risk. It is framed as explaining a measured finding, but what it teaches is a mechanism with no figure attached.",
+  "The relay itself is invisible radio. The frames can only show the boxes and what the car does (lights blink, door opens). The idea of an echo depends on the narration, unless something like the box's own indicator lights is used to show the signal arriving.",
+  "The closing question 'Where is your key right now?' is a direct appeal to the viewer rather than a payoff image. It works, but the last frame has to be the pouch defeating the box, not the question."
+ ],
+ "scores": [
+  78,
+  80,
+  80
+ ],
+ "key": "53708cb642937e1d"
+}

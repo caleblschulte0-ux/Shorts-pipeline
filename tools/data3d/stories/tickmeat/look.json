@@ -1,0 +1,268 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "A teal cartoon man in a captain's cap, big glasses and lab coat stands on a backyard lawn holding a burger, lifts it to his open mouth, then lowers it and clutches his chest looking worried, while a kettle grill burns behind him by a grey farmhouse.",
+   "props": [
+    {
+     "name": "burger",
+     "visible": true,
+     "reads_as": "cartoon cheeseburger",
+     "size_reads": null
+    },
+    {
+     "name": "barbecue",
+     "visible": true,
+     "reads_as": "black kettle grill with flames",
+     "size_reads": null
+    },
+    {
+     "name": "pilot",
+     "visible": true,
+     "reads_as": "cartoon guy in a white captain's/sailor cap",
+     "size_reads": null
+    },
+    {
+     "name": "his death (it killed him)",
+     "visible": false,
+     "reads_as": "worried face, hand on chest",
+     "size_reads": null
+    }
+   ],
+   "he_does": "holds the burger, raises it to his mouth, then drops it out of frame and clutches his chest",
+   "problems": [
+    "Data's face and cap fill the 14%-28% band in every still, so the hook text will cover his face.",
+    "The burger is held at his mouth in still 2. Here that reads as eating, but the bite itself never happens; it just vanishes by still 3.",
+    "'It killed him' is not shown. He only looks mildly worried and nothing reads as alarming or deadly.",
+    "The cap reads as a sea captain or sailor, not an airline pilot. There are no wings, no aircraft and no uniform.",
+    "The hook would not stop a thumb in one second: a cartoon guy holding a burger on a lawn, with the lower third empty grass.",
+    "The grill is small and far back, and it reads as a bonfire rather than burgers cooking.",
+    "his death (it killed him): not visible"
+   ],
+   "fix": "Frame Data from the chest up in the lower 60% of the frame, below the text band, with a pilot's winged cap and a toy jet on the picnic table. In still 1 a big, steaming burger fills a third of the frame in his hand, beside a grill visibly loaded with patties. In still 2 he takes a bite at the side of the frame, with a visible chunk missing. In stills 3-4 the burger drops from his hand and he keels over backwards onto the grass, legs up, with a big red warning flash.",
+   "line": "A healthy pilot ate a burger at a barbecue, and it killed him."
+  },
+  {
+   "shot": 2,
+   "sees": "The teal man stands in a garden next to a gnome, idly holding a blue shovel planted in the grass, while small red-brown bumps appear on his ankle at the bottom edge and he frowns.",
+   "props": [
+    {
+     "name": "tiny bites (a dozen)",
+     "visible": true,
+     "reads_as": "small red-brown bumps / a clump on his foot",
+     "size_reads": false
+    },
+    {
+     "name": "ankle",
+     "visible": true,
+     "reads_as": "teal leg cut by the bottom frame edge",
+     "size_reads": null
+    },
+    {
+     "name": "chiggers",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    },
+    {
+     "name": "New Jersey / 2024",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    }
+   ],
+   "he_does": "holds a shovel that does nothing and glances down",
+   "problems": [
+    "The bites sit at the very bottom edge, partly cut off and at thumbnail size, and they read as a mud clump or a red sock cuff, not a dozen bites.",
+    "You can't count 'a dozen' anywhere.",
+    "Chiggers, the thing he figured they were, are never shown, so the misidentification that sets up shot 4 has no picture.",
+    "The blue shovel does nothing. It is a held prop with no purpose while the bites appear on their own.",
+    "Nothing places the scene in New Jersey or in 2024.",
+    "His head and torso take up most of the frame while the event is crammed into the bottom corner.",
+    "In still 3 the shovel swings across his legs, cluttering the ankle area.",
+    "tiny bites (a dozen): its size does not read",
+    "chiggers: not visible",
+    "New Jersey / 2024: not visible"
+   ],
+   "fix": "Seat Data on a garden step with his bare ankle raised into the center-bottom third of the frame at large size. Over the four stills, twelve bright red dots pop up one by one on the teal skin. He scratches them, then holds up a magnifier showing a cartoon 'CHIGGER' card with a red mite. A '2024 \u00b7 NEW JERSEY' sign or license plate hangs on the fence. Drop the shovel.",
+   "line": "In 2024 he found a dozen tiny bites on his ankle in New Jersey and figured they were chiggers."
+  },
+  {
+   "shot": 3,
+   "sees": "At night in a pine forest campsite with an orange tent and a log stove, the teal man stands looking queasy, the camera pushes in on his face, and red spots appear around his lips.",
+   "props": [
+    {
+     "name": "steak dinner",
+     "visible": false,
+     "reads_as": "a red dome on top of a black drum stove; could be a lid or a button",
+     "size_reads": null
+    },
+    {
+     "name": "camping",
+     "visible": true,
+     "reads_as": "orange tent and pine trees",
+     "size_reads": null
+    },
+    {
+     "name": "violently sick",
+     "visible": false,
+     "reads_as": "red pimples on his lips",
+     "size_reads": null
+    },
+    {
+     "name": "middle of the night",
+     "visible": true,
+     "reads_as": "dark sky with stars",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands and reacts, sad face",
+   "problems": [
+    "There is no steak. The only meat candidate is a red blob on top of the black drum that reads as a lid knob, and he never eats it.",
+    "'Violently sick' is shown as a few red dots on his lips. That reads as a cold sore or lipstick, not violent illness.",
+    "Data only stands. Nothing happens to him across the stills apart from a camera push-in.",
+    "The swelling or red-spot gag here pre-empts the reveal in shot 4 and repeats it.",
+    "Weeks later is not shown.",
+    "steak dinner: not visible",
+    "violently sick: not visible"
+   ],
+   "fix": "Wide night campsite: Data sits by a campfire cutting a big T-bone steak on a tin plate, sized half his torso, in still 1. In still 2 he takes a bite at the side of the frame. In still 3 he lies in the tent at night with the clock reading 3:00 AM, green-faced and clutching his stomach. In still 4 he bursts out of the tent flap, cheeks bulging, and runs for the trees. Add a 'WEEKS LATER' calendar flip at the start. No red lip spots.",
+   "line": "Weeks later, a steak dinner while camping left him violently sick in the middle of the night."
+  },
+  {
+   "shot": 4,
+   "sees": "At a table beside a wood-clad house, the teal man holds up a round board pinned with small brown bugs around one big bug, points a red stick at his mouth, and his lips balloon into big red clown lips.",
+   "props": [
+    {
+     "name": "baby lone star ticks",
+     "visible": true,
+     "reads_as": "brown beetles pinned on a round board, like a bug collection or a cookie",
+     "size_reads": false
+    },
+    {
+     "name": "chiggers (the 'those weren't')",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    },
+    {
+     "name": "red meat",
+     "visible": true,
+     "reads_as": "a little red stick or crayon, plus a red slab on a plate at the far right edge",
+     "size_reads": null
+    },
+    {
+     "name": "swelling",
+     "visible": true,
+     "reads_as": "big red clown lips",
+     "size_reads": true
+    }
+   ],
+   "he_does": "holds up the tick board, puts a red stick to his mouth, and his lips swell",
+   "problems": [
+    "The ticks read as generic brown beetles on a disc. Nothing marks them as baby ticks, and there is no lone-star white spot.",
+    "Chiggers and ticks, the two things the line contrasts, are never in one still together.",
+    "The red meat is a tiny red stick held at his mouth, which reads as a crayon or lipstick, not meat. The real red slab is cut by the right frame edge.",
+    "The swollen lips read as silly clown or kissy lips, not a dangerous allergic reaction, and they repeat the shot 3 lip-spot gag.",
+    "Still 1 shows a mostly empty green plate and a wall, with no event.",
+    "baby lone star ticks: its size does not read",
+    "chiggers (the 'those weren't'): not visible"
+   ],
+   "fix": "Split the table: on the left a card labelled 'CHIGGER' with a red X; on the right a giant magnified lone star tick, a quarter of the frame, with a clear white dot on its back, labelled 'LONE STAR TICK'. Data swaps the cards in still 2. In still 3 he lifts a fork with a thick, visibly red steak chunk from a plate in frame. In still 4 his whole face and hands puff up round with red hives and a red \u26a0 'ALPHA-GAL' tag pops up, with the steak still in frame beside him.",
+   "line": "Those weren't chiggers. They were baby lone star ticks, and from then on, red meat would make him swell up."
+  },
+  {
+   "shot": 5,
+   "sees": "On a dusk wooden deck by the sea, a teal figure with cat-like ears stands over a white captain's cap lying on the boards near a yellow beetle, then picks up the cap and holds it solemnly while a brown bug crawls onto his shoulder.",
+   "props": [
+    {
+     "name": "burger",
+     "visible": false,
+     "reads_as": "only an empty white plate on the deck",
+     "size_reads": null
+    },
+    {
+     "name": "his death (son found him dead)",
+     "visible": false,
+     "reads_as": "a cap left on the floor",
+     "size_reads": null
+    },
+    {
+     "name": "son",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    },
+    {
+     "name": "tick",
+     "visible": true,
+     "reads_as": "a yellow shelled beetle on the floor, then a brown spider-like bug on his shoulder",
+     "size_reads": null
+    }
+   ],
+   "he_does": "picks up the cap and holds it solemnly",
+   "problems": [
+    "The burger he ate is not in the picture. Only an empty saucer sits on the deck.",
+    "The death is only implied by a dropped cap. A stranger reads it as 'he found a hat', not that someone died.",
+    "The son is never shown.",
+    "Data has suddenly grown cat ears and lost his cap, so he reads as a different character, and a stranger cannot tell the host is now 'the son'.",
+    "The tick on the floor reads as a yellow ladybug or beetle, and the one on his shoulder is small and cut against his head.",
+    "The end does not land the answer: no clear tick \u2192 red meat \u2192 death chain and no warning image for 'Has a tick bitten you?'.",
+    "The lower half of the frame is mostly empty deck.",
+    "burger: not visible",
+    "his death (son found him dead): not visible",
+    "son: not visible"
+   ],
+   "fix": "Same backyard and grill as shot 1, at evening. In still 1 a half-eaten burger lies on the plate beside an empty pilot's chair, with the pilot cap fallen on the grass. In still 2 a small son figure runs in and freezes, hands to face. In still 3 the camera tilts down to a big magnified lone star tick (white back spot) on the burger plate, a quarter of the frame. In still 4 Data, in his normal cap, turns to camera, pointing at his own ankle with a magnifier, next to a big '? TICK BITE' sign.",
+   "line": "He ate the burger, and that evening his son found him dead. Has a tick bitten you?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 2,
+ "repeats": [
+  {
+   "what": "Red spots or swelling on Data's lips as the 'sick' picture",
+   "shots": [
+    3,
+    4
+   ]
+  },
+  {
+   "what": "Data standing still and looking worried or sad at camera with no event",
+   "shots": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "what": "Meat held up at his mouth (burger, red stick)",
+   "shots": [
+    1,
+    4
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 2,
+   "why": "He stands in a garden holding a shovel while a few tiny bumps appear at the frame edge. Nothing alarming happens."
+  },
+  {
+   "shot": 3,
+   "why": "The camera only pushes in on a sad face. No steak, no eating, no night sickness."
+  },
+  {
+   "shot": 5,
+   "why": "Someone picks up a hat on a quiet deck. The death, the son and the burger are all missing, so the payoff is flat."
+  }
+ ],
+ "repeat_fix": "Shot 3: show the night-time sickness as a body event: he clutches his stomach in the tent with a 3 AM clock, then bolts out, with no lip spots. Keep the swelling only for shot 4, where the whole face and hands balloon with hives as the reveal. Shot 1 shows a real bite and collapse; shot 4 uses a fork with an unmistakable steak chunk held to the side, not at the mouth. Shot 5 replaces standing-and-staring with the son running in and finding the fallen chair and half-eaten burger, then cuts to the giant tick.",
+ "one_line": "The cast is cute, but the story's key events (eating the burger, the death, the misread chigger bites, the violent night sickness, the son finding him) are never shown. The ticks and meat read as beetles and crayons, and Data mostly stands and frowns, so a stranger can't follow from tick bite to red-meat allergy to death.",
+ "shots_hash": "7c582fcaeb8ed1ac",
+ "round": 3,
+ "rev": "3",
+ "sha": "381841cc66d5b0c60efde44ff5ce32c311b92e93"
+}

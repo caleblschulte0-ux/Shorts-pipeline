@@ -1,0 +1,154 @@
+{
+  "slug": "icelake",
+  "pipeline": "daily",
+  "title": "A Hidden Lake Exploded Up Through Greenland's Ice",
+  "hook_text": "A LAKE EXPLODED UP THROUGH ICE",
+  "cold_open_shot": 5,
+  "voice": "am_fenrir",
+  "note": "Daily-pipeline 3D short, 2026-12-16 (catching up the 12-15 fires). Third in the stranger's order for 2026-12-15; the first (too_hot_to_fly) failed the story gate, the second became kingtide. Facts from Lancaster University and ESA (30 July 2025, Nature Geoscience, Bowling, McMillan, Leeson): over ten days in summer 2014 a subglacial lake in northern Greenland drained and its flood forced its way UP through the ice; an 85 metre crater across 2 km2; 90 million cubic metres, about nine hours of Niagara Falls at peak; 25 m uprooted ice blocks; models had the bed frozen there; ice-sheet models do not include upward, fracture-driven floods. Checked 2026-12-16.",
+  "pick": {
+    "date": "2026-12-15",
+    "id": "greenland_lake_explodes",
+    "why": "the stranger: water and ice blocks blasting up out of a crack in a white ice sheet",
+    "why_not_first": "the first in the order (too_hot_to_fly) failed the story gate 14 times (thin hot air is unshowable); the second (sunny_day_king_tides) was made as kingtide"
+  },
+  "brief": {
+    "belief": "a lake under an ice sheet just sits there, or leaks out underneath",
+    "surprise": "one blew straight up through the ice and left a crater as deep as a thirty-storey building is tall",
+    "question": "how can water get UP through solid ice?",
+    "payoff": "the ice there was frozen to the ground, so the trapped water's pressure cracked the ice and forced a path straight up",
+    "payoff_line": 4,
+    "hooks": [
+      "A hidden lake exploded straight up through Greenland's ice.",
+      "Ice is supposed to hold water down. This lake broke out the top.",
+      "Flat white ice one summer, a crater the next.",
+      "The scientists who found it thought their data was broken.",
+      "You think lakes under ice drain out the bottom. This one went up."
+    ],
+    "hook_pick": "the first: it names the thing and the shock, and leaves open how water climbs through ice until line 4"
+  },
+  "learns": [
+    "a lake hidden under Greenland's ice burst up through the top of it",
+    "scientists found its crater from space in 2025, as deep as a twenty-five storey building",
+    "the lake was summer meltwater that ran down cracks and pooled under the ice",
+    "such water usually leaks out underneath, but frozen ground trapped it so the pressure cracked a path up",
+    "the blast tore up ice blocks taller than houses"
+  ],
+  "lines": [
+    "A hidden lake exploded straight up through Greenland's ice.",
+    "Last year, scientists using satellites found the hole it left in northern Greenland, deep enough to swallow a twenty-five storey building.",
+    "It started as summer meltwater that ran down cracks and pooled in the dark under the ice.",
+    "Water like that usually leaks out underneath. But here the ice was frozen to the ground, so the pressure cracked a path straight up.",
+    "The blast tore up ice blocks taller than houses. Should scientists be watching every hidden lake before the next one blows?"
+  ],
+  "links": [
+    "so",
+    "so",
+    "but",
+    "so"
+  ],
+  "context": {
+    "who": "scientists using satellites",
+    "what": "A hidden lake exploded straight up through Greenland's ice",
+    "when": "Last year",
+    "where": "northern Greenland",
+    "why": "the ice was frozen to the ground, so the pressure cracked a path straight up"
+  },
+  "data": {
+    "finding": "The flood burst up through the ice and left an 85 metre-deep crater and 25 metre ice blocks torn from the surface.",
+    "source": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Greenland_subglacial_flood_bursts_through_ice_sheet_surface"
+  },
+  "sources": [
+    {
+      "claim": "A hidden lake exploded straight up through Greenland's ice.",
+      "year": 2025,
+      "says": "water flooding underneath the ice can force its way upwards through the ice and escape at the ice sheet surface",
+      "url": "https://www.lancaster.ac.uk/news/huge-hidden-flood-bursts-through-the-greenland-ice-sheet-surface",
+      "publisher": "Lancaster University"
+    },
+    {
+      "claim": "Last year, scientists using satellites found the hole it left in northern Greenland, deep enough to swallow a twenty-five storey building.",
+      "year": 2025,
+      "says": "an 85 metre-deep crater appeared across a 2 km2 area in the ice surface ... a remote region of northern Greenland ... research published today (30 July 2025) in the journal Nature Geoscience ... ESA CryoSat and Copernicus Sentinel-1 and Sentinel-2",
+      "url": "https://www.lancaster.ac.uk/news/huge-hidden-flood-bursts-through-the-greenland-ice-sheet-surface",
+      "publisher": "Lancaster University"
+    },
+    {
+      "claim": "It started as summer meltwater that ran down cracks and pooled in the dark under the ice.",
+      "year": 2025,
+      "says": "a previously undetected lake beneath the ice sheet (known as a subglacial lake) in a remote region of northern Greenland",
+      "url": "https://www.lancaster.ac.uk/news/huge-hidden-flood-bursts-through-the-greenland-ice-sheet-surface",
+      "publisher": "Lancaster University"
+    },
+    {
+      "claim": "Water like that usually leaks out underneath. But here the ice was frozen to the ground, so the pressure cracked a path straight up.",
+      "year": 2025,
+      "says": "water can also move in the opposite direction, upwards through the ice ... the flood took place in an area where models had indicated that the ice bed was frozen ... intense pressure caused fractures beneath and through the ice sheet, creating channels through which the water could rise",
+      "url": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Greenland_subglacial_flood_bursts_through_ice_sheet_surface",
+      "publisher": "European Space Agency"
+    },
+    {
+      "claim": "The blast tore up ice blocks taller than houses. Should scientists be watching every hidden lake before the next one blows?",
+      "year": 2025,
+      "says": "towering 25-metre-high ice blocks torn from the surface ... our work demonstrates the need to better understand how often they drain ... likely to become more common as our climate warms",
+      "url": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Greenland_subglacial_flood_bursts_through_ice_sheet_surface",
+      "publisher": "European Space Agency"
+    }
+  ],
+  "sets": [
+    "ice_sheet_survey_camp_blast",
+    "crater_rim_uprooted_blocks",
+    "meltwater_stream_moulin",
+    "under_ice_lake_cutaway",
+    "flood_channel_scoured_ice"
+  ],
+  "sets_why": "a survey tripod on the flat white ice sheet under a low Arctic sun, the rim of the new crater among standing blocks of ice, a blue meltwater stream pouring down a hole in the ice, a cutaway of the dark lake under the ice and the frozen bed, the scoured channel the flood tore across the surface",
+  "world": {
+    "logline": "Data is setting up a survey tripod on flat Greenland ice when the ice bursts open beside him and blocks of ice blast up; at the crater rim he lowers a weighted tape into the hole and the spool runs out; at a melt stream he drops a rubber duck that is swallowed down a hole in the ice; in a cutaway under the ice he works a pump handle as the trapped lake swells against the frozen bed and cracks the ice above; in the flood channel he paddles an ice block through the torrent and the rubber duck shoots up out of the crack beside him",
+    "place": "the Greenland ice sheet, northern Greenland",
+    "hero": "Data as a glaciologist on the ice",
+    "goal": "show how a lake under the ice escaped upward",
+    "time": "a summer on the ice sheet",
+    "weather": "clear, a low Arctic sun",
+    "path": [
+      "ice_sheet_survey_camp_blast",
+      "crater_rim_uprooted_blocks",
+      "meltwater_stream_moulin",
+      "under_ice_lake_cutaway",
+      "flood_channel_scoured_ice"
+    ],
+    "continuity": {
+      "the ice": "the same blue-white, dirt-streaked glacier ice in every shot",
+      "the duck": "the yellow rubber duck he drops in shot 3 comes back up in shot 5"
+    }
+  },
+  "draft_windows": [
+    [
+      0,
+      4.2
+    ],
+    [
+      4.2,
+      11.0
+    ],
+    [
+      11.0,
+      16.8
+    ],
+    [
+      16.8,
+      22.6
+    ],
+    [
+      22.6,
+      30.0
+    ]
+  ],
+  "score": [
+    "danger",
+    "wonder",
+    "mystery",
+    "dread",
+    "epic"
+  ]
+}

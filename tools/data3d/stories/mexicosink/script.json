@@ -1,0 +1,126 @@
+{
+  "slug": "mexicosink",
+  "pipeline": "daily",
+  "title": "Why Mexico City Keeps Sinking",
+  "hook_text": "MEXICO CITY IS SINKING",
+  "cold_open_shot": 2,
+  "voice": "am_fenrir",
+  "note": "Daily-pipeline 3D short, 2026-12-16. The stranger's pick from the third 2026-12-16 batch. Facts: NASA JPL release on NISAR (April 2026): data October 2025 to January 2026, parts sinking more than 2 cm (half an inch) a month; the Angel of Independence (1910) has had 14 steps added; cause groundwater pumping compacting the ancient lakebed. Checked 2026-12-16.",
+  "pick": {
+    "date": "2026-12-16",
+    "id": "mexico_city_sinking",
+    "why": "The monument growing new steps is a striking picture, and the clay-sponge explanation plus a number you can repeat makes it a strong why.",
+    "why_not_first": ""
+  },
+  "brief": {
+    "belief": "the ground under a city stays put; buildings sink only if they are badly built",
+    "surprise": "a whole capital is dropping like an elevator, because the city drinks the water out of the clay it stands on",
+    "question": "why is the street falling away from the angel?",
+    "payoff": "the city pumps its water out of the lakebed clay, the drained clay shrinks like a sponge, and the satellite shows it still going, so the city must choose between its water and its ground",
+    "payoff_line": 4,
+    "hooks": [
+      "Mexico City is sinking so fast, its golden angel monument needed fourteen new steps.",
+      "A satellite just caught Mexico City falling half an inch every month.",
+      "Mexico City is drinking the ground out from under itself.",
+      "The street in front of this monument dropped so far they had to keep adding stairs.",
+      "Your city doesn't sink. Mexico City does, every single month."
+    ],
+    "hook_pick": "the first: it names the city and shows the shock in one picture, the steps, and leaves the why for lines 3 and 4"
+  },
+  "learns": [
+    "Mexico City is sinking so fast its monument needed fourteen extra steps",
+    "the ground keeps dropping far enough to bend the subway's tracks, with nothing above pushing it down",
+    "the city stands on the soft wet clay of an old dried-up lake",
+    "the city pumps its water out of that clay, and drained clay shrinks, so the ground drops",
+    "a NASA satellite shows streets still dropping about six inches, a curb's height, every year, and the city depends on the water that sinks it"
+  ],
+  "lines": [
+    "Mexico City is sinking so fast, its golden angel monument needed fourteen new steps.",
+    "The ground keeps falling, far enough to bend the subway's tracks, and nothing on the surface is pushing it down.",
+    "The trouble is underneath: the whole city stands on the soft wet clay of a lake that dried up long ago.",
+    "The city pumps the water it drinks out of that clay, and the drained clay shrinks like a squeezed sponge.",
+    "NASA's new satellite just caught streets still dropping, some by a whole curb since last year. Should the city stop pumping its water?"
+  ],
+  "links": [
+    "so",
+    "but",
+    "so",
+    "but"
+  ],
+  "context": {
+    "who": "NASA's new satellite",
+    "what": "Mexico City is sinking",
+    "when": "just",
+    "where": "Mexico City",
+    "why": "The city pumps the water it drinks out of that clay, and the drained clay shrinks"
+  },
+  "data": {
+    "finding": "NISAR radar data from October 2025 to January 2026 show parts of Mexico City sinking more than half an inch (2 cm) a month, about six inches (a curb's height) a year; in the 1990s and 2000s parts sank about 14 inches (35 cm) a year.",
+    "source": "https://www.jpl.nasa.gov/news/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/"
+  },
+  "sources": [
+    {
+      "url": "https://www.jpl.nasa.gov/news/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/",
+      "says": "Parts of the city are sinking by more than half an inch (2 centimeters) per month, in NISAR data collected between October 2025 and January 2026; extensive groundwater pumping, combined with the weight of urban development, has compacted the ancient lakebed beneath the city; the Angel of Independence, built in 1910, has had 14 steps added to its base as the land around it sinks."
+    },
+    {
+      "url": "https://www.nasa.gov/missions/nisar/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/",
+      "says": "By the 1990s and 2000s parts of the metropolitan area were sinking around 14 inches (35 centimeters) a year, damaging infrastructure including the Metro."
+    }
+  ],
+  "sets": [
+    "angel_monument_new_steps",
+    "subway_track_bending",
+    "street_core_sample_lake_clay",
+    "lakebed_well_cutaway_squeeze",
+    "rooftop_radar_over_sinking_blocks"
+  ],
+  "sets_why": "the Angel of Independence column as Data bolts on a new step and the plaza drops, a subway line where the ground sags under the track and the rails bend under a train, a street where he pulls a core out of the pavement and it comes up dripping grey lake clay, a cutaway under the city where his pump drains the water out of the clay and the ground above sinks, and a rooftop where he turns a radar dish and the blocks below drop a curb's height and glow red",
+  "world": {
+    "logline": "Data is a city surveyor in Mexico City: he bolts a new step onto the sinking Angel monument, aims a radar dish as the blocks drop, pulls a core of wet lake clay out of the street, pumps the water out of the clay and watches the city sink, and patches a street as it splits open over the subway",
+    "place": "Mexico City",
+    "hero": "Data as a city surveyor",
+    "goal": "show why Mexico City is sinking",
+    "time": "now",
+    "weather": "warm, hazy highland sun",
+    "path": [
+      "angel_monument_new_steps",
+      "subway_track_bending",
+      "street_core_sample_lake_clay",
+      "lakebed_well_cutaway_squeeze",
+      "rooftop_radar_over_sinking_blocks"
+    ],
+    "continuity": {
+      "the ground": "the same pale grey Mexico City pavement dropping in every shot"
+    }
+  },
+  "score": [
+    "wonder",
+    "curiosity",
+    "dread",
+    "danger",
+    "unease"
+  ],
+  "draft_windows": [
+    [
+      0,
+      4.8
+    ],
+    [
+      4.8,
+      11.5
+    ],
+    [
+      11.5,
+      18.6
+    ],
+    [
+      18.6,
+      25.3
+    ],
+    [
+      25.3,
+      33.0
+    ]
+  ]
+}

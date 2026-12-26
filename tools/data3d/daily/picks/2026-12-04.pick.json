@@ -1,0 +1,126 @@
+{
+ "ok": true,
+ "pick": "porta_potty_mountain_dew",
+ "order": [
+  "porta_potty_mountain_dew",
+  "freight_train_heist",
+  "teen_driver_grappler",
+  "couch_on_scooters",
+  "jewel_heist_burning_car"
+ ],
+ "ranking": [
+  {
+   "id": "porta_potty_mountain_dew",
+   "stop": 8,
+   "send": 8,
+   "pictures": 7,
+   "so_what": false,
+   "message_to_friend": "this is literally you with your Mountain Dew",
+   "why": "A gross, ridiculous image of legs sticking out of a porta-potty that firefighters are sawing open, plus an obvious friend to tag, makes it very easy to send.",
+   "score": 16,
+   "one_gag": false
+  },
+  {
+   "id": "freight_train_heist",
+   "stop": 8,
+   "send": 7,
+   "pictures": 8,
+   "so_what": false,
+   "message_to_friend": "bro they filmed themselves robbing trains for the group chat and that's how they got caught \ud83d\udc80",
+   "why": "Sneakers raining off a moving train is a striking first frame, the 21-year-old ringleader makes people angry and impressed at once, and the five pictures move from heist to loot to self-own to arrest.",
+   "score": 15,
+   "one_gag": false
+  },
+  {
+   "id": "teen_driver_grappler",
+   "stop": 8,
+   "send": 6,
+   "pictures": 8,
+   "so_what": false,
+   "message_to_friend": "cops have a NET now?? and the kid was 14",
+   "why": "A net shooting out to grab a speeding car is a gadget nobody has seen, the reveal that the driver was 14 lands at the end, and every picture is a new action.",
+   "score": 14,
+   "one_gag": false
+  },
+  {
+   "id": "couch_on_scooters",
+   "stop": 7,
+   "send": 7,
+   "pictures": 6,
+   "so_what": false,
+   "message_to_friend": "us next weekend",
+   "why": "A couch moving at traffic speed is a funny, instantly readable first frame and makes an easy 'us' send, though the middle pictures are mostly the same couch rolling along.",
+   "score": 14,
+   "one_gag": false
+  },
+  {
+   "id": "jewel_heist_burning_car",
+   "stop": 7,
+   "send": 5,
+   "pictures": 8,
+   "so_what": false,
+   "message_to_friend": "they torched their own getaway car and still got caught lol",
+   "why": "A burning car with men sprinting across a field is a strong frame and the story keeps escalating, but it's a distant heist with no hook a viewer shares personally.",
+   "score": 12,
+   "one_gag": false
+  },
+  {
+   "id": "lottery_ticket_dumpster",
+   "stop": 6,
+   "send": 6,
+   "pictures": 6,
+   "so_what": false,
+   "message_to_friend": "this is why you always check twice",
+   "why": "Throwing away $100k hits the viewer's own money fear, but a man in a dumpster is a weak first frame and the outcome is easy to guess.",
+   "score": 12,
+   "one_gag": false
+  },
+  {
+   "id": "train_hotline_typo",
+   "stop": 6,
+   "send": 6,
+   "pictures": 3,
+   "so_what": false,
+   "message_to_friend": "maryland government sent everyone to a sex line \ud83d\ude2d",
+   "why": "Easy to repeat to a friend, but it has almost nothing to show: the pictures are phones and an office scrambling.",
+   "score": 12,
+   "one_gag": true
+  },
+  {
+   "id": "wedding_trash_merch",
+   "stop": 5,
+   "send": 5,
+   "pictures": 4,
+   "so_what": true,
+   "message_to_friend": "people are buying Taylor Swift's wedding TRASH",
+   "why": "The celebrity name pulls people in, but trash cubes on a shelf are a dull picture and the anger is mild.",
+   "score": 10,
+   "one_gag": true
+  },
+  {
+   "id": "kitt_speeding_ticket",
+   "stop": 4,
+   "send": 3,
+   "pictures": 4,
+   "so_what": true,
+   "message_to_friend": "",
+   "why": "A mix-up over a parked car is only 'huh, neat': nobody loses anything and no picture stops a thumb.",
+   "score": 7,
+   "one_gag": true
+  },
+  {
+   "id": "bean_moved_seven_inches",
+   "stop": 4,
+   "send": 3,
+   "pictures": 2,
+   "so_what": true,
+   "message_to_friend": "",
+   "why": "It shows one gag over and over, a crowd pushing a sculpture that never moves, and the payoff is that nothing happens.",
+   "score": 7,
+   "one_gag": true
+  }
+ ],
+ "note": "The batch is strong on spectacle and stupidity but has almost nothing threatening the viewer's own money or safety, and the best picture of several videos (hotline, KITT, Bean) is not extreme enough to stop a thumb with the sound off.",
+ "why_not": "",
+ "date": "2026-12-04"
+}

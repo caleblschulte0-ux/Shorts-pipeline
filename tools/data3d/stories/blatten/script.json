@@ -1,0 +1,131 @@
+{
+ "slug": "blatten",
+ "pipeline": "daily",
+ "title": "How a Glacier Buried a Whole Village in the Alps",
+ "hook_text": "A GLACIER BURIED A VILLAGE",
+ "cold_open_shot": 3,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-08 (the 15:17 Central run). The stranger's ranking of the second 2026-12-08 batch put glacier_village first (stop 8, rare 8). The glacier is staged as pale blue ice slabs on a dark rock slope above a village of wooden chalets.",
+ "pick": {
+  "date": "2026-12-08",
+  "id": "glacier_village",
+  "why": "A wall of ice over chalets is a huge first frame, but it happened to strangers far away, everyone got out, so there is little at stake.",
+  "why_not_first": ""
+ },
+ "lines": [
+  "In May 2025, a Swiss glacier fell on the village of Blatten.",
+  "Days earlier, geologists saw the mountain moving, so the whole village packed up and left.",
+  "But the peak above kept crumbling, piling rock onto the glacier until it snapped and roared downhill.",
+  "It buried nine tenths of the village under rock and ice, and dammed the river into a lake.",
+  "The Alps are warming, and the frozen ground that glues their peaks together is melting. Which mountain falls next?"
+ ],
+ "links": [
+  "but",
+  "but",
+  "so",
+  "so"
+ ],
+ "context": {
+  "who": "the whole village",
+  "what": "a Swiss glacier fell on the village of Blatten",
+  "when": "In May 2025",
+  "where": "the village of Blatten",
+  "why": "the peak above kept crumbling, piling rock onto the glacier"
+ },
+ "data": {
+  "finding": "on 28 May 2025 several million cubic metres of rock and ice broke from the Birch Glacier and the Kleines Nesthorn and buried about 90% of Blatten, whose 300 people had been evacuated on 19 May (Swissinfo, NPR)",
+  "source": "https://www.swissinfo.ch/eng/various/glacier-collapses-burying-large-parts-of-swiss-village-blatten/89425126"
+ },
+ "sources": [
+  {
+   "claim": "in May 2025 the Birch Glacier above Blatten, Switzerland came down on the village",
+   "says": "On Wednesday afternoon, several million cubic meters of material broke away from the Birch Glacier and the Kleine Nesthorn, burying 90 percent of the village of Blatten",
+   "url": "https://www.swissinfo.ch/eng/various/glacier-collapses-burying-large-parts-of-swiss-village-blatten/89425126",
+   "publisher": "Swissinfo",
+   "year": 2025
+  },
+  {
+   "claim": "days earlier the mountain was seen moving and the whole village (300 people) was evacuated",
+   "says": "authorities evacuated the entire village of 300 people in the Valais region on May 19",
+   "url": "https://npr.org/2025/05/29/g-s1-69527/switzerland-village-blatten-birch-glacier-landslide-alps",
+   "publisher": "NPR",
+   "year": 2025
+  },
+  {
+   "claim": "the peak above kept crumbling and the rock piled onto the glacier until it broke",
+   "says": "several rock avalanches and terrain movements on Kleines Nesthorn ... The debris added weight ... destabilised the Birch Glacier",
+   "url": "https://www.wsl.ch/en/news/what-glacier-researchers-know-about-the-collapse-of-the-birch-glacier/",
+   "publisher": "WSL Swiss Federal Research Institute",
+   "year": 2025
+  },
+  {
+   "claim": "it buried nine tenths of the village",
+   "says": "burying 90 percent of the village of Blatten",
+   "url": "https://www.swissinfo.ch/eng/various/glacier-collapses-burying-large-parts-of-swiss-village-blatten/89425126",
+   "publisher": "Swissinfo",
+   "year": 2025
+  },
+  {
+   "claim": "the debris dammed the river into a lake",
+   "says": "debris to fill the bed of the Lonza River, creating a dam and causing a lake to form upstream",
+   "url": "https://www.euronews.com/2025/05/30/swiss-villages-on-high-alert-after-glacier-collapse-and-landslide-buries-blatten",
+   "publisher": "Euronews",
+   "year": 2025
+  },
+  {
+   "claim": "the Alps are warming and the frozen ground (permafrost) that holds the mountain together is thawing",
+   "says": "the collapse likely occurred as a result of permafrost thawing underneath and along the sidewalls surrounding the glacier ... What happened to Birch Glacier is what we would expect from rising temperatures in the Alps",
+   "url": "https://www.scientificamerican.com/article/what-causes-glaciers-to-collapse-like-the-event-that-buried-a-swiss-village/",
+   "publisher": "Scientific American",
+   "year": 2025
+  }
+ ],
+ "sets": [
+  "blatten_village_street_noon",
+  "valley_alarm_post_dawn",
+  "birch_glacier_ice_field_afternoon",
+  "buried_village_river_lake_overcast",
+  "ridge_rock_tower_sunset"
+ ],
+ "sets_why": "a sunny street of wooden chalets under a snowy slope at noon, a valley road with an alarm post at dawn, the glacier's own ice field under a crumbling peak in the afternoon, a grey valley of rubble and a rising lake under overcast, and a high rock ridge at sunset: five different grounds, skies and lights",
+ "world": {
+  "logline": "In Blatten at noon he sweeps the snow off a chalet's step while, high behind him, the glacier breaks and pours down onto the village; at dawn on the valley road he hits the alarm and the villagers with their suitcases and their cows file away past him; on the glacier itself he hammers a measuring stake into the ice as rocks rain down from the peak and pile up, and the ice cracks and the slab beside him slides away down the valley; in the buried valley he digs at a chalet roof sticking out of the rubble while the dammed river rises into a lake behind; on a ridge at sunset the ice holding a rock tower together melts under the low sun and the tower topples beside him, then he asks us.",
+  "hero": "Data as the village's watchman: sweeps its step, sounds its alarm, measures the glacier, digs at what is left and watches the mountain come apart.",
+  "goal": "get the village out before the glacier comes down",
+  "place": "Blatten, in the Lötschental valley, Valais, Switzerland",
+  "time": "19 to 28 May 2025",
+  "weather": "late spring in the high Alps, snow still on the slopes",
+  "path": [
+   "blatten_village_street_noon",
+   "valley_alarm_post_dawn",
+   "birch_glacier_ice_field_afternoon",
+   "buried_village_river_lake_overcast",
+   "ridge_rock_tower_sunset"
+  ],
+  "continuity": {
+   "the glacier": "the same pale blue Birch Glacier ice under the same dark crumbling peak in every outdoor place"
+  }
+ },
+ "draft_windows": [
+  [
+   0,
+   5.5
+  ],
+  [
+   5.5,
+   12.0
+  ],
+  [
+   12.0,
+   18.5
+  ],
+  [
+   18.5,
+   25.0
+  ],
+  [
+   25.0,
+   32.5
+  ]
+ ]
+}

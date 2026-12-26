@@ -1,0 +1,295 @@
+{
+ "date": "2026-12-07",
+ "note": "First batch of 2026-12-07: the 12-06 second batch's unmade candidates (fire_storms and tick_meat are made) with turbulence_worse re-pitched on the October 2026 Avianca flight, plus a glacier collapse and Arctic lightning; every one a WHY about a real thing you can see getting worse, per the operator's 12-06 ruling.",
+ "candidates": [
+  {
+   "id": "hurricane_overnight",
+   "stake": "threat",
+   "when": 2024,
+   "hook": "Hurricanes now go from nothing to monster overnight.",
+   "story": "In October 2024 Hurricane Milton went from a Category 1 to a Category 5 in about a day, its winds jumping roughly 90 miles an hour, as it crossed a Gulf of Mexico that was far hotter than normal. Warm water is the storm's fuel, and hotter oceans let storms grow faster than forecasters can warn people.",
+   "seen": "a small swirl over a glowing hot sea swelling into a giant eye wall in hours",
+   "question": "Why do hurricanes now blow up overnight?",
+   "data": {
+    "finding": "Hurricane Milton's winds rose about 90 miles an hour in roughly a day, from Category 1 to Category 5",
+    "publisher": "NOAA Climate.gov",
+    "url": "https://www.climate.gov/news-features/event-tracker/hurricane-milton-rapidly-intensifies-category-5-hurricane-becoming"
+   },
+   "w5": {
+    "who": "people on the Florida coast",
+    "what": "Hurricane Milton exploding to Category 5",
+    "when": "October 2024",
+    "where": "the Gulf of Mexico",
+    "why": "the Gulf water was far hotter than normal, and warm water is a storm's fuel"
+   },
+   "sources": [
+    "https://www.climate.gov/news-features/event-tracker/hurricane-milton-rapidly-intensifies-category-5-hurricane-becoming",
+    "https://science.nasa.gov/earth/earth-observatory/fuel-for-hurricane-milton-153429"
+   ],
+   "beats": [
+    "a small storm swirl spinning over the sea",
+    "the sea glowing hot under it",
+    "the swirl swelling into a monster with a clear eye",
+    "palm trees bending flat on the coast",
+    "forecasters' warnings racing the storm"
+   ]
+  },
+  {
+   "id": "turbulence_worse",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Nine people hurt, and the sky looked perfect.",
+   "story": "On 9 October 2026 an Avianca jet from Medellin to New York hit severe turbulence in clear sky; nine people were hurt and it diverted to Miami. It is not bad luck: University of Reading scientists found severe clear-air turbulence over the North Atlantic rose 55% from 1979 to 2020, because a warmer planet makes the jet stream's winds shear harder, and clear-air turbulence is invisible to the radar pilots use.",
+   "seen": "people in a jet cabin thrown up out of their seats in perfectly clear sky",
+   "question": "Why is turbulence getting worse?",
+   "data": {
+    "finding": "severe clear-air turbulence over the North Atlantic rose 55% from 1979 to 2020",
+    "publisher": "University of Reading",
+    "url": "https://www.reading.ac.uk/news/2023/Research-News/Aviation-turbulence-strengthened-as-the-world-warmed"
+   },
+   "w5": {
+    "who": "Avianca passengers, and anyone who flies",
+    "what": "severe turbulence that hides in clear sky is rising",
+    "when": "9 October 2026; 1979 to 2020",
+    "where": "a Medellin to New York flight; the North Atlantic",
+    "why": "warmer air makes the jet stream's winds shear harder"
+   },
+   "sources": [
+    "https://www.cbsnews.com/miami/",
+    "https://www.reading.ac.uk/news/2023/Research-News/Aviation-turbulence-strengthened-as-the-world-warmed",
+    "https://news.agu.org/press-release/hazardous-clear-air-turbulence-up-55-from-1979-study-shows"
+   ],
+   "beats": [
+    "a calm cabin with a drink cart rolling",
+    "the cabin dropping and coffee flying to the ceiling",
+    "invisible layers of wind sliding past each other at cruise height",
+    "the jet stream twisting tighter over a warming ocean",
+    "a seatbelt clicking shut"
+   ]
+  },
+  {
+   "id": "cities_sinking",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Every big city in America is sinking.",
+   "story": "In May 2025 Virginia Tech scientists used satellite radar on the 28 US cities with more than 600,000 people and found every one is sinking, Houston fastest; about 80% of it comes from pumping groundwater out from under the streets.",
+   "seen": "a city street cracking and tilting as the ground under it drops",
+   "question": "Why are America's biggest cities sinking?",
+   "data": {
+    "finding": "all 28 of the biggest US cities are sinking, and about 80% of it is from pumping out groundwater",
+    "publisher": "Virginia Tech",
+    "url": "https://news.vt.edu/articles/2025/05/science-nature-sinking-cities.html"
+   },
+   "w5": {
+    "who": "33 million Americans in big cities",
+    "what": "the ground sinking under cities",
+    "when": "2025 study",
+    "where": "Houston, New York, Chicago and 25 more",
+    "why": "groundwater is pumped out and the soil collapses"
+   },
+   "sources": [
+    "https://news.vt.edu/articles/2025/05/science-nature-sinking-cities.html",
+    "https://eos.org/articles/33-8-million-people-in-the-united-states-live-on-sinking-land"
+   ],
+   "beats": [
+    "a satellite sweeping radar over a city",
+    "a well pump drawing water from under the streets",
+    "the soil squeezing flat like a drained sponge",
+    "a building's walls cracking as it tilts",
+    "a flood reaching a street that used to be dry"
+   ]
+  },
+  {
+   "id": "coral_white",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "84% of the world's coral just turned ghost white.",
+   "story": "From 2023 to 2025 the biggest coral bleaching event ever recorded hit about 84% of the world's reef area, NOAA says. When the sea gets too hot, corals spit out the tiny algae that feed them and color them, and they turn bone white and starve.",
+   "seen": "a rainbow reef fading to bone white",
+   "question": "Why are coral reefs turning white?",
+   "data": {
+    "finding": "bleaching-level heat hit about 84% of the world's reef area from 2023 to 2025, the biggest ever",
+    "publisher": "NOAA",
+    "url": "https://www.nesdis.noaa.gov/news/worlds-fourth-mass-coral-bleaching-event-likely-ended-2025"
+   },
+   "w5": {
+    "who": "the world's coral reefs",
+    "what": "the fourth global bleaching event",
+    "when": "2023 to 2025",
+    "where": "oceans worldwide",
+    "why": "hot water makes corals spit out the algae that feed them"
+   },
+   "sources": [
+    "https://www.nesdis.noaa.gov/news/worlds-fourth-mass-coral-bleaching-event-likely-ended-2025"
+   ],
+   "beats": [
+    "a bright reef full of fish",
+    "the water around it warming",
+    "corals spitting out tiny colored algae",
+    "the reef fading to ghost white",
+    "fish leaving an empty white reef"
+   ]
+  },
+  {
+   "id": "days_longer",
+   "stake": "extreme",
+   "when": 2024,
+   "hook": "Melting ice is making your days longer.",
+   "story": "In 2024 ETH Zurich scientists found melting ice sheets are slowing Earth's spin: meltwater flows from the poles to the middle of the planet, like a spinning skater putting out their arms, adding about 1.33 milliseconds a century to the day, faster than any time in 3.6 million years.",
+   "seen": "the whole Earth spinning slower as meltwater runs from the poles to its waist",
+   "question": "Why are the days getting longer?",
+   "data": {
+    "finding": "climate-driven melting added about 1.33 milliseconds a century to the day from 2000 to 2020",
+    "publisher": "ETH Zurich via CBS News",
+    "url": "https://www.cbsnews.com/news/climate-change-days-longer-new-research"
+   },
+   "w5": {
+    "who": "everyone on Earth",
+    "what": "the day getting longer",
+    "when": "2000 to 2020, study in 2024",
+    "where": "the whole planet",
+    "why": "meltwater moves to the equator and slows the spin"
+   },
+   "sources": [
+    "https://www.cbsnews.com/news/climate-change-days-longer-new-research",
+    "https://www.swissinfo.ch/eng/alpine-environment/climate-change-makes-the-days-a-little-longer/83939548"
+   ],
+   "beats": [
+    "a figure skater spinning slower as she puts out her arms",
+    "Greenland's ice melting into rivers",
+    "meltwater flowing to the middle of the globe",
+    "the Earth's spin slowing",
+    "an atomic clock adding time"
+   ]
+  },
+  {
+   "id": "tornadoes_east",
+   "stake": "threat",
+   "when": 2024,
+   "hook": "Tornado Alley is moving to a new home.",
+   "story": "A 2024 study of 50 years of storms found tornadoes are moving from the Great Plains into the Midwest and the South, where more happen at night and in winter, in hilly, wooded places full of mobile homes; summer tornadoes fell 37%.",
+   "seen": "a tornado ripping through a wooded southern town at night",
+   "question": "Why is Tornado Alley moving east?",
+   "data": {
+    "finding": "over 50 years tornadoes shifted from the Plains toward the Midwest and Southeast; summer tornadoes fell 37%",
+    "publisher": "Journal of Applied Meteorology and Climatology via University of Kentucky",
+    "url": "https://ci.uky.edu/irj/rural-blog/where-tornadoes-develop-has-shifted-more-east-southern-and-midwestern-states-are-now"
+   },
+   "w5": {
+    "who": "people in the South and Midwest",
+    "what": "tornadoes shifting east",
+    "when": "the last 50 years, study in 2024",
+    "where": "from Texas and Oklahoma toward Mississippi, Alabama and Tennessee",
+    "why": "storm conditions are moving east"
+   },
+   "sources": [
+    "https://ci.uky.edu/irj/rural-blog/where-tornadoes-develop-has-shifted-more-east-southern-and-midwestern-states-are-now",
+    "https://www.axios.com/2024/06/10/weather-tornado-alley-east"
+   ],
+   "beats": [
+    "an empty Kansas plain under a calm sky",
+    "storm clouds sliding east across a map",
+    "a tornado dropping over a wooded southern town",
+    "a mobile home lifted off its blocks",
+    "a night siren wailing"
+   ]
+  },
+  {
+   "id": "myopia_kids",
+   "stake": "threat",
+   "when": 2024,
+   "hook": "One in three kids can't see far anymore.",
+   "story": "A 2024 study of five million children in 50 countries found about one in three is short-sighted, up from about one in four in 1990, and it heads for 40% by 2050: kids spend less time outdoors, and eyes that grow up indoors stretch too long.",
+   "seen": "a child's eyeball stretching into an egg shape as the faraway world goes blurry",
+   "question": "Why are so many kids becoming short-sighted?",
+   "data": {
+    "finding": "about one in three children is short-sighted, up from about one in four in 1990, heading for 40% by 2050",
+    "publisher": "British Journal of Ophthalmology via BMJ",
+    "url": "https://bmjgroup.com/8612-2"
+   },
+   "w5": {
+    "who": "children and teens",
+    "what": "short-sightedness rising",
+    "when": "1990 to 2023, study in 2024",
+    "where": "50 countries",
+    "why": "less time outdoors lets the eye grow too long"
+   },
+   "sources": [
+    "https://bmjgroup.com/8612-2",
+    "https://pubmed.ncbi.nlm.nih.gov/39317432/"
+   ],
+   "beats": [
+    "a kid squinting at a blurry board",
+    "the eyeball stretching like an egg",
+    "a kid indoors under a lamp all day",
+    "bright sunlight outside slowing the stretch",
+    "a world of kids in glasses"
+   ]
+  },
+  {
+   "id": "fungus_rising",
+   "stake": "villain",
+   "when": 2025,
+   "hook": "A deadly fungus is spreading through America's hospitals.",
+   "story": "Candida auris, a fungus most drugs can't kill, hit 8,780 US clinical cases in 2025, up every year since 2016, the CDC says. It clings to beds and rails, survives cleaning, and scientists think warmer weather trained it to live at body heat.",
+   "seen": "a slimy fungus creeping across a hospital bed rail",
+   "question": "Why is a deadly fungus spreading through hospitals?",
+   "data": {
+    "finding": "US clinical cases of Candida auris rose to 8,780 in 2025, up every year since 2016",
+    "publisher": "CDC",
+    "url": "https://www.cdc.gov/candida-auris/tracking-c-auris/index.html"
+   },
+   "w5": {
+    "who": "hospital and nursing home patients",
+    "what": "Candida auris spreading",
+    "when": "2016 to 2025",
+    "where": "US hospitals, most in Texas, Nevada and California",
+    "why": "it survives cleaning and drugs, and may have learned to live at body heat"
+   },
+   "sources": [
+    "https://www.cdc.gov/candida-auris/tracking-c-auris/index.html"
+   ],
+   "beats": [
+    "a clean hospital ward",
+    "fungus creeping along a bed rail",
+    "a cleaner wiping and it surviving",
+    "it jumping from patient to patient",
+    "a map of states lighting up"
+   ]
+  },
+  {
+   "id": "glacier_village",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "A glacier fell on a whole Swiss village.",
+   "story": "On 28 May 2025 the Birch Glacier above Blatten, Switzerland collapsed and a river of ice and rock buried most of the village; its 300 people had been evacuated days before because geologists saw the mountain moving. Scientists link it to thawing permafrost under and around the glacier and rock piling onto it from a crumbling peak.",
+   "seen": "a wall of ice and rock pouring down a valley over a village of chalets",
+   "question": "Why are mountains in the Alps falling apart?",
+   "data": {
+    "finding": "about 90% of the village of Blatten was covered or destroyed when about 3 million cubic metres of rock and ice came down",
+    "publisher": "CBC News",
+    "url": "https://www.cbc.ca/lite/story/1.7545949"
+   },
+   "w5": {
+    "who": "the people of Blatten",
+    "what": "a glacier collapse buried their village",
+    "when": "28 May 2025",
+    "where": "Blatten, Valais, Switzerland",
+    "why": "permafrost thaw and rockfall loading on the glacier"
+   },
+   "sources": [
+    "https://www.scientificamerican.com/article/what-causes-glaciers-to-collapse-like-the-event-that-buried-a-swiss-village/",
+    "https://npr.org/2025/05/29/g-s1-69527/switzerland-village-blatten-birch-glacier-landslide-alps",
+    "https://www.swissinfo.ch/eng/climate-adaptation/unstable-slopes-and-warming-peaks-scientists-race-to-understand-blatten-collapse/90574505",
+    "https://www.cbc.ca/lite/story/1.7545949"
+   ],
+   "beats": [
+    "a chalet village under a glacier",
+    "geologists see the mountain move and everyone leaves",
+    "the glacier breaks and pours down the valley",
+    "the frozen ground that held the mountain together thawing",
+    "the river dammed behind the debris"
+   ]
+  }
+ ]
+}

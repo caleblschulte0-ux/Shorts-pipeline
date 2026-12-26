@@ -1,0 +1,153 @@
+{
+  "slug": "kingtide",
+  "pipeline": "daily",
+  "title": "A High Tide Ripped Apart a California Pier",
+  "hook_text": "A TIDE RIPPED APART A PIER",
+  "cold_open_shot": 2,
+  "voice": "am_fenrir",
+  "note": "Daily-pipeline 3D short, 2026-12-15 (the 23:17 Central fire, 05:17 UTC). Second in the stranger's order for 2026-12-15; the first (too_hot_to_fly) was written as stories/toohot and failed the story gate fourteen times, every reader flagging its core mechanism (thin air) as unshowable. Facts from KTVU FOX 2 (Nov 25, 2026: part of the Pacifica Pier washed away during record high tides; king tides come when sun, moon and Earth align and their pull adds; El Nino raised baseline water levels in 2026; a preview of the 2030s) and the AP (June 10, 2026, Nature Climate Change study: once-in-a-century floods about 12 times more likely), checked 2026-12-15.",
+  "pick": {
+    "date": "2026-12-15",
+    "id": "sunny_day_king_tides",
+    "why": "the stranger: the sunny-day flooding video reaches your own street, mine 7+",
+    "why_not_first": "the first in the order (too_hot_to_fly) failed the story gate 14 times: every cold reader flagged its core mechanism, thin hot air, as unshowable in one real frame"
+  },
+  "brief": {
+    "belief": "the sea only floods a town in a storm",
+    "surprise": "on a calm day the tide alone can tear up a pier and fill streets, because it now rides on a higher ocean",
+    "question": "how can a tide, with no storm, rip apart a pier?",
+    "payoff": "a king tide (moon and sun lined up) riding on a sea nine inches higher than in 1880 lifted the waves into the pier's planks",
+    "payoff_line": 5,
+    "hooks": [
+      "A high tide ripped part of a California pier into the sea.",
+      "No storm. Just the tide. And it flooded California homes.",
+      "The ocean walked into these streets on a calm day.",
+      "A family's street turned into the sea, and it wasn't even raining.",
+      "You think floods need storms. This one needed the moon."
+    ],
+    "hook_pick": "the first: it names the thing and the shock, and leaves open how a tide does that until lines 3 and 4"
+  },
+  "learns": [
+    "a high tide ripped part of a California pier into the sea",
+    "the day before Thanksgiving 2026 waves were hitting the pier's deck from below",
+    "it was a king tide, the year's highest, reaching far past the usual tide line",
+    "the sea itself is about nine inches higher than in 1880",
+    "those nine inches put waves into planks they once passed under"
+  ],
+  "lines": [
+    "A high tide ripped part of a California pier into the sea.",
+    "That was Pacifica, the day before Thanksgiving twenty twenty-six. Waves were slamming up into the pier's deck from below.",
+    "It was a king tide, and the water climbed far past the usual high-tide line on the seawall.",
+    "The sea itself sits higher now, too. NOAA says it's about nine inches higher than in eighteen eighty.",
+    "Waves that once passed under the planks now hit them. Should Pacifica rebuild the pier, or let the sea take it?"
+  ],
+  "links": [
+    "so",
+    "so",
+    "but",
+    "so"
+  ],
+  "context": {
+    "who": "Pacifica",
+    "what": "A high tide ripped part of a California pier into the sea",
+    "when": "The day before Thanksgiving twenty twenty-six",
+    "where": "Pacifica",
+    "why": "the tide wasn't working alone: the sea is about nine inches higher than it was in eighteen eighty"
+  },
+  "data": {
+    "finding": "Global mean sea level has risen about 8-9 inches (21-24 centimeters) since 1880.",
+    "source": "https://www.climate.gov/news-features/understanding-climate/climate-change-global-sea-level"
+  },
+  "sources": [
+    {
+      "claim": "A high tide ripped part of a California pier into the sea.",
+      "year": 2026,
+      "says": "Part of the Pacifica Pier washed away on Wednesday during record high tides",
+      "url": "https://www.ktvu.com/news/what-are-king-tides-coastal-flooding-sea-level-rise",
+      "publisher": "KTVU FOX 2 (Jennifer McDermott)"
+    },
+    {
+      "claim": "That was Pacifica, the day before Thanksgiving twenty twenty-six. Waves were slamming up into the pier's deck from below.",
+      "year": 2026,
+      "says": "Part of the Pacifica Pier washed away on Wednesday during record high tides ... washed away part of the Pacifica Pier ... during the busy Thanksgiving travel week",
+      "url": "https://www.ktvu.com/news/what-are-king-tides-coastal-flooding-sea-level-rise",
+      "publisher": "KTVU FOX 2 (Jennifer McDermott)"
+    },
+    {
+      "claim": "It was a king tide, and the water climbed far past the usual high-tide line on the seawall.",
+      "year": 2026,
+      "says": "King tides are the highest high tides of the year, caused by the gravitational alignment of the sun, moon, and Earth",
+      "url": "https://www.ktvu.com/news/what-are-king-tides-coastal-flooding-sea-level-rise",
+      "publisher": "KTVU FOX 2 (Jennifer McDermott)"
+    },
+    {
+      "says": "Global mean sea level has risen about 8-9 inches (21-24 centimeters) since 1880",
+      "url": "https://www.climate.gov/news-features/understanding-climate/climate-change-global-sea-level",
+      "publisher": "NOAA Climate.gov",
+      "year": 2025,
+      "claim": "The sea itself sits higher now, too. NOAA says it's about nine inches higher than in eighteen eighty."
+    },
+    {
+      "says": "Global mean sea level has risen about 8-9 inches since 1880; Part of the Pacifica Pier washed away on Wednesday during record high tides; sea level rise will make current king tides become the future's everyday tides",
+      "url": "https://www.ktvu.com/news/what-are-king-tides-coastal-flooding-sea-level-rise",
+      "publisher": "KTVU FOX 2 (Jennifer McDermott)",
+      "year": 2026,
+      "claim": "Waves that once passed under the planks now hit them. Should Pacifica rebuild the pier, or let the sea take it?"
+    }
+  ],
+  "sets": [
+    "pacifica_pier_breaking_waves",
+    "pier_deck_waves_from_below",
+    "seawall_high_tide_line",
+    "under_pier_piling_marks",
+    "wooden_dock_golden_hour"
+  ],
+  "sets_why": "the beach at the foot of the Pacifica Pier under a cloudy sky, the pier's concrete deck by the rail, the promenade on top of the seawall with the beach houses behind, the timber piles under the pier, a small wooden fishing dock off the sand",
+  "world": {
+    "logline": "Data is on the beach at Pacifica when a swell tears a section of the pier's deck into the sea; out on the deck a wave slams up under the slab beside him; on the seawall the tide climbs past the old high-tide line while a gull steals his sandwich; under the pier he holds his tape measure at today's waterline, nine inches above the 1880 one, as the water rises past both; at a little wooden dock he carries a new plank while the waves that once passed under the planks now hit them",
+    "place": "Pacifica and the San Francisco Bay, California",
+    "hero": "Data as a local caught by the tide",
+    "goal": "show how a tide with no storm floods a town",
+    "time": "November 2026",
+    "weather": "a bright, cloudy day: big swells, no storm",
+    "path": [
+      "pacifica_pier_breaking_waves",
+      "pier_deck_waves_from_below",
+      "seawall_high_tide_line",
+      "under_pier_piling_marks",
+      "wooden_dock_golden_hour"
+    ],
+    "continuity": {
+      "the sea": "the same grey-green Pacific water in every shot"
+    }
+  },
+  "draft_windows": [
+    [
+      0,
+      4.2
+    ],
+    [
+      4.2,
+      11.0
+    ],
+    [
+      11.0,
+      16.8
+    ],
+    [
+      16.8,
+      22.6
+    ],
+    [
+      22.6,
+      30.0
+    ]
+  ],
+  "score": [
+    "danger",
+    "dread",
+    "mystery",
+    "dread",
+    "resolve"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+ "retell": "In July 2026 a Texas highway in Greenville buckled in the heat and threw a pickup into the air, because winter grit had packed the expansion gaps between its concrete slabs, so the slabs had no room to grow and shoved each other up into a two-foot ramp.",
+ "twist": "The gaps built to let the road expand had been filled with winter grit, so the safety feature turned into the cause.",
+ "payoff": "Mostly yes. The title promises to explain how a highway exploded, and lines 3-4 do: the slabs had no room to expand, pushed against each other and snapped upward. The last line gives that as a general rule plus a question. It does not go back to the pickup driver, so the human thread is left hanging.",
+ "chain": "1→2: the blowup leaves a ramp and a truck hits it. 2→3 is background (how the road was built) rather than a 'so' or 'but', but it sets up line 4. 3→4 turns against it ('But winter grit had packed those gaps shut'). 4→5 is the 'so' takeaway. No line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A sunbaked Texas concrete highway with heat shimmer, where two slabs suddenly burst upward into a jagged peaked ridge and concrete chunks fly.",
+  "A pickup on that highway hits a peaked concrete ridge about knee-to-waist high (two feet, next to the truck's wheels), goes airborne and slams down nose-first on its front tires.",
+  "A low close-up cutaway of the highway as a row of separate concrete slabs with clean dark gaps between them, and the slabs visibly creeping toward each other as the sun beats down.",
+  "The same gaps packed solid with grey grit and sand. The slabs press against the packed seam, crack and jack upward into a tent shape.",
+  "A hot, empty stretch of highway with one grit-packed seam glinting in the sun, slightly raised, and a car approaching it."
+ ],
+ "unshowable": [],
+ "context": {
+  "who": "An unnamed pickup driver on a Texas highway",
+  "what": "The highway buckled in the heat into a two-foot ramp, and the pickup launched off it and slammed down on its front tires",
+  "when": "July 2026",
+  "where": "Greenville, Texas",
+  "why": "Winter grit packed the expansion gaps between the concrete slabs shut, so in the summer heat the slabs had no room to grow and shoved each other up"
+ },
+ "learned": "Concrete highways are laid as slabs with gaps so they can expand in heat. If grit packs those gaps shut, the slabs push against each other and can buckle into a ramp about two feet high.",
+ "score": 77,
+ "pass": true,
+ "problems": [
+  "The driver's fate is never said (hurt? OK?), which leaves the human stakes from line 2 open and makes the ending feel abstract.",
+  "'Exploded' oversells a buckle. Viewers who expect a blast may feel baited unless line 1's picture really shows a violent burst.",
+  "The closing question ('Would you spot one before you hit it?') is weak: a driver can't act on it, so it is unlikely to draw comments. Asking whether they've seen a road buckle near them would work better.",
+  "'Winter grit' in Texas may confuse viewers. A few words on where the grit comes from (sand spread on ice, debris) would help it land.",
+  "Line 3 is setup, not a 'so' or 'but' link, so the middle slows down slightly."
+ ],
+ "scores": [
+  76,
+  77,
+  80
+ ],
+ "key": "41a9fce36311d54b"
+}

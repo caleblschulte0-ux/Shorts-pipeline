@@ -1,0 +1,166 @@
+{
+ "slug": "trashgeyser",
+ "pipeline": "daily",
+ "title": "Why a Landfill Erupted Like a Volcano",
+ "hook_text": "A LANDFILL ERUPTED LIKE A VOLCANO",
+ "cold_open_shot": 1,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-21. Built on the 12-21 defaults (film lens, scanned stand-ins, volume smoke, captions off the subject) with no per-shot tuning beyond blocking. Facts: KTLA (eruption while crews drilled a new well about 150 feet deep into the mound for the underground heat-producing chemical reaction; six workers decontaminated; hotel stays ordered); Boston Globe, 30 Nov 2026 (Nov. 16; struck a pocket of pressurized gas; gas and garbage spewed for seven hours until plugged with a soil barrier; elevated temperature since 2022, reached 212 degrees; leachate over 1 million gallons a week by December 2023, an Olympic pool being about 660,000 gallons; dozens of residents fled).",
+ "pick": {
+  "date": "2026-12-21",
+  "id": "trash_geyser",
+  "why": "Brown trash shooting into the sky is a first frame nobody has seen before. The five pictures are all different, there's a real why with a date and a place, and a dump that could be near your house gives it a personal angle.",
+  "why_not_first": ""
+ },
+ "brief": {
+  "belief": "a closed landfill is dead ground that just sits there",
+  "surprise": "the buried trash is reacting and heating itself to boiling, and has been for years",
+  "question": "why did a hill of garbage erupt?",
+  "payoff": "the crew drilled to let the trapped gas out, hit a pocket of it, and that is what blew",
+  "payoff_line": 5,
+  "hooks": [
+   "This November, a hill of garbage outside Los Angeles erupted like a volcano.",
+   "A dump near Los Angeles has been cooking itself for four years, and it just blew.",
+   "Six workers were hosed down after a landfill exploded under their drill.",
+   "They closed this landfill. It got hotter.",
+   "Everyone thought the old dump was dead ground. It was boiling inside."
+  ],
+  "hook_pick": "the first: one picture in one breath, and it leaves open how garbage can erupt"
+ },
+ "learns": [
+  "in November a hill of garbage outside Los Angeles erupted",
+  "a drill crew was sent up the closed Chiquita Canyon dump to cool it down",
+  "a chemical reaction deep in the trash is cooking the hill from inside, as hot as boiling water",
+  "the reaction turned garbage into gas and black liquid trapped under the cover",
+  "they drilled down to let it out, hit a gas pocket and trash shot into the sky"
+ ],
+ "lines": [
+  "This November, a hill of garbage outside Los Angeles erupted like a volcano.",
+  "A drill crew had been sent up the closed Chiquita Canyon dump to cool it down.",
+  "A chemical reaction deep in the buried trash was cooking the hill from the inside, as hot as boiling water.",
+  "It turned the garbage into gas and black liquid, trapped under the cover with nowhere to go.",
+  "They drilled fifteen storeys down to let it out. The drill hit a gas pocket, and trash shot into the sky. Should they have left it to cook?"
+ ],
+ "links": [
+  "so",
+  "so",
+  "so",
+  "so"
+ ],
+ "context": {
+  "who": "A drill crew",
+  "what": "erupted like a volcano",
+  "when": "This November",
+  "where": "outside Los Angeles",
+  "why": "The drill hit a gas pocket"
+ },
+ "data": {
+  "finding": "Chiquita Canyon Landfill has had elevated underground temperatures since 2022, reaching 212 degrees; on Nov. 16, 2026 workers drilling a gas well struck a pocket of pressurized gas and gas and garbage spewed for seven hours; leachate rose from about 150,000 gallons a week in January 2022 to more than 1 million by December 2023 (EPA figures, Boston Globe).",
+  "source": "https://www.bostonglobe.com/2026/11/30/nation/trash-geyser-is-latest-trouble-closed-california-landfill/"
+ },
+ "sources": [
+  {
+   "url": "https://ktla.com/news/local-news/massive-geyser-of-rotting-trash-prompts-emergency-health-order-in-l-a-county/amp/",
+   "says": "a violent eruption sent a towering geyser of decomposing garbage and methane gas into the air Monday afternoon"
+  },
+  {
+   "url": "https://ktla.com/news/local-news/massive-geyser-of-rotting-trash-prompts-emergency-health-order-in-l-a-county/amp/",
+   "says": "crews were drilling a new well to address the site's ongoing underground heat-producing chemical reaction"
+  },
+  {
+   "url": "https://www.bostonglobe.com/2026/11/30/nation/trash-geyser-is-latest-trouble-closed-california-landfill/",
+   "says": "Gas and garbage spewed for seven hours until workers plugged the leak with a “soil barrier,” landfill officials said."
+  },
+  {
+   "url": "https://www.bostonglobe.com/2026/11/30/nation/trash-geyser-is-latest-trouble-closed-california-landfill/",
+   "says": "the landfill since 2022 has had an elevated temperature"
+  },
+  {
+   "url": "https://www.bostonglobe.com/2026/11/30/nation/trash-geyser-is-latest-trouble-closed-california-landfill/",
+   "says": "Temperatures at the landfill reached 212 degrees"
+  },
+  {
+   "url": "https://www.bostonglobe.com/2026/11/30/nation/trash-geyser-is-latest-trouble-closed-california-landfill/",
+   "says": "leachate production climbed to more than 1 million gallons per week by December 2023"
+  },
+  {
+   "url": "https://www.bostonglobe.com/2026/11/30/nation/trash-geyser-is-latest-trouble-closed-california-landfill/",
+   "says": "Workers were drilling a gas well at the decommissioned landfill when they struck a pocket of pressurized gas"
+  },
+  {
+   "url": "https://www.bostonglobe.com/2026/11/30/nation/trash-geyser-is-latest-trouble-closed-california-landfill/",
+   "says": "Dozens of residents fled their homes after the eruption, and many have not returned."
+  },
+  {
+   "url": "https://www.bostonglobe.com/2026/11/30/nation/trash-geyser-is-latest-trouble-closed-california-landfill/",
+   "says": "a “routine drilling operation” meant to relieve the gas, which would lower the temperatures in the landfill"
+  },
+  {
+   "url": "https://ktla.com/news/local-news/massive-geyser-of-rotting-trash-prompts-emergency-health-order-in-l-a-county/amp/",
+   "says": "They were drilling this hole about 150 feet deep and 3 feet wide down into this mound of trash."
+  }
+ ],
+ "sets": [
+  "street_below_dump_sack_to_pickup",
+  "dump_hilltop_thermometer_steam",
+  "dump_pit_smoking_bag_lifted",
+  "tank_yard_valve_black_liquid",
+  "dump_drill_rig_lever_geyser"
+ ],
+ "sets_why": "his own street under the garbage hill where he carries a sack to the pickup as the hill blows behind the houses, the flat top of the covered dump where the thermometer he drives in shoots up and the ground steams, a pit dug into the hill where the garbage bag he lifts out comes up smoking over a red glow, the tank yard at the foot of the hill where the valve he winds lets the black liquid out, and the drill pad where the lever he pulls sends the drill down and the hill lets go",
+ "world": {
+  "logline": "Data lives under a closed dump and works on its drill crew: he carries his things to the pickup as the hill blows behind his street, and then we see why: on top he drives a thermometer into the cover and the ground steams, he lifts a smoking bag out of a pit that glows red, he winds the valve that lets the black liquid out, and he pulls the rig's lever, the drill goes down and the hill lets go",
+  "place": "Chiquita Canyon Landfill and the street below it, Castaic, California",
+  "hero": "Data on the drill crew",
+  "goal": "let the pressure out of the hill, then find out why it is cooking",
+  "time": "one November afternoon into dusk",
+  "weather": "dry, clear, low sun",
+  "path": [
+   "street_below_dump_sack_to_pickup",
+   "dump_hilltop_thermometer_steam",
+   "dump_pit_smoking_bag_lifted",
+   "tank_yard_valve_black_liquid",
+   "dump_drill_rig_lever_geyser"
+  ],
+  "continuity": {
+   "the hill": "the same tarp-covered hill of garbage in every shot",
+   "the cloud": "the same brown gas in shots 1, 2 and 5"
+  }
+ },
+ "score": [
+  "dread",
+  "unease",
+  "curiosity",
+  "unease",
+  "dread"
+ ],
+ "draft_windows": [
+  [
+   0,
+   4.0
+  ],
+  [
+   4.0,
+   10.0
+  ],
+  [
+   10.0,
+   17.0
+  ],
+  [
+   17.0,
+   24.5
+  ],
+  [
+   24.5,
+   33.0
+  ]
+ ],
+ "storyboard": [
+  "A street of houses right under a tarp-covered hill of garbage. A brown geyser of gas and trash blasts from the top of the hill; Data carries a full sack from his porch to a pickup truck, looking back at it.",
+  "The flat top of the covered garbage hill. Data drives a tall thermometer into the cover with both hands; its red column climbs to the top and steam bursts out of the ground around his boots.",
+  "A pit dug into the garbage hill, a red glow at the bottom. Data lifts a garbage bag out of the pit with both hands and carries it clear; it pours smoke the whole way.",
+  "A yard of steel tanks at the foot of the hill, a fat pipe coming out of the slope. Data winds the valve wheel on the pipe and black liquid pours out into an open tank until it brims over.",
+  "The drill rig on the hilltop. Data pulls its big lever down with both hands; the drill sinks into the hill and a brown geyser of gas and garbage bags blasts out of the hole high over him."
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "date": "2026-12-17",
+ "note": "Second batch for 2026-12-17 (afternoon run; konya_sinkholes, the only one in the first order, is made). The stranger's note on the first batch: nothing touched the viewer's own body, food or money. Four new: blue_pigs (poison in meat people eat, most like brainplastic/tickmeat, never posted; nearest posted is the banana clone short, STALLED at 1,031), rusting_rivers (most like the saffron/colour shorts for the picture, drinking water stake; nearest posted hailstone, STALLED 930), sargassum_record (beach holiday stake; most like tumbleweeds, STALLED 719, but this one has a why), horned_rabbits (most like tickmeat; a creature oddity with a virus why). japan_bears is carried with its question and beats sharpened to the visible why (bare oaks, the emptied village); the rest are carried unchanged.",
+ "candidates": [
+  {
+   "id": "blue_pigs",
+   "stake": "you",
+   "when": 2025,
+   "hook": "Wild pigs in California are turning neon blue inside, and hunters are told not to eat them.",
+   "story": "In March 2025 a wildlife trapper in Monterey County, California, cut open wild pigs and found the fat and muscle bright blue. The state wildlife lab found a rat poison called diphacinone in the stomach and liver; the bait is dyed blue so people can tell it is poison. The pigs had been eating the bait set out for squirrels and rats on farms, and the dye and the poison stay in the meat. A 2018 state study found the poison in 10 of 12 bears tested. The state warned hunters that deer, bears and geese may carry it too, even when nothing looks blue.",
+   "seen": "A hunter's knife opens a wild pig and the meat inside is neon blue, like a blueberry.",
+   "question": "Why are wild pigs in California turning blue inside?",
+   "data": {
+    "finding": "California's Department of Fish and Wildlife found the blue-dyed rat poison diphacinone in the stomach and liver of a blue-fleshed wild pig from Monterey County; its 2018 study found rat poison residue in 10 of 120 wild pigs and 10 of 12 bears tested.",
+    "publisher": "California Department of Fish and Wildlife",
+    "url": "https://wildlife.ca.gov/News/Archive/poison-detection-in-wild-pigs-brings-attention-to-pesticide-exposure-in-hunter-harvested-wildlife"
+   },
+   "w5": {
+    "who": "A wildlife trapper and the hunters of Monterey County, California",
+    "what": "Wild pigs with neon blue fat and muscle, poisoned by dyed rat bait",
+    "when": "March 2025, with a state warning that summer",
+    "where": "Monterey County, California",
+    "why": "Pigs eat blue-dyed rat poison set out on farms, and the dye and poison stay in the meat"
+   },
+   "sources": [
+    "https://wildlife.ca.gov/News/Archive/poison-detection-in-wild-pigs-brings-attention-to-pesticide-exposure-in-hunter-harvested-wildlife",
+    "https://www.nationalgeographic.com/animals/article/blue-wild-pigs-monterey-california-rodenticide-diphacinone",
+    "https://www.popsci.com/environment/blue-pigs-california/"
+   ],
+   "beats": [
+    "A trapper slices a ham off a wild pig and it is neon blue inside",
+    "A farm bait box: a pig tips it over and eats the blue pellets meant for squirrels",
+    "In the lab a liver sample turns the test tube blue",
+    "A hawk, a bear and a mountain lion line up at the same pig, each going faintly blue",
+    "A backyard grill: the hunter's burger is blue in the middle"
+   ]
+  },
+  {
+   "id": "japan_bears",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Bears are walking into Japan's supermarkets, and the army had to be called in.",
+   "story": "In 2025 bears killed a record 13 people in Japan and injured more than 200, most in the northern prefectures of Akita and Iwate; one walked into a supermarket, and in November the government sent soldiers to Akita to set traps. Sightings in Akita jumped six-fold to more than 8,000, and 2026 opened with record sightings again. The why: the acorns the bears fatten on failed in the mountain forests, and the farm villages that used to stand between forest and town have emptied of people, so hungry bears walk straight down into the streets.",
+   "seen": "A black bear pushing a shopping trolley aside in a supermarket aisle while soldiers carry a steel box trap past the door.",
+   "question": "Why are bears walking into Japan's supermarkets?",
+   "data": {
+    "finding": "Japan's Environment Ministry counted a record 13 people killed by bears in the year from April 2025, more than double the old record of six; Akita's sightings rose six-fold to over 8,000, and the ministry blames a poor acorn crop.",
+    "publisher": "NPR / Japan Ministry of the Environment",
+    "url": "https://www.npr.org/2025/11/06/nx-s1-5600582/japan-bear-attacks"
+   },
+   "w5": {
+    "who": "People in the towns of Akita and Iwate, northern Japan",
+    "what": "Record bear attacks in streets, homes and shops; soldiers sent to trap them",
+    "when": "Autumn 2025, with record sightings again in 2026",
+    "where": "Akita and Iwate prefectures, Japan",
+    "why": "The mountain acorn crop failed and the emptying villages no longer keep bears away from towns"
+   },
+   "sources": [
+    "https://www.npr.org/2025/11/06/nx-s1-5600582/japan-bear-attacks",
+    "https://www.nbcnews.com/world/asia/japan-bear-attacks-troops-deployed-akita-record-sightings-rcna242058",
+    "https://www.popsci.com/environment/japan-deploys-army-bears/"
+   ],
+   "beats": [
+    "A bear walks into a supermarket aisle and shoppers scatter",
+    "Up the mountain the oaks are bare: a thin bear shakes a tree and not one acorn falls",
+    "The bear strolls down through an abandoned farm village, eating persimmons off a tree nobody picks",
+    "Soldiers haul a steel box trap baited with honey into town",
+    "A bear rings a doorbell as the sightings board spins past 8,000"
+   ]
+  },
+  {
+   "id": "rusting_rivers",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "Alaska's clearest rivers are turning bright orange, and nobody dumped anything in them.",
+   "story": "Across Alaska's Brooks Range, rivers that ran clear enough to drink have turned the orange of rust; scientists have counted more than 200 streams, some seen changing from space. No mine is upstream. The ground there was frozen for thousands of years, and as it thaws, water reaches iron-rich rock for the first time and leaches out acid and metal, like a mine draining by itself. Fish and the insects they eat have vanished from some streams, and villages downstream drink from these rivers.",
+   "seen": "A clear blue mountain river meets an orange one and the two run side by side like paint.",
+   "question": "Why are Alaska's rivers turning orange?",
+   "data": {
+    "finding": "Surveys across 600 miles of Alaska's Brooks Range found streams in more than 200 watersheds turned from clear to orange as thawing permafrost lets water reach iron and sulfide rock; some are more acidic than mine drainage.",
+    "publisher": "NASA Earth Observatory / USGS / UC Davis",
+    "url": "https://science.nasa.gov/earth/earth-observatory/wild-scenic-and-increasingly-rusty/"
+   },
+   "w5": {
+    "who": "Scientists and the villages along the Brooks Range rivers",
+    "what": "Clear rivers turned rust orange and lost their fish",
+    "when": "Spreading since 2018, new streams counted in 2025",
+    "where": "The Brooks Range, northern Alaska",
+    "why": "Thawing permafrost lets water reach iron-rich rock, which leaches acid and metal into the streams"
+   },
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/wild-scenic-and-increasingly-rusty/",
+    "https://www.usgs.gov/centers/alaska-science-center/science/rusting-arctic-rivers-freshwater-ecosystems-respond-rapidly",
+    "https://www.nationalgeographic.com/environment/article/alaska-orange-rivers-rusting"
+   ],
+   "beats": [
+    "A clear river and an orange river meet and run side by side",
+    "A frozen bank thaws and slumps, and orange water bleeds out of the rock behind it",
+    "A net comes up from the orange water with no fish, only rust on the mesh",
+    "A bush plane's shadow follows the orange line for miles",
+    "A village tap fills a glass faintly orange"
+   ]
+  },
+  {
+   "id": "sargassum_record",
+   "stake": "you",
+   "when": 2025,
+   "hook": "A belt of rotting seaweed wider than the Atlantic is burying beaches, and it set a record.",
+   "story": "In May 2025 satellites measured about 38 million tons of sargassum seaweed floating from West Africa to the Gulf of Mexico, the most ever recorded and 40 percent over the old record. Before 2011 this belt did not exist. Fertilizer and sewage washing down big rivers feed it and warm water speeds it, and when it lands it piles chest-high on beaches in Mexico, the Caribbean and Florida and rots into gas that smells of rotten eggs and sends people to clinics.",
+   "seen": "A turquoise resort beach where a brown wall of seaweed taller than the sunbeds rolls in with the waves.",
+   "question": "Why is a record belt of seaweed burying Atlantic beaches?",
+   "data": {
+    "finding": "The University of South Florida's satellite lab measured about 38 million metric tons of sargassum in May 2025, 40 percent above the 2022 record; the belt first appeared in 2011.",
+    "publisher": "University of South Florida Optical Oceanography Lab",
+    "url": "https://www.nationalgeographic.com/environment/article/seaweed-blob-great-atlantic-sargassum-belt-beach-threat"
+   },
+   "w5": {
+    "who": "Beach towns in Mexico, the Caribbean and Florida",
+    "what": "A record mass of seaweed landing and rotting on beaches",
+    "when": "May 2025",
+    "where": "The Atlantic from West Africa to the Gulf of Mexico",
+    "why": "River fertilizer and sewage feed the seaweed and warm water speeds its growth"
+   },
+   "sources": [
+    "https://www.nationalgeographic.com/environment/article/seaweed-blob-great-atlantic-sargassum-belt-beach-threat",
+    "https://www.fau.edu/newsdesk/articles/sargassum-story-forty-years-data",
+    "https://www.sciencedaily.com/releases/2025/08/250830001159.htm"
+   ],
+   "beats": [
+    "A brown wall of seaweed rolls onto a resort beach and buries the sunbeds",
+    "A river mouth pours green fertilizer water and the seaweed doubles as it passes",
+    "From orbit a brown belt stretches across a whole ocean",
+    "Bulldozers push a seaweed pile taller than a truck",
+    "Rotten-egg gas turns a hotel's silver door handles black"
+   ]
+  },
+  {
+   "id": "horned_rabbits",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "Rabbits in Colorado are growing black horns out of their faces, and it is a virus.",
+   "story": "In August 2025 people in Fort Collins, Colorado, began photographing wild cottontail rabbits with black spikes and tentacles growing from their heads and mouths. Colorado Parks and Wildlife said it is Shope papillomavirus, carried between rabbits by mosquitoes and ticks in summer. The growths are hard warts; most rabbits beat it by winter, but ones on the mouth can starve an animal. It cannot infect people, and the same virus led scientists to the link between papillomavirus and cancer.",
+   "seen": "A cottontail on a lawn turns its head and black horns stick out of its face.",
+   "question": "Why are rabbits in Colorado growing horns?",
+   "data": {
+    "finding": "Colorado Parks and Wildlife confirmed the horn-like growths on Fort Collins cottontails in August 2025 are Shope papillomavirus, spread by biting insects and harmless to people.",
+    "publisher": "Colorado Parks and Wildlife",
+    "url": "https://www.cbsnews.com/news/rabbits-horns-colorado-shope-papillomavirus"
+   },
+   "w5": {
+    "who": "Residents of Fort Collins, Colorado",
+    "what": "Wild rabbits with black horn-like growths on their faces",
+    "when": "August 2025",
+    "where": "Fort Collins, Colorado",
+    "why": "A rabbit papillomavirus spread by mosquitoes and ticks grows hard warts"
+   },
+   "sources": [
+    "https://www.cbsnews.com/news/rabbits-horns-colorado-shope-papillomavirus",
+    "https://www.scientificamerican.com/article/why-are-rabbits-sprouting-tentacles/",
+    "https://www.smithsonianmag.com/smart-news/rabbits-with-horns-seen-in-colorado-are-going-viral-heres-whats-really-happening-180987195/"
+   ],
+   "beats": [
+    "A rabbit on a lawn turns and black horns stick out of its face",
+    "A mosquito lands on one rabbit, then the next",
+    "Under a microscope a wart cell splits and stacks into a spike",
+    "Snow falls and the horns drop off",
+    "A jackalope trophy on a bar wall"
+   ]
+  },
+  {
+   "id": "turtles_all_female",
+   "stake": "extreme",
+   "when": 2026,
+   "hook": "Florida's sea turtles keep hatching almost all girls, and the sand is to blame.",
+   "story": "Florida Atlantic University's sea turtle lab reported in 2025 and 2026 that most of the hatchlings it tracks are female, with leatherbacks only about 11% male and loggerheads about 5%; Jeanette Wyneken has seen whole years with no males at all. The why: a turtle's sex is set by the heat of its nest, and sand over about 31°C (88°F) makes only females, so hotter summers on the beach are making a generation of girls.",
+   "seen": "Hatchlings bursting out of hot sand under a thermometer in the red, every one of them a girl.",
+   "question": "Why are Florida's baby sea turtles nearly all girls?",
+   "data": {
+    "finding": "FAU's lab found 2025 hatchlings only about 11% male for leatherbacks and 5% for loggerheads; nests over about 31°C (88°F) produce all females.",
+    "publisher": "Florida Atlantic University",
+    "url": "https://biology.fau.edu/news/2025-sea-turtle-hatchling-sex-ratio/index.php"
+   },
+   "w5": {
+    "who": "Jeanette Wyneken's sea turtle lab at Florida Atlantic University",
+    "what": "Hatchlings coming out nearly all female",
+    "when": "The 2025 nesting season, reported 2026",
+    "where": "Florida's Atlantic beaches",
+    "why": "Nest heat sets the sex, and sand over 31°C makes only females"
+   },
+   "sources": [
+    "https://biology.fau.edu/news/2025-sea-turtle-hatchling-sex-ratio/index.php",
+    "https://www.fau.edu/news/2026/sea-turtle-release-sex-ratios/"
+   ],
+   "beats": [
+    "Hatchlings boil out of the sand at night and race for the surf",
+    "A thermometer pushed into a nest climbs past the line",
+    "A cutaway of eggs in hot and cool sand",
+    "Shade cloth rigged over a nest to cool it",
+    "A beach of hatchlings with one lone boy"
+   ]
+  },
+  {
+   "id": "michigan_ice_shove",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "In Michigan the frozen lake climbed out of the water and smashed into people's houses.",
+   "story": "In April 2026, after heavy rain and snowmelt flooded Cheboygan County, wind drove the breaking lake ice of Black Lake and Mullett Lake onto shore. The sheets piled into walls of ice that rammed through windows, doors and walls of lakeside homes, in places as high as the roof; one woman's house was damaged beyond repair. The why: a lake's ice sheet is a raft miles wide; when a thaw loosens it from the shore and floodwater lifts it, a steady wind pushes the whole sheet, and the shore is where it has to go.",
+   "seen": "A wall of broken lake ice grinding up a lawn and punching through the side of a lake cottage.",
+   "question": "How does a frozen lake crawl into people's houses?",
+   "data": {
+    "finding": "In April 2026 wind-driven ice shoves on Black Lake and Mullett Lake pushed ice into homes, in places reaching rooftop height, after nearly every waterway in Cheboygan County overflowed.",
+    "publisher": "Associated Press (via WTOP)",
+    "url": "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/"
+   },
+   "w5": {
+    "who": "Lakeside homeowners in Cheboygan County, Michigan",
+    "what": "Ice shoves: lake ice pushed ashore into houses",
+    "when": "April 2026",
+    "where": "Black Lake and Mullett Lake, northern Michigan",
+    "why": "Floodwater lifted and loosened the ice sheet and the wind shoved the whole sheet ashore"
+   },
+   "sources": [
+    "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/",
+    "https://bridgemi.com/michigan-environment-watch/after-floods-ice-chunks-battering-homes-in-northern-michigan/",
+    "https://fortune.com/2026/04/23/its-raining-ice-in-michigan-theyre-mini-glaciers-if-you-will/"
+   ],
+   "beats": [
+    "A wall of ice punches through a lake cottage",
+    "Rain and snowmelt flood the lake and lift the ice",
+    "The ice sheet breaks free of the shore",
+    "Wind shoves the whole sheet up the lawn",
+    "Ice stacks as high as the roof"
+   ]
+  },
+  {
+   "id": "phoenix_twin_haboobs",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Two walls of dust swallowed Phoenix in one week, and that never happened before.",
+   "story": "In August 2026 two Category 5 haboobs hit Phoenix days apart, with 50 mph winds and a dust wall that turned noon dark; one lasted a record 16 hours. Researchers at Arizona State say it was unprecedented in their records: only the fifth and sixth Category 5 dust storms in 16 years. A storm's cold downdraft slams into dry ground and shoves the dust ahead of it as a wall, and the drier the desert, the more dust it lifts. Drought and heavier storms are expected to make them worse.",
+   "seen": "A brown wall of dust a mile high rolling over Phoenix's freeways and swallowing the skyline.",
+   "question": "How does a thunderstorm build a mile-high wall of dust?",
+   "data": {
+    "finding": "Two Category 5 haboobs struck Phoenix in one week in August 2026, only the fifth and sixth in 16 years; one lasted a record 16 hours.",
+    "publisher": "Associated Press",
+    "url": "https://abcnews.com/US/wireStory/unusually-intense-haboob-dust-storms-strike-phoenix-week-135437676"
+   },
+   "w5": {
+    "who": "Drivers and residents of Phoenix",
+    "what": "Two Category 5 dust storms blacked out the city",
+    "when": "August 2026",
+    "where": "Phoenix, Arizona",
+    "why": "A storm's downdraft hits bone-dry ground and pushes the dust ahead as a wall"
+   },
+   "sources": [
+    "https://abcnews.com/US/wireStory/unusually-intense-haboob-dust-storms-strike-phoenix-week-135437676",
+    "https://ktar.com/arizona-weather-news/twin-category-5-haboobs-a-first"
+   ],
+   "beats": [
+    "A dust wall rolls over a Phoenix freeway and turns noon dark",
+    "A thunderstorm's cold air crashes down and spreads along the ground",
+    "Dry cracked desert dirt is ripped up into the wind",
+    "A car's headlights vanish a few feet ahead in the brown-out",
+    "A second wall comes back days later, bigger"
+   ]
+  },
+  {
+   "id": "nepal_ice_avalanche",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "A mountain in Nepal dropped a wall of ice and rock that hit like an earthquake.",
+   "story": "On August 26, 2026 a slab of rock and ice broke off Langtang Lirung in Nepal and fell into the valley, sending a flood down the Bhotekoshi and Trishuli rivers; at the town of Galchhi the river rose nine metres in thirty minutes, and seismometers read the fall as a magnitude 5.2 quake. Everyone first blamed a glacier lake. The why scientists found: the ice that glues high rock faces together is thawing, so whole cliffs let go and turn to a slurry that outruns any warning.",
+   "seen": "A grey wave of mud, boulders and ice blocks taller than the bridge it is about to hit.",
+   "question": "How does a falling mountain turn into a flood?",
+   "data": {
+    "finding": "ICIMOD scientists reported the Trishuli River at Galchhi rose nine metres within 30 minutes on August 26, 2026; the mass movement released energy equal to a magnitude 5.2 earthquake.",
+    "publisher": "Mongabay India / ICIMOD",
+    "url": "https://india.mongabay.com/2026/09/why-is-disaster-risk-increasing-in-the-himalayas-explainer/"
+   },
+   "w5": {
+    "who": "Villagers and border traders along the Bhotekoshi",
+    "what": "A rock and ice avalanche became a debris flood",
+    "when": "August 26, 2026",
+    "where": "Rasuwa, Nepal, below Langtang Lirung",
+    "why": "Thawing ice no longer holds steep rock faces together"
+   },
+   "sources": [
+    "https://india.mongabay.com/2026/09/why-is-disaster-risk-increasing-in-the-himalayas-explainer/",
+    "https://www.sciencenews.org/article/nepal-debris-flow-risk-mountain-climate",
+    "https://eos.org/thelandslideblog/langtang-lirung-landslide-imagery"
+   ],
+   "beats": [
+    "A grey wave of ice blocks and boulders hits a border bridge",
+    "A slab peels off a Himalayan face",
+    "A seismograph needle jumps to 5.2",
+    "Ice veins in a rock wall melt and the wall lets go",
+    "A river gauge climbs nine metres as a town runs uphill"
+   ]
+  },
+  {
+   "id": "kilauea_lava_fountains",
+   "stake": "extreme",
+   "when": 2026,
+   "hook": "A volcano in Hawaii keeps shooting lava higher than the Empire State Building.",
+   "story": "Since December 2024 Kilauea's summit has erupted in dozens of separate fountain shows, each lasting hours and then switching off for days; on October 17, 2025 one fountain reached 1,574 feet, taller than the Empire State Building, and episode 48 came in June 2026. Scientists at the Hawaiian Volcano Observatory published the why in Science in October 2026: gas-rich magma rises into a narrow vent like a shaken soda bottle, the gas bursts out and drives the lava up as a jet, then the drained, heavy lava plugs the vent until pressure builds again.",
+   "seen": "A jet of orange lava standing taller than a skyscraper drawn beside it, with a tiny figure at the crater rim.",
+   "question": "How does a volcano shoot lava higher than a skyscraper, again and again?",
+   "data": {
+    "finding": "On October 17, 2025 (episode 35) Kilauea's south vent fountain reached 1,574 feet (480 m), the record for this eruption; episode 48 fountained on June 1, 2026.",
+    "publisher": "USGS Hawaiian Volcano Observatory",
+    "url": "https://www.usgs.gov/observatories/hvo/news/volcano-watch-will-kilauea-summit-lava-fountains-get-taller-time-and"
+   },
+   "w5": {
+    "who": "Scientists and visitors at Hawaii Volcanoes National Park",
+    "what": "Dozens of on-off lava fountains, the tallest 1,574 feet",
+    "when": "December 2024 to 2026; the record on October 17, 2025",
+    "where": "Kilauea's summit crater, Hawaii",
+    "why": "Gas bursting out of magma in a narrow vent drives a jet, then drained lava plugs it until pressure rebuilds"
+   },
+   "sources": [
+    "https://www.usgs.gov/observatories/hvo/news/volcano-watch-will-kilauea-summit-lava-fountains-get-taller-time-and",
+    "https://sciencenews.org/article/kilauea-why-volcanoes-spew-fountains",
+    "https://www.usgs.gov/publications/insights-more-a-year-ongoing-episodic-lava-fountaining-kilauea"
+   ],
+   "beats": [
+    "A lava jet climbs past a skyscraper outline at the crater rim",
+    "A calendar of dozens of eruptions switching on and off",
+    "A shaken soda bottle beside a cutaway vent: gas drives the jet",
+    "Heavy drained lava slides back and plugs the vent",
+    "Glassy lava hair rains on a town miles away"
+   ]
+  },
+  {
+   "id": "lac_rouge_vanished",
+   "stake": "extreme",
+   "when": 2026,
+   "hook": "A whole lake in Canada emptied itself and left a mud crater behind.",
+   "story": "In May 2025 Cree hunters near Waswanipi, Quebec found Lac Rouge gone: the lake had burst through its own bank, cut a brand new channel and poured six miles through ponds and forest into another lake, a drain NASA's satellites then photographed. It had no dam and no glacier. Scientists think wildfires in 2019 and 2023 stripped the forest that held the soft bank together, and a heavy winter's snowmelt filled the lake until the weak shore gave way.",
+   "seen": "A lake bed of cracked red mud with stranded boats and a raw new canyon torn out of one side.",
+   "question": "How does a whole lake pull its own plug?",
+   "data": {
+    "finding": "Satellite images show Lac Rouge in Quebec drained between April 29 and May 14, 2025, cutting a new channel about 10 km (6 miles) to Lac Doda.",
+    "publisher": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/the-disappearance-of-lac-rouge-154526"
+   },
+   "w5": {
+    "who": "Cree hunters and trappers of Waswanipi",
+    "what": "A lake burst its bank and drained away",
+    "when": "Spring 2025, studied since",
+    "where": "Lac Rouge, northern Quebec, Canada",
+    "why": "Burnt forest left the soft shore weak and a big snowmelt overfilled the lake"
+   },
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/the-disappearance-of-lac-rouge-154526",
+    "https://www.space.com/astronomy/earth/big-lake-in-quebec-suddenly-disappears-satellite-finds-space-photo-of-the-day-for-august-1-2025"
+   ],
+   "beats": [
+    "A hunter's boat sits on cracked mud where a lake was",
+    "The bank bursts and the lake pours out through a new canyon",
+    "Burnt tree stumps on a crumbling sandy shore",
+    "Snowmelt fills the lake to the brim",
+    "The flood ploughs six miles through forest into the next lake"
+   ]
+  }
+ ]
+}

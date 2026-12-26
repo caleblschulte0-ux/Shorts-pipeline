@@ -1,0 +1,84 @@
+{
+ "retell": "Snowstorms make New York's manholes explode because the salt we spread on the roads melts down onto old power cables, eats them until they spark, and the gas that builds up blasts the lids into the air.",
+ "twist": "The cause is road salt, the thing we spread to keep the streets safe.",
+ "payoff": "Yes. The title asks why the streets explode, and line 1 says we spread the cause. Line 4 names it: road salt. Salty meltwater eats the cables, they spark, gas builds and the lid flies. Line 5 turns it: vents treat the symptom, but the salt comes back every winter. That fully pays off the promise before the comment question.",
+ "chain": "Each line follows from the one before. Line 1 is the hook. Line 2 is the proof that it happens: a weekend of burning manholes after a storm. Line 3 gives the setup (cables under the lids, meltwater draining onto them). Line 4 names the cause and walks through how it works. Line 5 turns against it (vents help, but the salt returns). No line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A snowy New York street at night. A manhole lid blasts upward on a column of flame while a salt truck sprays white grains across the road in the foreground.",
+  "A snow-covered Brooklyn block with four manholes burning in a row and fire trucks pulling up from one to the next, firefighters running between them.",
+  "A cutaway through the street: snow melting on the surface, water dripping through a manhole lid onto thick, cracked old power cables lying in a tunnel below.",
+  "The same cutaway: salty water fizzing on the cables, the copper turning green and crumbling, a spark, a haze of gas filling the vault, then the iron lid launching above a parked car while a firefighter ducks.",
+  "A new manhole lid with vent slots and wisps of gas drifting harmlessly out of it, while a salt truck sprays the road beside it again."
+ ],
+ "unshowable": [
+  4
+ ],
+ "stiff": [],
+ "context": {
+  "who": "Brooklyn firefighters, the power company, and the New Yorkers who salt the roads",
+  "what": "Manholes catching fire and exploding, throwing their lids into the air",
+  "when": "After a snowstorm last December, and every winter",
+  "where": "New York's streets, Brooklyn in particular",
+  "why": "Melted snow carries road salt down onto old power cables, eats them until they spark, and the gas that builds up explodes"
+ },
+ "learned": "Road salt washed into manholes corrodes the power cables underneath until they spark, and the gas that builds up can throw a three-hundred-pound iron lid into the air.",
+ "loop": "What is the thing we spread that sets the streets off?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "Line 4: 'three-hundred-pound' is a weight. One frame can show the lid flying, but no viewer can see 300 pounds at a glance. Give it a size beside something familiar (a lid as wide as a car tyre flying higher than a bus) or drop the number.",
+  "Line 1's 'the thing that sets them off' is a little vague. 'something we put on the roads ourselves' would sharpen the loop without giving away the answer.",
+  "'The power company' goes unnamed. That is acceptable, but naming Con Ed would answer 'who says?' more firmly."
+ ],
+ "scores": [
+  80,
+  80,
+  82
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "What do we spread that makes the streets explode?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [
+    4
+   ],
+   "stiff": [],
+   "loop": "What is the thing we spread that sets the streets off?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 82,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "What is the thing 'we' spread that makes New York's streets explode?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "45b47a6e327266e7"
+}

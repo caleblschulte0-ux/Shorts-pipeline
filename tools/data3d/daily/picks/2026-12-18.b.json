@@ -1,0 +1,271 @@
+{
+ "date": "2026-12-18",
+ "note": "Second batch for 2026-12-18. The first ranking stopped for nothing: vape_truck_fires and manhole_fires_salt each missed only on RARE (6 against 7) and japan_bears only on WHY (6 against 7). Those three are rewritten to say what was already true and under-told: the truck and plant fires are a kind of fire that barely existed a decade ago (nearest posted: the $25M fake call, STALLED 1,042), 98 manhole fires in one borough in one weekend with lids thrown in the air (nearest posted: lightning, STALLED 1,045), and the bears' why, a failed nut crop and emptied villages, now leads (nearest posted: none; most like tickmeat, never posted). Five carried unchanged.",
+ "candidates": [
+  {
+   "id": "vape_truck_fires",
+   "stake": "you",
+   "when": 2026,
+   "hook": "One vape in the trash can burn a garbage truck down to its frame.",
+   "story": "Ten years ago this kind of fire barely existed. In 2025 waste and recycling plants in the US and Canada burned 448 times, the most ever counted, and August 2026 tied the record month; one hauler lost five trucks at four hundred thousand dollars each, and drivers now dump burning loads in the street to save the cab. The why: a throwaway vape hides a lithium battery, the truck's blade crushes it, the layers inside touch, and it heats itself until it jets flame into a hopper full of paper.",
+   "seen": "A garbage truck rolling down a suburban street with a jet of white fire shooting out of its back, then tipping the whole burning load onto the road.",
+   "question": "Why are garbage trucks suddenly bursting into flames?",
+   "data": {
+    "finding": "Fire Rover counted 448 fires at US and Canadian waste and recycling facilities in 2025, the highest yearly total since its count began in 2016, and blames lithium batteries, above all disposable vapes.",
+    "publisher": "Resource Recycling / Fire Rover",
+    "url": "https://resource-recycling.com/e-scrap/2025/12/10/vape-fires-cost-waste-recycling-sector-2-5b-yearly"
+   },
+   "w5": {
+    "who": "Garbage truck drivers and recycling plant crews, and anyone who throws a vape in the bin",
+    "what": "Record numbers of truck and plant fires started by crushed lithium batteries",
+    "when": "2025 record year; August 2026 tied the record month",
+    "where": "Across the United States and Canada",
+    "why": "A crushed lithium battery shorts inside and heats itself until it bursts into flame in a truck full of paper and plastic"
+   },
+   "sources": [
+    "https://resource-recycling.com/e-scrap/2025/12/10/vape-fires-cost-waste-recycling-sector-2-5b-yearly",
+    "https://resource-recycling.com/e-scrap/2026/09/23/facility-fires-remain-high-across-us-canada-in-august/",
+    "https://www.roseville.ca.us/news/what_s_happening_in_roseville/three_truck_fires__one_cause__batteries",
+    "https://www.boisestatepublicradio.org/news/2026-04-22/trash-rechargable-batteries-fire"
+   ],
+   "beats": [
+    "A hand drops a spent vape into a kitchen bin full of paper",
+    "A garbage truck's blade comes down and a white jet of flame shoots out of the hopper",
+    "A cut-open battery: the thin layers touch, glow and the cell swells like a balloon",
+    "The driver tips the whole burning load onto the street and a fire crew hoses it",
+    "A recycling plant's conveyor: one vape among the cans, and a sprinkler robot swings to it"
+   ]
+  },
+  {
+   "id": "manhole_fires_salt",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Iron lids are blasting out of New York's streets, and road salt is why.",
+   "story": "In one weekend after the January 2026 snowstorm, Brooklyn alone had 98 manhole fires, lids were thrown into the air, cars burned and a thousand homes lost power and heat for days; the city is on pace for its worst year in a decade. The why: the salt spread to melt the snow runs down the lid holes as brine, eats the cover off century-old cables, the bare copper arcs, the smouldering insulation fills the vault with gas, and one spark throws the lid.",
+   "seen": "A 100 kilo iron manhole lid spinning in the air above a column of orange fire, higher than the parked cars, on a snowy brownstone street.",
+   "question": "Why are city streets exploding more after every snowstorm?",
+   "data": {
+    "finding": "New York's fire department answered 98 manhole fire calls in Brooklyn and 18 in the Bronx within days of the January 2026 storm; Con Edison names road salt as the top cause of manhole fires.",
+    "publisher": "News 12 / FDNY / Con Edison",
+    "url": "https://brooklyn.news12.com/100-manhole-fires-across-brooklyn-the-bronx-as-salted-roads-cause-flare-ups"
+   },
+   "w5": {
+    "who": "People in Brooklyn and the Bronx, and Con Edison's repair crews",
+    "what": "More than a hundred manhole fires and explosions, and days without power or heat",
+    "when": "Late January and February 2026",
+    "where": "New York City",
+    "why": "Salty meltwater seeps underground and corrodes old cable insulation until the cables arc and the gas ignites"
+   },
+   "sources": [
+    "https://brooklyn.news12.com/100-manhole-fires-across-brooklyn-the-bronx-as-salted-roads-cause-flare-ups",
+    "https://abc7ny.com/post/melting-snow-rock-salt-brooklyn-sparks-power-problems-hundreds/18523627/",
+    "https://www.cbsnews.com/news/snow-ice-often-to-blame-for-manhole-explosions",
+    "https://www.cbsnews.com/newyork/news/nyc-manhole-fires/"
+   ],
+   "beats": [
+    "A manhole lid flips into the air on a jet of fire beside a parked car",
+    "A salt truck sprays the snowy street and the grey slush runs into the lid's holes",
+    "Underground: brine drips on a fat old cable, the cover rots and the copper sparks",
+    "Smoke fills the vault and pours out of every grate on the block",
+    "A whole row of brownstones goes dark while one lid lands back with a clang"
+   ]
+  },
+  {
+   "id": "japan_bears",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Japan's forests ran out of acorns, so the bears went shopping.",
+   "story": "The oaks and beeches in northern Japan's mountains dropped almost no nuts in 2025, and the farm villages that used to stand between forest and town have emptied of people, so hungry bears walked straight down into the streets: sightings in Akita rose six-fold to more than 8,000, a record 13 people were killed, one bear walked into a supermarket, and in November the army was sent in to set traps. 2026 opened with record sightings again.",
+   "seen": "A black bear pushing a shopping trolley aside in a supermarket aisle while soldiers carry a steel box trap past the door.",
+   "question": "Why are bears suddenly walking into Japan's supermarkets?",
+   "data": {
+    "finding": "Japan's Environment Ministry counted a record 13 people killed by bears in the year from April 2025, more than double the old record of six; Akita's sightings rose six-fold to over 8,000, and the ministry blames a poor acorn crop.",
+    "publisher": "NPR / Japan Ministry of the Environment",
+    "url": "https://www.npr.org/2025/11/06/nx-s1-5600582/japan-bear-attacks"
+   },
+   "w5": {
+    "who": "People in the towns of Akita and Iwate, northern Japan",
+    "what": "Record bear attacks in streets, homes and shops; soldiers sent to trap them",
+    "when": "Autumn 2025, with record sightings again in 2026",
+    "where": "Akita and Iwate prefectures, Japan",
+    "why": "The mountain acorn crop failed and the emptying villages no longer keep bears away from towns"
+   },
+   "sources": [
+    "https://www.npr.org/2025/11/06/nx-s1-5600582/japan-bear-attacks",
+    "https://www.nbcnews.com/world/asia/japan-bear-attacks-troops-deployed-akita-record-sightings-rcna242058",
+    "https://www.popsci.com/environment/japan-deploys-army-bears/"
+   ],
+   "beats": [
+    "A bear walks into a supermarket aisle and shoppers scatter",
+    "Up the mountain the oaks are bare: a thin bear shakes a tree and not one acorn falls",
+    "The bear strolls down through an abandoned farm village, eating persimmons off a tree nobody picks",
+    "Soldiers haul a steel box trap baited with honey into town",
+    "A bear rings a doorbell as the sightings board spins past 8,000"
+   ]
+  },
+  {
+   "id": "radioactive_shrimp",
+   "stake": "you",
+   "when": 2025,
+   "hook": "Radioactive shrimp reached American freezers, and a scrapyard is why.",
+   "story": "In August 2025 customs scanners at four US ports found cesium-137 in frozen shrimp from Indonesia, and bags sold at big supermarkets were recalled for months. The why: a steel plant next door to the shrimp packer melted scrap metal that hid an old radioactive source, and the furnace dust settled over the industrial park; the same dust later turned up on cloves.",
+   "seen": "A supermarket freezer door open on bags of shrimp while a Geiger counter needle swings across.",
+   "question": "How did shrimp become radioactive?",
+   "data": {
+    "finding": "The FDA measured about 68 becquerels of cesium-137 per kilogram in the shrimp, far under its 1,200 limit but enough to recall it; Indonesia traced it to a steel maker that smelted contaminated scrap.",
+    "publisher": "Consumer Reports / FDA",
+    "url": "https://www.consumerreports.org/health/food-safety/radioactive-shrimp-explained-a5493175857"
+   },
+   "w5": {
+    "who": "American shoppers and the FDA's port inspectors",
+    "what": "Frozen shrimp carrying radioactive cesium recalled from supermarkets",
+    "when": "August to December 2025",
+    "where": "US ports and stores; an industrial park in Cikande, Indonesia",
+    "why": "A steel plant melted scrap with a radioactive source in it and the dust spread to the shrimp packer next door"
+   },
+   "sources": [
+    "https://www.consumerreports.org/health/food-safety/radioactive-shrimp-explained-a5493175857",
+    "https://www.foodsafetynews.com/2025/12/more-shrimp-recalled-for-possible-radioactivity/",
+    "https://www.clickorlando.com/health/2025/09/05/radioactive-metal-at-an-indonesia-industrial-site-may-be-linked-to-shrimp-recall/"
+   ],
+   "beats": [
+    "A freezer door opens on bags of shrimp and a Geiger counter needle swings",
+    "A port scanner arch flashes red over a shipping container",
+    "A scrapyard claw drops an old lead capsule into a glowing furnace",
+    "Grey dust drifts from the chimney over the fence onto trays of shrimp",
+    "A shopper's trolley: the shrimp bag is swapped for a recall notice on the shelf"
+   ]
+  },
+  {
+   "id": "city_rats_boom",
+   "stake": "you",
+   "when": 2025,
+   "hook": "Rats are taking over cities, and warm winters are why.",
+   "story": "A 2025 study of 16 cities found rat numbers climbing in 11 of them, fastest in Washington, San Francisco, Toronto and New York. The why: rats stop breeding and stay underground when it is cold, and the cities that warmed the most gained the most rats, because every extra warm week is another week to feed and another litter.",
+   "seen": "A city pavement at night where rats pour out of a split rubbish bag while snow that should be there is rain.",
+   "question": "Why are cities filling up with rats?",
+   "data": {
+    "finding": "Of 16 cities studied, 11 showed significant rises in rats, and the cities that warmed the most had the biggest increases (Science Advances, January 2025).",
+    "publisher": "Science Advances / University of Richmond",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11784805/"
+   },
+   "w5": {
+    "who": "People in Washington, San Francisco, Toronto, New York and seven other cities",
+    "what": "Rat sightings and complaints rising year after year",
+    "when": "Study published January 2025",
+    "where": "Sixteen cities, mostly in North America",
+    "why": "Warmer winters give rats more weeks to forage above ground and breed"
+   },
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11784805/",
+    "https://www.npr.org/2025/01/31/nx-s1-5279426/population-rats-climate-change-cities",
+    "https://www.nationalgeographic.com/animals/article/cities-urban-rat-populations-warmer-climate"
+   ],
+   "beats": [
+    "Rats pour out of a split rubbish bag on a wet pavement",
+    "A street thermometer climbs and a frozen burrow thaws; a nose pokes out",
+    "One rat pair on a calendar becomes a heap of pups, page after page",
+    "A city inspector's map of pins doubles, then covers the wall",
+    "A rat drags a whole pizza slice down the subway stairs past a trap"
+   ]
+  },
+  {
+   "id": "heathrow_fatberg",
+   "stake": "you",
+   "when": 2026,
+   "hook": "A half-kilometre monster grew in the sewer under Heathrow, and your wet wipes built it.",
+   "story": "In March 2026 sewer crews near Heathrow Airport found a fatberg 500 metres long, months after 100 and 120 tonne ones were dug out of London and Oxford. The why: a wipe labelled flushable does not fall apart, it snags, cooking fat poured down sinks cools and sets around it like candle wax, and the lump grows until the sewer backs up into homes.",
+   "seen": "A brick sewer tunnel plugged wall to wall by a pale greasy mass with wipes hanging out of it, a worker with a shovel beside it for scale.",
+   "question": "How does a sewer grow a monster?",
+   "data": {
+    "finding": "Water UK says about 2.9 billion wet wipes are flushed in Britain each year and wipes are in 94% of sewer blockages; the fatberg found near Heathrow in March 2026 was 500 metres long.",
+    "publisher": "Water UK / Thames Water",
+    "url": "https://water.org.uk/news-views-publications/views/one-year-go-upcoming-ban-plastic-wet-wipes"
+   },
+   "w5": {
+    "who": "Thames Water's sewer crews, and every household that flushes a wipe",
+    "what": "A 500 metre fatberg blocking the sewers by Heathrow Airport",
+    "when": "March 2026",
+    "where": "West London, England",
+    "why": "Wet wipes do not break down, and cooking fat cools and hardens around them"
+   },
+   "sources": [
+    "https://water.org.uk/news-views-publications/views/one-year-go-upcoming-ban-plastic-wet-wipes",
+    "https://www.thameswater.co.uk/news/2025/oct/thames-water-removes-100-tonne-fatberg",
+    "https://www.thameswater.co.uk/news/2025/aug/120-tonne-fatberg-removed-from-oxford-sewer"
+   ],
+   "beats": [
+    "A sewer tunnel plugged wall to wall by a pale greasy mass",
+    "A wipe goes down a toilet and comes out of the pipe whole, snagging on a brick",
+    "A frying pan of fat is poured down a sink and sets white around the wipe",
+    "The lump rolls and grows like a snowball until it fills the tunnel",
+    "A street manhole burps and a bathroom floor floods"
+   ]
+  },
+  {
+   "id": "michigan_ice_shove",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "In Michigan the frozen lake climbed out of the water and smashed into people's houses.",
+   "story": "In April 2026, after heavy rain and snowmelt flooded Cheboygan County, wind drove the breaking lake ice of Black Lake and Mullett Lake onto shore. The sheets piled into walls of ice that rammed through windows, doors and walls of lakeside homes, in places as high as the roof; one woman's house was damaged beyond repair. The why: a lake's ice sheet is a raft miles wide; when a thaw loosens it from the shore and floodwater lifts it, a steady wind pushes the whole sheet, and the shore is where it has to go.",
+   "seen": "A wall of broken lake ice grinding up a lawn and punching through the side of a lake cottage.",
+   "question": "How does a frozen lake crawl into people's houses?",
+   "data": {
+    "finding": "In April 2026 wind-driven ice shoves on Black Lake and Mullett Lake pushed ice into homes, in places reaching rooftop height, after nearly every waterway in Cheboygan County overflowed.",
+    "publisher": "Associated Press (via WTOP)",
+    "url": "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/"
+   },
+   "w5": {
+    "who": "Lakeside homeowners in Cheboygan County, Michigan",
+    "what": "Ice shoves: lake ice pushed ashore into houses",
+    "when": "April 2026",
+    "where": "Black Lake and Mullett Lake, northern Michigan",
+    "why": "Floodwater lifted and loosened the ice sheet and the wind shoved the whole sheet ashore"
+   },
+   "sources": [
+    "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/",
+    "https://bridgemi.com/michigan-environment-watch/after-floods-ice-chunks-battering-homes-in-northern-michigan/",
+    "https://fortune.com/2026/04/23/its-raining-ice-in-michigan-theyre-mini-glaciers-if-you-will/"
+   ],
+   "beats": [
+    "A wall of ice punches through a lake cottage",
+    "Rain and snowmelt flood the lake and lift the ice",
+    "The ice sheet breaks free of the shore",
+    "Wind shoves the whole sheet up the lawn",
+    "Ice stacks as high as the roof"
+   ]
+  },
+  {
+   "id": "phoenix_twin_haboobs",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Two walls of dust swallowed Phoenix in one week, and that never happened before.",
+   "story": "In August 2026 two Category 5 haboobs hit Phoenix days apart, with 50 mph winds and a dust wall that turned noon dark; one lasted a record 16 hours. Researchers at Arizona State say it was unprecedented in their records: only the fifth and sixth Category 5 dust storms in 16 years. A storm's cold downdraft slams into dry ground and shoves the dust ahead of it as a wall, and the drier the desert, the more dust it lifts. Drought and heavier storms are expected to make them worse.",
+   "seen": "A brown wall of dust a mile high rolling over Phoenix's freeways and swallowing the skyline.",
+   "question": "How does a thunderstorm build a mile-high wall of dust?",
+   "data": {
+    "finding": "Two Category 5 haboobs struck Phoenix in one week in August 2026, only the fifth and sixth in 16 years; one lasted a record 16 hours.",
+    "publisher": "Associated Press",
+    "url": "https://abcnews.com/US/wireStory/unusually-intense-haboob-dust-storms-strike-phoenix-week-135437676"
+   },
+   "w5": {
+    "who": "Drivers and residents of Phoenix",
+    "what": "Two Category 5 dust storms blacked out the city",
+    "when": "August 2026",
+    "where": "Phoenix, Arizona",
+    "why": "A storm's downdraft hits bone-dry ground and pushes the dust ahead as a wall"
+   },
+   "sources": [
+    "https://abcnews.com/US/wireStory/unusually-intense-haboob-dust-storms-strike-phoenix-week-135437676",
+    "https://ktar.com/arizona-weather-news/twin-category-5-haboobs-a-first"
+   ],
+   "beats": [
+    "A dust wall rolls over a Phoenix freeway and turns noon dark",
+    "A thunderstorm's cold air crashes down and spreads along the ground",
+    "Dry cracked desert dirt is ripped up into the wind",
+    "A car's headlights vanish a few feet ahead in the brown-out",
+    "A second wall comes back days later, bigger"
+   ]
+  }
+ ]
+}

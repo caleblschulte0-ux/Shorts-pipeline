@@ -1,0 +1,124 @@
+{
+ "slug": "tickmeat",
+ "pipeline": "daily",
+ "title": "A Burger Killed This Healthy Pilot",
+ "hook_text": "A BURGER KILLED THIS PILOT",
+ "cold_open_shot": 2,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-07 (the 23:17 Central run). The stranger's first pick of the 2026-12-06 batch (tick bites making red meat dangerous), told through its first known death: a healthy 47-year-old New Jersey airline pilot. In summer 2024 his wife saw about a dozen 'chigger' bites around his ankle; researchers now think they were lone star tick larvae. On a camping trip he ate a late steak dinner (10 p.m.) and woke about four hours later, at 2 a.m., violently ill. About two weeks later he ate a hamburger at a barbecue around 3 p.m. and was found unconscious about four hours later. Blood tests showed alpha-gal antibodies. UVA's Thomas Platts-Mills and colleagues announced the case in November 2025. The CDC (MMWR, June 2026) found alpha-gal antibodies in 24% of blood donors in five southern states.",
+ "pick": {
+  "date": "2026-12-06",
+  "id": "tick_meat",
+  "why": "wait a TICK can make you allergic to burgers?? and it's spreading north",
+  "why_not_first": ""
+ },
+ "lines": [
+  "A healthy pilot ate a burger at a barbecue, and it killed him.",
+  "In 2024 he found a dozen tiny bites on his ankle in New Jersey and figured they were chiggers.",
+  "Weeks later, a steak dinner while camping left him violently sick in the middle of the night.",
+  "Those weren't chiggers. They were baby lone star ticks, and from then on, red meat would make him swell up.",
+  "He ate the burger, and that evening his son found him dead. Has a tick bitten you?"
+ ],
+ "links": [
+  "so",
+  "so",
+  "but",
+  "so"
+ ],
+ "context": {
+  "who": "A healthy pilot",
+  "what": "ate a burger at a barbecue, and it killed him",
+  "when": "In 2024",
+  "where": "in New Jersey",
+  "why": "from then on, red meat would make him swell up"
+ },
+ "data": {
+  "finding": "the first known death from alpha-gal syndrome, the red-meat allergy lone star tick bites cause: a healthy 47-year-old pilot died about four hours after a hamburger; the CDC finds its antibodies in 24% of blood donors in five southern states (MMWR, June 2026)",
+  "source": "https://www.nbcnews.com/health/health-news/first-death-reported-meat-allergy-caused-tick-bite-rcna243743"
+ },
+ "sources": [
+  {
+   "claim": "a healthy pilot ate a burger at a barbecue and died about four hours later",
+   "says": "he had a hamburger at approximately 3 pm ... the son found him unconscious on the bathroom floor shortly after 7:30 p.m. that day",
+   "url": "https://www.nbcnews.com/health/health-news/first-death-reported-meat-allergy-caused-tick-bite-rcna243743",
+   "publisher": "NBC News",
+   "year": 2025
+  },
+  {
+   "claim": "a 47-year-old New Jersey airline pilot, first known death, announced by UVA in November 2025",
+   "says": "New Jersey pilot, 47, becomes first known death from red meat allergy caused by a tick bite",
+   "url": "https://www.aol.com/news/jersey-pilot-47-becomes-first-143410096.html",
+   "publisher": "AOL / The Independent",
+   "year": 2025
+  },
+  {
+   "claim": "doctors in Virginia figured it out",
+   "says": "1st death linked to meat allergy spread by ticks (UVA Health; Thomas Platts-Mills)",
+   "url": "https://news.med.virginia.edu/research/1st-death-linked-to-meat-allergy-spread-by-ticks/",
+   "publisher": "UVA Health",
+   "year": 2025
+  },
+  {
+   "claim": "a dozen bites on his ankle thought to be chiggers were baby lone star ticks",
+   "says": "The wife reported a dozen 'chigger' bites around his ankle, though the researchers now suspect that the bites instead came from the larvae of lone star ticks",
+   "url": "https://www.cidrap.umn.edu/tick-borne-disease/new-jersey-mans-death-first-one-be-tied-tick-related-meat-allergy",
+   "publisher": "CIDRAP",
+   "year": 2025
+  },
+  {
+   "claim": "a late steak on a camping trip woke him at two a.m. violently sick, two weeks before",
+   "says": "he had become ill after eating a steak dinner on a camping trip ... he woke up at 2 a.m. with severe diarrhea, vomiting and stomach pain",
+   "url": "https://www.nbcnews.com/health/health-news/first-death-reported-meat-allergy-caused-tick-bite-rcna243743",
+   "publisher": "NBC News",
+   "year": 2025
+  },
+  {
+   "claim": "the lone star tick's bite turns the body against red meat",
+   "says": "lone star ticks, which carry the sugar molecule alpha-gal in saliva",
+   "url": "https://globalnews.ca/news/11526291/tick-red-meat-allergy-death-new-jersey-alpha-gal-syndrome",
+   "publisher": "Global News",
+   "year": 2025
+  },
+  {
+   "claim": "CDC: alpha-gal antibodies in 24% of donors in five southern states",
+   "says": "Seroprevalence was 24.0% in the five states with the highest seroprevalence",
+   "url": "https://www.cdc.gov/mmwr/volumes/75/wr/mm7525a1.htm",
+   "publisher": "CDC MMWR",
+   "year": 2026
+  }
+ ],
+ "sets": [
+  "afternoon_backyard_barbecue_grill",
+  "summer_lawn_ankle_bites",
+  "night_campsite_campfire_tent",
+  "naturalist_magnifier_bench",
+  "evening_patio_picnic_table"
+ ],
+ "sets_why": "a backyard barbecue in the afternoon, a summer lawn by a hedge, a naturalist's bench under a lamp, a campsite at night and a patio at evening: five different grounds, skies and rooms",
+ "world": {
+  "logline": "The pilot (Data in his pilot's cap) bites a cheeseburger at a sunny backyard barbecue, drops it and grabs his chest; on a summer lawn a dozen baby ticks climb his ankle and leave red bites until he swats them off; at a campsite in the middle of the night he stumbles out of his tent clutching his stomach, hives coming up his arms, past the T-bone steak he ate on a stump; at a potting bench his magnifying glass shows a brood of baby ticks around a lone star tick with the white star on her back, and a bite of red steak swells his lips; on the deck that evening his chair lies knocked over beside a dropped half-eaten burger with a tick on it; he lifts the fallen pilot's cap, then turns his forearm to us: a lone star tick is dug into it.",
+  "hero": "Data plays the pilot: he takes the bite, is bitten, is sick, finds the ticks and swells; in the last beat he lifts the fallen cap and shows us a tick on his own arm."
+ },
+ "draft_windows": [
+  [
+   0,
+   4.5
+  ],
+  [
+   4.5,
+   12.0
+  ],
+  [
+   12.0,
+   18.5
+  ],
+  [
+   18.5,
+   24.5
+  ],
+  [
+   24.5,
+   30.5
+  ]
+ ]
+}

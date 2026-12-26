@@ -1,0 +1,298 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "Data stands on a dark mud bank holding a tall white ruler-like stick whose red line rises over the stills, beside a pale pink dolphin lying on the ground at the bottom of the frame, with a misty brown lake and a few smaller dolphin shapes behind him.",
+   "props": [
+    {
+     "name": "Amazon lake",
+     "visible": true,
+     "reads_as": "flat brown pond with grey hazy trees",
+     "size_reads": null
+    },
+    {
+     "name": "heat (lake so hot)",
+     "visible": true,
+     "reads_as": "tall white ruler with tick marks that grows a red stripe, a giant thermometer only once the red appears in stills 3-4",
+     "size_reads": false
+    },
+    {
+     "name": "dolphins",
+     "visible": true,
+     "reads_as": "pale pink dolphin-shaped balloon lying flat; the far ones are tiny pink slivers",
+     "size_reads": null
+    },
+    {
+     "name": "cooked (effect on dolphins)",
+     "visible": false,
+     "reads_as": "clean, unmarked pink body with no steam, redness or harm",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds the ruler-thermometer upright while it fills, and frowns",
+   "problems": [
+    "The thermometer reads as a blank white ruler in stills 1-2. The red only climbs in stills 3-4, so a scrolling thumb sees no heat in the first second.",
+    "Nothing shows the dolphin being cooked: no steam over it, no bubbling water, no red skin. It looks like a pink pool toy lying on mud.",
+    "The water's steam is faint grey haze in the background, so 'so hot' isn't clear at a glance.",
+    "The thermometer has no number or danger mark, so there's no scale for how hot it is.",
+    "The dolphin is cut off by the right edge and sits low, and most of the top half of the frame is empty grey sky.",
+    "It isn't alarming enough to stop a thumb: Data and a toy-looking dolphin stand still on a dull, overcast shore.",
+    "heat (lake so hot): its size does not read",
+    "cooked (effect on dolphins): not visible"
+   ],
+   "fix": "Frame tight and low so the steaming water fills the lower 60%. Put a whole pink dolphin half-submerged in visibly bubbling, steaming water at centre-right, about 40% of the frame wide. From still 1, a giant thermometer standing in the water already reads red, and its bulb bursts or the mercury overflows the top by still 4. Data jerks his hand back from the water as if scalded. Keep his face and the thermometer top below 30% of the frame height, and fill the sky with thick steam.",
+   "line": "An Amazon lake got so hot it cooked its own dolphins."
+  },
+  {
+   "shot": 2,
+   "sees": "A wide high shot of a brown lake whose water pulls back to a thin far strip, leaving a huge mud flat with about eight pink dolphins lying around a striped depth pole, and small Data standing in the foreground pointing at the nearest dolphin.",
+   "props": [
+    {
+     "name": "Lake Tef\u00e9",
+     "visible": true,
+     "reads_as": "brown pond that turns into a dirt field",
+     "size_reads": null
+    },
+    {
+     "name": "three quarters drained",
+     "visible": true,
+     "reads_as": "water line retreats from near shore to a thin far strip; the red-and-white pole ends up standing in dry mud",
+     "size_reads": false
+    },
+    {
+     "name": "drought",
+     "visible": true,
+     "reads_as": "cracked-free brown dirt, blue sky",
+     "size_reads": null
+    },
+    {
+     "name": "dead dolphins along shores",
+     "visible": true,
+     "reads_as": "pink dolphin toys scattered on dirt",
+     "size_reads": null
+    },
+    {
+     "name": "2023 / Brazil",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Stands small in the foreground with one arm out toward a dolphin and doesn't move",
+   "problems": [
+    "You see the water drain, but nothing shows it was three quarters. There's no before outline or marked fraction, and the pole has no number on it.",
+    "The dolphins are already lying in mud and shallow water in still 1, so they aren't 'found' as the water pulls back. They also look like pink toys, not dead animals: no flies, no sag, no shadows of decay.",
+    "Data is tiny and only stands next to the event. He doesn't walk the shore, kneel, or count.",
+    "The top 40% of the frame is empty sky and clouds. The mud flat is a big flat, plain brown area.",
+    "Nothing identifies the year 2023 or Brazil.",
+    "A grey slab and a small plant at the bottom read as clutter.",
+    "three quarters drained: its size does not read",
+    "2023 / Brazil: not visible"
+   ],
+   "fix": "Keep the high wide shot but drop the sky to the top 15%. Paint a dashed blue 'full lake' outline on the mud and show the water shrinking to a quarter of it, with a big 3/4 shaded wedge appearing. Have the dolphins appear along the fresh shoreline as the water exposes them, each with a small marker flag. Data jogs along the shoreline and plants flags next to them. Put a weathered sign at the near edge reading 'LAGO TEF\u00c9 \u2022 BRAZIL \u2022 2023'.",
+   "line": "In the fall of 2023, a drought drained three quarters of Brazil's Lake Tef\u00e9, and scientists found dead dolphins all along its shores."
+  },
+  {
+   "shot": 3,
+   "sees": "A close shot of Data waist-deep in hazy brown water, frowning, with a brown capybara-like animal floating beside him at right, a little yellow duck at the right edge, and steam haze behind.",
+   "props": [
+    {
+     "name": "knee-deep muddy water",
+     "visible": true,
+     "reads_as": "brown opaque water up to his waist",
+     "size_reads": false
+    },
+    {
+     "name": "sun",
+     "visible": false,
+     "reads_as": "absent; the sky is pale and hazy",
+     "size_reads": null
+    },
+    {
+     "name": "hotter than a hot tub",
+     "visible": false,
+     "reads_as": "faint haze only; no thermometer, no hot tub",
+     "size_reads": false
+    },
+    {
+     "name": "hot tub (comparison)",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Stands waist-deep and makes faces: he frowns, then his mouth opens in dismay",
+   "problems": [
+    "The line says knee deep, but the water reaches Data's waist. And with no knee showing, the depth can't be read.",
+    "The sun, which does the cooking, never appears.",
+    "The hot tub comparison is missing entirely. Nothing shows the water hotter than a hot tub, and the two are never in the same still.",
+    "The heat isn't shown happening. There's no rising thermometer, no bubbles and no visible sunbeams, just constant haze.",
+    "A random capybara and a rubber duck cut off at the edge pull focus and have nothing to do with the line. The duck reads as a joke prop.",
+    "Data only stands in the water and reacts. Most of the frame is his oversized head.",
+    "knee-deep muddy water: its size does not read",
+    "sun: not visible",
+    "hotter than a hot tub: not visible",
+    "hotter than a hot tub: its size does not read",
+    "hot tub (comparison): not visible"
+   ],
+   "fix": "Wide-medium shot. Data stands with the water clearly at his knees, marked by a ruler beside him reading 'knee'. A blazing sun fills the upper left, with visible heat rays hitting the water. On the right, a hot tub labelled 'HOT TUB 40\u00b0C' sits next to the lake, and a large thermometer in the lake climbs past the hot-tub mark to about 39\u201340\u00b0C in red. The water starts bubbling, and Data hops from foot to foot.",
+   "line": "The water left was only knee deep and muddy, so the sun cooked it hotter than a hot tub."
+  },
+  {
+   "shot": 4,
+   "sees": "Data stands on dirt beside a pedestal fan blowing white wind streaks toward a green-and-yellow flag on a pole. In the last stills the flag droops, the wind streaks vanish and grey haze rolls in while he looks worried.",
+   "props": [
+    {
+     "name": "wind",
+     "visible": true,
+     "reads_as": "white curvy streaks from a desk fan, then gone",
+     "size_reads": null
+    },
+    {
+     "name": "wind stopped",
+     "visible": true,
+     "reads_as": "flag goes from straight out to hanging limp; fan blades slow",
+     "size_reads": null
+    },
+    {
+     "name": "lake",
+     "visible": true,
+     "reads_as": "flat brown water band behind",
+     "size_reads": null
+    },
+    {
+     "name": "hot soup / blowing on it",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    },
+    {
+     "name": "sun (not the real killer)",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Stands beside the fan and gestures at it. He never blows, switches anything off, or touches the fan",
+   "problems": [
+    "The soup comparison, the line's core picture, is missing. There's no bowl of soup, no one blowing on it, and no steam being blown away.",
+    "The fan and flag are a good wind-stopped signal, but nothing shows the wind was cooling the lake. The streaks point at the flag, not across the water, and nothing links them to temperature.",
+    "Data only stands beside the fan. He doesn't blow, and the fan stops without him.",
+    "The flag is the Brazilian colours stripped to a plain yellow rectangle, so it reads as a blank green sign.",
+    "The 'sun wasn't the real killer' twist isn't staged. There's no sun being cleared, nothing crossed out.",
+    "The fan's stand meets the pole at a sharp angle, which looks cluttered.",
+    "hot soup / blowing on it: not visible",
+    "sun (not the real killer): not visible"
+   ],
+   "fix": "Split staging. In the left half, Data holds a big steaming bowl of soup at chest height, away from his mouth. He puffs his cheeks and blows a visible gust across it, and the steam whips away. In the right half, the same gust becomes huge wind streaks sweeping across the lake surface, carrying the steam off it, with a 'cool' blue tint where they pass. Then the gust dies: the streaks fade, the flag on a pole goes limp, steam piles up thick over the lake, and its thermometer climbs to red. Data's cheeks deflate and he stares.",
+   "line": "The sun wasn't the real killer, though. Wind cools a lake like blowing on hot soup, and that fall the wind stopped."
+  },
+  {
+   "shot": 5,
+   "sees": "Data stands on a mud bank holding a metal bucket of white cubes next to a white dolphin lying on the shore. He tips ice cubes onto the dolphin, then holds the bucket again and looks at the camera.",
+   "props": [
+    {
+     "name": "drought came back",
+     "visible": false,
+     "reads_as": "lake looks full and wide, not drained",
+     "size_reads": false
+    },
+    {
+     "name": "lake cooked again",
+     "visible": false,
+     "reads_as": "calm brown water with faint haze",
+     "size_reads": null
+    },
+    {
+     "name": "next fall (time passing)",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    },
+    {
+     "name": "dolphins",
+     "visible": true,
+     "reads_as": "white dolphin cut off by the bottom-right edge, sometimes looks like a white blob",
+     "size_reads": null
+    },
+    {
+     "name": "bucket of ice (rescue)",
+     "visible": true,
+     "reads_as": "grey metal tin with white cubes spilling out",
+     "size_reads": null
+    },
+    {
+     "name": "wind stops / who saves",
+     "visible": false,
+     "reads_as": "absent; no wind cue, no answer",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Tips a bucket so ice cubes fall onto the dolphin, then stands holding the bucket",
+   "problems": [
+    "Nothing shows the drought coming back. The lake looks full and calm, the opposite of the line.",
+    "'The lake cooked again' isn't shown: no thermometer, no steam rising, no second dead-fish or dolphin event.",
+    "There's no time marker for 'the next fall'.",
+    "The dolphin is now white where earlier shots showed pink, and it's mostly cut off by the frame edge. It's also hard to tell whether this is a fresh dolphin or a dead one.",
+    "The last shot doesn't show the answer. It ends on a question with no image of who or what helps. The bucket of ice is a tiny, futile gesture that reads as a gag, not a payoff.",
+    "The white ice cubes are small and blend into the white dolphin, so it's unclear what the action is.",
+    "Data looks at the camera with an empty bucket, and the top half of the frame is empty grey water and sky.",
+    "drought came back: not visible",
+    "drought came back: its size does not read",
+    "lake cooked again: not visible",
+    "next fall (time passing): not visible",
+    "wind stops / who saves: not visible"
+   ],
+   "fix": "Open with a calendar page flipping from 2023 to 2024 at upper left as the lake shrinks again to the same outline from shot 2, and the giant thermometer from shot 1 shoots back up to red. Then show the answer: rescue scientists in a boat (or Data and two helpers) lift a pink dolphin in a stretcher sling out of the steaming shallows into a big blue tank of cool water. Keep the whole dolphin in frame, about 45% of the frame wide. Data points to a still flag and turns to the camera with the question. End the shot on the dolphin safe in the cool tank.",
+   "line": "The next fall the drought came back, and the lake cooked again. So when the wind stops next time, who saves the dolphins?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 5,
+ "repeats": [
+  {
+   "what": "Data standing on the same dark mud bank beside a dolphin lying on the right edge, against the same misty brown lake. Shots 1 and 5 look nearly identical at a glance.",
+   "shots": [
+    1,
+    5
+   ]
+  },
+  {
+   "what": "Dolphins lying motionless on shore or mud as the main image of harm",
+   "shots": [
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "what": "Faint grey steam haze over brown water as the only sign of heat",
+   "shots": [
+    1,
+    3,
+    4
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 2,
+   "why": "A static wide shot of toy-like dolphins on mud with tiny Data standing still. The draining is slow and nothing alarming happens up close."
+  },
+  {
+   "shot": 3,
+   "why": "Data just stands in murky water making faces next to an unexplained capybara. No sun, no hot tub, no rising heat."
+  },
+  {
+   "shot": 4,
+   "why": "A desk fan simply stops and a flag droops. The soup gag that would make it funny is missing, and Data only gestures."
+  }
+ ],
+ "repeat_fix": "Shot 1: make the dolphin half-submerged in bubbling, steaming water with a bursting thermometer, so it stops being a dolphin on mud. Shot 2: make the harm a discovery event, with dolphins revealed one by one as the water line retreats and Data planting flags. Shot 5: replace the same mud bank and dolphin with the calendar flip, the lake shrinking again, and a rescue sling lifting a dolphin into a cool tank. Give each shot a different heat signal: the thermometer bursting in 1, the sun and a hot tub side by side in 3, steam blown off soup then piling up when the wind dies in 4.",
+ "one_line": "The stills show a lake and some pink toy dolphins but none of the story's proofs. You never see the cooking, three quarters draining, knee-deep water, a hot tub, soup, the drought returning or a rescue. And shots 1 and 5 are nearly the same picture.",
+ "shots_hash": "5c9cc3f5214293d3",
+ "round": 4,
+ "rev": "4",
+ "sha": "eb2b3a3321fcbe72fa520fa405f7789d60d93848"
+}

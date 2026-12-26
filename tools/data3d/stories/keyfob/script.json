@@ -1,0 +1,117 @@
+{
+ "slug": "keyfob",
+ "pipeline": "daily",
+ "title": "How Thieves Steal Your Car Without the Key",
+ "hook_text": "THEY STOLE IT WITHOUT THE KEY",
+ "cold_open_shot": 4,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-06 (the 7:17 Central run). A grounded HOW, about the viewer's own car: keyless cars unlock for their key's signal; relay thieves work in pairs, one box catches the signal of a key sitting inside the house and a second box replays it beside the car, which unlocks and starts in under a minute (Help Net Security, June 5, 2026); in the Netherlands 59% of passenger cars stolen in 2025 had keyless entry (Stichting VbV); a signal-blocking pouch stops it. First of the stranger's ranking of 2026-12-06, the first batch written to the new MINE rule after caaleb's 12-05 'these topics suck'.",
+ "pick": {
+  "date": "2026-12-06",
+  "id": "keyfob_relay",
+  "why": "your car can get stolen with the key inside the house?? put yours in a tin or something",
+  "why_not_first": ""
+ },
+ "lines": [
+  "Thieves are driving off in cars while the key sits inside the house.",
+  "So in the Netherlands in 2025, one thief stood at the front door with a box that caught the key's signal through the wall.",
+  "But the car cannot tell a copy from its key, so when a partner's box by the car repeats it, the lights blink and the doors unlock.",
+  "So the car starts as if it were yours and rolls off the driveway, with your key still lying on the table.",
+  "But zip the key into a signal-blocking pouch and the box hears nothing, so the car stays put. Where is your key right now?"
+ ],
+ "links": [
+  "so",
+  "but",
+  "so",
+  "but"
+ ],
+ "context": {
+  "who": "Thieves",
+  "what": "driving off in cars while the key sits inside the house",
+  "when": "in 2025",
+  "where": "in the Netherlands",
+  "why": "the car cannot tell a copy from its key"
+ },
+ "data": {
+  "finding": "59% of passenger cars stolen in the Netherlands in 2025 had keyless entry (Stichting VbV); a relay theft takes under a minute",
+  "source": "https://www.helpnetsecurity.com/2026/06/05/keyless-car-theft-protection/"
+ },
+ "sources": [
+  {
+   "claim": "relay thieves steal a car while its key fob sits inside the house",
+   "says": "One stands close to the house or the owner and holds a device that detects and boosts the fob signal",
+   "url": "https://www.helpnetsecurity.com/2026/06/05/keyless-car-theft-protection/",
+   "publisher": "Help Net Security",
+   "year": 2026
+  },
+  {
+   "claim": "in the Netherlands in 2025 nearly six in ten stolen cars had keyless entry",
+   "says": "found keyless entry on 59% of passenger cars stolen across the country in 2025",
+   "url": "https://www.helpnetsecurity.com/2026/06/05/keyless-car-theft-protection/",
+   "publisher": "Help Net Security (Stichting VbV)",
+   "year": 2026
+  },
+  {
+   "claim": "the car treats the relayed signal as its key",
+   "says": "The car reads the relayed signal as the genuine key and unlocks.",
+   "url": "https://www.helpnetsecurity.com/2026/06/05/keyless-car-theft-protection/",
+   "publisher": "Help Net Security",
+   "year": 2026
+  },
+  {
+   "claim": "two thieves, two boxes, gone in under a minute",
+   "says": "Thieves work in pairs, use radio gear that costs little online, and drive away in under a minute.",
+   "url": "https://www.helpnetsecurity.com/2026/06/05/keyless-car-theft-protection/",
+   "publisher": "Help Net Security",
+   "year": 2026
+  },
+  {
+   "claim": "a signal-blocking pouch stops the relay",
+   "says": "Store the fob in a signal-blocking pouch and keep keys away from exterior walls.",
+   "url": "https://www.helpnetsecurity.com/2026/06/05/keyless-car-theft-protection/",
+   "publisher": "Help Net Security",
+   "year": 2026
+  },
+  {
+   "claim": "keyless thefts hit a 15-year high in the UK in 2025",
+   "says": "Between January and October 2025, the company recovered more than £35 million worth of stolen vehicles, with 93% taken without the keys.",
+   "url": "https://www.deeside.com/keyless-car-thefts-hit-15-year-high-across-uk/",
+   "publisher": "Deeside.com (Tracker)",
+   "year": 2025
+  }
+ ],
+ "sets": [
+  "night_hallway_key_table",
+  "night_porch_relay_box",
+  "lamplit_kerb_second_box",
+  "dawn_canal_street_empty_bays",
+  "morning_kitchen_pouch"
+ ],
+ "sets_why": "a hallway inside a house at night, its front porch outside, a lamplit kerb on the street, a Dutch canal street at dawn, and a bright kitchen: five different rooms, grounds and skies",
+ "world": {
+  "logline": "A keyless car opens for its key's voice and cannot tell how far it came; two boxes carry that voice from a key on a hall table to the car outside, and the car is gone; a pouch silences the key.",
+  "hero": "Data shows it: he sets his key on the hall table, works the thief's box at the door, plants the second box by the car, watches the car roll away and the bays empty at dawn, and seals his key in the pouch."
+ },
+ "draft_windows": [
+  [
+   0,
+   5.2
+  ],
+  [
+   5.2,
+   12.0
+  ],
+  [
+   12.0,
+   18.2
+  ],
+  [
+   18.2,
+   26.4
+  ],
+  [
+   26.4,
+   33.6
+  ]
+ ]
+}
