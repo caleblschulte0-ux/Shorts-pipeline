@@ -30518,14 +30518,32 @@
       "ts": "2026-12-26T12:39:20.552772+00:00"
     },
     "clip-20261226-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/5opka/clip/TubularMoralTofuMau5-gaBS3wiOIO0u5Coi",
-      "story_key": null,
-      "streamer": "5opka",
+      "url": "https://youtube.com/shorts/ZC3hi3cfBpU",
       "title": "5opka Shows The Top 5 Bugs In GTA 6",
       "kind": "twitch_clip",
-      "ts": "2026-12-26T12:48:59.228165+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-26T12:49:09.199757+00:00",
+      "uploaded_at": "2026-12-26T12:49:09.199772+00:00",
+      "publish_at": "2026-12-27T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261226-5opka-shows-the-top-5-bugs-in-gta-6-b66d0430",
+        "tiktok": "queued for 2026-12-27T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/5opka/clip/TubularMoralTofuMau5-gaBS3wiOIO0u5Coi",
+      "streamer": "5opka",
+      "series": "fail",
+      "hook": "5opka ranks GTA 6 bugs \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1589,
+      "banger": 0.57,
+      "cut": {
+        "start": 0.0,
+        "end": 11.22
+      },
+      "director_cut": true
     }
   }
 }

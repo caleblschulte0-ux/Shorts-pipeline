@@ -3,362 +3,6 @@
     {
       "date": "20261220",
       "dry_run": false,
-      "ts": "2026-12-20T20:31:02+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 12,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 171,
-        "with_retention": 101,
-        "with_curve": 7,
-        "fetched_at": "2026-12-20T16:31:25.996394+00:00"
-      },
-      "brain": {
-        "ok": 22,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:tpain": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:deshaefrost": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:brucedropemoff": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:connoreatspants": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:tenz": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:pokimane": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "kick:adinross": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:fuslie": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261220-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261220-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261220-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261220-4",
-          "ok": true,
-          "render_level": "full",
-          "layout": "action",
-          "self_healed": false,
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.40 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.4,
-              "why": "vague title, unknown action",
-              "blind": false
-            },
-            "content": {
-              "score": 0.5,
-              "why": "GTA6 clip, burning bike, mostly menus",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Dragonboba Vt Rages At Game Making Him Watch Every Moment Of His Bike Fight"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.7,
-              "problems": [
-                "Hook text sits over the HUD or weapon-wheel area in the last frames, but it is readable and doesn't hide the main action",
-                "Last ~6s shows a blurry weapon-wheel menu with no clear subject, which is a weak ending.",
-                "Hook card stays on screen for the whole video, as the house style intends."
-              ]
-            }
-          },
-          "took_s": 180.3
-        },
-        {
-          "slug": "clip-20261220-5",
-          "ok": false,
-          "render_level": "full",
-          "layout": "wide",
-          "self_healed": false,
-          "error": "RuntimeError: qa_rejected: render_qa: freeze: 3.3s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: The sharp picture is a thin strip, roughly a sixth of the canvas height, in the middle of a mostly blurred or ",
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 146,
-                "refused_shown": 9,
-                "scouted": [
-                  {
-                    "premise": "CaseOh in GTA 6 races an injured person to the hospital, can't get news of his wife by phone, then gets stuck in gridloc",
-                    "shape": "one_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "CaseOh's GTA 6 Kyle storyline: he sneaks onto the barn roof past the SWAT team, then tries to save the injured Kyle, the",
-                    "shape": "one_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Stableronaldo's GTA 6 playthrough from the start of the stream, through getting caught, to the bad ending.",
-                    "shape": "one_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Sodapoppin's poker streams: ego betting, then Tyler1's lock-in tell against him, then Soda yelling that the game is rigg",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Ludwig and Jason lose it when Jason gets his highlights done in the GTA chair, then Ludwig starts racking up insurance f",
-                    "shape": "one_stream",
-                    "n": 2
-                  }
-                ],
-                "vod_arcs": 323,
-                "moments": 40,
-                "candidates": 520,
-                "pool": 2954,
-                "pool_with_vod": 2079,
-                "arc_sizes": [
-                  3,
-                  4,
-                  4,
-                  2,
-                  4,
-                  2,
-                  3,
-                  2,
-                  6,
-                  2
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
-                  "outcome": "duration",
-                  "why": "21s outside 25-90s"
-                },
-                {
-                  "cluster": "scout:caseoh/caseoh-caseoh-concrete-2026w49",
-                  "outcome": "render_failed",
-                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 freeze: 6.5s of frozen frames (>= 2s) \u2014 stalled render or dead source"
-                },
-                {
-                  "cluster": "buster@momentdistinctboringhamburgertbcheesepull-iyghwi16q64",
-                  "outcome": "already_refused",
-                  "why": "2026-12-17: director judged: not a story \u2014 The clip is a 7-second goodbye to someone called Chad ('I love you, kiss you, hug you, bye') while the streamer sits next to a wo"
-                },
-                {
-                  "cluster": "ludwig@vod2934132437/ludwig-driv-ludwig-2026w47",
-                  "outcome": "narrative_failed",
-                  "why": "scores [76, 68, 68] after 2 revision(s) \u2014 @21s pacing: The brag clip ends on 'I'm literally one of the better drivers on like', which stops mid-sentence. Extend the end of the second segment to finish the sentence, or trim it back so it ends on 'one of th; @28s confusing: The last 'Oh my my god' has"
-                },
-                {
-                  "cluster": "scout:caseoh/caseoh-barn-caseoh-2026w47",
-                  "outcome": "narrative_failed",
-                  "why": "scores [72, 76, 78] after 2 revision(s) \u2014 @26s missing_context: The 'A minute later' overlay hides a jump between two clips, and a stranger cannot tell who Kyle is or why he is hurt. Change the overlay to something like 'Kyle, hurt and scared' or add a short line ; @8s pacing: The first clip spends "
-                }
-              ]
-            },
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.4,
-              "why": "vague title, searched name",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "xQc banned, loud reaction, unclear conte",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "xQc Gets Banned And Blames A Robot On Stream"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": [
-                "render_qa: freeze: 3.3s of frozen frames (>= 2s) \u2014 stalled render or dead source"
-              ]
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.88,
-              "problems": [
-                "The sharp picture is a thin strip, roughly a sixth of the canvas height, in the middle of a mostly blurred or black fram",
-                "xQc is a small webcam inset in the bottom-left corner. His face is barely visible at phone size, and the renderer did no",
-                "The main content is a full desktop screen recording (Tetr.io and a wiki page) with text far too small to read on a phone",
-                "The padding at 0.9s is a black band above the picture and a red blurred band below it. At 4.3s the padding below is blow",
-                "The hook caption sits in the empty top area and stays for the whole video, so it is separated from the action. The word "
-              ]
-            },
-            "self_heal": {
-              "verdict": "skipped",
-              "why": "the first render was already the blur fill; the simple render is the same picture"
-            }
-          },
-          "took_s": 90.6
-        },
-        {
-          "slug": "clip-20261220-6",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "story_director": {
-              "clusters": [
-                {
-                  "cluster": "clip-20261220-6",
-                  "outcome": "story_budget",
-                  "why": "run past story_budget_min"
-                }
-              ]
-            },
-            "banger": {
-              "score": 0.65,
-              "why": "jumpscare lands visibly, name searchable",
-              "blind": false
-            },
-            "content": {
-              "score": 0.4,
-              "why": "GTA6 phone, ragdoll body; no clear jumps",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Jerma985 Gets Jumpscared On Stream"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "The facecam box sits off-centre at the top left, and its edge is hard against the blurred padding.",
-                "From about 7.8s the facecam shows a door and a dark shape instead of Jerma, so his reaction is lost.",
-                "The hook text sits over the gameplay character's body in several frames, and the speech captions stack close to it.",
-                "The gameplay is dark and low-contrast, and the action is small at phone size."
-              ]
-            }
-          },
-          "took_s": 110.1
-        }
-      ]
-    },
-    {
-      "date": "20261220",
-      "dry_run": false,
       "ts": "2026-12-20T23:15:51+00:00",
       "feedback": {
         "snapshot": true,
@@ -6005,6 +5649,154 @@
             }
           },
           "took_s": 27.3
+        }
+      ]
+    },
+    {
+      "date": "20261226",
+      "dry_run": false,
+      "ts": "2026-12-26T12:49:09+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 15,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 173,
+        "with_retention": 105,
+        "with_curve": 8,
+        "fetched_at": "2026-12-26T12:39:27.648004+00:00"
+      },
+      "brain": {
+        "ok": 8,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:tpain": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261226-1",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.57,
+              "why": "GTA 6 bugs, foreign language",
+              "blind": false
+            },
+            "content": {
+              "score": 0.6,
+              "why": "GTA 6 crash, mission fails",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "5opka Shows The Top 5 Bugs In GTA 6"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.62,
+              "problems": [
+                "From about 8.9s to the end, the lower panel is a blurred game menu with its text cut off at the right edge, so the endin",
+                "The title and hook promise a top 5 ranking of GTA 6 bugs, but the sampled frames show only one drive ending in a crash a"
+              ]
+            }
+          },
+          "took_s": 101.2
+        },
+        {
+          "slug": "clip-20261226-2",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261226-3",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261226-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261226-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261226-6",
+          "ok": false,
+          "skipped": "next wave"
         }
       ]
     }
