@@ -2098,13 +2098,14 @@ def spill(name, centre, r=1.0, col="#0B0A09", rough=0.05, seed=0, z=0.03):
 
 @element("water", "open water: a dark, glossy surface with two scales of moving waves that mirrors the real sky "
                   "(sea, harbour, lake); never a flat blue plane")
-def water(area=(-20, 20, 4, 60), z=0.0, col="#0E2A30", wave=0.5, rough=0.06, drift=(0.15, 0.05), name="water"):
+def water(area=(-20, 20, 4, 60), z=0.0, col="#0E2A30", wave=0.5, rough=0.06, drift=(0.15, 0.05), name="water", swell=None):
     """a sheet of water over area (x0, x1, y0, y1) at height z. wave: how rough the surface is (0 a pond, 1 a choppy
     sea). It needs a FX.sky to mirror. Returns dict(water, mat)."""
     m = bpy.data.materials.new(name + " mat"); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes["Principled BSDF"]
     N = nt.nodes.new; L = nt.links.new
     bs.inputs["Base Color"].default_value = (*K.lin(col), 1); bs.inputs["Roughness"].default_value = rough
     bs.inputs["IOR"].default_value = 1.33; bs.inputs["Specular IOR Level"].default_value = 0.6
+    rough = min(rough, 0.07); bs.inputs["Roughness"].default_value = rough   # water mirrors its sky and banks; a matt sheet reads as paint
     tc = N("ShaderNodeTexCoord"); mp = N("ShaderNodeMapping"); mp.name = "water drift"; L(tc.outputs["Object"], mp.inputs["Vector"])
     big = N("ShaderNodeTexNoise"); big.noise_dimensions = '4D'; big.inputs["Scale"].default_value = 0.9; big.inputs["Detail"].default_value = 3; big.inputs["Roughness"].default_value = 0.55
     st = N("ShaderNodeMapping"); st.inputs["Scale"].default_value = (1.0, 2.6, 1.0); L(mp.outputs["Vector"], st.inputs["Vector"]); L(st.outputs["Vector"], big.inputs["Vector"])
@@ -2123,9 +2124,9 @@ def water(area=(-20, 20, 4, 60), z=0.0, col="#0E2A30", wave=0.5, rough=0.06, dri
     if abs(drift[0]) > abs(drift[1]): sm.inputs["Scale"].default_value = (0.07, 0.5, 1.0)
     sn = N("ShaderNodeTexNoise"); sn.noise_dimensions = '4D'; sn.inputs["Scale"].default_value = 1.0; sn.inputs["Detail"].default_value = 5; sn.inputs["Roughness"].default_value = 0.6
     L(sm.outputs["Vector"], sn.inputs["Vector"])
-    deep = N("ShaderNodeMixRGB"); deep.blend_type = 'MULTIPLY'; deep.inputs[0].default_value = 1.0; deep.inputs[2].default_value = (0.5, 0.48, 0.5, 1); L(cin.outputs[0], deep.inputs[1])
-    pale = N("ShaderNodeMixRGB"); pale.inputs[0].default_value = 0.16; pale.inputs[2].default_value = (0.9, 0.92, 0.9, 1); L(cin.outputs[0], pale.inputs[1])
-    sr = N("ShaderNodeMapRange"); sr.clamp = True; sr.inputs[1].default_value = 0.36; sr.inputs[2].default_value = 0.66; L(sn.outputs["Fac"], sr.inputs[0])
+    deep = N("ShaderNodeMixRGB"); deep.blend_type = 'MULTIPLY'; deep.inputs[0].default_value = 1.0; deep.inputs[2].default_value = (0.3, 0.29, 0.32, 1); L(cin.outputs[0], deep.inputs[1])
+    pale = N("ShaderNodeMixRGB"); pale.inputs[0].default_value = 0.06; pale.inputs[2].default_value = (0.9, 0.92, 0.9, 1); L(cin.outputs[0], pale.inputs[1])
+    sr = N("ShaderNodeMapRange"); sr.clamp = True; sr.inputs[1].default_value = 0.3; sr.inputs[2].default_value = 0.7; L(sn.outputs["Fac"], sr.inputs[0])
     cur = N("ShaderNodeMixRGB"); L(sr.outputs[0], cur.inputs[0]); L(deep.outputs[0], cur.inputs[1]); L(pale.outputs[0], cur.inputs[2])
     ao = N("ShaderNodeAmbientOcclusion"); ao.samples = 6; ao.inputs["Distance"].default_value = 0.55
     near = N("ShaderNodeMapRange"); near.clamp = True; near.inputs[1].default_value = 0.97; near.inputs[2].default_value = 0.55; near.inputs[3].default_value = 0.0; near.inputs[4].default_value = 1.0
@@ -2148,7 +2149,23 @@ def water(area=(-20, 20, 4, 60), z=0.0, col="#0E2A30", wave=0.5, rough=0.06, dri
         for nz in (big, fine, sn, fn):
             nz.inputs["W"].default_value = 0.35 * t; nz.inputs["W"].keyframe_insert("default_value", frame=f)
     _linear(nt, "nodes")
-    o = grid(name, area[0], area[1], area[2], area[3], lambda x, y: z, m, step=max(0.5, (area[1] - area[0]) / 60))
+    # WATER HAS HEIGHT (caaleb 2026-12-18, of the orange river: "a flat sheet"). A bump map only bends the light: the
+    # outline against a bank, a rock or a leg stayed a ruled line and the surface a painted plane. The sheet is now a
+    # fine mesh really lifted into waves (two sizes, long swell and chop) that travel with the current. swell = wave
+    # height in metres; 0 keeps the old flat sheet.
+    sw = (0.05 + 0.22 * wave) if swell is None else swell
+    w_, d_ = area[1] - area[0], area[3] - area[2]
+    step = max(0.5, w_ / 60) if sw <= 0 else max(0.12, math.sqrt(w_ * d_ / 220000.0))
+    o = grid(name, area[0], area[1], area[2], area[3], lambda x, y: z, m, step=step)
+    if sw > 0:
+        e = bpy.data.objects.new(name + " wave drift", None); _link(e)
+        for f in (1, _nf() + 1):
+            t_ = (f - 1) / FPS; e.location = (drift[0] * t_ * 1.6, drift[1] * t_ * 1.6, 0.22 * t_); e.keyframe_insert("location", frame=f)
+        _linear(e, "location")
+        for nm_, size, amt in (("swell", 1.5, 1.0), ("chop", 0.38, 0.35)):
+            tx = bpy.data.textures.new(f"{name} {nm_}", 'CLOUDS'); tx.noise_scale = size; tx.noise_depth = 2
+            md = o.modifiers.new(nm_, 'DISPLACE'); md.texture = tx; md.texture_coords = 'OBJECT'; md.texture_coords_object = e
+            md.direction = 'Z'; md.mid_level = 0.5; md.strength = sw * amt * 2.0
     return dict(objects=[o], water=o, mat=m)
 
 
