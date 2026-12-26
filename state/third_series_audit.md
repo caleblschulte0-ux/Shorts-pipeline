@@ -4,8 +4,8 @@
 |---|---|---|
 | chaos | 74 | 0.01 |
 | fail | 30 | 0.01 |
-| extended | 14 | 0.0 |
-| rage | 8 | 0.01 |
+| extended | 13 | 0.0 |
+| rage | 10 | 0.01 |
 | wholesome | 8 | 0.01 |
 | drama | 6 | 0.0 |
 | argument | 4 | 0.025 |
