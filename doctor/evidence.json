@@ -4424,8 +4424,8 @@
     }
   },
   "recent_commits": [
-    "915c8be 2026-12-26 claim: mailbox verdicts 2026-12-26T04:48Z [skip ci]",
-    "d0401af 2026-12-26 claim: mailbox verdicts 2026-12-26T03:48Z [skip ci]"
+    "99493e7 2026-12-26 deadman: repaired 2026-12-26 [skip ci]",
+    "6f3e067 2026-12-26 watchdog: phase A readiness 20261226 [skip ci]"
   ],
   "channel_performance": {
     "trending": {
@@ -4523,32 +4523,32 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 167,
+      "videos": 172,
       "top_by_vph": [
         {
+          "title": "Vedal's Neuro And Evil Play Their First Live Concert At The Vermont Ho",
+          "vph": 2.77,
+          "views": 81
+        },
+        {
           "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-          "vph": 2.5,
+          "vph": 2.27,
           "views": 237
         },
         {
-          "title": "Vedal's Neuro And Evil Play Their First Live Concert At The Vermont Ho",
-          "vph": 2.4,
-          "views": 48
-        },
-        {
           "title": "ohnePixel Thinks The Game Is Doing It On Purpose \ud83d\ude2d",
-          "vph": 0.46,
+          "vph": 0.39,
           "views": 25
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.33,
+          "vph": 0.32,
           "views": 175
         },
         {
-          "title": "Jynxzi Reacts To Mbappe Goal After He Breaks Defender's Ankles",
-          "vph": 0.28,
-          "views": 53
+          "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
+          "vph": 0.27,
+          "views": 144
         }
       ],
       "full_data": "state/analytics_third/latest.json"
