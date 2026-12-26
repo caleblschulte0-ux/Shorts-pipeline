@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r45",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-26T12:21:03Z",
+  "title": "School expanded at both ends, but enrollment is not literacy",
+  "hook": "India alone has more secondary students than the next country on the chart.",
+  "closing": "More school seats matter, but literacy shows what young people can do outside the classroom.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "primary school enrollment",
+      "say": "Primary school reached about 781 million pupils. That is the wide base of the education ladder."
+    },
+    {
+      "topic": "secondary school enrollment",
+      "say": "India alone counted about 133 million secondary pupils. Even the next country in the ranking enrolled fewer."
+    },
+    {
+      "topic": "tertiary school enrollment",
+      "say": "Gross tertiary enrollment reached 43.6 percent. School expansion also reached beyond the secondary years."
+    },
+    {
+      "topic": "youth literacy",
+      "say": "Youth literacy reached 93.1 percent. A seat is one thing; being able to read after school is another."
+    },
+    {
+      "topic": "preprimary school enrollment",
+      "say": "Gross preprimary enrollment reached 60.9 percent. Expansion reached below primary school as well as above secondary."
+    }
+  ]
+}
