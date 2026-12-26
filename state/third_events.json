@@ -7979,7 +7979,7 @@
         "vodmine://2963523843/6237-6477"
       ],
       "published_versions": [],
-      "last_updated": "2026-12-25"
+      "last_updated": "2026-12-26"
     },
     "morphilina-about-hair-2026w51": {
       "event_id": "morphilina-about-hair-2026w51",
@@ -8067,7 +8067,94 @@
         "vodmine://2966164392/2621-2861"
       ],
       "published_versions": [],
-      "last_updated": "2026-12-25"
+      "last_updated": "2026-12-26"
+    },
+    "adjust-mask-2026w52": {
+      "event_id": "adjust-mask-2026w52",
+      "people": [
+        ""
+      ],
+      "actions": [
+        "adjust",
+        "mask",
+        "outfit",
+        "santa"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-26",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2968344829/20-260",
+        "https://www.twitch.tv/hatsukaneru/clip/TemperedFamousSwanUncleNox-722lR0__x6qe9p0m",
+        "vodmine://2968344829/292-532"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-26"
+    },
+    "buster-bann-camera-2026w52": {
+      "event_id": "buster-bann-camera-2026w52",
+      "people": [
+        "buster"
+      ],
+      "actions": [
+        "bann",
+        "camera",
+        "comment",
+        "wear"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-26",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2964993295/335-575",
+        "https://www.twitch.tv/buster/clip/ObliqueWiseKeyboardM4xHeh-vq1sWsqmjR2nwV5A",
+        "vodmine://2964993295/590-830"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-26"
+    },
+    "buster-apologiz-camera-2026w52": {
+      "event_id": "buster-apologiz-camera-2026w52",
+      "people": [
+        "buster"
+      ],
+      "actions": [
+        "apologiz",
+        "camera",
+        "facing",
+        "says"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-26",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2967819670/1040-1280",
+        "https://www.twitch.tv/buster/clip/SarcasticToughPepperoniKippa-xLgRghnjvBHRMDJL"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-26"
+    },
+    "kaicenat-boxe-card-2026w48": {
+      "event_id": "kaicenat-boxe-card-2026w48",
+      "people": [
+        "kaicenat"
+      ],
+      "actions": [
+        "boxe",
+        "card",
+        "gift",
+        "wwww"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-26",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2942754066/244-484",
+        "https://www.twitch.tv/kaicenat/clip/CredulousImpartialClipzRiPepperonis-FdhShoYHhgzvc1Kh",
+        "vodmine://2942754066/525-765"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-26"
     }
   }
 }
