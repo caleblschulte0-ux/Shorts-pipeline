@@ -1,253 +1,6 @@
 {
   "runs": [
     {
-      "date": "20261220",
-      "dry_run": false,
-      "ts": "2026-12-20T23:15:51+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 13,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 171,
-        "with_retention": 101,
-        "with_curve": 7,
-        "fetched_at": "2026-12-20T20:31:08.916985+00:00"
-      },
-      "brain": {
-        "ok": 8,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:tpain": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:deshaefrost": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:brucedropemoff": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:connoreatspants": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:dougdoug": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:tenz": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:pokimane": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:fuslie": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:alinity": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "kick:adinross": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261220-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261220-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261220-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261220-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261220-5",
-          "ok": false,
-          "error": "RuntimeError: director: clip incomplete (no setup / payoff cut off)",
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 148,
-                "refused_shown": 9,
-                "scouted": [
-                  {
-                    "premise": "GTA 6's Mandy goes from fixing a sink and scrolling people's profiles to demanding marriage, and then her real voice act",
-                    "shape": "multi_streamer",
-                    "n": 4
-                  },
-                  {
-                    "premise": "Kai Cenat hosts the Marvel cast on his stream. Kevin Feige sits down, the guests learn what Twitch chat is, and Robert D",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "CaseOh hunts for Kyle in GTA 6, finds him hurt, and later meets the two strangers asking about a statue.",
-                    "shape": "one_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Kai Cenat plays through GTA 6, from hitting 6 stars as Lucia to his reaction at the final scene.",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "At the VCR GTA event, Radaa's helicopter attack and escape plays out across several streamers' views.",
-                    "shape": "multi_streamer",
-                    "n": 4
-                  }
-                ],
-                "vod_arcs": 328,
-                "moments": 40,
-                "candidates": 525,
-                "pool": 2946,
-                "pool_with_vod": 2079,
-                "arc_sizes": [
-                  3,
-                  4,
-                  4,
-                  2,
-                  4,
-                  2,
-                  3,
-                  2,
-                  2,
-                  6
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
-                  "outcome": "duration",
-                  "why": "21s outside 25-90s"
-                },
-                {
-                  "cluster": "scout:avoidingthepuddle+jynxzi+ohnepixel/avoidingthepuddle-j",
-                  "outcome": "narrative_failed",
-                  "why": "scores [72, 66, 72] after 2 revision(s) \u2014 @0s confusing: The cut opens mid-sentence ('what you can learn from a little scrolling on') and has fragments like 'can just'. Start clip 1 at the beginning of Mandy's full sentence, or trim so the first spoken word; @18s missing_context: Jason is shown with"
-                },
-                {
-                  "cluster": "caseoh@momententertainingartisticpuffinjkanstyle-sa4sq_vfsuz",
-                  "outcome": "already_refused",
-                  "why": "2026-12-15: director judged: not a story \u2014 The footage shows CaseOh playing a story-driven game with a sudden shift from a luxury hotel scene to a stark parenting flashback"
-                },
-                {
-                  "cluster": "ludwig@vod2934132437/ludwig-anoth-bett-2026w47",
-                  "outcome": "narrative_failed",
-                  "why": "scores [68, 66, 68] after 2 revision(s) \u2014 @26s confusing: The brag is cut off mid-sentence ('one of the better drivers on like') and jumps straight to the 'Oh my' clip. End the second clip after the full sentence, or trim so it finishes on a complete thought; @32s weak_payoff: The 'Oh my' moment is "
-                }
-              ]
-            },
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.45,
-              "why": "vague title, unknown reaction",
-              "blind": false
-            },
-            "content": {
-              "score": 0.4,
-              "why": "GTA 6 scene, mild reaction, borderline s",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            }
-          },
-          "took_s": 17.9
-        },
-        {
-          "slug": "clip-20261220-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
       "date": "20261221",
       "dry_run": false,
       "ts": "2026-12-21T13:45:01+00:00",
@@ -5772,6 +5525,58 @@
             }
           },
           "took_s": 101.2
+        },
+        {
+          "slug": "clip-20261226-2",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261226-3",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261226-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261226-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261226-6",
+          "ok": false,
+          "skipped": "next wave"
+        }
+      ]
+    },
+    {
+      "date": "20261226",
+      "dry_run": false,
+      "ts": "2026-12-26T16:51:49+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 15,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 173,
+        "with_retention": 105,
+        "with_curve": 8,
+        "fetched_at": "2026-12-26T15:04:50.626539+00:00"
+      },
+      "brain": {
+        "ok": 0,
+        "fail": 0
+      },
+      "dead_sources": {},
+      "clips": [
+        {
+          "slug": "clip-20261226-1",
+          "ok": true,
+          "skipped": "already posted"
         },
         {
           "slug": "clip-20261226-2",
