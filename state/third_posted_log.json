@@ -30573,14 +30573,32 @@
       "ts": "2026-12-26T19:46:05.097157+00:00"
     },
     "clip-20261226-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/tvgnobrega/clip/ComfortableColdRaccoonFunRun-VfCMNrTm6pc4SuiQ",
-      "story_key": null,
-      "streamer": "tvgnobrega",
+      "url": "https://youtube.com/shorts/_Ayshxy8300",
       "title": "TvgNobrega Says This Is Gonna Be Bad: E Caos Que Vc Quer",
       "kind": "twitch_clip",
-      "ts": "2026-12-26T19:48:43.634949+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-26T19:48:54.333699+00:00",
+      "uploaded_at": "2026-12-26T19:48:54.333713+00:00",
+      "publish_at": "2026-12-27T05:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261226-tvgnobrega-says-this-is-gonna-be-bad-e-caos-que--37ea6da0",
+        "tiktok": "queued for 2026-12-27T05:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/tvgnobrega/clip/ComfortableColdRaccoonFunRun-VfCMNrTm6pc4SuiQ",
+      "streamer": "tvgnobrega",
+      "series": "chaos",
+      "hook": "TvgNobrega knows trouble is coming \ud83d\ude33",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1108,
+      "banger": 0.5,
+      "cut": {
+        "start": 11.0,
+        "end": 30.0
+      },
+      "director_cut": true
     }
   }
 }
