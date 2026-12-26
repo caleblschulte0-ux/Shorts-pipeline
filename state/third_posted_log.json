@@ -30472,14 +30472,50 @@
       "ts": "2026-12-26T12:32:28.707299+00:00"
     },
     "clip-20261226-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/stableronaldo/clip/BillowingHonestHabaneroPlanking-TKo95IFWhTTwgwxd",
-      "story_key": null,
-      "streamer": "stableronaldo",
+      "url": "https://youtube.com/shorts/XWqN91P6q1U",
       "title": "Stable Ronaldo FaceTimes Deji About KSI Fighting Jake Paul \ud83d\ude33",
       "kind": "twitch_clip",
-      "ts": "2026-12-26T12:37:09.116837+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-26T12:37:19.896767+00:00",
+      "uploaded_at": "2026-12-26T12:37:19.896779+00:00",
+      "publish_at": "2026-12-26T23:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261226-stable-ronaldo-facetimes-deji-about-ksi-fighting-00aa3aa7",
+        "tiktok": "queued for 2026-12-26T23:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/BillowingHonestHabaneroPlanking-TKo95IFWhTTwgwxd",
+      "streamer": "stableronaldo",
+      "series": "drama",
+      "hook": "Ron FaceTimes Deji about Jake Paul",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2955,
+      "banger": 0.52,
+      "cut": {
+        "start": 6.5,
+        "end": 47.27
+      },
+      "director_cut": true
+    },
+    "rejected-bigfunnyspaghettioptimizeprime-zdgl9njwtaxael-6": {
+      "source_url": "https://www.twitch.tv/joe_bartolozzi/clip/BigFunnySpaghettiOptimizePrime-zDGl9njwTaXaEL-6",
+      "streamer": "joe_bartolozzi",
+      "title": "ARKY BRO",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.15 < 0.35 (routine Minecraft walking, AFK chatter)",
+      "ts": "2026-12-26T12:38:15.736183+00:00"
+    },
+    "rejected-artisticugliestprariedogcoolstorybro-mbr29nvt2pmhflya": {
+      "source_url": "https://www.twitch.tv/jasontheween/clip/ArtisticUgliestPrariedogCoolStoryBro-mBR29NVT2pmhFlyA",
+      "streamer": "jasontheween",
+      "title": "WHATTT",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.32 < 0.35 (mall crowd chatter, no payoff)",
+      "ts": "2026-12-26T12:39:20.552772+00:00"
     }
   }
 }

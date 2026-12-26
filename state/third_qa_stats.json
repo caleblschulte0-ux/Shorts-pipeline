@@ -3,58 +3,6 @@
     {
       "date": "20261220",
       "dry_run": false,
-      "ts": "2026-12-20T16:31:14+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 12,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 171,
-        "with_retention": 101,
-        "with_curve": 7,
-        "fetched_at": "2026-12-20T14:44:00.258086+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261220-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261220-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261220-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261220-4",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261220-5",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261220-6",
-          "ok": false,
-          "skipped": "next wave"
-        }
-      ]
-    },
-    {
-      "date": "20261220",
-      "dry_run": false,
       "ts": "2026-12-20T20:31:02+00:00",
       "feedback": {
         "snapshot": true,
@@ -5649,6 +5597,414 @@
           "slug": "clip-20261225-6",
           "ok": true,
           "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261226",
+      "dry_run": false,
+      "ts": "2026-12-26T12:39:20+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 15,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 172,
+        "with_retention": 105,
+        "with_curve": 8,
+        "fetched_at": "2026-12-26T08:46:21.747843+00:00"
+      },
+      "brain": {
+        "ok": 50,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:tpain": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261226-1",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: Sharp picture is a 16:9 strip filling only about a third of the canvas, not the roughly three quarters intended, so it l; vision: Opening frames (0.7s, 2.0s, and again 4.7s) show parked cars a",
+          "judges": {
+            "banger": {
+              "score": 0.76,
+              "why": "visible scare, searched name",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "Kai street scare, cause unclear",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Kai Cenat Gets Scared: 'What, You All Right?' \ud83d\ude2d"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.68,
+              "problems": [
+                "Sharp picture is a 16:9 strip filling only about a third of the canvas, not the roughly three quarters intended, so it l",
+                "Opening frames (0.7s, 2.0s, and again 4.7s) show parked cars and a storefront with no Kai, so the 'Kai got scared' hook ",
+                "Word caption 'right' appears stuck on screen at 0.7s, 2.0s and 3.3s, including over shots with no one speaking on camera",
+                "Word captions are tiny and hard to read on a phone"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: Opening (0.7s, 2.0s, 4.7s) is a thin strip filling only about a third of the canvas, with the street and cars tiny and K",
+                "vision: 8.7s is a blurry whip-pan of an SUV's rear with no person in frame",
+                "vision: Word caption 'right?' at 11.3s is cut off by the bottom edge of the frame",
+                "vision: Word captions jump between styles and positions (small in-picture 'right', large purple-highlight captions low in the fr"
+              ]
+            }
+          },
+          "took_s": 284.5
+        },
+        {
+          "slug": "clip-20261226-2",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: Sharp picture is only about one third of the frame height (target about three quarters): the uncropped 16:9 strip leaves; vision: Our large word captions sit on top of the source's own burned-",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague, but searched name",
+              "blind": false
+            },
+            "content": {
+              "score": 0.45,
+              "why": "Fan banter in store, no payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Kai Cenat Stream: A P. Diddy Nickname Gets Denied Fast"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.78,
+              "problems": [
+                "Sharp picture is only about one third of the frame height (target about three quarters): the uncropped 16:9 strip leaves",
+                "Our large word captions sit on top of the source's own burned-in captions (0.9s 'WHERE'S' and 11.5s 'NO,' collide with t",
+                "Captions switch between our large style and the source's tiny ones, so it looks like a repost rather than an edit"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: Word captions run off the frame edges: 'Wait' is clipped at 0.9s, and 'Where's Christopher? W...' is cut on both sides a",
+                "vision: Captions are pushed mostly off the right side at 9.7s ('like you') and 11.5s (only 'lyi' visible); 'you were bald' and '",
+                "vision: Judged from the contact sheet only; my attempt to pull full-size frames needed approval and did not run"
+              ]
+            }
+          },
+          "took_s": 324.8
+        },
+        {
+          "slug": "clip-20261226-3",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.25 < 0.35 (Insider Siege trivia, little happens)",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, maybe rare play",
+              "blind": false
+            },
+            "content": {
+              "score": 0.25,
+              "why": "Insider Siege trivia, little happens",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 36.6
+        },
+        {
+          "slug": "clip-20261226-4",
+          "ok": true,
+          "render_level": "full",
+          "layout": "face_content",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 146,
+                "refused_shown": 16,
+                "scouted": [],
+                "vod_arcs": 294,
+                "moments": 40,
+                "candidates": 40,
+                "pool": 2819,
+                "pool_with_vod": 1971,
+                "arc_sizes": [
+                  6,
+                  3,
+                  3,
+                  2,
+                  2,
+                  2,
+                  2,
+                  5,
+                  2,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "tastyteacups@momentchillywonderfulshallotwutface-7xx-umiug6f",
+                  "outcome": "already_refused",
+                  "why": "2026-12-24: director judged: not a story \u2014 There is only one gag here, the 'mustache you a question' (must ask you) pun, and the 10.5s clip already holds all of it. The str"
+                },
+                {
+                  "cluster": "morphilina@momentshortopenpancakethisissparta-2cd65b0igsec0r",
+                  "outcome": "already_refused",
+                  "why": "2026-12-25: director judged: not a story \u2014 There is no story in this footage. The only setup is the line just before the clip, about deciding to show something: \"Are you re"
+                },
+                {
+                  "cluster": "yonnajay@momentquaintlivelyamazonmorecowbell-q5o_omsaa5vd36j",
+                  "outcome": "structure_ok",
+                  "why": "kept"
+                },
+                {
+                  "cluster": "yonnajay@momentquaintlivelyamazonmorecowbell-q5o_omsaa5vd36j",
+                  "outcome": "qa_failed",
+                  "why": "vision: 2.5s: two hook lines are printed on top of each other and can't be read; vision: 2.5s-12.6s: the opening shows wall, ceiling and at "
+                },
+                {
+                  "cluster": "crvanilla@momentpricklyfamousbeartrihard-awoolkenollyamab",
+                  "outcome": "already_refused",
+                  "why": "2026-12-25: its VOD is unavailable: vod_before:unavailable; vod_after:unavailable"
+                },
+                {
+                  "cluster": "@momenttemperedfamousswanunclenox-722lr0__x6qe9p0m/adjust-ma",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The only change is a costume swap: the streamer shows a Christmas tree outfit after viewers asked for cosplay, then switches to a red Santa-style one and puts on the cape. The clip itself is quiet fum"
+                },
+                {
+                  "cluster": "tastyteacups@momentdeafpoisedpassionfruitprimeme-cyvviuqgufc",
+                  "outcome": "already_refused",
+                  "why": "2026-12-25: director judged: not a story \u2014 Nothing changes across the three sources. The streamer asks if they look handsome enough, gets a new follower, , goes back to the"
+                },
+                {
+                  "cluster": "xqc@momentagiletallmacaroniallenhuhu-227f0guhb825vpe6/xqc-co",
+                  "outcome": "structure_ok",
+                  "why": "kept"
+                },
+                {
+                  "cluster": "xqc@momentagiletallmacaroniallenhuhu-227f0guhb825vpe6/xqc-co",
+                  "outcome": "qa_failed",
+                  "why": "vision: Picture is a thin, uncropped 16:9 strip filling only about a third of the canvas, not the roughly three quarters expecte; vision: 0-"
+                },
+                {
+                  "cluster": "buster@momentobliquewisekeyboardm4xheh-vq1swsqmjr2nwv5a/bust",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The premise and payoff can't be stated plainly from these sources. In the core clip, the streamer says a 'first question' has an obvious answer, mentions a moment everyone saw, and calls an unnamed pe"
+                },
+                {
+                  "cluster": "buster@momentsarcastictoughpepperonikippa-xlgrghnjvbhrmdjl/b",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 This should not be cut into an entertainment clip. Buster appears to be in real distress on camera: the transcript mentions ongoing health problems, what sounds like an antidepressant and drinking, fe"
+                },
+                {
+                  "cluster": "kaicenat@momentcredulousimpartialclipzripepperonis-fdhshoyhh",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 This is a giveaway announcement with no turn or payoff worth cutting. The clip shows Kai listing PS5s, GTA 6 copies and gift cards, then says 'this one is different', and none of the three sources eve"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.55,
+              "why": "Vague title, possible scream reaction",
+              "blind": false
+            },
+            "content": {
+              "score": 0.42,
+              "why": "Makeup quiz struggle, weak payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Jynxzi Scream Clip \ud83d\ude2d"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.65,
+              "problems": [
+                "Game prompt card is clipped at the right edge in most frames ('makeup', 'don't' cut off)",
+                "Facecam crops off the eyes and top of head around 21.2s",
+                "Upper game area is mostly dark, empty space with small UI text that is hard to read on a phone",
+                "Slivers of cut-off UI boxes on the left edge and the browser and taskbar icons are visible"
+              ]
+            }
+          },
+          "took_s": 138.8
+        },
+        {
+          "slug": "clip-20261226-5",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "clusters": [
+                {
+                  "cluster": "clip-20261226-5",
+                  "outcome": "story_budget",
+                  "why": "run past story_budget_min"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.52,
+              "why": "Deji call, vague, no visible payoff",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "Deji call, Jake Paul talk",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Stable Ronaldo FaceTimes Deji About KSI Fighting Jake Paul \ud83d\ude33"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.8,
+              "problems": [
+                "Stream chat overlay is cut off at the top-right edge in several frames",
+                "18.7s is motion-blurred and shows a bystander, with the speaker half out of frame",
+                "25.5s: the phone screen is partly out of frame and dim"
+              ]
+            }
+          },
+          "took_s": 291.2
+        },
+        {
+          "slug": "clip-20261226-6",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.32 < 0.35 (mall crowd chatter, no payoff)",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "Vague title, unknown moment, known name",
+              "blind": false
+            },
+            "content": {
+              "score": 0.32,
+              "why": "mall crowd chatter, no payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 27.3
         }
       ]
     }
