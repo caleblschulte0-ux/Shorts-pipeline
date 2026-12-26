@@ -429,3 +429,18 @@ Two things the second trashgeyser render taught (69, down from 74, 2026-12-23): 
 u=0.3 put him "against the left edge, partly cropped", so keep it to about 0.15 m unless the lens follows him; and a
 cold open cut from a shot that does not SHOW the hook's words (the underground glow under "erupted like a volcano")
 reads as a bait and switch. The cold open is the event the title names.
+
+## The opening is its own shot: `cold_open_shot: 1` (2026-12-25)
+
+A cold open cut from a later shot is footage the viewer sees twice. Both judges of trashgeyser said so: cut from the
+ending, "the payoff shares the hook's shot"; cut from the middle, "the hook promises a volcano and shows a reused
+underground glow". When the first line IS the event (most "why did X happen" stories), stage shot 1 so the event is
+already happening on frame one (start the effect before the shot: `t0` below zero for a billow, a frame below 1 for
+`FX.fling`) and set `"cold_open_shot": 1`. `opening.py` accepts it and `assemble.py` cuts nothing in. Keep 3 to 5 for a
+story whose first line is quiet.
+
+## A heap has a body (2026-12-25)
+
+`FX.heap` builds the mound itself (packed earth to just under the skin, `core="mud"`) and lays the things on it. Without
+it a tall heap of few things was a shell with daylight under it ("hangs in mid-air in an arch"). `core=None` when the
+heap already sits on a hill made for it.

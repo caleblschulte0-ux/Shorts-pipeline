@@ -419,10 +419,10 @@ def hill(rt, fh, r, f, h=11.0, w=9.0, name="dump hill"):
     return Vector((c.x, c.y, h - 0.4))
 
 
-def geyser(s, name, p, t0, t1, lean, size=0.3, n=60, up=3.0, seed=0):
+def geyser(s, name, p, t0, t1, lean, size=0.3, n=60, up=3.0, seed=0, life=60, col=None):
     """the hill letting go: brown gas blasting UP out of one hole, the way the crew's drill let it out"""
-    return FX.billow(name, [tuple(p)], tuple(Vector(lean) + Vector((0, 0, up))), D._F(s.T(t0)), D._F(s.T(t1)), n=n, size=size, life=60,
-                     col=BROWN, rise=up * 0.4, spread=size * 1.2, seed=seed, grow=2.6)
+    return FX.billow(name, [tuple(p)], tuple(Vector(lean) + Vector((0, 0, up))), D._F(s.T(t0)), D._F(s.T(t1)), n=n, size=size, life=life,
+                     col=col or BROWN, rise=up * 0.4, spread=size * 1.2, seed=seed, grow=2.6)
 
 
 # ============================================================ 1: the hill erupts over his street
@@ -441,9 +441,9 @@ def shot1():
     s.far_clear = [(top.x, top.y, 22.0)]
     big = trash(s, rt, fh, h=1.5, tag="hill")
     hz = lambda x, y: HH * math.exp(-((x - top.x) ** 2 + (y - top.y) ** 2) / (2 * HW * HW)) - 0.4
-    FX.heap(big, (top.x, top.y), n=420, radius=9.0, height=0.8, seed=4, name="dump hill garbage heap", zfn=hz)
-    geyser(s, "dump gas smoke geyser", top, 0.0, 0.99, rt * 1.0, size=0.6, n=90, up=3.2, seed=1)
-    FX.fling(big, top, 1, D._F(s.T(0.95)), n=110, up=(3.0, 7.0), out=(1.0, 5.0), size=(1.4, 2.4), flight=(40, 64), seed=2, name="debris hill trash")
+    FX.heap(big, (top.x, top.y), n=420, radius=9.0, height=0.8, seed=4, name="dump hill garbage heap", zfn=hz, core=None)
+    geyser(s, "dump gas smoke geyser", top, -0.6, 0.99, rt * 1.6, size=0.7, n=190, up=9.0, seed=1, life=85, col=(0.2, 0.15, 0.11))
+    FX.fling(big, top, -45, D._F(s.T(0.95)), n=110, up=(3.0, 7.0), out=(1.0, 5.0), size=(1.4, 2.4), flight=(40, 64), seed=2, name="debris hill trash")
     s.real("pickup", at=tuple(W(rt, fh, 2.2, 0.2)), yaw=math.degrees(yc) + 90, height=1.5, name="his pickup")
     bag = s.real("sack", at=(0, 0, 0.3), yaw=20, height=0.3, name="packed sack")
     s.haul(bag, (0.9, 0.0), 0.2, 0.62)
@@ -468,6 +468,13 @@ def shot2():
     s.enter((0.15, 0.6), t1=0.16)                       # he comes up out of the depth of the shot, toward the lens
     dump(s, rt, fh, yc, seed=1, bags=((-1.6, 2.2, 0.6, 20), (1.9, 3.0, 0.7, 110), (-0.6, 4.4, 0.6, 60), (3.2, 1.8, 0.5, 200)),
          things=(("drill_rig", 1.25, 3.0, 3.6, -20), ("firefighter", 0.75, 2.3, 1.0, 150), ("farmer", 1.9, 2.0, 1.0, 200), ("trap_gate", -1.9, 3.2, 1.3, 10)))
+    # the rig is WORKING: its drill string turns down into the cover and throws up dirt where it bites
+    rig = next(o for o in bpy.data.objects if o.name.startswith("dump drill_rig"))
+    bpy.context.view_layer.update(); rq = rig.matrix_world.translation; dq = Vector((rq.x, rq.y, 0)) - rt * 0.55 - fh * 0.35
+    bit = K.cyl("drill string", (dq.x, dq.y, 1.7), 0.045, 2.6, steel("drill string steel"), v=18)
+    s.move(bit, [(0.0, Vector((dq.x, dq.y, 1.75)), None), (0.12, Vector((dq.x, dq.y, 1.75)), None), (0.9, Vector((dq.x, dq.y, 0.75)), None), (1.0, Vector((dq.x, dq.y, 0.75)), None)], by="machine")
+    FX.billow("drill dirt dust", [(dq.x, dq.y, 0.06)], tuple(-rt * 0.25 + Vector((0, 0, 0.35))), D._F(s.T(0.14)), D._F(s.T(0.95)), n=18, size=0.05, life=30,
+              col=(0.42, 0.36, 0.28), rise=0.25, spread=0.12, seed=9, grow=2.0)
     th = s.real("thermometer", at=(0, 0, 0.3), yaw=math.degrees(yc), height=1.0, name="probe thermometer")
     s.lever(th, 0.36, throw=0.16)
     bpy.context.view_layer.update(); s.sc.frame_set(1)
@@ -476,7 +483,7 @@ def shot2():
               tuple(rt * 0.25 + Vector((0, 0, 0.9))), D._F(s.T(0.42)), D._F(s.T(0.99)), n=16, size=0.075, life=50, col=STEAM, rise=0.6, spread=0.1, seed=2, grow=2.0, dense=0.55)
     caused(s, th)
     s.act([(0.05, "face", "determined"), (0.5, "look", foot + Vector((0, 0, 0.8))), (0.58, "face", "surprised", 1.0)])
-    nm = ["dump cover", "dump bag", "dump", "heap", "probe thermometer", "ground steam smoke", "debris"]
+    nm = ["dump cover", "dump bag", "dump", "heap", "probe thermometer", "ground steam smoke", "debris", "drill string", "drill dirt dust"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("on the flat top of a covered garbage hill, Data drives a tall thermometer down into the ground with his hand and white steam bursts out of the ground around it",
               [th], 0.1, 0.95, moves=[th])
@@ -505,10 +512,10 @@ def shot3():
     FX.billow("pit smoke", [tuple(ck + Vector((0, 0, 0.6)) - fh * 0.1), tuple(ck + rt * 0.5 + Vector((0, 0, 0.8)) - fh * 0.1)], (0.0, 0.0, 1.5), 1, D._F(s.T(0.99)), n=50, size=0.08, life=60,
               col=(0.8, 0.8, 0.8), rise=1.1, spread=0.07, seed=4, grow=2.0, dense=0.6)
     bag = s.real("kettle", at=(0, 0, 0.3), yaw=20, height=0.26, name="boiling kettle")
-    s.haul(bag, (0.7, 0.0), 0.2, 0.66)
+    s.haul(bag, (0.32, 0.0), 0.2, 0.6)
     bpy.context.view_layer.update(); s.sc.frame_set(1)
     tr = FX.billow("bag smoke trail", [tuple(bag.matrix_world.translation + Vector((0, 0, 0.12)))], tuple(-rt * 0.5 + Vector((0, 0, 0.7))), 1, D._F(s.T(0.99)),
-                   n=40, size=0.05, life=36, col=(0.95, 0.95, 0.96), rise=0.9, spread=0.04, seed=6, grow=2.4, dense=0.8)
+                   n=60, size=0.07, life=40, col=(0.95, 0.95, 0.96), rise=1.1, spread=0.05, seed=6, grow=2.6, dense=0.9)
     tr["root"].parent = bag; tr["root"].matrix_parent_inverse = bag.matrix_world.inverted()
     caused(s, bag)
     s.subject(ck, 3.0)

@@ -49,8 +49,13 @@ def problems(script):
     if not ht: out.append(f"{slug}: no `hook_text`, the words on screen at frame one (at most {HOOK_WORDS})")
     elif len(ht) > HOOK_WORDS: out.append(f"{slug}: `hook_text` is {len(ht)} words; at most {HOOK_WORDS} are read in the first second")
     cs = script.get("cold_open_shot")
-    if not isinstance(cs, int) or not 2 <= cs <= len(script.get("lines") or []):
-        out.append(f"{slug}: no `cold_open_shot`, the shot (2 to {len(script.get('lines') or [])}) whose most violent three seconds open the video")
+    # `cold_open_shot: 1` (2026-12-25): shot 1 IS the event, already happening on its first frame, so the video opens
+    # on its own shot and nothing is cut in from later. Both judges of trashgeyser named the borrowed opening: cut
+    # from the ending, "the payoff shares the hook's shot"; cut from the middle, "the hook promises a volcano and
+    # shows a reused underground glow". An opening that is its own shot can do neither.
+    if cs == 1: pass
+    elif not isinstance(cs, int) or not 2 <= cs <= len(script.get("lines") or []):
+        out.append(f"{slug}: no `cold_open_shot`: 1 when shot 1 is the event from its first frame, else the shot (2 to {len(script.get('lines') or [])}) whose most violent three seconds open the video")
     elif cs == 2 and str((script.get("pick") or {}).get("date", "")) >= "2026-12-22":
         # the preview judge, 2026-12-22, of yellowcity (cold open cut from shot 2): "the opening shot plays twice in a
         # row ... the first 8.6s is one action shown twice". The cold open is followed at once by line one and then

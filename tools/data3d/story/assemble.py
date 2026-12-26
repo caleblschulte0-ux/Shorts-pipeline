@@ -163,7 +163,8 @@ for (a0, a1), line in list(zip(win, lines))[0 if HOOK_TEXT else 1:]:
 # the cut, and the motion search picks the most violent COLD_S stretch, which takes in the lead-up as well as the hit.
 COLD_S = 3.0
 src = sorted(frames.glob("f*.png"))
-if HOOK_TEXT and SCRIPT.get("cold_open", True) is not False and len(win) > 1:
+if SCRIPT.get("cold_open_shot") == 1: print("COLD OPEN: shot 1 is the event; the video opens on its own first shot")
+if HOOK_TEXT and SCRIPT.get("cold_open", True) is not False and SCRIPT.get("cold_open_shot") != 1 and len(win) > 1:
     import numpy as np
     cn = int(round(COLD_S * FPS)); lo = int(win[1][0] * FPS); hi = n - cn - FPS
     # `cold_open_shot`: the author names the climax shot and the most violent stretch INSIDE it opens the video. The

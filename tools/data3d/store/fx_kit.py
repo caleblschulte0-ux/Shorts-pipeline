@@ -796,7 +796,7 @@ def ground(kind="gravel", area=(-8, 8, -6, 12), zfn=None, relief=0.06, seed=0, s
     return dict(objects=[g], ground=g, zfn=z, fallback=fallback)
 
 
-def heap(protos, centre, n=40, radius=1.6, height=1.2, seed=0, size=(0.8, 1.25), name="heap", zfn=None):
+def heap(protos, centre, n=40, radius=1.6, height=1.2, seed=0, size=(0.8, 1.25), name="heap", zfn=None, core="mud", tint="#6E665A"):
     """A REAL HEAP OF REAL THINGS: n copies of the scanned models in `protos` (the roots s.real() returns) tumbled into
     a mound at `centre`, each turned and tipped its own way, sharing the scans' meshes so a hundred cost what one
     does. A set dressed with three props on a bare plane is the blank page (caaleb 2026-12-21); a dump is hills of
@@ -807,10 +807,21 @@ def heap(protos, centre, n=40, radius=1.6, height=1.2, seed=0, size=(0.8, 1.25),
         if parent is not None: c.matrix_parent_inverse = o.matrix_parent_inverse.copy()
         for ch in o.children: dup(ch, c)
         return c
+    # A HEAP HAS A BODY (the preview judge, 2026-12-23: "the pile of bags and bins behind Data appears to hang in
+    # mid-air in an arch"). The copies only ever lay on the mound's skin, so a tall heap of few things was a shell
+    # with daylight under it. Now the mound itself is there, packed earth to just under the skin, and the things
+    # lie on and in it. core=None for a heap of things that really is hollow (a loose stack of crates).
+    def prof(x, y):
+        r_ = math.hypot(x - cx, y - cy); return height * max(0.0, 1.0 - (r_ / radius) ** 1.6)
+    if core and height > 0.5:
+        base = zfn or (lambda x, y: 0.0); land = dict(LAND)
+        ground(core, area=(cx - radius, cx + radius, cy - radius, cy + radius), zfn=lambda x, y: base(x, y) + 0.86 * prof(x, y) - 0.06,
+               seed=seed, step=max(0.12, radius / 14), tint=tint, name=f"{name} core")
+        LAND.update(land)                                   # the set's own ground still says what country this is
     for k in range(n):
         r = radius * math.sqrt(rnd.random()); a = rnd.uniform(0, 2 * math.pi)
         x, y = cx + r * math.cos(a), cy + r * math.sin(a)
-        z = (zfn(x, y) if zfn else 0.0) + height * max(0.0, 1.0 - (r / radius) ** 1.6) * rnd.uniform(0.75, 1.0)
+        z = (zfn(x, y) if zfn else 0.0) + height * max(0.0, 1.0 - (r / radius) ** 1.6) * rnd.uniform(0.82, 1.0)
         c = dup(protos[k % len(protos)]); c.name = f"{name} {k}"
         c.location = (x, y, z - 0.08); k_ = rnd.uniform(*size); c.scale = tuple(v * k_ for v in c.scale)
         c.rotation_mode = 'XYZ'; c.rotation_euler = (rnd.uniform(-0.5, 0.5), rnd.uniform(-0.5, 0.5), rnd.uniform(0, 6.28))
