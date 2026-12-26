@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261225",
-  "generated_at": "2026-12-25T23:31:04Z",
+  "generated_at": "2026-12-26T00:31:16Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -36,7 +36,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 92.76,
+          "days": 92.8,
           "samples": 5,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -1517,10 +1517,12 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "920b42c3",
-    "commits_since": "2026-12-24",
+    "head": "d196f533",
+    "commits_since": "2026-12-25",
     "commit_count": 50,
     "commits": [
+      "d196f533 claim: mailbox verdicts 2026-12-25T23:48Z [skip ci]",
+      "370af540 retro: brief + triage for 20261225 [skip ci]",
       "920b42c3 third: analytics [skip ci]",
       "f66abdbc third: update posted log + analytics [skip ci]",
       "80b9bc33 claim: mailbox verdicts 2026-12-25T23:08Z [skip ci]",
@@ -1558,9 +1560,7 @@
       "823a6cb8 third: checkpoint posted log (claim upload slot) [skip ci]",
       "8c4319a4 third: checkpoint posted log (claim upload slot) [skip ci]",
       "22001355 watchdog: chatgpt task verdicts 20261225 [skip ci]",
-      "e1c3d9f9 third: analytics [skip ci]",
-      "0c59af72 third: update posted log + analytics [skip ci]",
-      "46f9a37c third: checkpoint posted log (claim upload slot) [skip ci]"
+      "e1c3d9f9 third: analytics [skip ci]"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
