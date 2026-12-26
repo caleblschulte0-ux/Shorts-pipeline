@@ -1,17 +1,18 @@
 {
   "deliver": false,
-  "why": "69 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "why": "78 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
   "fixes": [
-    "Give the hook its own shot: trash blasting out of the hill into the sky from frame one",
-    "Keep the underground glow exclusive to seg1",
-    "In seg0 show the drill biting into the ground and the thermometer's red column visibly climbing in Data's hands",
-    "Show the boiling-water comparison in seg1, such as Data's can of water boiling over from the heat",
-    "Ground the floating trash pile in seg2 on a visible mound",
-    "Move Data fully into frame in the closing and have him visibly trigger or be knocked back by the blast"
+    "Reframe seg0 so the whole rig is visible, spin and lower the auger into the hill, and have Data run it",
+    "Move the hook title above or below the vent so the plume and flying trash are unobstructed from the first frame",
+    "Place the hook's spoken caption on the road area, clear of Data's face",
+    "Have Data flinch, duck or drop the bag when the hill erupts in the hook",
+    "In seg1 use a spreading glow with bubbling and a kettle that boils over in his hands to land the boiling-water comparison",
+    "In seg2 have Data strain to hold the cover or valve shut as the dome lifts it",
+    "Add texture, debris and sharper edges to the eruption plume in the closing shot"
   ],
   "best_take": {
-    "run": "51267854715",
-    "verdict": "block",
-    "score": 69
+    "run": "51877902489",
+    "verdict": "ship",
+    "score": 78
   }
 }
