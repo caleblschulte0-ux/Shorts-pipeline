@@ -1,0 +1,39 @@
+{
+ "slug": "tiltinghouses",
+ "lines": [
+  "In Alaska, Wilson Twitchell's house is sinking into the ground, one side first.",
+  "Two years ago that side was already so low that anyone walking past his kitchen window was just a pair of knees.",
+  "His village, Kasigluk, was built on ground that stayed frozen hard as rock all year round.",
+  "Alaska is warming, and that ground is thawing. The ice in it melts and drains off, and what it leaves is mush.",
+  "So when Wilson jacks his house up, the jack sinks too. There is nothing solid left to push on. Would you jack yours up again, or leave?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.320125
+  ],
+  [
+   4.320125,
+   9.08025
+  ],
+  [
+   9.08025,
+   13.672833
+  ],
+  [
+   13.672833,
+   19.515708
+  ],
+  [
+   19.515708,
+   26.942208
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}

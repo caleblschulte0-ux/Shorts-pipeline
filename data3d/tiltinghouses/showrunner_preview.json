@@ -1,0 +1,119 @@
+{
+  "score": 83,
+  "verdict": "ship",
+  "dimensions": {
+    "hook": 3,
+    "data_demo": 4,
+    "mascot": 3,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 2,
+    "temporal_craft": 3
+  },
+  "auto_fails": [],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "Every frame is a purpose-built 3D scene of the subject: house, mud, ice in soil, jack. No stock or AI cutouts."
+    },
+    "decorative_mascot": {
+      "present": false,
+      "evidence": "He braces against the tilting house (hook@1.5, hook@2.2), swings a pickaxe at the frozen ground (seg1:start to seg1:end), sinks in the mush (seg2:end) and works the jack (payoff@-1.8). He is mostly passive in seg0 and seg2."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No number cards. Every beat is a physical scene."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest static stretch is 0.0s. The house tilts, ice melts and mud rises across the sampled frames, and no two beats are identical."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Measured dark fraction is 0.0. The frames are filled with house, hillside, ice wall or mud; seg1's dark soil is covered in ice chunks."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "Captions are bold white with a black outline and fully in frame. 'A PAIR OF' at seg0:end touches the mascot's coat but still reads at a glance."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 83
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.26,
+    "effective_fps": 17.8,
+    "max_dup_run": 25,
+    "measured": true,
+    "frozen_ratio": 0.068,
+    "frozen_fps": 22.4,
+    "max_frozen_run": 21,
+    "judder_ratio": 0.005,
+    "judder_fps": 23.9,
+    "held_s": 3.62,
+    "max_dup_at_s": 13.71,
+    "duration_s": 27.75
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg0",
+    "index": 0,
+    "failure_class": "claim_not_shown",
+    "visible_evidence": "At seg0:start, seg0:mid and seg0:end the mascot stands in front of the sunken house at full height beside the roof while the line describes passers-by seen only as knees through the kitchen window. No window view or knees appear in these frames.",
+    "root_cause": "The shot is an exterior view of a sunken house, so the narration's most memorable image is told and not staged. The mascot also blocks part of the house.",
+    "repair_goal": "Stage the shot from inside the kitchen looking out of the low window, with the mascot's legs walking past so only his knees are visible."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 1,
+      "note": "The sunken house is made of the subject and shows how low it sits, but the knees-past-the-window image is missing."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "A pickaxe against ice-packed soil shows ground hard as rock. The ice reads as loose chunks stuck on a wall more than solid frozen ground."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "The cutaway shows ice shrinking out of the soil, the house above dropping and the floor turning to mush around his legs. Cause and effect read without words."
+    },
+    {
+      "id": "closing",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "The jack sinks into the mud and the house drops with it, which is exactly the point of the line."
+    }
+  ],
+  "one_line": "A clear cause-and-effect story told with real physical scenes: the melting cutaway and the sinking jack land the point, while the knees-at-the-window beat is told and not shown.",
+  "problems": [
+    "seg0: the narration's best image, passers-by seen as knees through the kitchen window, is never staged; the mascot just stands beside the roof at full height.",
+    "seg2: the mascot only watches with a worried face while the ice melts, though he does sink into the mush.",
+    "payoff@-1.8 and payoff@-0.4: the jack is small, is not visibly bearing on the house, and its handle appears to float between his hand and the beam.",
+    "seg1: ice chunks look pasted onto a dark wall, so 'ground frozen hard as rock' is less clear than it could be."
+  ],
+  "fixes": [
+    "Reframe seg0 from inside the kitchen so the mascot's knees pass the low window.",
+    "Give the mascot a job in seg2, such as trying to hold an ice chunk in the wall as it melts away in his hands.",
+    "Enlarge the jack, seat its head under the house beam and connect the handle to both the jack and his grip.",
+    "Embed the seg1 ice in the soil as solid veins and make the pickaxe visibly bounce off with chips flying."
+  ],
+  "run": "51992360401",
+  "best_take": {
+    "run": "51992360401",
+    "verdict": "ship",
+    "score": 83
+  }
+}
