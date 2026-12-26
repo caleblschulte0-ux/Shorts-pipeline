@@ -796,7 +796,7 @@ def ground(kind="gravel", area=(-8, 8, -6, 12), zfn=None, relief=0.06, seed=0, s
     return dict(objects=[g], ground=g, zfn=z, fallback=fallback)
 
 
-def mire(centre, r=3.0, level=0.0, tint="#5A4630", wet=0.22, lumps=0.07, seed=0, name="mire"):
+def mire(centre, r=3.0, level=0.0, tint="#4A3826", wet=0.5, lumps=0.13, seed=0, name="mire"):
     """THAWED GROUND IS MUD, NOT A POND (the look, 2026-12-26, of a house sinking into meltwater: "the ground reads as
     a pond, so the house looks flooded, not sinking into the ground"). A sheet of the scanned mud itself, darker, wet
     enough to shine and lumpy (`lumps` metres of slump and clod), `r` across at `centre`, lying at height `level`.

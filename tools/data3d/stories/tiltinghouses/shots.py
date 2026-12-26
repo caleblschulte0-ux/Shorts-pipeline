@@ -410,7 +410,7 @@ def shot1():
     and it keeps going down; the pool spreads round his boots; he is driven back a step."""
     s = D.Shot(globals(), "tundra_house_sinking_corner_braced")
     s.sky("day", sun_az=-150, strength=1.0)
-    s.hero(u=0.24, height=0.24, yaw=42)
+    s.hero(u=0.22, height=0.16, yaw=42)
     rt, fh, yc = basis(s)
     s.enter((-0.3, 0.0), t1=0.2)
     grip = (0.82, 0.3, -0.05)
@@ -443,7 +443,7 @@ def shot2():
     is level with his knees. Performance: he walks along the wall past the window and looks down into it."""
     s = D.Shot(globals(), "kitchen_window_at_knee_height")
     s.sky("day", sun_az=-150, strength=1.05)
-    s.hero(u=0.6, height=0.36, yaw=-35)
+    s.hero(u=0.72, height=0.3, yaw=-35)
     rt, fh, yc = basis(s)
     s.enter((0.35, 0.0), t1=0.4)
     house = s.real("house", at=(0, 0, 0), yaw=math.degrees(yc), pick=0, height=3.4, name="twitchell house")
@@ -451,7 +451,7 @@ def shot2():
     house.location = Vector(house.location) + rt * (-0.5 - mid) + fh * (0.3 - lo); bpy.context.view_layer.update()
     hq = W(rt, fh, -0.5, 1.6)
     tundra(s, rt, fh, yc, seed=8, sink=hq, sr=1.6, sd=0.25, trees=False)
-    tipped(s, house, W(rt, fh, -0.5, 0.3), [(0.0, 4.0, 0.78), (1.0, 5.0, 0.84)])
+    tipped(s, house, W(rt, fh, -0.5, 0.3), [(0.0, 8.0, 0.78), (1.0, 9.5, 0.86)])
     meltwater(s, hq, [(0.0, -0.16), (1.0, -0.1)])
     win = W(rt, fh, -0.45, 0.32, 0.25)
     s.act([(0.0, "face", "worried"), (0.7, "face", "surprised", 1.2)])
@@ -462,14 +462,14 @@ def shot2():
     return s.done()
 
 
-def frozen_wall(s, rt, fh, yc, seed, H=2.6, n=240):
+def frozen_wall(s, rt, fh, yc, seed, H=2.6, n=300, f0=1.1):
     """the frozen ground cut open BEHIND him: a dark wall with blocks of ice bedded in it, two houses on top"""
     ice = [s.real("ice_seracs", at=(60 + 3 * k, 60, 0), yaw=70 * k, height=0.42 + 0.08 * k, name=f"buried ice proto {k}") for k in range(3)]
-    cut = FX.cutaway(ice, rt, fh, f0=1.1, H=H, width=12.0, n=n, cover=0.45, seed=seed, name="frozen ground ice", rise=True, bed=(-0.26, -0.08))
+    cut = FX.cutaway(ice, rt, fh, f0=f0, H=H, width=14.0, n=n, cover=0.45, seed=seed, name="frozen ground ice", rise=True, bed=(-0.26, -0.08))
     tundra(s, rt, fh, yc, seed=seed + 6, trees=False, cut=cut["zfn"])
     tops = []
     for k, r in enumerate((-1.5, 1.3)):
-        q = cut["P"](r, H) + fh * 2.2
+        q = cut["P"](r, H) + fh * 1.7
         tops.append(s.real("house", at=(q.x, q.y, H - 0.05), yaw=math.degrees(yc) + 25 * k - 10, pick=0, height=2.4, name=f"village house {k}"))
     return cut, tops
 
@@ -480,13 +480,13 @@ def shot3():
     ground cut open under them. Performance: he swings a pickaxe into the ground and it bounces off."""
     s = D.Shot(globals(), "frozen_ground_cut_rod_stops_dead")
     s.sky("day", sun_az=-150, strength=1.0)
-    s.hero(u=0.4, height=0.16, yaw=35)
+    s.hero(u=0.36, height=0.42, yaw=35)
     rt, fh, yc = basis(s)
     s.enter((-0.35, 0.0), t1=0.14)
-    cut, tops = frozen_wall(s, rt, fh, yc, 5)
+    cut, tops = frozen_wall(s, rt, fh, yc, 5, f0=1.8)
     t0 = 0.56; rest = (0.6, 0.4, 0.05); strike = (0.8, 0.4, -0.25)
     pk, pm = held(s, "pickaxe", [(0.0, rest), (t0 - 0.36, rest), (t0 - 0.17, (0.5, 0.5, 0.28)), (t0, strike), (t0 + 0.08, strike), (t0 + 0.34, rest), (1.0, rest)],
-                  height=0.75, yaw=90, name="pickaxe", side="L", lead=1.1)
+                  height=0.95, yaw=90, name="pickaxe", side="L", lead=1.1)
     _keyrot(s, pm, [(0.0, (-10, 0, 90)), (t0 - 0.36, (-10, 0, 90)), (t0 - 0.17, (25, 0, 90)), (t0, (-70, 0, 90)), (t0 + 0.08, (-70, 0, 90)), (t0 + 0.34, (-10, 0, 90)), (1.0, (-10, 0, 90))])
     f = Vector(s.data.forward()); f = Vector((f[0], f[1], 0)).normalized()
     hit = f * 0.42; hit.z = 0.03
@@ -507,18 +507,18 @@ def shot4():
     """FEELING: dread. TECHNIQUE: CLOSE (0.42) on him at the foot of the SAME cut ground. The ice in the wall shrinks
     away, brown mud wells up round his feet, the house on top tips. Performance: the mud drives him back."""
     s = D.Shot(globals(), "thawed_block_slumps_in_his_arms")
-    s.sky("day", sun_az=40, strength=1.25)
-    s.hero(u=0.45, height=0.42, yaw=15)
+    s.sky("day", sun_az=-150, strength=1.0)
+    s.hero(u=0.24, height=0.3, yaw=30)
     rt, fh, yc = basis(s)
-    cut, tops = frozen_wall(s, rt, fh, yc, 5)
+    cut, tops = frozen_wall(s, rt, fh, yc, 5, f0=2.6, H=1.7)
     for c in cut["fill"]:
         _keyscale(s, c, [(0.0, tuple(c.scale)), (0.18, tuple(c.scale)), (0.7, tuple(v * 0.12 for v in c.scale)), (1.0, tuple(v * 0.05 for v in c.scale))])
     foot = cut["P"](0.0, 0.0) - fh * 0.5
     mud = FX.mire((foot.x, foot.y), r=4.0, level=-0.2, seed=9, name="thaw mud")
     for t_, lv in ((0.0, -0.2), (0.2, -0.2), (0.7, 0.05), (1.0, 0.1)):
         mud.location.z = lv; mud.keyframe_insert("location", frame=D._F(s.T(t_)))
-    tq = cut["P"](-1.5, 2.6) + fh * 1.0
-    tipped(s, tops[0], tq, [(0.0, 0.0, 0.0), (0.3, 0.0, 0.0), (0.8, 9.0, 0.5), (1.0, 12.0, 0.7)], name="village tip")
+    tq = cut["P"](1.3, 1.7) + fh * 0.6
+    tipped(s, tops[1], tq, [(0.0, 0.0, 0.0), (0.3, 0.0, 0.0), (0.8, 14.0, 0.5), (1.0, 19.0, 0.75)], name="village tip")
     caused(s, mud, *cut["fill"])
     s.act([(0.05, "face", "worried"), (0.5, "recoil", (0.0, -0.2)), (0.4, "face", "alarmed", 1.4)])
     nm = ["tundra ground", "frozen ground ice", "buried ice", "village house", "village tip", "thaw mud", "cutaway", "ground", "Data"]
@@ -534,7 +534,7 @@ def shot5():
     house does not rise, the jack is swallowed by the mud to its neck and the corner comes down."""
     s = D.Shot(globals(), "house_corner_jack_sinks_in_mud")
     s.sky("day", sun_az=-150, strength=1.15)
-    s.hero(u=0.27, height=0.3, yaw=42)
+    s.hero(u=0.25, height=0.42, yaw=42)
     rt, fh, yc = basis(s)
     s.enter((-0.3, 0.1), t1=0.12)
     lev = K.cyl("jack handle", (0, 0, 0.5), 0.013, 0.34, steel("jack handle steel"), rot=(0, RAD(90), math.atan2(rt.y, rt.x)), v=14)
@@ -542,7 +542,7 @@ def shot5():
     bpy.context.view_layer.update()
     f = Vector((rt.x, rt.y, 0)).normalized()
     jq = Vector((lev.location.x, lev.location.y, 0.0)) + f * 0.2
-    jack = s.real("bottle_jack", at=(jq.x, jq.y, 0.0), yaw=math.degrees(yc) + 30, height=0.8, name="bottle jack")
+    jack = s.real("bottle_jack", at=(jq.x, jq.y, 0.0), yaw=math.degrees(yc) + 30, height=1.25, name="bottle jack")
     house = s.real("house", at=(0, 0, 0), yaw=math.degrees(yc) - 12, pick=0, height=3.4, name="twitchell house")
     cs = s._extent(house); near = min(c.dot(f) for c in cs); lo = min(c.dot(fh) for c in cs)
     shift = f * (jq.dot(f) - 0.12 - near) + fh * (jq.dot(fh) + 0.06 - lo)
@@ -551,7 +551,7 @@ def shot5():
     z = tundra(s, rt, fh, yc, seed=21, sink=hollow, sr=0.9, sd=0.22)
     tipped(s, house, jq + f * 0.1, [(0.0, -8.0, 0.45), (0.34, -8.0, 0.45), (1.0, -13.0, 0.75)])
     j0 = Vector(jack.location)
-    for t_, dz in ((0.0, 0.0), (0.34, 0.0), (0.7, 0.2), (1.0, 0.36)):
+    for t_, dz in ((0.0, 0.0), (0.34, 0.0), (0.7, 0.22), (1.0, 0.42)):
         jack.location = (j0.x, j0.y, j0.z - dz); jack.keyframe_insert("location", frame=D._F(s.T(t_)))
     mud = meltwater(s, hollow, [(0.0, -0.2), (0.34, -0.18), (1.0, 0.03)], r=4.0)
     caused(s, lev, jack, mud, house)
