@@ -1,7 +1,7 @@
 {
  "schema": "shorts-rewrite-request/v1",
  "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r46",
- "filed": "2026-12-26T12:25:42Z",
+ "filed": "2026-12-26T12:28:13Z",
  "status": "open",
  "channel": "explainer",
  "slug": "school-is-not-as-evenly-spread-as-you-think",
@@ -253,8 +253,7 @@
  ],
  "judge": null,
  "prior_rejection": [
-  "still held by the gate: thesis: seg0 ('primary school enrollment') does not continue the story of the headline ('School expanded at both ends, but enrollment is not literacy') — brain: Primary enrollment doesn't address expansion at the ends nor the literacy gap.",
-  "still held by the gate: thesis: seg1 ('secondary school enrollment') does not continue the story of the headline ('School expanded at both ends, but enrollment is not literacy') — brain: Secondary enrollment alone doesn't illustrate the dual‑end expansion or the literacy mismatch."
+  "still held by the gate: thesis: seg4 ('preprimary school enrollment') does not continue the story of the headline ('School expanded at both ends, but enrollment is not literacy') — brain: The pre‑primary enrollment fact does not logically follow from the previous literacy fact; it introduces a new point rat"
  ],
  "rules": [
   "The PREMISE must be CONCRETE: the TITLE or HOOK names the story's own subject plainly (a word its topics or data are labelled with) and promises a specific surprise, threat or scale the viewer can picture. The video says the number; the hook says what it means.",
