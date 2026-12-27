@@ -3,58 +3,6 @@
     {
       "date": "20261222",
       "dry_run": false,
-      "ts": "2026-12-22T17:58:38+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 15,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 172,
-        "with_retention": 105,
-        "with_curve": 7,
-        "fetched_at": "2026-12-22T16:03:03.724507+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261222-1",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261222-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261222-3",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261222-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261222-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261222-6",
-          "ok": false,
-          "skipped": "next wave"
-        }
-      ]
-    },
-    {
-      "date": "20261222",
-      "dry_run": false,
       "ts": "2026-12-22T19:50:16+00:00",
       "feedback": {
         "snapshot": true,
@@ -5380,6 +5328,260 @@
           "slug": "clip-20261227-6",
           "ok": false,
           "skipped": "next wave"
+        }
+      ]
+    },
+    {
+      "date": "20261227",
+      "dry_run": false,
+      "ts": "2026-12-27T20:04:03+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 15,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 172,
+        "with_retention": 107,
+        "with_curve": 8,
+        "fetched_at": "2026-12-27T17:22:50.332369+00:00"
+      },
+      "brain": {
+        "ok": 16,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:tpain": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:disguisedtoast": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:alinity": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261227-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261227-2",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.55,
+              "why": "visible game glitch, unknown streamer",
+              "blind": false
+            },
+            "content": {
+              "score": 0.55,
+              "why": "GTA 6 truck flips, unknown streamer",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "TvgNobrega's Car Turns Into a Ball \ud83d\ude02"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.7,
+              "problems": [
+                "Hook line sits over the top of the tipped mixer truck at about 17-21s, partly covering the payoff, though the truck stay",
+                "Hook says 'car turned into a ball', but the sampled frames only show a cement mixer truck tipping over, so the claim may",
+                "Facecam looks much the same in most sampled frames, with little visible reaction to the crash"
+              ]
+            }
+          },
+          "took_s": 251.6
+        },
+        {
+          "slug": "clip-20261227-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261227-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261227-5",
+          "ok": true,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 141,
+                "refused_shown": 14,
+                "scouted": [
+                  {
+                    "premise": "Kai Cenat calls out Reggie's account of a late-night call, demands proof for what he is accused of, then threatens to su",
+                    "shape": "one_stream",
+                    "n": 6
+                  },
+                  {
+                    "premise": "IShowSpeed reaches the GTA 6 ending with the cops closing in, and then tminnzy's ending leaves them in disbelief too.",
+                    "shape": "multi_streamer",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Fuslie reaches 16K, and weeks later reacts as Ludwig gets there too.",
+                    "shape": "multi_streamer",
+                    "n": 3
+                  },
+                  {
+                    "premise": "CaseOh gets the fastest car in the game for a timed drive to find out what is happening with the wife in the story, and ",
+                    "shape": "one_stream",
+                    "n": 2
+                  },
+                  {
+                    "premise": "In a GTA roleplay, a huge bill pushed by the orange-suited gang leaves Vanilla more and more baffled until Vanilla scold",
+                    "shape": "one_stream",
+                    "n": 3
+                  }
+                ],
+                "vod_arcs": 305,
+                "moments": 40,
+                "candidates": 498,
+                "pool": 2792,
+                "pool_with_vod": 1947,
+                "arc_sizes": [
+                  2,
+                  6,
+                  3,
+                  3,
+                  2,
+                  2,
+                  4,
+                  2,
+                  2,
+                  5
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel",
+                  "outcome": "already_refused",
+                  "why": "2026-12-22: the approved edit, rendered: rendered 21s, outside the 25-90s story band"
+                }
+              ]
+            }
+          },
+          "took_s": 1090.3
+        },
+        {
+          "slug": "clip-20261227-6",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.55,
+              "why": "flirty hook, known name, vague",
+              "blind": false
+            },
+            "content": {
+              "score": 0.52,
+              "why": "GTA 6 towel joke, little happens",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Fuslie Gets Asked For A Drop The Towel Button \ud83d\ude33"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.86,
+              "problems": [
+                "Minor: around 20.7s the game character is mostly out of frame, with only the head at the lower left",
+                "Minor: the hook line sits over in-game button prompts around 6.9-10.9s"
+              ]
+            }
+          },
+          "took_s": 236.5
         }
       ]
     }
