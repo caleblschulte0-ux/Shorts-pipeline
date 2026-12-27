@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r31",
+  "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
+  "by": "chatgpt",
+  "written_at": "2026-12-27T12:18:36Z",
+  "title": "Why infant mortality cannot tell us about maternal risk, tuberculosis or tobacco use",
+  "hook": "At birth, the baby’s chance of survival isn’t the mother’s chance.",
+  "closing": "Before comparing health risks, ask who is counted and how long they’re followed.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "tuberculosis incidence",
+      "say": "Tuberculosis incidence fell to 131 per hundred thousand people. This counts disease across the population, not deaths at birth."
+    },
+    {
+      "topic": "infant mortality",
+      "say": "Infant mortality fell to 27.7 per thousand live births. Here a risk applies to babies in their first year."
+    },
+    {
+      "topic": "maternal risk",
+      "say": "Belarus had a lifetime maternal death risk of one in 96,213. The person and the time period both change."
+    },
+    {
+      "topic": "tobacco use",
+      "say": "Tobacco use fell to 20.3 percent of adults. Unlike those death measures, this tracks how common an exposure is."
+    }
+  ]
+}
