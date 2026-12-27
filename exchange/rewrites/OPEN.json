@@ -1,21 +1,11 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-27T12:28:46Z",
+ "updated": "2026-12-27T12:31:38Z",
  "open": [
-  {
-   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r47",
-   "slug": "school-is-not-as-evenly-spread-as-you-think",
-   "filed": "2026-12-27T12:28:38Z",
-   "why": [
-    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
-   ],
-   "request": "exchange/rewrites/20261227/school-is-not-as-evenly-spread-as-you-think__785e1c40_r47.request.json",
-   "answer_path": "exchange/rewrites/20261227/school-is-not-as-evenly-spread-as-you-think__785e1c40_r47.answer.json"
-  },
   {
    "id": "secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r8",
    "slug": "secondary-school-enrollment-is-2-0x-higher-than-in-1972",
-   "filed": "2026-12-27T12:28:38Z",
+   "filed": "2026-12-27T12:31:38Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, surprising hook that frames a specific, picture‑able conflict or scale for the viewer."
    ],
@@ -23,21 +13,9 @@
    "answer_path": "exchange/rewrites/20261227/secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r8.answer.json"
   },
   {
-   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r43",
-   "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
-   "filed": "2026-12-27T12:28:37Z",
-   "why": [
-    "narration: beat 1 reads off 3 numbers: say one, and what it means",
-    "narration: beat 2 reads off 2 numbers: say one, and what it means",
-    "narration: beat 3 reads off 3 numbers: say one, and what it means"
-   ],
-   "request": "exchange/rewrites/20261227/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r43.request.json",
-   "answer_path": "exchange/rewrites/20261227/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r43.answer.json"
-  },
-  {
    "id": "pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r9",
    "slug": "pol3-immunization-is-4-6x-higher-than-in-1980",
-   "filed": "2026-12-27T12:28:37Z",
+   "filed": "2026-12-27T12:31:37Z",
    "why": [
     "narration: beat 1 reads off 5 numbers: say one, and what it means",
     "narration: beat 2 reads off 3 numbers: say one, and what it means",
@@ -47,19 +25,31 @@
    "answer_path": "exchange/rewrites/20261227/pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r9.answer.json"
   },
   {
-   "id": "feet-are-getting-bigger__2eff01d1_r6",
-   "slug": "feet-are-getting-bigger",
-   "filed": "2026-12-27T12:28:36Z",
+   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r47",
+   "slug": "school-is-not-as-evenly-spread-as-you-think",
+   "filed": "2026-12-27T12:31:37Z",
    "why": [
-    "premise: brain: The pitch is vague and lacks a concrete, surprising hook or clear stakes for the viewer beyond generic trends."
+    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
    ],
-   "request": "exchange/rewrites/20261227/feet-are-getting-bigger__2eff01d1_r6.request.json",
-   "answer_path": "exchange/rewrites/20261227/feet-are-getting-bigger__2eff01d1_r6.answer.json"
+   "request": "exchange/rewrites/20261227/school-is-not-as-evenly-spread-as-you-think__785e1c40_r47.request.json",
+   "answer_path": "exchange/rewrites/20261227/school-is-not-as-evenly-spread-as-you-think__785e1c40_r47.answer.json"
+  },
+  {
+   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r43",
+   "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+   "filed": "2026-12-27T12:31:36Z",
+   "why": [
+    "narration: beat 1 reads off 3 numbers: say one, and what it means",
+    "narration: beat 2 reads off 2 numbers: say one, and what it means",
+    "narration: beat 3 reads off 3 numbers: say one, and what it means"
+   ],
+   "request": "exchange/rewrites/20261227/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r43.request.json",
+   "answer_path": "exchange/rewrites/20261227/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r43.answer.json"
   },
   {
    "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r32",
    "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
-   "filed": "2026-12-27T12:28:35Z",
+   "filed": "2026-12-27T12:31:35Z",
    "why": [
     "thesis: seg1 ('Tuberculosis cases cured') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Discusses tuberculosis cures, which does not support or explain the headline about Congo's malaria case numbers.",
     "thesis: seg2 ('Life expectancy despite malaria') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Focuses on life expectancy improvements, not directly proving the malaria case claim."
@@ -68,9 +58,19 @@
    "answer_path": "exchange/rewrites/20261227/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r32.answer.json"
   },
   {
+   "id": "feet-are-getting-bigger__2eff01d1_r6",
+   "slug": "feet-are-getting-bigger",
+   "filed": "2026-12-27T12:31:35Z",
+   "why": [
+    "premise: brain: The pitch is vague and lacks a concrete, surprising hook or clear stakes for the viewer beyond generic trends."
+   ],
+   "request": "exchange/rewrites/20261227/feet-are-getting-bigger__2eff01d1_r6.request.json",
+   "answer_path": "exchange/rewrites/20261227/feet-are-getting-bigger__2eff01d1_r6.answer.json"
+  },
+  {
    "id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r20",
    "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
-   "filed": "2026-12-27T12:28:34Z",
+   "filed": "2026-12-27T12:31:34Z",
    "why": [
     "narration: beat 1 reads off 2 numbers: say one, and what it means",
     "narration: beat 2 reads off 2 numbers: say one, and what it means",
@@ -82,7 +82,7 @@
   {
    "id": "cohabitation-overtakes-marriage__a21de2eb_r2",
    "slug": "cohabitation-overtakes-marriage",
-   "filed": "2026-12-27T12:28:34Z",
+   "filed": "2026-12-27T12:31:34Z",
    "why": [
     "thesis: seg2 ('Living Together Older') does not continue the story of the headline ('Living Together Replaced Marriage At Both Ends Of Adulthood') — brain: Introduces older‑adult cohabitation as a separate fact rather than a consequence or contrast of the previous beat"
    ],
@@ -92,7 +92,7 @@
   {
    "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r32",
    "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
-   "filed": "2026-12-27T12:28:33Z",
+   "filed": "2026-12-27T12:31:33Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stake for viewers."
    ],
@@ -100,14 +100,14 @@
    "answer_path": "exchange/rewrites/20261227/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r32.answer.json"
   },
   {
-   "id": "frog-fungus-mass-extinction__a0af0679",
+   "id": "frog-fungus-mass-extinction__a0af0679_r1",
    "slug": "frog-fungus-mass-extinction",
-   "filed": "2026-11-28T15:29:36Z",
+   "filed": "2026-12-27T12:31:33Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, surprising hook that gives viewers a clear stake or unexpected twist."
    ],
-   "request": "exchange/rewrites/20261128/frog-fungus-mass-extinction__a0af0679.request.json",
-   "answer_path": "exchange/rewrites/20261128/frog-fungus-mass-extinction__a0af0679.answer.json"
+   "request": "exchange/rewrites/20261227/frog-fungus-mass-extinction__a0af0679_r1.request.json",
+   "answer_path": "exchange/rewrites/20261227/frog-fungus-mass-extinction__a0af0679_r1.answer.json"
   },
   {
    "id": "united-states-beats-everyone-on-military-expenditure-by-5-0x__81714379",
