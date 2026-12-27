@@ -236,6 +236,33 @@ class Shot:
         if fv < face_v: print(f"TITLE shot {self.G.get('SHOT')}: his face moved from {face_v:.2f} to {fv:.2f} of the frame, under the hook title", flush=True)
         return d
 
+    def _ground_feet(self, r0=0.32, r1=0.8):
+        """THE GROUND MEETS HIS FEET (the judge and three looks, 2026-12-26/27, of a story whose ground had slumped
+        hollows and a cut bank: "Data's feet appear to float above the mud", "his feet hover above their shadow"). He
+        stands at height 0 wherever he goes, so wherever he goes the story's own ground is brought to 0: every vertex
+        of a still ground mesh within r0 of his path is set level, easing back to the story's shape by r1. A keyed
+        sheet (rising mud, water) is the story's to place and is left alone."""
+        try:
+            d = self.data; f1 = max(2, _F(self.DUR)); path = []
+            for f in range(1, f1 + 1, 5):
+                self.sc.frame_set(f); q = d.pos(); path.append((q.x, q.y))
+            self.sc.frame_set(1)
+            moved = 0; worst = 0.0
+            for o in bpy.data.objects:
+                if o.type != 'MESH' or o.animation_data is not None or o.parent is not None: continue
+                n = o.name.lower()
+                if "ground" not in n or n.startswith("far land") or len(o.data.vertices) < 400: continue
+                M = o.matrix_world; Mi = M.inverted()
+                for v in o.data.vertices:
+                    w = M @ v.co
+                    dd = min(math.hypot(w.x - px, w.y - py) for px, py in path)
+                    if dd >= r1 or abs(w.z) < 0.004 or abs(w.z) > 0.6: continue      # a wall or a pit is scenery, not his footing
+                    k = 1.0 if dd <= r0 else 1.0 - (dd - r0) / (r1 - r0); k = k * k * (3 - 2 * k)
+                    worst = max(worst, abs(w.z) * k); w.z *= (1.0 - k); v.co = Mi @ w; moved += 1
+                if moved: o.data.update()
+            print(f"GROUNDED {self.name}: {moved} ground points brought to his feet (most {worst * 100:.0f} cm)", flush=True)
+        except Exception as _e: print(f"GROUNDED {self.name}: not done ({_e})", flush=True)
+
     def _foreground(self):
         """THE GROUND IN FRONT OF HIM IS NOT A BLANK STRIP. Through a long lens the near ground is out of focus, and a
         soft bare strip across the bottom of every frame is the blank page again (the bare-set check measured it as the
@@ -1160,6 +1187,7 @@ class Shot:
         d.finish()
         self._key_tethers()
         self.cam.data.dof.focus_distance = (d.pos() + Vector((0, 0, 0.5)) - self.C).length
+        self._ground_feet()
         self._balance()
         if getattr(self, "_far", None) is not None:          # the hills carry trees, set on them once the horizon has its height
             try:

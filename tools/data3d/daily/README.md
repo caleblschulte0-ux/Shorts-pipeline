@@ -454,3 +454,11 @@ hollow of the set's ground and key its `location.z` up so it wells up and spread
 it so the thing is swallowed. Name it in `caused()`: the thaw moves it, not a hand.
 `FX.cutaway(..., bed=(lo, hi))` sets how deep the fill sits in the face; ice blocks at the default stood proud and
 read as "chunks hanging in mid-air", `bed=(-0.34, -0.14)` beds them.
+
+## The ground meets his feet (2026-12-27)
+
+Data stands at height 0 wherever he goes, and a story's ground rolls, slumps and is cut. The judge said of three
+renders "his feet hover above their shadow". `Shot.done()` now levels the story's own still ground under his whole
+path (`_ground_feet`: flat within 0.32 m, easing back to the story's shape by 0.8 m) and logs `GROUNDED <shot>`.
+A story needs nothing: give the ground whatever relief it wants. A keyed sheet (rising mud, water) is left alone,
+so keep its level at or under 0 where he stands, or let it rise over his shoes on purpose.
