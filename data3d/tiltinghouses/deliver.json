@@ -2,13 +2,14 @@
   "deliver": false,
   "why": "83 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
   "fixes": [
-    "Reframe seg0 from inside the kitchen so the mascot's knees pass the low window.",
-    "Give the mascot a job in seg2, such as trying to hold an ice chunk in the wall as it melts away in his hands.",
-    "Enlarge the jack, seat its head under the house beam and connect the handle to both the jack and his grip.",
-    "Embed the seg1 ice in the soil as solid veins and make the pickaxe visibly bounce off with chips flying."
+    "Restage seg0 from inside the kitchen with only Data's knees and shoes passing the low window, then have him bend down to look in.",
+    "Plant Data's feet on the ground with a contact shadow in seg0 and keep him clear of the wall.",
+    "Embed the seg1 ice in the soil as veins and lenses, and have the pickaxe visibly bounce off.",
+    "Make the hook house drop a clear step in the first second, with mud splashing on the low side.",
+    "Match the house's sinking depth between the hook and seg0 so the timeline makes sense."
   ],
   "best_take": {
-    "run": "51992360401",
+    "run": "52020698947",
     "verdict": "ship",
     "score": 83
   }
