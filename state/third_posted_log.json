@@ -30637,13 +30637,68 @@
       "ts": "2026-12-26T22:56:55.097879+00:00"
     },
     "clip-20261227-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/ishowspeed/clip/CuteProductiveTitanCmonBruh-DMZXhRxSG2aNyEIJ",
-      "story_key": null,
-      "streamer": "ishowspeed",
+      "url": "https://youtube.com/shorts/EJHp2RiJwVA",
       "title": "IShowSpeed Plays The GTA 6 Ending As The Cops Close In",
       "kind": "twitch_clip",
-      "ts": "2026-12-27T11:39:00.925286+00:00",
+      "ts": "2026-12-27T11:39:10.262101+00:00",
+      "uploaded_at": "2026-12-27T11:39:10.262118+00:00",
+      "publish_at": "2026-12-27T17:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261227-ishowspeed-plays-the-gta-6-ending-as-the-cops-cl-a4ff69c6",
+        "tiktok": "queued for 2026-12-27T17:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/CuteProductiveTitanCmonBruh-DMZXhRxSG2aNyEIJ",
+      "streamer": "ishowspeed",
+      "series": "chaos",
+      "hook": "Speed hits the bad part of GTA 6 \ud83d\ude33",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2306,
+      "banger": 0.68,
+      "cut": {
+        "start": 4.3,
+        "end": 27.6
+      },
+      "director_cut": true
+    },
+    "rejected-moderngleamingdragonfruittoospicy-li8triqheb7pafui": {
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/ModernGleamingDragonfruitTooSpicy-li8tRiQhEb7PaFuI",
+      "streamer": "ohnepixel",
+      "title": "That was interesting",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.05 < 0.35 (game nudity, would be age-restricted)",
+      "ts": "2026-12-27T11:39:53.025927+00:00"
+    },
+    "rejected-headstrongboxycasettepermasmug-w7h6i7tquf8freos": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/HeadstrongBoxyCasettePermaSmug-W7H6I7tQuF8freOS",
+      "streamer": "jynxzi",
+      "title": "Jynxzi Chess: Opponent Hangs A Bishop, Hikaru Blundermura \ud83d\udc80",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Framing failed: the sharp picture is a thin widescreen strip filling only about a third of the 9:16 canvas, not about th; vision: The full desktop is left in (browser bar, sidebar, move list, taskbar) instead of cropping to the board and facecam, so ; vision: The clip ends on a Draw/stalemat",
+      "ts": "2026-12-27T11:42:52.754083+00:00"
+    },
+    "rejected-wealthystrangeherdcoolstorybro-uqyonw44dqg8ebtn": {
+      "source_url": "https://www.twitch.tv/fuslie/clip/WealthyStrangeHerdCoolStoryBro-uQyonW44dqg8eBTN",
+      "streamer": "fuslie",
+      "title": "Fuslie lost CS rank??!!",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (calm rank talk, static menu)",
+      "ts": "2026-12-27T11:43:37.804329+00:00"
+    },
+    "clip-20261227-3": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/jinnytty/clip/DreamyHotClipzNomNom-7-kAy8cNGDLmV5Kv",
+      "story_key": null,
+      "streamer": "jinnytty",
+      "title": "Jinnytty Sees A Sea Of Clouds From The Mountain Top \u2601\ufe0f",
+      "kind": "twitch_clip",
+      "ts": "2026-12-27T11:48:42.372672+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
