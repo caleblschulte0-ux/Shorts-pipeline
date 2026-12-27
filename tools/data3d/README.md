@@ -15,6 +15,11 @@ Director rules (caaleb): pose for the ONE camera that sees it (Crash Bandicoot /
 cart handle is one straight line shoulder to handle end, measured every frame, never eyeballed. Still for approval
 before any clip; a fast every-10th-frame test pass viewed at full size before any full render.
 
+That every-10th-frame test pass is now made by `qa/contact_sheet.py`: give it an mp4 or a frame folder (`--every N`,
+default 10) and it writes each Nth frame as a PNG at full source resolution plus `sheet.png`, a 4-wide grid with the
+frame number and timecode burned under every tile, and prints the frame count. `qa/test_contact_sheet.py` proves it on
+a synthetic clip (ffmpeg and Pillow only, no Blender).
+
 ## Making the next 3D short (the system as of the second short, 2026-11-12)
 
 caaleb, 2026-11-12: "get it done without me having to say anything, and then for me to give it my stamp of approval."
