@@ -3,7 +3,7 @@ bed and mix (studio_render._build_soundtrack), the hook on screen from frame one
 usage: python assemble.py FRAMEDIR NARRDIR MAIN_CHECKOUT OUT.mp4"""
 import json, subprocess, sys, os, re
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1])); from clock import FPS   # the one clock
+sys.path.insert(0, str(Path(__file__).resolve().parents[1])); from clock import FPS, looped, LOOP_TAIL_S   # the one clock
 frames, narr, main, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4])
 sys.path.insert(0, str(main)); sys.path.insert(0, str(main / "data_learning"))
 import studio_render as sr
@@ -32,7 +32,12 @@ def speech_end(wav):
 
 BURST_S, TAIL_S, FADE_S = 0.3, 0.9, 0.7      # trailing noise; music after the last word; the fade out at the end
 n = len(list(frames.glob("f*.png"))); said = speech_end(narr / "narration.wav")
-total = max(n / FPS, said + TAIL_S)           # never end on the voice: the picture holds its last frame if it must
+_sp = os.environ.get("STORY_SCRIPT")
+LOOP = looped(json.load(open(_sp))) if _sp and Path(_sp).exists() else False
+# A LOOPED story (clock.looped) ends ON its last word: the last line runs into the first, so a held frame, a second of
+# music and a fade would be the seam. Every other story never ends on the voice: the picture holds its last frame.
+total = said + LOOP_TAIL_S if LOOP else max(n / FPS, said + TAIL_S)
+if LOOP: FADE_S = 0.06; print(f"LOOP: the cut ends {LOOP_TAIL_S}s after the last word, at {total:.2f}s, with no fade", flush=True)
 clean = work / "narration_clean.wav"         # the voice up to its last word, then silence to the end
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(narr / "narration.wav"), "-af",
                 f"atrim=0:{said + 0.06:.3f},afade=t=out:st={said - 0.02:.3f}:d=0.08,apad=whole_dur={total:.3f}", str(clean)],

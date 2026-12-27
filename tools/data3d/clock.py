@@ -32,3 +32,16 @@ def span(windows, shot):
 def total(windows):
     """frames in the whole video"""
     return int(round((windows[-1][1] + TAIL_S) * FPS)) + 1
+
+
+# THE VIDEO LOOPS (caaleb 2026-12-27: "let's just start being one of those channels that does like and that's why at
+# the end. So like perfectly loop to the beginning", then "maybe not always, that's why, but whatever fits the loop").
+# A story picked on or after LOOP_SINCE (or with "ending": "loop") ends on a last line that runs straight into its
+# first line as one sentence; there is no comment question, and the cut ends on the last word (story/assemble.py) so
+# the replay starts in the same breath. store/story_gate.py holds the words to it.
+LOOP_SINCE = "2026-12-27"
+LOOP_TAIL_S = 0.12
+
+
+def looped(script):
+    return script.get("ending") == "loop" or str((script.get("pick") or {}).get("date", "")) >= LOOP_SINCE

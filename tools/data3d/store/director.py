@@ -238,6 +238,56 @@ class Shot:
         if fv < face_v: print(f"TITLE shot {self.G.get('SHOT')}: his face moved from {face_v:.2f} to {fv:.2f} of the frame, under the hook title", flush=True)
         return d
 
+    def person(self, name, at, yaw=0.0, skin="#A9744A", coat="#3F5A3A", size=1.0, drop=("Glass", "Frame", "Lens", "Tie", "Pen", "Bridge", "Temple")):
+        """SOMEONE ELSE IN THE STORY, one of Data's own kind (caaleb 2026-12-27: "who the fuck is this Wendell
+        Twitchell? ... show him, or our version of him, whatever, right away ... Add some ethos"). The man or woman a
+        line names stands in the picture as a second character built from the same body as Data, in their own skin
+        and coat colour, a little bigger or smaller (`size`), and plays like him: the returned character takes
+        look_at(point, t), perform(emotion, t), walk_to((x, y), t0, t1), turn_to(yaw, t0, t1). Scanned people were
+        tried first: every free one is a stiff low-poly figure with its arms out, and reads as a toy next to him.
+        at: (x, y) on the ground; yaw: degrees, 0 faces the lens side like hero()'s."""
+        import character as CH
+        base = ('Data / teal', 'Coat / warm ivory', 'Frames / charcoal', 'Eyes / ivory', 'Pupils / deep charcoal')
+        held = {}
+        for n in base:
+            m = bpy.data.materials.get(n)
+            if m is not None: held[n] = m; m.name = n + " (his)"
+        before = set(bpy.data.objects); was = {}
+        for o in before: was[o] = o.name; o.name = "~" + o.name          # his parts keep their names free for the new body's
+        p = CH.load(self.sc)
+        for o in set(bpy.data.objects) - before: o.name = f"{name} {o.name}"
+        for o, n in was.items(): o.name = n
+        for n in base:
+            m = bpy.data.materials.get(n)
+            if m is not None: m.name = f"{name} / {n.split(' / ')[0].lower()}"
+        for n, m in held.items(): m.name = n
+        def tint(m, hx):
+            c = K.rgb(hx) if hasattr(K, "rgb") else tuple(int(hx[i:i + 2], 16) / 255.0 for i in (1, 3, 5))
+            c = tuple(x ** 2.2 for x in c[:3]) + (1.0,)
+            m.diffuse_color = c
+            if m.use_nodes:
+                for nd in m.node_tree.nodes:
+                    if nd.type == 'BSDF_PRINCIPLED': nd.inputs["Base Color"].default_value = c
+        for o in set(bpy.data.objects) - before:
+            if o.type == 'MESH':
+                for sl in o.material_slots:
+                    m = sl.material
+                    if m is None: continue
+                    if m.name == f"{name} / data": tint(m, skin)
+                    elif m.name == f"{name} / coat": tint(m, coat)
+                if o.name == f"{name} Lips" and o.material_slots and o.material_slots[0].material is not None:
+                    c_ = [int(skin[i:i + 2], 16) for i in (1, 3, 5)]            # his own lips: a darker shade of his own skin, not Data's teal
+                    tint(o.material_slots[0].material, "#%02X%02X%02X" % tuple(int(v * 0.55) for v in c_))
+        mine = sorted(o.name[len(name) + 1:] for o in set(bpy.data.objects) - before)
+        print(f"PERSON {name}: parts " + ", ".join(mine), flush=True)
+        for o in set(bpy.data.objects) - before:                   # not Data's twin: no glasses, tie or pen unless the story keeps them
+            if any(o.name[len(name) + 1:].startswith(k) for k in drop): o.hide_render = True; o.hide_viewport = True
+        p.place(float(at[0]), float(at[1]), yaw)
+        if abs(size - 1.0) > 1e-3: p.arm.scale = tuple(v * size for v in p.arm.scale)
+        self._people = getattr(self, "_people", []) + [p]
+        bpy.context.view_layer.update()
+        return p
+
     def through(self, at, look, lens=35.0, fstop=8.0):
         """THE LENS STANDS SOMEWHERE ELSE AND LOOKS AT THE WORLD THROUGH SOMETHING: inside a room looking out of its
         window at him passing, down a pipe, from under a table. hero() frames every shot on his face; this replaces
@@ -502,13 +552,14 @@ class Shot:
         that no s.move(by=...) gave a cause: a prop moving by itself"""
         caused = set(self.grips) | getattr(self, "_caused", set())
         arm = self.data.arm if self.data is not None else None
+        arms = {arm} | {p_.arm for p_ in getattr(self, "_people", [])}        # the others in the story move themselves, as he does
         cand = [o for o in bpy.context.scene.objects if o.type in ('MESH', 'EMPTY', 'FONT', 'CURVE') and o.name not in caused
-                and o.animation_data and o.animation_data.action and o != arm and o.parent != arm and not o.name.startswith("debris")
+                and o.animation_data and o.animation_data.action and o not in arms and o.parent not in arms and not o.name.startswith("debris")
                 and not any(w in o.name.lower() for w in ("dust", "smoke", "fire", "steam", "flash", "glow", "puff"))]
         def ancestors(o):
             while o.parent is not None: o = o.parent; yield o
         names = {o.name for o in cand}
-        cand = [o for o in cand if not any(a.name in caused or a.name in names or a == arm for a in ancestors(o))]   # a part rides its parent: the parent answers for it
+        cand = [o for o in cand if not any(a.name in caused or a.name in names or a in arms for a in ancestors(o))]   # a part rides its parent: the parent answers for it
         if not cand: return []
         first = {}; far = {}
         for f in range(1, self.NF + 1, 3):                      # sampled the way the render sees it (Blender 5's layered actions have no flat fcurves)
@@ -1206,6 +1257,8 @@ class Shot:
             except Exception as _e: print(f"FAR LAND {self.name}: not built ({_e})", flush=True)
         d.alive(0.0, self.DUR + 0.3)
         d.finish()
+        for k_, p_ in enumerate(getattr(self, "_people", [])):       # the others in the story live and breathe like him
+            p_.alive(0.0, self.DUR + 0.3, seed=7 + k_); p_.finish()
         self._key_tethers()
         self.cam.data.dof.focus_distance = (d.pos() + Vector((0, 0, 0.5)) - self.C).length
         thr = getattr(self, "_through", None) is not None

@@ -474,3 +474,23 @@ his walk. Lessons from the first one (tiltinghouses shot 2): a lens ABOVE the wi
 fails); put it at sill height looking level so the land and the neighbours show behind his legs, and let the window HEAD
 crop him. A plastered wall reads as a blank card (EMPTY): use a plank texture, light it (lamp 150), stand scanned things
 on the sill. Give the story's ground a `cut` that drops it under the room, or mud fills the kitchen.
+
+## The video loops, and the opening shows who it is about (caaleb, 2026-12-27)
+
+**The ending loops.** *"let's just start being one of those channels that does like and that's why at the end. So like
+perfectly loop to the beginning"*, then *"maybe not always, that's why, but whatever fits the loop."* A story picked
+from 2026-12-27 on (or with `"ending": "loop"`) has NO comment question: its last line is left open and runs straight
+into line 1 as one sentence ("...and that is why" + "Wilson Twitchell's house is sinking"). `clock.looped` is the one
+rule; `story_gate` refuses a last line ending on "?" and asks every cold reader `loops` (last line then line 1, read
+aloud, one sentence or it fails); `story/assemble.py` ends the cut on the last word with no held frame and no fade.
+Write line 1 and the last line TOGETHER. Stage the last shot so its final frame can cut to shot 1's first.
+
+**The opening shows who the first line names.** *"who the fuck is this Wendell Twitchell? ... show him, or our version
+of him, whatever, right away ... This is Wendell Twitchell, and his house is sinking ... maybe even show his house
+behind him sinking right away ... Add some ethos"*, and *"I don't want you to we're always going to open with a
+person's face. No, it's just, like, the concept."* When line 1 names a person, they are IN the first frame, close,
+looking at us, with the event already happening behind them, and the line introduces them ("This is ..., and ...").
+`s.person(name, at, yaw, skin=, coat=, size=)` is that person: a second character of Data's own kind, who takes
+`look_at`, `perform`, `walk_to`, `turn_to`. For the close version put the lens on them with `s.through` and let Data do
+the event behind. When line 1 names a place or a thing, the same idea holds with no person: that thing fills the
+first frame, doing what the line says. It is a concept, not a rule to open on a face.

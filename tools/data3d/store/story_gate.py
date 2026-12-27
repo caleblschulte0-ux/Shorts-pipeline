@@ -42,6 +42,7 @@ problems(story, script) lists what fails; store/shots.py refuses to build a shot
 """
 import hashlib, json, os, re, subprocess, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1])); from clock import looped   # the video loops (clock.py)
 
 STORIES = Path(__file__).resolve().parents[1] / "stories"
 NAME = "story_verdict.json"
@@ -61,9 +62,7 @@ LINES:
 Answer honestly:
 - retell: the story in ONE sentence, as you would tell a friend. If all you can say is "a few facts about X", say that.
 - twist: the moment a viewer did not see coming (empty string if there is none).
-- payoff: does the last beat pay off what the TITLE and the first line promised? Say how, or why not. The last line
-  ENDS on a short question to the viewer: that is this channel's required comment prompt (the operator's rule), not
-  a dodge. Judge the payoff on the words BEFORE that question, and never count the question itself against it.
+- payoff: does the last beat pay off what the TITLE and the first line promised? Say how, or why not. {ending_note}
 - chain: does every line follow from the one before (it happens BECAUSE of it, or it turns AGAINST it)? Name any line
   that is just "and here is another fact".
 - cut: every line (by number) that could be cut without the story losing anything (trivia, a tangent).
@@ -195,6 +194,11 @@ def story_problems(script):
     out = [f"brief: no {k!r}: write the idea brief before any line (belief: what a viewer assumes; surprise: what is "
            f"really true; question: the ONE thing the opening makes them wait to find out; payoff: the line that answers it)"
            for k in BRIEF if not str(b.get(k, "")).strip()]
+    if looped(script) and lines:
+        last = str(lines[-1]).strip()
+        if last.endswith("?"):
+            out.append("the video LOOPS: the last line may not end on a question to the viewer; leave it open so it runs "
+                       "straight into line 1 (\"...and that is why\" + line 1, or whatever joins them into one sentence)")
     hooks = [str(h).strip() for h in b.get("hooks") or [] if str(h).strip()]
     if len({h.lower() for h in hooks}) < HOOKS_MIN:
         out.append(f"brief: {len(set(h.lower() for h in hooks))} hook concepts: write {HOOKS_MIN} DIFFERENT ones (a threat, a "
@@ -215,6 +219,18 @@ def story_problems(script):
                        f"thing the viewer does not know yet, not the headline again with a date on it")
     return out
 
+
+ENDING_QUESTION = """The last line
+  ENDS on a short question to the viewer: that is this channel's required comment prompt (the operator's rule), not
+  a dodge. Judge the payoff on the words BEFORE that question, and never count the question itself against it."""
+ENDING_LOOP = """The video
+  LOOPS: the last line is left open on purpose and runs straight into line 1 when the video replays (for example it
+  ends "...and that is why" and line 1 follows). That is the channel's ending (the operator's rule), not a dodge:
+  judge the payoff on what the story has shown by then, and never count the open last sentence against it."""
+LOOP_NOTE = """
+- loops: read the LAST line and then line 1 straight after it, aloud, as one breath. true if they join into one
+  natural sentence, so a viewer hears the video restart without a seam; false if the last line stops dead, asks a
+  question, or line 1 does not follow from it."""
 
 STORY_NOTE = """
 - loop: the ONE question line 1 leaves a stranger waiting to have answered (not "what happens next" in general: the
@@ -351,7 +367,7 @@ def problems(story, script):
     return out
 
 
-def parse(text, lines=None, ground=False, story=False):
+def parse(text, lines=None, ground=False, story=False, loop=False):
     """a cold reader's answer, with the pass decided by code. `lines` is how many spoken lines it was asked about: when
     given, it must have named a picture for every one (a verdict written before 2026-11-25 has none; it stands for the
     script it is keyed to, and the next change to a word asks the question)"""
@@ -392,8 +408,10 @@ def parse(text, lines=None, ground=False, story=False):
                            "the story gives its payoff away early or never pays it off")
         if v.get("repeats"):
             why.append(f"lines {v.get('repeats')} only say an earlier line again")
-        if v.get("generic_question") is True:
+        if v.get("generic_question") is True and not loop:
             why.append("the closing question could end any video: ask the one only this story can ask")
+        if loop and v.get("loops") is not True:
+            why.append("the last line does not run into the first: read aloud, last line then line 1 must be one sentence (the video loops)")
         if why:
             v["pass"] = False
             v["problems"] = list(v.get("problems") or []) + why
@@ -403,8 +421,11 @@ def parse(text, lines=None, ground=False, story=False):
 def prompt_for(script):
     """what a cold reader is asked about this script"""
     lines = "\n".join(f"{i + 1}. {l}" for i, l in enumerate(script["lines"]))
-    prompt = PROMPT.format(title=script.get("title", ""), lines=lines, bar=PASS,
-                           grounded_note=(GROUNDED_NOTE if grounded(script) else "") + (STORY_NOTE if storied(script) else ""))
+    lp = looped(script)
+    prompt = PROMPT.format(title=script.get("title", ""), lines=lines, bar=PASS, ending_note=ENDING_LOOP if lp else ENDING_QUESTION,
+                           grounded_note=(GROUNDED_NOTE if grounded(script) else "") + (STORY_NOTE if storied(script) else "")
+                           + (LOOP_NOTE if lp else ""))
+    if lp: prompt = prompt.replace('"score": n,', '"loops": true|false, "score": n,', 1)
     if storied(script):
         prompt = prompt.replace('"learned": "...", "score": n,', '"learned": "...", "loop": "...", "answered_at": n, '
                                 '"repeats": [n, ...], "generic_question": true|false, "score": n,')
@@ -421,7 +442,7 @@ def judge(story, runs=RUNS):
     cmd = ["claude", "-p", prompt, "--model", os.environ.get("STORY_GATE_MODEL", "opus"), "--output-format", "text"]
     procs = [subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for _ in range(runs)]
     vs = [v for v in (parse(p.communicate(timeout=600)[0], lines=len(script["lines"]), ground=grounded(script),
-                            story=storied(script)) for p in procs) if v]
+                            story=storied(script), loop=looped(script)) for p in procs) if v]
     return settle(story, script, vs)
 
 
@@ -435,7 +456,7 @@ def settle(story, script, vs):
     v["scores"] = [int(x.get("score") or 0) for x in vs]
     # every reader's lists, not just the median's: a writer has to tell a line ALL readers flag from one reader's flag
     v["panel"] = [{k: x.get(k) for k in ("score", "pass", "cut", "physical", "unshowable", "stiff", "loop", "answered_at",
-                                         "repeats", "generic_question")} for x in vs]
+                                         "repeats", "generic_question", "loops")} for x in vs]
     v["key"] = key(script)
     (STORIES / story / NAME).write_text(json.dumps(v, indent=1, ensure_ascii=False) + "\n")
     return v
@@ -446,7 +467,7 @@ def record(story, files):
     prompt_for() to cold readers itself): each file is one reader's raw answer, parsed and settled by the same code.
     RUNS readers at least, or nothing is written."""
     script = json.loads((STORIES / story / "script.json").read_text())
-    vs = [v for v in (parse(Path(f).read_text(), lines=len(script["lines"]), ground=grounded(script), story=storied(script))
+    vs = [v for v in (parse(Path(f).read_text(), lines=len(script["lines"]), ground=grounded(script), story=storied(script), loop=looped(script))
                       for f in files) if v]
     if len(vs) < RUNS:
         raise SystemExit(f"STORY GATE: {len(vs)} readable answers, {RUNS} needed: nothing written")
