@@ -11,7 +11,7 @@
 | argument | 5 | 0.04 |
 | jumpscare | 4 | 0.0 |
 | clutch | 2 | 0.115 |
-| win | 2 | 0.03 |
+| win | 2 | 0.025 |
 
 Excluded from the content-mix comparison (unclassified / non-series structure):
 
