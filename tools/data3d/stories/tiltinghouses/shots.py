@@ -446,12 +446,11 @@ def shot2():
     yw = -0.45; dz = -0.68
     s.room(floor="wood_floor", wall="weathered_planks", tint=None, w=(-1.3, 1.1), d=(-3.0, yw), h=1.75, window=(-0.36, 0.16), sill=(0.42, 0.57), z=dz, sun_az=60, lamp=150.0)
     s.hero(u=0.5, height=0.3, yaw=90)
-    s.enter((-0.8, 0.0), t1=0.5)
+    s.enter((-0.8, 0.0), t0=0.34, t1=0.8)                 # his legs are IN the window on "a pair of knees", the end of the line
     inside = lambda x, y, top=0.0: -6.0 if (-1.38 < x < 1.18 and -3.1 < y < yw + 0.07) else top
     tundra(s, Vector((1, 0, 0)), Vector((0, 1, 0)), 0.0, seed=8, trees=False, cut=inside)
     for k, (x, y) in enumerate(((-2.6, 7.5), (2.2, 9.5))):
         s.real("house", at=(x, y, -0.3 - 0.2 * k), yaw=20 + 50 * k, pick=0, height=3.4, name=f"neighbour house {k}")
-    s.act([(0.62, "step", (0.75, 0.0))])
     zs = 0.42 * 1.75 + dz + 0.02                       # on the sill and the wall round the window: a kitchen, not a blank wall
     for k, (what, x, h_) in enumerate((("kettle", 0.08, 0.13), ("glass_bottle", -0.30, 0.12))):
         s.real(what, at=(x, yw - 0.07, zs), yaw=40 + 80 * k, height=h_, name=f"sill {what}")
