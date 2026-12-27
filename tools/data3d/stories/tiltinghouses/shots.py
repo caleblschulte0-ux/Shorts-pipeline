@@ -422,9 +422,9 @@ def shot1():
     shift = f * (hm.dot(f) + 0.06 - near) + fh * (Vector((hm.x, hm.y, 0)).dot(fh) + 0.25 - lo)
     house.location = Vector(house.location) + Vector((shift.x, shift.y, 0)); bpy.context.view_layer.update()
     piv = Vector((hm.x, hm.y, 0.0)) + f * 0.1
-    hollow = piv + f * 1.2 + fh * 0.3                                 # the ground has slumped UNDER the house, just past his boots
-    z = tundra(s, rt, fh, yc, seed=3, sink=hollow, sr=1.25, sd=0.4)
-    tipped(s, house, piv, [(0.0, -7.0, 0.3), (0.45, -10.0, 0.45), (1.0, -15.0, 0.7)])
+    hollow = piv + f * 1.5 + fh * 0.3                                 # the ground has slumped UNDER the house, just past his boots
+    z = tundra(s, rt, fh, yc, seed=3, sink=hollow, sr=0.8, sd=0.4)
+    tipped(s, house, piv, [(0.0, -3.0, 0.1), (0.3, -7.0, 0.3), (0.6, -12.0, 0.55), (1.0, -15.0, 0.72)])
     s.lean(house, 0.38, 0.52, grip=grip, step=0.03, place=False)
     pool = meltwater(s, hollow, [(0.0, -0.2), (0.5, -0.12), (1.0, -0.045)])
     caused(s, house, pool)
@@ -448,10 +448,10 @@ def shot2():
     s.enter((0.35, 0.0), t1=0.4)
     house = s.real("house", at=(0, 0, 0), yaw=math.degrees(yc), pick=0, height=3.4, name="twitchell house")
     cs = s._extent(house); lo = min(c.dot(fh) for c in cs); mid = sum(c.dot(rt) for c in cs) / len(cs)
-    house.location = Vector(house.location) + rt * (-0.5 - mid) + fh * (0.3 - lo); bpy.context.view_layer.update()
-    hq = W(rt, fh, -0.5, 1.6)
-    tundra(s, rt, fh, yc, seed=8, sink=hq, sr=1.6, sd=0.25, trees=False)
-    tipped(s, house, W(rt, fh, -0.5, 0.3), [(0.0, 8.0, 0.78), (1.0, 9.5, 0.86)])
+    house.location = Vector(house.location) + rt * (-0.5 - mid) + fh * (0.42 - lo); bpy.context.view_layer.update()
+    hq = W(rt, fh, -0.5, 2.1)
+    tundra(s, rt, fh, yc, seed=8, sink=hq, sr=0.95, sd=0.25, trees=False)
+    tipped(s, house, W(rt, fh, -0.5, 0.3), [(0.0, 8.0, 0.52), (1.0, 9.0, 0.58)])
     meltwater(s, hq, [(0.0, -0.16), (1.0, -0.1)])
     win = W(rt, fh, -0.45, 0.32, 0.25)
     s.act([(0.0, "face", "worried"), (0.7, "face", "surprised", 1.2)])
@@ -557,8 +557,8 @@ def shot5():
     cs = s._extent(house); near = min(c.dot(f) for c in cs); lo = min(c.dot(fh) for c in cs)
     shift = f * (jq.dot(f) - 0.24 - near) + fh * (jq.dot(fh) + 0.06 - lo)
     house.location = Vector(house.location) + Vector((shift.x, shift.y, 0)); bpy.context.view_layer.update()
-    hollow = jq + f * 0.6 - fh * 0.1
-    z = tundra(s, rt, fh, yc, seed=21, sink=hollow, sr=0.9, sd=0.22)
+    hollow = jq + f * 0.8 - fh * 0.1
+    z = tundra(s, rt, fh, yc, seed=21, sink=hollow, sr=0.62, sd=0.24)
     tipped(s, house, jq + f * 0.1, [(0.0, -8.0, 0.45), (0.34, -8.0, 0.45), (1.0, -13.0, 0.75)])
     j0 = Vector(jack.location)
     for t_, dz in ((0.0, 0.0), (0.34, 0.0), (0.7, 0.16), (1.0, 0.3)):
