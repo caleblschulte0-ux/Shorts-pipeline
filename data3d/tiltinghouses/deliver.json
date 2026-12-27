@@ -1,15 +1,10 @@
 {
-  "deliver": false,
-  "why": "79 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
-  "fixes": [
-    "Restage seg0 from inside the kitchen at floor level so Data's knees pass the window, then he bends down to look in",
-    "Embed the seg1 ice in the soil as continuous frozen layers and have the pickaxe visibly bounce off it",
-    "Plant Data's feet on the ground in seg1 and seg2 so his contact shadow meets his shoes",
-    "In seg2 have Data react to the thaw by sinking or slipping as the ground turns to mush"
-  ],
+  "deliver": true,
+  "why": "87: at or over the target of 85",
+  "fixes": [],
   "best_take": {
-    "run": "52056300912",
+    "run": "52078197311",
     "verdict": "ship",
-    "score": 79
+    "score": 87
   }
 }

@@ -1,12 +1,12 @@
 {
-  "score": 79,
+  "score": 87,
   "verdict": "ship",
   "dimensions": {
-    "hook": 3,
+    "hook": 4,
     "data_demo": 4,
     "mascot": 3,
     "craft": 2,
-    "pace": 1,
+    "pace": 2,
     "payoff": 2,
     "temporal_craft": 3
   },
@@ -14,27 +14,27 @@
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "Every frame is one consistent 3D world (house, permafrost wall, mud, jack) built for this story; nothing stock or off-topic."
+      "evidence": "Every frame is a purpose-built 3D scene of the story: the tilting house (hook@0.3-2.2), the kitchen window (seg0), the ice-filled ground (seg1/seg2) and the jack (payoff)."
     },
     "decorative_mascot": {
       "present": false,
-      "evidence": "He swings a pickaxe at the frozen wall and chips fly (seg1:start to seg1:end), holds ice that melts away (seg2:start to seg2:end), and works a jack that sinks (payoff@-1.8 to payoff@-0.4). Only seg0 is mostly standing."
+      "evidence": "Data walks past the window as the passer-by (seg0:start to seg0:mid), swings a pickaxe at the frozen ground (seg1:start to seg1:end), and works the jack that sinks into the mud (payoff@-1.8 to payoff@-0.4)."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No number cards; every beat is a physical scene, e.g. the ice draining out of the wall under the houses in seg2:start to seg2:end."
+      "evidence": "There are no number cards; every beat is a staged physical scene, such as the ice vanishing from the bank between seg2:start and seg2:end."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest static stretch is 0.0s and the longest frozen run is 9 samples; seg0:mid to seg0:end is quiet but Data still turns and talks."
+      "evidence": "Measured longest static stretch is 0.0s. The house tilts through the hook, and the ice melts and the house drops across seg2. seg0:end is briefly an empty window, but well under 4s."
     },
     "empty_void": {
       "present": false,
-      "evidence": "Dark fraction is 0.0; hillside, house, ice wall or mud fill the frame throughout, though the lower third of seg0 and seg1 is plain dirt."
+      "evidence": "Dark fraction is 0.0 and scenes fill the frame. seg0 has plain plank walls above and below the window, but they read as the room's interior."
     },
     "unreadable": {
       "present": false,
-      "evidence": "Captions are large white text with a black outline, inside the frame and uncovered at hook@0.3, seg1:mid and payoff@-1.8. The tiny jack label at payoff@-1.8 is incidental prop texture."
+      "evidence": "Captions are large white text with a black outline and stay inside the frame throughout, e.g. hook@0.3 'THIS HOUSE IS SINKING' and payoff@-1.8 'AGAIN, OR LEAVE?'."
     }
   },
   "motion": {
@@ -45,16 +45,16 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.224,
-    "effective_fps": 18.6,
+    "duplicate_ratio": 0.256,
+    "effective_fps": 17.9,
     "max_dup_run": 21,
     "measured": true,
-    "frozen_ratio": 0.056,
-    "frozen_fps": 22.7,
-    "max_frozen_run": 9,
-    "judder_ratio": 0.005,
-    "judder_fps": 23.9,
-    "held_s": 3.12,
+    "frozen_ratio": 0.105,
+    "frozen_fps": 21.5,
+    "max_frozen_run": 15,
+    "judder_ratio": 0.009,
+    "judder_fps": 23.8,
+    "held_s": 4.25,
     "max_dup_at_s": 13.71,
     "duration_s": 27.75
   },
@@ -62,58 +62,60 @@
   "weakest_scene": {
     "id": "seg0",
     "index": 0,
-    "failure_class": "narration_not_shown",
-    "visible_evidence": "At seg0:start, seg0:mid and seg0:end the house is already tilted and barely changes while Data walks up, stops beside it and talks to camera. His whole body is visible, never just his knees, and the kitchen window is a black hole.",
-    "root_cause": "The shot is staged from outside at full height, so the line's one great image, passers-by seen only as a pair of knees through the window, is spoken but never pictured.",
-    "repair_goal": "Shoot from inside the sunken kitchen looking out of the window at ground level, with Data's legs walking past so only his knees show, then have him crouch down to peer in on the word 'knees'."
+    "failure_class": "weak_demonstration",
+    "visible_evidence": "At seg0:start and seg0:mid the window shows Data's coat, hand and full legs down to the feet, not just knees. At seg0:end, as the caption says 'A PAIR OF', the window is empty. The window is level, so nothing shows the house has sunk.",
+    "root_cause": "The window sits too high relative to the walker, the ground line is below the sill, and the walk finishes before the line that names the knees.",
+    "repair_goal": "Raise the outside ground close to the sill and tilt the window so only knees and shins pass through it, and time the walk so the knees are centred in the window on the words 'a pair of knees'."
   },
   "depictions": [
     {
       "id": "seg0",
       "kind": "bespoke",
-      "bespoke": 2,
+      "bespoke": 3,
       "proves_claim": 1,
-      "note": "The sunken house is the real subject, but the knees-past-the-window image is not shown; Data just stands next to it."
+      "note": "A view from inside the kitchen window is a real idea for this story, but it shows torso and feet and is empty on the key words, so the sunken height is not proved."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
-      "bespoke": 3,
+      "bespoke": 2,
       "proves_claim": 2,
-      "note": "A pickaxe against an ice-packed earth wall says frozen hard as rock; the swing only throws small chips, though the ice reads more as chunks stuck on a wall than as solid frozen ground."
+      "note": "A pickaxe against icy ground, with chips scattering, says hard as rock, but the ice reads as loose chunks floating on a dark wall rather than solid frozen earth."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
       "bespoke": 3,
       "proves_claim": 3,
-      "note": "Ice vanishes from the cutaway wall, the floor turns to mush and the house above drops out of sight; cause and effect read without words."
+      "note": "A cutaway bank loses its ice, the floor turns to mud and the house above drops out of sight; the cause is clear without words."
     },
     {
       "id": "closing",
       "kind": "bespoke",
       "bespoke": 3,
       "proves_claim": 3,
-      "note": "The jack goes down into the mud while the house stays sunk, exactly the claim that there is nothing solid to push on."
+      "note": "Data works the jack and it sinks into the mud beside the half-buried house, which shows exactly why jacking fails."
     }
   ],
-  "one_line": "A clear cause-and-effect story told in real 3D physics, with a strong thaw cutaway and a sinking-jack ending; the knees-at-the-window beat is the one that is told rather than shown.",
+  "one_line": "A strong, cause-and-effect 3D story with a house that visibly sinks from the first second and a jack that sinks at the end; the kitchen-window beat misses its own 'pair of knees' image.",
   "problems": [
-    "seg0:start to seg0:end never shows the pair of knees through the kitchen window; Data stands full height beside a house that hardly changes",
-    "seg1:start to seg1:end: the ice looks like loose chunks hung on a dark wall, not ground frozen solid, and his feet hover above their shadow",
-    "seg2:start and seg2:mid: Data's feet float clear of the ground and he holds nearly the same pose for the whole beat",
-    "hook@0.3 to hook@2.2: the headline 'THIS HOUSE IS SINKING' and the running caption say the same thing twice"
+    "seg0: the passer-by is visible from the coat down to the feet, so 'just a pair of knees' is not what the viewer sees.",
+    "seg0:end: the window is empty while the caption reads 'A PAIR OF', so the picture lands before the line.",
+    "seg0: the window is perfectly level and nothing ties it to the tilting, sinking house from the hook.",
+    "seg1: the ice looks like separate chunks hovering on a near-black wall, not ground frozen solid, and the pick head leaves the frame at seg1:mid.",
+    "seg2: Data mostly stands holding a melting piece of ice with a similar pose from seg2:mid to seg2:end while the bank does the work."
   ],
   "fixes": [
-    "Restage seg0 from inside the kitchen at floor level so Data's knees pass the window, then he bends down to look in",
-    "Embed the seg1 ice in the soil as continuous frozen layers and have the pickaxe visibly bounce off it",
-    "Plant Data's feet on the ground in seg1 and seg2 so his contact shadow meets his shoes",
-    "In seg2 have Data react to the thaw by sinking or slipping as the ground turns to mush"
+    "Raise the ground line outside the seg0 window to near the sill so only knees and shins cross it.",
+    "Delay or slow the walk so the knees are centred in the window on 'a pair of knees'.",
+    "Tilt the seg0 window frame, or slide the kettle along the sill, to connect it to the sinking house.",
+    "In seg1, embed the ice in a continuous frozen soil face, light the wall more, and keep the pick's strike and bounce in frame.",
+    "In seg2, have Data react physically to the thaw, such as sinking to his shins as the ground turns to mush."
   ],
-  "run": "52056300912",
+  "run": "52078197311",
   "best_take": {
-    "run": "52056300912",
+    "run": "52078197311",
     "verdict": "ship",
-    "score": 79
+    "score": 87
   }
 }
