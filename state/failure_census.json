@@ -2,13 +2,12 @@
  "n_verdicts": 20,
  "classes": {
   "empty_void": {
-   "count": 7,
+   "count": 6,
    "stories": {
-    "sports_chicago_cubs_rigley_field": 6,
+    "sports_chicago_cubs_rigley_field": 5,
     "sports_dell_curry_ts_pregame_3": 1
    },
    "timestamps": [
-    "2026-12-23T14:30:05+00:00",
     "2026-12-23T14:35:28+00:00",
     "2026-12-23T14:40:42+00:00",
     "2026-12-24T04:10:02+00:00",
@@ -17,29 +16,42 @@
     "2026-12-24T04:36:29+00:00"
    ],
    "examples": [
-    "empty_void: At hook@1.5, hook@2.2 and mid0 (t=1.5-2.5s) the frame is almost entirely black: a dim bullpen interior with one small Cubs bag at the bottom and no people, during the opening seconds.",
     "empty_void: hook@1.5, hook@2.2 and mid0 (t=1.5-2.5s) are almost entirely black. Only a dim strip of dirt and a faint Cubs bag show behind the captions, with no person or door visible, right in the ope",
-    "empty_void: hook@1.5, hook@2.2 and mid0 (2.5s) are almost entirely black: only a dim strip of dirt and a faint Cubs bag are visible, with no person or door, inside the opening seconds"
+    "empty_void: hook@1.5, hook@2.2 and mid0 (2.5s) are almost entirely black: only a dim strip of dirt and a faint Cubs bag are visible, with no person or door, inside the opening seconds",
+    "empty_void: hook@0.3 to mid1: near-black blurred bands above and below the square picture take up about 44% of the frame for roughly the first 5 seconds, while the people inside it are tiny."
    ],
    "recurred_after_fix": false
   },
   "junk_imagery": {
-   "count": 4,
+   "count": 3,
    "stories": {
-    "sports_brad_marchand_kov_chirping": 1,
     "sports_dell_curry_ts_pregame_3": 1,
     "sports_julius_randle_game_for_the": 2
    },
    "timestamps": [
-    "2026-12-23T14:24:11+00:00",
     "2026-12-24T04:10:02+00:00",
     "2026-12-24T04:17:04+00:00",
     "2026-12-24T04:20:02+00:00"
    ],
    "examples": [
-    "junk_imagery: The title promises Marchand yapping back, but no sampled frame shows him identifiably talking: mid3 and mid4 are a crowded Panthers bench with nobody singled out, and payoff@-1.8 and pay",
     "junk_imagery: hook@0.3 to mid1 (4.77s): the crop misses who matters. The captions say 'Steph Curry and Pops Dell Curry, a 40-footer', but the square window shows bystanders with their backs turned and",
-    "junk_imagery: mid5, payoff@-1.8 and payoff@-0.4: the tall crop loses Randle for about the last 2s. It shows a man in a white shirt, the back of a dark jacket and a courtside worker in a headset while "
+    "junk_imagery: mid5, payoff@-1.8 and payoff@-0.4: the tall crop loses Randle for about the last 2s. It shows a man in a white shirt, the back of a dark jacket and a courtside worker in a headset while ",
+    "junk_imagery: mid5, payoff@-1.8 and payoff@-0.4: the tall crop loses Randle for the last ~2s. The frame is a dark jacket back, a blurred man in a white shirt and a headset worker at a table, where the"
+   ],
+   "recurred_after_fix": false
+  },
+  "temporal_gate": {
+   "count": 2,
+   "stories": {
+    "longform:foreign-aid-never-broke-0-32-of-health-spending": 2
+   },
+   "timestamps": [
+    "2026-12-27T17:33:12+00:00",
+    "2026-12-27T21:23:07+00:00"
+   ],
+   "examples": [
+    "temporal_gate: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master",
+    "temporal_gate: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
    ],
    "recurred_after_fix": false
   },
@@ -60,27 +72,27 @@
  "weak_dims": {
   "hook": {
    "median": 2,
-   "min": 1,
+   "min": 0,
    "max": 3
   },
   "data_demo": {
-   "median": 4,
-   "min": 2,
+   "median": 3,
+   "min": 0,
    "max": 4
   },
   "mascot": {
    "median": 4,
-   "min": 4,
+   "min": 0,
    "max": 4
   },
   "craft": {
-   "median": 2,
-   "min": 1,
+   "median": 1,
+   "min": 0,
    "max": 2
   },
   "pace": {
    "median": 1,
-   "min": 1,
+   "min": 0,
    "max": 2
   },
   "payoff": {
@@ -95,8 +107,6 @@
   }
  },
  "scores": [
-  66,
-  83,
   66,
   66,
   75,
@@ -114,6 +124,8 @@
   79,
   71,
   66,
-  70
+  70,
+  14,
+  14
  ]
 }
