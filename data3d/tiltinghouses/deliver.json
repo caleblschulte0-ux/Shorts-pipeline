@@ -1,16 +1,15 @@
 {
   "deliver": false,
-  "why": "83 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "why": "79 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
   "fixes": [
-    "Restage seg0 from inside the kitchen with only Data's knees and shoes passing the low window, then have him bend down to look in.",
-    "Plant Data's feet on the ground with a contact shadow in seg0 and keep him clear of the wall.",
-    "Embed the seg1 ice in the soil as veins and lenses, and have the pickaxe visibly bounce off.",
-    "Make the hook house drop a clear step in the first second, with mud splashing on the low side.",
-    "Match the house's sinking depth between the hook and seg0 so the timeline makes sense."
+    "Restage seg0 from inside the kitchen at floor level so Data's knees pass the window, then he bends down to look in",
+    "Embed the seg1 ice in the soil as continuous frozen layers and have the pickaxe visibly bounce off it",
+    "Plant Data's feet on the ground in seg1 and seg2 so his contact shadow meets his shoes",
+    "In seg2 have Data react to the thaw by sinking or slipping as the ground turns to mush"
   ],
   "best_take": {
-    "run": "52020698947",
+    "run": "52056300912",
     "verdict": "ship",
-    "score": 83
+    "score": 79
   }
 }
