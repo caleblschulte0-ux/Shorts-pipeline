@@ -40557,6 +40557,28 @@
     "worldbank"
    ],
    "question": "Which national risk matters most?",
+   "words_by": "chatgpt-rewrite",
+   "rewritten_at": "2026-12-27T12:28:46Z",
+   "retold": "retell/v4",
+   "editorial": {
+    "fp": "02f64f1b4fbb",
+    "judged": "editorial/v1",
+    "ok": true,
+    "reasons": [],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-12-27T12:28:46Z"
+   },
    "segments": [
     {
      "source": "offline",
@@ -40591,29 +40613,7 @@
      "topic": "heating degree days",
      "say": "Greece led with 23,795 heating degree days. Beside the death toll, the height looks alarming until the label reveals it measures heating needs."
     }
-   ],
-   "words_by": "chatgpt-rewrite",
-   "rewritten_at": "2026-12-27T12:20:41Z",
-   "retold": "retell/v4",
-   "editorial": {
-    "fp": "02f64f1b4fbb",
-    "judged": "editorial/v1",
-    "ok": true,
-    "reasons": [],
-    "brain": {
-     "premise": {
-      "ok": true,
-      "reasons": [],
-      "judge": "llm-pass"
-     },
-     "thesis": {
-      "ok": true,
-      "reasons": [],
-      "judge": "llm"
-     }
-    },
-    "at": "2026-12-27T12:20:41Z"
-   }
+   ]
   },
   {
    "slug": "secondary-school-enrollment-is-2-0x-higher-than-in-1972",
