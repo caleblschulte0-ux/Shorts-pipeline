@@ -30635,6 +30635,16 @@
       "rejected_by": "director",
       "rejected_why": "the clip ends mid-sentence on \"to\"",
       "ts": "2026-12-26T22:56:55.097879+00:00"
+    },
+    "clip-20261227-1": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/CuteProductiveTitanCmonBruh-DMZXhRxSG2aNyEIJ",
+      "story_key": null,
+      "streamer": "ishowspeed",
+      "title": "IShowSpeed Plays The GTA 6 Ending As The Cops Close In",
+      "kind": "twitch_clip",
+      "ts": "2026-12-27T11:39:00.925286+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
