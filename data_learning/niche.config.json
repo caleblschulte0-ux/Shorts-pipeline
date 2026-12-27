@@ -40546,9 +40546,9 @@
   },
   {
    "slug": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x",
-   "title": "Homicides, Battle Deaths, And Heating Rank Different Countries",
-   "hook": "One danger shrank, another exploded, and a third changed leaders.",
-   "closing": "Pick a different yardstick and a different country looks most at risk, so ask which one.",
+   "title": "Why a homicide rate, battle deaths, and heating days cannot share a scoreboard",
+   "hook": "Erase the labels and a heating bar suddenly looks like a death toll.",
+   "closing": "Look at what a bar counts before trusting what its height seems to say.",
    "hashtags": [
     "data",
     "facts",
@@ -40566,8 +40566,8 @@
      },
      "insight_type": "trend",
      "role": "1 · INTENTIONAL HOMICI",
-     "topic": "Intentional Homicides",
-     "say": "The homicide rate fell to 5.2 per hundred thousand people, about a quarter lower than in 2000. Everyday violence is slowly easing."
+     "topic": "homicide rate",
+     "say": "The homicide rate fell to 5.2 per hundred thousand people. Without the population in the label, that looks like a tiny body count."
     },
     {
      "source": "offline",
@@ -40577,8 +40577,8 @@
      },
      "insight_type": "rank",
      "role": "2 · BATTLE-RELATED DEA",
-     "topic": "Battle Deaths",
-     "say": "Ukraine recorded 68,097 battle deaths, more than triple the next country, Israel. When war is the danger, it outweighs ordinary crime completely."
+     "topic": "battle deaths",
+     "say": "Ukraine led with 68,097 battle deaths. This time the bar really is a death toll, not a rate."
     },
     {
      "source": "offline",
@@ -40588,30 +40588,31 @@
      },
      "insight_type": "rank",
      "role": "3 · HEATING DEGREE DAY",
-     "topic": "Heating Degree Days",
-     "say": "Greece led with 23,795 heating degree days, nearly double the next country. That measures heating needs, and it crowns a different country."
+     "topic": "heating degree days",
+     "say": "Greece led with 23,795 heating degree days. Beside the death toll, the height looks alarming until the label reveals it measures heating needs."
     }
    ],
-   "words_by": "claude-retell",
-   "rewritten_at": "2026-11-28T15:27:19Z",
+   "words_by": "chatgpt-rewrite",
+   "rewritten_at": "2026-12-27T12:20:41Z",
    "retold": "retell/v4",
    "editorial": {
-    "fp": "6a16932e53c3",
+    "fp": "02f64f1b4fbb",
     "judged": "editorial/v1",
-    "ok": false,
-    "reasons": [
-     "premise: brain: The hook is vague and the beats lack a concrete, picture‑able surprise or conflict that viewers can immediately grasp"
-    ],
+    "ok": true,
+    "reasons": [],
     "brain": {
      "premise": {
-      "ok": false,
-      "reasons": [
-       "brain: The hook is vague and the beats lack a concrete, picture‑able surprise or conflict that viewers can immediately grasp"
-      ],
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
       "judge": "llm"
      }
     },
-    "at": "2026-11-29T09:29:36Z"
+    "at": "2026-12-27T12:20:41Z"
    }
   },
   {
