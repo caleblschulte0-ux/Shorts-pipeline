@@ -1,32 +1,27 @@
 {
   "schema": "shorts-doctor-evidence/v1",
-  "date": "20261226",
-  "judged_date": "20261225",
+  "date": "20261227",
+  "judged_date": "20261226",
   "alarm": {
-    "date": "20261225",
+    "date": "20261226",
     "ok": false,
     "alarms": [
       {
-        "code": "short_slate_third",
-        "severity": "warning",
-        "detail": "third: 2/6 posted for 20261225.",
-        "fix": "Some slots failed or were skipped. The per-video reason is in that day's run log."
-      },
-      {
         "code": "no_posts_trending",
         "severity": "critical",
-        "detail": "trending: ZERO videos posted for 20261225 (registry wants 3).",
-        "fix": "Check the trending workflow run for 20261225. A day that ships nothing has never once turned a check red \u2014 that is why this alarm exists."
+        "detail": "trending: ZERO videos posted for 20261226 (registry wants 3).",
+        "fix": "Check the trending workflow run for 20261226. A day that ships nothing has never once turned a check red \u2014 that is why this alarm exists."
       },
       {
         "code": "doctor_reviewer_silent",
         "severity": "critical",
-        "detail": "No doctor findings filed since 20260908 (108 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
+        "detail": "No doctor findings filed since 20260908 (109 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
         "fix": "An empty backlog looks identical whether every finding was ruled or nobody filed one. Check the doctor scheduled task in the ChatGPT app; it writes doctor/reports/<date>.json. The repo side is waiting and needs no changes."
       }
     ],
     "notes": [
-      "chatgpt finalizer: artifact present"
+      "chatgpt finalizer: artifact present",
+      "third: 8/6 posted"
     ],
     "deferred": false
   },
@@ -4424,13 +4419,12 @@
     }
   },
   "recent_commits": [
-    "99493e7 2026-12-26 deadman: repaired 2026-12-26 [skip ci]",
-    "6f3e067 2026-12-26 watchdog: phase A readiness 20261226 [skip ci]"
+    "5188e14 2026-12-27 third: checkpoint posted log (claim upload slot) [skip ci]",
+    "cd8c57b 2026-12-27 deadman: repaired 2026-12-27 [skip ci]"
   ],
   "channel_performance": {
     "trending": {
       "posted_by_day_14d": {
-        "2026-12-12": 6,
         "2026-12-13": 6,
         "2026-12-14": 6,
         "2026-12-15": 3,
@@ -4449,7 +4443,6 @@
     },
     "explainer": {
       "posted_by_day_14d": {
-        "2026-12-12": 1,
         "2026-12-16": 3,
         "2026-12-18": 1,
         "2026-12-21": 1
@@ -4460,7 +4453,6 @@
     },
     "third": {
       "posted_by_day_14d": {
-        "2026-12-12": 6,
         "2026-12-13": 3,
         "2026-12-14": 8,
         "2026-12-15": 7,
@@ -4474,11 +4466,12 @@
         "2026-12-23": 7,
         "2026-12-24": 5,
         "2026-12-25": 2,
-        "2026-12-26": 6
+        "2026-12-26": 8,
+        "2026-12-27": 2
       },
-      "total_posted": 778,
-      "attempted": 2051,
-      "rejected_or_pending": 1273
+      "total_posted": 782,
+      "attempted": 2075,
+      "rejected_or_pending": 1293
     },
     "analytics_curiosity": {
       "videos": 1,
@@ -4523,40 +4516,40 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 172,
+      "videos": 171,
       "top_by_vph": [
         {
           "title": "Vedal's Neuro And Evil Play Their First Live Concert At The Vermont Ho",
-          "vph": 2.77,
-          "views": 81
+          "vph": 1.98,
+          "views": 108
         },
         {
           "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-          "vph": 2.27,
-          "views": 237
+          "vph": 1.85,
+          "views": 240
         },
         {
-          "title": "ohnePixel Thinks The Game Is Doing It On Purpose \ud83d\ude2d",
-          "vph": 0.39,
-          "views": 25
+          "title": "QTCinderella Stream Hits $52K And Now Someone Has To Sing \ud83d\ude2d",
+          "vph": 0.69,
+          "views": 18
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.32,
+          "vph": 0.31,
           "views": 175
         },
         {
-          "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
-          "vph": 0.27,
-          "views": 144
+          "title": "IShowSpeed GTA 6 Ending Part 3 Reaction",
+          "vph": 0.29,
+          "views": 8
         }
       ],
       "full_data": "state/analytics_third/latest.json"
     },
     "retro_briefs": [
-      "retro/20261223/brief.json",
       "retro/20261224/brief.json",
-      "retro/20261225/brief.json"
+      "retro/20261225/brief.json",
+      "retro/20261226/brief.json"
     ],
     "format_scoreboard": "python scripts/format_scoreboard.py",
     "longform": {
