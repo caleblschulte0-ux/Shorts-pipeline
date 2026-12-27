@@ -2,7 +2,7 @@
   "mature_hours": 72.0,
   "content_series": {
     "chaos": {
-      "n": 72,
+      "n": 71,
       "median_vph": 0.01
     },
     "fail": {
@@ -14,20 +14,20 @@
       "median_vph": 0.0
     },
     "rage": {
-      "n": 10,
-      "median_vph": 0.01
+      "n": 9,
+      "median_vph": 0.02
     },
     "wholesome": {
       "n": 8,
-      "median_vph": 0.01
+      "median_vph": 0.005
     },
     "drama": {
       "n": 6,
       "median_vph": 0.0
     },
     "argument": {
-      "n": 4,
-      "median_vph": 0.025
+      "n": 5,
+      "median_vph": 0.04
     },
     "jumpscare": {
       "n": 4,
@@ -35,11 +35,11 @@
     },
     "clutch": {
       "n": 2,
-      "median_vph": 0.125
+      "median_vph": 0.115
     },
     "win": {
-      "n": 1,
-      "median_vph": 0.02
+      "n": 2,
+      "median_vph": 0.03
     }
   },
   "excluded": {
