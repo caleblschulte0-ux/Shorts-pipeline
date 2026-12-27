@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x__204154d6_r10",
+  "slug": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x",
+  "by": "chatgpt",
+  "written_at": "2026-12-27T12:18:26Z",
+  "title": "Why a homicide rate, battle deaths, and heating days cannot share a scoreboard",
+  "hook": "Erase the labels and a heating bar suddenly looks like a death toll.",
+  "closing": "Look at what a bar counts before trusting what its height seems to say.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "homicide rate",
+      "say": "The homicide rate fell to 5.2 per hundred thousand people. Without the population in the label, that looks like a tiny body count."
+    },
+    {
+      "topic": "battle deaths",
+      "say": "Ukraine led with 68,097 battle deaths. This time the bar really is a death toll, not a rate."
+    },
+    {
+      "topic": "heating degree days",
+      "say": "Greece led with 23,795 heating degree days. Beside the death toll, the height looks alarming until the label reveals it measures heating needs."
+    }
+  ]
+}
