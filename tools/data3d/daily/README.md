@@ -462,3 +462,15 @@ renders "his feet hover above their shadow". `Shot.done()` now levels the story'
 path (`_ground_feet`: flat within 0.32 m, easing back to the story's shape by 0.8 m) and logs `GROUNDED <shot>`.
 A story needs nothing: give the ground whatever relief it wants. A keyed sheet (rising mud, water) is left alone,
 so keep its level at or under 0 where he stands, or let it rise over his shoes on purpose.
+
+## The lens can stand inside and look out: `s.through` (2026-12-27)
+
+`hero()` frames every shot on Data's face, so a picture that is about what an OPENING shows of him could not be made
+(three looks and three judges asked for "his knees past the kitchen window, seen from inside"). Now:
+`s.room(..., window=(x0, x1), sill=(low, high), z=-0.68)` builds a room whose floor is below his ground (a sunk house, a
+cellar) with the window where the story needs it, and `s.through(at, look, lens=40)` puts the lens at a world point
+aimed at another; the director then leaves it alone (no balancing, stones or moves). Still call `hero()` and give him
+his walk. Lessons from the first one (tiltinghouses shot 2): a lens ABOVE the window looking down shows only dirt (FLOOR
+fails); put it at sill height looking level so the land and the neighbours show behind his legs, and let the window HEAD
+crop him. A plastered wall reads as a blank card (EMPTY): use a plank texture, light it (lamp 150), stand scanned things
+on the sill. Give the story's ground a `cut` that drops it under the room, or mud fills the kitchen.

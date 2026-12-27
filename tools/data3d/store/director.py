@@ -137,7 +137,7 @@ class Shot:
         return self._env
 
     def room(self, floor="wood_floor", wall="beige_wall_001", tint="#F1E9DA", w=(-1.7, 2.9), d=(-3.6, 2.4), h=1.75, window=(0.9, 2.3),
-             sky="day", sun_az=-150, lamp=170.0, trim="#E9E4DA", floor_tile=1.2, hole=None):
+             sky="day", sun_az=-150, lamp=170.0, trim="#E9E4DA", floor_tile=1.2, hole=None, sill=(0.42, 0.86), z=0.0):
         """a BUILT room round him (he stands at the origin): a real scanned floor, plastered walls with a skirting
         board and a cornice, a ceiling, a framed window in the back wall (window: its x range) that the sky's own sun
         comes through, and a ceiling lamp. floor / wall: Poly Haven texture ids; tint: paint over the wall.
@@ -160,7 +160,7 @@ class Shot:
         for n, x in (("wall left", x0 - th / 2), ("wall right", x1 + th / 2)): objs.append(B(n, (x, cy, h / 2), (th, D_, h), wm))
         objs.append(B("wall front", (cx, y0 - th / 2, h / 2), (W, th, h), wm))
         if window:                                         # the back wall in four pieces round the opening, then its frame
-            a, b = window; s0, s1 = 0.42 * h, 0.86 * h; yb = y1 + th / 2
+            a, b = window; s0, s1 = sill[0] * h, sill[1] * h; yb = y1 + th / 2
             for n, loc, size in (("wall back l", ((x0 + a) / 2, yb, h / 2), (a - x0, th, h)), ("wall back r", ((b + x1) / 2, yb, h / 2), (x1 - b, th, h)),
                                  ("wall back sill", ((a + b) / 2, yb, s0 / 2), (b - a, th, s0)), ("wall back head", ((a + b) / 2, yb, (s1 + h) / 2), (b - a, th, h - s1))):
                 objs.append(B(n, loc, size, wm))
@@ -178,6 +178,8 @@ class Shot:
         lo = bpy.data.objects.new("room lamp", ld); bpy.context.collection.objects.link(lo); lo.location = (cx * 0.6, -0.6, h - 0.04)
         kd = bpy.data.lights.new("hero key", 'AREA'); kd.energy = 0.0; kd.size = 0.9
         key = bpy.data.objects.new("hero key", kd); bpy.context.collection.objects.link(key); self._light = lambda: key
+        if z:                                              # a room whose floor is not his ground: a sunk house, a cellar, an upstairs
+            for o in objs + [lo]: o.location.z += z
         self._room = dict(w=w, d=d, h=h, objects=objs, lamp=lo)
         return self._room
 
@@ -235,6 +237,25 @@ class Shot:
         bpy.context.view_layer.update(); self._face0 = Vector(compose.data_points(d)[0])   # where his face is as framed
         if fv < face_v: print(f"TITLE shot {self.G.get('SHOT')}: his face moved from {face_v:.2f} to {fv:.2f} of the frame, under the hook title", flush=True)
         return d
+
+    def through(self, at, look, lens=35.0, fstop=8.0):
+        """THE LENS STANDS SOMEWHERE ELSE AND LOOKS AT THE WORLD THROUGH SOMETHING: inside a room looking out of its
+        window at him passing, down a pipe, from under a table. hero() frames every shot on his face; this replaces
+        that framing with a lens at `at` aimed at `look` (world points) for a picture that is about what the opening
+        shows of him (his knees past a sunk window), not his face. The director then leaves the lens alone: no
+        balancing, no foreground stones, no moves."""
+        self._through = (Vector(at), Vector(look), float(lens), float(fstop))
+
+    def _set_through(self):
+        C, L, lens, fstop = self._through
+        cam = self.cam
+        if cam.animation_data: cam.animation_data_clear()
+        if cam.data.animation_data: cam.data.animation_data_clear()
+        cam.location = tuple(C); cam.rotation_euler = (L - C).to_track_quat('-Z', 'Y').to_euler()
+        cam.data.lens = lens; cam.data.dof.aperture_fstop = fstop; cam.data.dof.focus_distance = (L - C).length
+        self.lens = lens; self.tanv = 18.0 / lens; self.tanh = self.tanv * 9.0 / 16.0
+        self._auto_h = False; self._basis()
+        print(f"THROUGH {self.name}: lens at ({C.x:.2f}, {C.y:.2f}, {C.z:.2f}) looking at ({L.x:.2f}, {L.y:.2f}, {L.z:.2f}), {lens:.0f} mm", flush=True)
 
     def _ground_feet(self, r0=0.32, r1=0.8):
         """THE GROUND MEETS HIS FEET (the judge and three looks, 2026-12-26/27, of a story whose ground had slumped
@@ -1187,6 +1208,8 @@ class Shot:
         d.finish()
         self._key_tethers()
         self.cam.data.dof.focus_distance = (d.pos() + Vector((0, 0, 0.5)) - self.C).length
+        thr = getattr(self, "_through", None) is not None
+        if thr: self._set_through()
         self._ground_feet()
         self._balance()
         if getattr(self, "_far", None) is not None:          # the hills carry trees, set on them once the horizon has its height
@@ -1199,8 +1222,9 @@ class Shot:
                                           clear=getattr(self, "far_clear", ())))        # s.far_clear = [(x, y, r)]: where the story's own far thing stands
                 print(f"FAR LAND {self.name}: {n} trees on the hills", flush=True)
             except Exception as _e: print(f"FAR LAND {self.name}: no trees ({_e})", flush=True)
-        self._foreground()
-        self._cam_path()                                    # the director's moves (reveal, push, crane, orbit, dolly zoom, rack) and the shudders
+        if not thr:
+            self._foreground()
+            self._cam_path()                                    # the director's moves (reveal, push, crane, orbit, dolly zoom, rack) and the shudders
         import surface                                       # the event is the richest surface in the frame, never a flat block (surface.py)
         heroes = []
         for _w, ps, *_r in self.conseq: heroes += [p for p in ps if hasattr(p, "type")]

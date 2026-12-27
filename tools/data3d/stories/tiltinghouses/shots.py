@@ -439,26 +439,25 @@ def shot1():
 
 # ============================================================ 2: the kitchen window is down at knee height
 def shot2():
-    """FEELING: unease. TECHNIQUE: MEDIUM-CLOSE (0.36) flat along the house wall, right behind him: the window sill
-    is level with his knees. Performance: he walks along the wall past the window and looks down into it."""
+    """FEELING: unease, and a joke. TECHNIQUE: the lens stands INSIDE the sunk kitchen and looks out of its window
+    (s.through): the ground outside is level with the sill, and all the window shows of him walking past is his
+    legs. Performance: he walks by, stops in the window, walks on."""
     s = D.Shot(globals(), "kitchen_window_at_knee_height")
-    s.sky("day", sun_az=-150, strength=1.05)
-    s.hero(u=0.72, height=0.3, yaw=-35)
-    rt, fh, yc = basis(s)
-    s.enter((0.35, 0.0), t1=0.4)
-    house = s.real("house", at=(0, 0, 0), yaw=math.degrees(yc), pick=0, height=3.4, name="twitchell house")
-    cs = s._extent(house); lo = min(c.dot(fh) for c in cs); mid = sum(c.dot(rt) for c in cs) / len(cs)
-    house.location = Vector(house.location) + rt * (-0.5 - mid) + fh * (0.42 - lo); bpy.context.view_layer.update()
-    hq = W(rt, fh, -0.5, 2.1)
-    tundra(s, rt, fh, yc, seed=8, sink=hq, sr=0.95, sd=0.25, trees=False)
-    tipped(s, house, W(rt, fh, -0.5, 0.3), [(0.0, 8.0, 0.52), (1.0, 9.0, 0.58)])
-    meltwater(s, hq, [(0.0, -0.16), (1.0, -0.1)])
-    win = W(rt, fh, -0.45, 0.32, 0.25)
-    s.act([(0.0, "face", "worried"), (0.7, "face", "surprised", 1.2)])
-    nm = ["tundra ground", "twitchell house", "house tip", "meltwater pool", "ground", "Data"]
-    s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("Data walks along the wall of a grey wooden house that has sunk so deep into dark mud that its window is level with his knees, and looks down into it",
-              [house], 0.1, 0.95)
+    yw = -0.45; dz = -0.68
+    s.room(floor="wood_floor", wall="weathered_planks", tint=None, w=(-1.3, 1.1), d=(-3.0, yw), h=1.75, window=(-0.36, 0.16), sill=(0.42, 0.57), z=dz, sun_az=60, lamp=150.0)
+    s.hero(u=0.5, height=0.3, yaw=90)
+    s.enter((-0.8, 0.0), t1=0.5)
+    inside = lambda x, y, top=0.0: -6.0 if (-1.38 < x < 1.18 and -3.1 < y < yw + 0.07) else top
+    tundra(s, Vector((1, 0, 0)), Vector((0, 1, 0)), 0.0, seed=8, trees=False, cut=inside)
+    for k, (x, y) in enumerate(((-2.6, 7.5), (2.2, 9.5))):
+        s.real("house", at=(x, y, -0.3 - 0.2 * k), yaw=20 + 50 * k, pick=0, height=3.4, name=f"neighbour house {k}")
+    s.act([(0.62, "step", (0.75, 0.0))])
+    zs = 0.42 * 1.75 + dz + 0.02                       # on the sill and the wall round the window: a kitchen, not a blank wall
+    for k, (what, x, h_) in enumerate((("kettle", 0.08, 0.13), ("glass_bottle", -0.30, 0.12))):
+        s.real(what, at=(x, yw - 0.07, zs), yaw=40 + 80 * k, height=h_, name=f"sill {what}")
+    s.through((-0.1, -1.25, 0.21), (-0.1, 0.0, 0.2), lens=40)
+    s.happens("Seen from inside a kitchen whose floor has sunk below the ground: the mud outside is level with the window sill, and Data walking past the window is only a pair of legs from the knees down",
+              [s.data.arm], 0.05, 0.9)
     return s.done()
 
 
