@@ -30720,14 +30720,40 @@
       "director_cut": true
     },
     "clip-20261227-4": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-5f8f12b96ef44ff7",
-      "streamer": "wardrobewinter",
+      "url": "https://youtube.com/shorts/AybkWJkPk5Y",
       "title": "\"Don't save her, let her fall\" on Wardrobewinter's stream",
       "kind": "story",
-      "ts": "2026-12-27T12:26:37.250658+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-27T12:26:57.769083+00:00",
+      "uploaded_at": "2026-12-27T12:26:57.769100+00:00",
+      "publish_at": "2026-12-27T21:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261227-don-t-save-her-let-her-fall-on-wardrobewinter-s--38a1f84c",
+        "tiktok": "queued for 2026-12-27T21:30:00Z"
+      },
+      "story_key": "story-5f8f12b96ef44ff7",
+      "member_keys": [
+        "vodmine://2964983357/21211-21451",
+        "https://www.twitch.tv/wardrobewinter/clip/PolitePlayfulEagleMau5-WYuMquSLmgwREsdC",
+        "vodmine://2964983357/21470-21710"
+      ],
+      "streamer": "wardrobewinter",
+      "who": [
+        "wardrobewinter"
+      ],
+      "series": "extended",
+      "experiment_arm": "extended",
+      "structure": "extended",
+      "actual_structure": "extended",
+      "n_beats": 3,
+      "story_structure": "chronological",
+      "duration_s": 42.5,
+      "narrative_score": 0,
+      "narrative_summary": "During an IRL stream, wardrobewinter's group heads inside, someone goes down on a staircase while a voice says not to save her, and afterwards there is talk of a sore waist and a hit to the head.",
+      "revision_count": 0,
+      "used_vod_expansion": true,
+      "used_narration": false,
+      "context_overlay_count": 1,
+      "replay_count": 0
     }
   }
 }
