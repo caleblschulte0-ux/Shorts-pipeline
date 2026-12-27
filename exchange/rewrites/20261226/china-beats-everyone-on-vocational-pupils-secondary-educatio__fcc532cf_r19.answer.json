@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r19",
+  "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
+  "by": "chatgpt",
+  "written_at": "2026-12-27T12:18:35Z",
+  "title": "Primary and vocational school counts, arms imports and tuberculosis detection measure different things",
+  "hook": "A big school number can mean either full classrooms or millions left out.",
+  "closing": "Check what a number measures before deciding whether bigger is better.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "primary school access",
+      "say": "Nigeria counted 9.1 million primary-age children out of school. On this chart a bigger number means more children missing class."
+    },
+    {
+      "topic": "vocational school enrollment",
+      "say": "China counted 15.9 million vocational pupils. Now the meaning flips: a bigger count means more students enrolled."
+    },
+    {
+      "topic": "arms imports",
+      "say": "Arms imports reached 33.327 billion in trend indicator values. Unlike enrollment, this number represents transfers, not people."
+    },
+    {
+      "topic": "tuberculosis detection",
+      "say": "Tuberculosis detection reached 78 percent. Unlike a headcount or a measure of transfers, this tracks the share of cases found."
+    }
+  ]
+}
