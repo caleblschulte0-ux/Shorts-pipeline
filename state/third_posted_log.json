@@ -30784,13 +30784,72 @@
       "director_cut": true
     },
     "clip-20261227-5": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-40b146c45b0ec8d4",
-      "streamer": "kaicenat",
+      "url": "https://youtube.com/shorts/drmG7DODmCI",
       "title": "Kai Cenat answers Reggie: \"Where is your proof?\"",
       "kind": "story",
-      "ts": "2026-12-27T19:58:27.847942+00:00",
+      "ts": "2026-12-27T19:58:47.560972+00:00",
+      "uploaded_at": "2026-12-27T19:58:47.560987+00:00",
+      "publish_at": "2026-12-28T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261227-kai-cenat-answers-reggie-where-is-your-proof-c96ad5c2",
+        "tiktok": "queued for 2026-12-28T00:30:00Z"
+      },
+      "story_key": "story-40b146c45b0ec8d4",
+      "member_keys": [
+        "https://www.twitch.tv/kaicenat/clip/MildInspiringStorkNerfRedBlaster-txnQqPC2ANXWFYiJ",
+        "https://www.twitch.tv/kaicenat/clip/MildInspiringStorkNerfRedBlaster-txnQqPC2ANXWFYiJ",
+        "https://www.twitch.tv/kaicenat/clip/MildInspiringStorkNerfRedBlaster-txnQqPC2ANXWFYiJ",
+        "https://www.twitch.tv/kaicenat/clip/MildInspiringStorkNerfRedBlaster-txnQqPC2ANXWFYiJ",
+        "https://www.twitch.tv/kaicenat/clip/ObeseOptimisticVampireEagleEye-Hjdc_814uO3OZkH-"
+      ],
+      "streamer": "kaicenat",
+      "who": [
+        "dlacereacts",
+        "fredtalksfighting",
+        "kaicenat",
+        "zylok"
+      ],
+      "series": "story",
+      "experiment_arm": "story",
+      "structure": "story",
+      "actual_structure": "story",
+      "n_beats": 5,
+      "story_structure": "escalation",
+      "duration_s": 40.3,
+      "narrative_score": 80,
+      "narrative_summary": "Kai Cenat says his ex-friend Reggie is lying about being ignored, says he called the same minute, and says that on the call Reggie told him \"I could destroy you\" and then panicked and took it back.",
+      "revision_count": 1,
+      "used_vod_expansion": true,
+      "used_narration": false,
+      "context_overlay_count": 1,
+      "replay_count": 0
+    },
+    "rejected-swisspowerfulpotjoncarnage-vawtvdvbvcb6xork": {
+      "source_url": "https://www.twitch.tv/tvgnobrega/clip/SwissPowerfulPotJonCarnage-VawTvDvBVcB6xOrK",
+      "streamer": "tvgnobrega",
+      "title": "Caos total vejam isso",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.28 < 0.35 (routine GTA shootout, calm unknown strea)",
+      "ts": "2026-12-27T19:59:34.507269+00:00"
+    },
+    "rejected-repletecolorfulseahorsethunbeast-fvtmi2nmhpvouge-": {
+      "source_url": "https://www.twitch.tv/kiara/clip/RepleteColorfulSeahorseThunBeast-fvTMi2NMHPVoUge-",
+      "streamer": "kiara",
+      "title": "The pig is much bigger than the child",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (static in-game photo, just talk)",
+      "ts": "2026-12-27T20:00:06.982060+00:00"
+    },
+    "clip-20261227-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/fuslie/clip/DreamyGoodHerbsPMSTwin-_fxHc0CgK6MsIcA6",
+      "story_key": null,
+      "streamer": "fuslie",
+      "title": "Fuslie Gets Asked For A Drop The Towel Button \ud83d\ude33",
+      "kind": "twitch_clip",
+      "ts": "2026-12-27T20:03:57.697049+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
