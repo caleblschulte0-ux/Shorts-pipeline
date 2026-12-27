@@ -3,194 +3,6 @@
     {
       "date": "20261222",
       "dry_run": false,
-      "ts": "2026-12-22T20:06:19+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 15,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 171,
-        "with_retention": 105,
-        "with_curve": 7,
-        "fetched_at": "2026-12-22T17:58:45.174574+00:00"
-      },
-      "brain": {
-        "ok": 17,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261222-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261222-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261222-3",
-          "ok": false,
-          "render_level": "full",
-          "layout": "wide",
-          "self_healed": false,
-          "error": "RuntimeError: qa_rejected: vision: Sharp picture is a thin strip filling only about a third of the 9:16 canvas, not about three quarters; blur takes up the; vision: The whole stream screen (game, chat, sidebars) is shown uncrop",
-          "judges": {
-            "banger": {
-              "score": 0.62,
-              "why": "Named reaction, Ludwig milestone",
-              "blind": false
-            },
-            "content": {
-              "score": 0.52,
-              "why": "Visible hype, needs CS context",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Fuslie Reacts To Ludwig Hitting 16K: \"He Did It\" \ud83d\ude2d"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.9,
-              "problems": [
-                "Sharp picture is a thin strip filling only about a third of the 9:16 canvas, not about three quarters; blur takes up the",
-                "The whole stream screen (game, chat, sidebars) is shown uncropped, so Fuslie's facecam is tiny and her reaction can't be",
-                "The 16K milestone the hook promises is only a tiny unreadable overlay",
-                "Word captions are very small and sit on the stream's bottom banner, hard to read"
-              ]
-            },
-            "self_heal": {
-              "verdict": "skipped",
-              "why": "the first render was already the blur fill; the simple render is the same picture"
-            }
-          },
-          "took_s": 243.5
-        },
-        {
-          "slug": "clip-20261222-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261222-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261222-6",
-          "ok": true,
-          "render_level": "full",
-          "self_healed": true,
-          "judges": {
-            "banger": {
-              "score": 0.52,
-              "why": "Hype reveal, insider context",
-              "blind": false
-            },
-            "content": {
-              "score": 0.66,
-              "why": "Icon news, visibly overwhelmed reaction",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Stable Ronaldo Fortnite Icon Confirmed While Talking To Epic Worker"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "Sharp picture fills only about a third of the canvas, well short of the three-quarter target; an uncropped 16:9 strip wh",
-                "Word captions sit at the bottom edge of the picture and stop appearing in frames after about 7s"
-              ]
-            },
-            "first_render": {
-              "reframe": "facecam_gameplay",
-              "layout": "facecam_gameplay",
-              "problems": [
-                "vision: The top ~40% of the frame is a soft panel of gift boxes with no person or action for almost the whole clip, so it reads ",
-                "vision: At about 12-14s a large out-of-focus hand fills the top panel, cut off and disconnected from the facecam below",
-                "vision: The Epic worker named in the hook is never visible; if the top panel is their feed, the crop has missed them"
-              ]
-            }
-          },
-          "took_s": 199.3
-        }
-      ]
-    },
-    {
-      "date": "20261222",
-      "dry_run": false,
       "ts": "2026-12-22T20:14:33+00:00",
       "feedback": {
         "snapshot": true,
@@ -5371,6 +5183,58 @@
         "with_retention": 107,
         "with_curve": 8,
         "fetched_at": "2026-12-27T17:22:50.332369+00:00"
+      },
+      "brain": {
+        "ok": 0,
+        "fail": 0
+      },
+      "dead_sources": {},
+      "clips": [
+        {
+          "slug": "clip-20261227-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261227-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261227-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261227-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261227-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261227-6",
+          "ok": true,
+          "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261227",
+      "dry_run": false,
+      "ts": "2026-12-27T22:53:26+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 15,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 171,
+        "with_retention": 109,
+        "with_curve": 8,
+        "fetched_at": "2026-12-27T20:07:43.409953+00:00"
       },
       "brain": {
         "ok": 0,
