@@ -8155,6 +8155,96 @@
       ],
       "published_versions": [],
       "last_updated": "2026-12-26"
+    },
+    "e11ysa-about-boss-2026w52": {
+      "event_id": "e11ysa-about-boss-2026w52",
+      "people": [
+        "e11ysa"
+      ],
+      "actions": [
+        "about",
+        "boss",
+        "says",
+        "what"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-27",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2965049963/1057-1297",
+        "https://www.twitch.tv/e11ysa/clip/UninterestedSullenFriesTwitchRaid-yT0QqgdOMFeNa-KR",
+        "vodmine://2965049963/1319-1559"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-27"
+    },
+    "xqc-copi-indie-2026w52": {
+      "event_id": "xqc-copi-indie-2026w52",
+      "people": [
+        "xqc"
+      ],
+      "actions": [
+        "copi",
+        "indie",
+        "post",
+        "reddit"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-27",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2966164392/2321-2561",
+        "https://www.twitch.tv/xqc/clip/AgileTallMacaroniAllenHuhu-227f0gUhB825vpe6",
+        "vodmine://2966164392/2621-2861"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-27"
+    },
+    "buster-about-desk-2026w52": {
+      "event_id": "buster-about-desk-2026w52",
+      "people": [
+        "buster"
+      ],
+      "actions": [
+        "about",
+        "desk",
+        "face",
+        "woman"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-27",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2966785147/1858-2098",
+        "https://www.twitch.tv/buster/clip/InspiringSullenStarJKanStyle-vOoN9eBvQwUbveao",
+        "vodmine://2966785147/2158-2398"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-27"
+    },
+    "wardrobewinter-alexi-down-2026w52": {
+      "event_id": "wardrobewinter-alexi-down-2026w52",
+      "people": [
+        "wardrobewinter"
+      ],
+      "actions": [
+        "alexi",
+        "down",
+        "roll",
+        "stair"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-27",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2964983357/21211-21451",
+        "https://www.twitch.tv/wardrobewinter/clip/PolitePlayfulEagleMau5-WYuMquSLmgwREsdC",
+        "vodmine://2964983357/21470-21710"
+      ],
+      "published_versions": [
+        "story-5f8f12b96ef44ff7"
+      ],
+      "last_updated": "2026-12-27"
     }
   }
 }

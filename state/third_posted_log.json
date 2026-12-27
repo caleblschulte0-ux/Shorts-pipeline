@@ -30692,13 +30692,41 @@
       "ts": "2026-12-27T11:43:37.804329+00:00"
     },
     "clip-20261227-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/jinnytty/clip/DreamyHotClipzNomNom-7-kAy8cNGDLmV5Kv",
-      "story_key": null,
-      "streamer": "jinnytty",
+      "url": "https://youtube.com/shorts/doSezbFBSu4",
       "title": "Jinnytty Sees A Sea Of Clouds From The Mountain Top \u2601\ufe0f",
       "kind": "twitch_clip",
-      "ts": "2026-12-27T11:48:42.372672+00:00",
+      "ts": "2026-12-27T11:48:51.657154+00:00",
+      "uploaded_at": "2026-12-27T11:48:51.657171+00:00",
+      "publish_at": "2026-12-27T20:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261227-jinnytty-sees-a-sea-of-clouds-from-the-mountain--058ad7c2",
+        "tiktok": "queued for 2026-12-27T20:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/jinnytty/clip/DreamyHotClipzNomNom-7-kAy8cNGDLmV5Kv",
+      "streamer": "jinnytty",
+      "series": "wholesome",
+      "hook": "Jinnytty makes it above the clouds",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 8193,
+      "banger": 0.42,
+      "cut": {
+        "start": 0.7,
+        "end": 28.8
+      },
+      "director_cut": true
+    },
+    "clip-20261227-4": {
+      "pending": true,
+      "source_url": "",
+      "story_key": "story-5f8f12b96ef44ff7",
+      "streamer": "wardrobewinter",
+      "title": "\"Don't save her, let her fall\" on Wardrobewinter's stream",
+      "kind": "story",
+      "ts": "2026-12-27T12:26:37.250658+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
