@@ -6188,12 +6188,13 @@
       }
     },
     "alaska-houses-sinking-into-ground-3d": {
-      "claimed_at": "2026-12-27T15:08:31.708409+00:00",
+      "url": "https://youtube.com/shorts/qyNhtYE3AA4",
       "title": "Why Houses in Alaska Are Sinking Into the Ground",
+      "at": "2026-12-27T15:08:38.290164+00:00",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
-      "style_arm": "3d"
+      "state": "posted",
+      "style_arm": "3d",
+      "duration_s": 27.7
     }
   },
   "uploads": [
@@ -8096,10 +8097,11 @@
       "claimed_at": "2026-12-27T15:08:31.708409+00:00",
       "title": "Why Houses in Alaska Are Sinking Into the Ground",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
+      "url": "https://youtube.com/shorts/qyNhtYE3AA4",
+      "state": "posted",
       "style_arm": "3d",
-      "slug": "alaska-houses-sinking-into-ground-3d"
+      "slug": "alaska-houses-sinking-into-ground-3d",
+      "at": "2026-12-27T15:08:38.290164+00:00"
     }
   ]
 }
