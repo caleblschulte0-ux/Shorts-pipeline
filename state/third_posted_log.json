@@ -31042,6 +31042,34 @@
       "rejected_by": "content gate",
       "rejected_why": "0.25 < 0.35 (Quiet chess, face barely changes)",
       "ts": "2026-12-28T12:59:17.202268+00:00"
+    },
+    "rejected-hedonisticvictoriouskeyboardcorgiderp-bksvgqya6n7fxjfy": {
+      "source_url": "https://www.twitch.tv/dougdoug/clip/HedonisticVictoriousKeyboardCorgiDerp-bKSVGQYA6n7fxjFY",
+      "streamer": "dougdoug",
+      "title": "DougDoug Is Trapped in a Cage on Stream",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Framing failed: the sharp picture is a thin band filling only about a third of the 9:16 canvas, not about three quarters; vision: The whole stream layout is shrunk to fit, including the chat column and bottom goal banner, so the forklift, the streame; vision: The hook says 'trapped in a cage",
+      "ts": "2026-12-28T13:06:28.959652+00:00"
+    },
+    "rejected-aggressiveaffluentmarrowtebowing-yix1utm5_87fvywe": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/AggressiveAffluentMarrowTebowing-YiX1uTm5_87FvyWe",
+      "streamer": "jynxzi",
+      "title": "Jynxzi Says His Chess Opponent Is Getting Shrekt, Then \"Wait What?\"",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "audio dead for 4.4s at 4.2s; render_qa: freeze: 3.6s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: Framing failed: the sharp picture is a thin full-desktop strip filling about a third of the 9:16 canvas, not roughly thr; vision: Chessboard and facecam are tiny on a phone, while b",
+      "ts": "2026-12-28T13:08:11.996999+00:00"
+    },
+    "clip-20261228-1": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/clix/clip/CleverNiceRadicchioLeeroyJenkins-FMruDWt6OL03g1pS",
+      "story_key": null,
+      "streamer": "clix",
+      "title": "Clix And The Lacy Weigh-In: Guesses Fly Before The Scale Says 195",
+      "kind": "twitch_clip",
+      "ts": "2026-12-28T13:11:59.608053+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
