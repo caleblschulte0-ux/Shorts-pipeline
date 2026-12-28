@@ -31062,14 +31062,32 @@
       "ts": "2026-12-28T13:08:11.996999+00:00"
     },
     "clip-20261228-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/clix/clip/CleverNiceRadicchioLeeroyJenkins-FMruDWt6OL03g1pS",
-      "story_key": null,
-      "streamer": "clix",
+      "url": "https://youtube.com/shorts/kuVgi1SIBnY",
       "title": "Clix And The Lacy Weigh-In: Guesses Fly Before The Scale Says 195",
       "kind": "twitch_clip",
-      "ts": "2026-12-28T13:11:59.608053+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-28T13:12:10.793275+00:00",
+      "uploaded_at": "2026-12-28T13:12:10.793290+00:00",
+      "publish_at": "2026-12-28T21:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261228-clix-and-the-lacy-weigh-in-guesses-fly-before-th-e8790342",
+        "tiktok": "queued for 2026-12-28T21:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/clix/clip/CleverNiceRadicchioLeeroyJenkins-FMruDWt6OL03g1pS",
+      "streamer": "clix",
+      "series": "chaos",
+      "hook": "Lacy gets weighed on stream \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3622,
+      "banger": 0.6,
+      "cut": {
+        "start": 24.0,
+        "end": 55.7
+      },
+      "director_cut": true
     }
   }
 }
