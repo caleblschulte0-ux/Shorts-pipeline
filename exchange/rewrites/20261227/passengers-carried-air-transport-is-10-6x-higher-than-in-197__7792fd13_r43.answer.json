@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r43",
+  "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+  "by": "chatgpt",
+  "written_at": "2026-12-28T12:13:54Z",
+  "title": "Air and rail passengers, port traffic, and tourism receipts tell different stories",
+  "hook": "The departure board got busier, but tourism took a smaller export slice.",
+  "closing": "Count travelers and export receipts separately: a busier trip market doesn’t guarantee a bigger export share.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "air passengers",
+      "say": "Airlines carried 4.269 billion passengers. Flying expanded far beyond the scale it started at."
+    },
+    {
+      "topic": "rail passengers",
+      "say": "China logged 946,499 million passenger-kilometers. Even an enormous aviation total misses the distances travelers cover by rail."
+    },
+    {
+      "topic": "port traffic",
+      "say": "Ports handled 913.3 million standard container units. Movement grew for freight too, but those units do not count travelers."
+    },
+    {
+      "topic": "tourism receipts",
+      "say": "Tourism receipts fell to 7.39 percent of exports. More movement didn’t translate into a larger export share for tourism."
+    }
+  ]
+}
