@@ -7071,7 +7071,7 @@
       "published_versions": [
         "story-fc9ae294389bedcb"
       ],
-      "last_updated": "2026-12-11"
+      "last_updated": "2026-12-28"
     },
     "kaicenat-cenat-fortnite-2026w49": {
       "event_id": "kaicenat-cenat-fortnite-2026w49",
@@ -8198,7 +8198,7 @@
         "vodmine://2966164392/2621-2861"
       ],
       "published_versions": [],
-      "last_updated": "2026-12-27"
+      "last_updated": "2026-12-28"
     },
     "buster-about-desk-2026w52": {
       "event_id": "buster-about-desk-2026w52",
@@ -8244,7 +8244,7 @@
       "published_versions": [
         "story-5f8f12b96ef44ff7"
       ],
-      "last_updated": "2026-12-27"
+      "last_updated": "2026-12-28"
     },
     "dlacereacts-fredtalksfighting-kaicenat-zylok-call-cenat-2026w52": {
       "event_id": "dlacereacts-fredtalksfighting-kaicenat-zylok-call-cenat-2026w52",
@@ -8275,6 +8275,50 @@
         "story-40b146c45b0ec8d4"
       ],
       "last_updated": "2026-12-27"
+    },
+    "yuuechka-camera-cosplay-2026w52": {
+      "event_id": "yuuechka-camera-cosplay-2026w52",
+      "people": [
+        "yuuechka"
+      ],
+      "actions": [
+        "camera",
+        "cosplay",
+        "costume",
+        "dark"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-28",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2965773082/1595-1835",
+        "https://www.twitch.tv/yuuechka/clip/HandsomeHyperPigeonOpieOP-FFRFNdg0S_w12aOc",
+        "vodmine://2965773082/1860-2100"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-28"
+    },
+    "maya-about-backdrop-2026w52": {
+      "event_id": "maya-about-backdrop-2026w52",
+      "people": [
+        "maya"
+      ],
+      "actions": [
+        "about",
+        "backdrop",
+        "bucket",
+        "orange"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-28",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2965015463/12837-13077",
+        "https://www.twitch.tv/maya/clip/CaringFlaccidFriesKappaWealth-nPvfFKfDTFYa1519",
+        "vodmine://2965015463/13107-13347"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-28"
     }
   }
 }

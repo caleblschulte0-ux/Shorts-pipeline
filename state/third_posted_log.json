@@ -30869,6 +30869,52 @@
         "end": 24.6
       },
       "director_cut": true
+    },
+    "rejected-livelywanderingrabbitbcwarrior-50n9cbnysm-ym4wv": {
+      "source_url": "https://www.twitch.tv/summit1g/clip/LivelyWanderingRabbitBCWarrior-50n9CBNySM-Ym4WV",
+      "streamer": "summit1g",
+      "title": "less spit",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.12 < 0.35 (Quiet game dialogue, nothing happens)",
+      "ts": "2026-12-28T11:35:41.863292+00:00"
+    },
+    "rejected-astutedeafbananavohiyo-sk9co71oocegeip8": {
+      "source_url": "https://www.twitch.tv/joe_bartolozzi/clip/AstuteDeafBananaVoHiYo-sK9co71oocEgEiP8",
+      "streamer": "joe_bartolozzi",
+      "title": "joe bart gta6 party reaction 2",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (explicit sex scenes, age-restriction ris)",
+      "ts": "2026-12-28T11:36:37.394683+00:00"
+    },
+    "rejected-blightedsmilingcheetahbloodtrail-8ipu8pmswti34hv8": {
+      "source_url": "https://www.twitch.tv/juansguarnizo/clip/BlightedSmilingCheetahBloodTrail-8IpU8pMsWtI34hV8",
+      "streamer": "juansguarnizo",
+      "title": "Juansguarnizo Gets Told To Run From The Police Slow And Safe \ud83d\ude02",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin strip filling about a third of the canvas, not about three quarters. The full 16:9 stream wa; vision: The streamer's facecam is tiny and his reaction is unreadable on a phone. The running character is also small.; vision: The word caption looks stuck: 'SAFE SLOW A",
+      "ts": "2026-12-28T11:40:22.600410+00:00"
+    },
+    "rejected-laconiccoldrabbitderp-zexlqpnkop5hllmq": {
+      "source_url": "https://www.twitch.tv/rayasianboy/clip/LaconicColdRabbitDerp-zexlQPnkOp5hlLmq",
+      "streamer": "rayasianboy",
+      "title": "prod",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.25 < 0.35 (Rambling and menu screens, no payoff)",
+      "ts": "2026-12-28T12:27:16.958947+00:00"
+    },
+    "clip-20261228-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/caseoh_/clip/LachrymoseAcceptablePorpoise4Head-4QpLYVVjeQ_HgWJ9",
+      "story_key": null,
+      "streamer": "caseoh_",
+      "title": "CaseOh Praises The Dashed Lines Tape Trick Then Says 'You Are Tripping'",
+      "kind": "twitch_clip",
+      "ts": "2026-12-28T12:32:44.993010+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
