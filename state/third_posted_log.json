@@ -30907,13 +30907,41 @@
       "ts": "2026-12-28T12:27:16.958947+00:00"
     },
     "clip-20261228-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/caseoh_/clip/LachrymoseAcceptablePorpoise4Head-4QpLYVVjeQ_HgWJ9",
-      "story_key": null,
-      "streamer": "caseoh_",
+      "url": "https://youtube.com/shorts/N9i9uIrybD0",
       "title": "CaseOh Praises The Dashed Lines Tape Trick Then Says 'You Are Tripping'",
       "kind": "twitch_clip",
-      "ts": "2026-12-28T12:32:44.993010+00:00",
+      "ts": "2026-12-28T12:33:11.549431+00:00",
+      "uploaded_at": "2026-12-28T12:33:11.549449+00:00",
+      "publish_at": "2026-12-28T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261228-caseoh-praises-the-dashed-lines-tape-trick-then--b9661887",
+        "tiktok": "queued for 2026-12-28T18:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/caseoh_/clip/LachrymoseAcceptablePorpoise4Head-4QpLYVVjeQ_HgWJ9",
+      "streamer": "caseoh_",
+      "series": "chaos",
+      "hook": "His buddy was smart for a second \ud83d\ude02",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3969,
+      "banger": 0.5,
+      "cut": {
+        "start": 4.7,
+        "end": 41.5
+      },
+      "director_cut": true
+    },
+    "clip-20261228-3": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/pokimane/clip/KindPlainBottleOptimizePrime-zpjxy846h-axrtie",
+      "story_key": null,
+      "streamer": "pokimane",
+      "title": "Pokimane Melts Over Her 'Little Babies': 'Us Three Are So In Love'",
+      "kind": "twitch_clip",
+      "ts": "2026-12-28T12:37:48.553834+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
