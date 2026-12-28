@@ -31198,6 +31198,15 @@
       "rejected_by": "qa",
       "rejected_why": "vision: Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not about three q; vision: The thin balsa-coloured plane, which is the subject, is tiny on a phone and hard or impossible to spot in several frames; vision: Stream chat and source captions ",
       "ts": "2026-12-28T20:00:30.353248+00:00"
+    },
+    "rejected-cloudyhonestparrotripepperonis-xnxfkl-g4xtu7eaz": {
+      "source_url": "https://www.twitch.tv/extraemily/clip/CloudyHonestParrotRiPepperonis-XnXFKL-G4Xtu7eAz",
+      "streamer": "extraemily",
+      "title": "Emily reacts to Lucia in bed",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (bed scene risks age restriction)",
+      "ts": "2026-12-28T21:31:55.820033+00:00"
     }
   }
 }
