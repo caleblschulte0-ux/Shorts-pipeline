@@ -31145,14 +31145,32 @@
       "ts": "2026-12-28T19:45:28.019218+00:00"
     },
     "clip-20261228-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/extraemily/clip/BillowingSparklyOilNotLikeThis-Y4LokoEk2-o6TxPq",
-      "story_key": null,
-      "streamer": "extraemily",
+      "url": "https://youtube.com/shorts/iYOrx_qhUdQ",
       "title": "ExtraEmily Got Banned For SpongeBob Autoplaying While She Slept",
       "kind": "twitch_clip",
-      "ts": "2026-12-28T19:52:48.159465+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-28T19:52:56.725266+00:00",
+      "uploaded_at": "2026-12-28T19:52:56.725280+00:00",
+      "publish_at": "2026-12-29T02:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261228-extraemily-got-banned-for-spongebob-autoplaying--c0e44f5b",
+        "tiktok": "queued for 2026-12-29T02:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/extraemily/clip/BillowingSparklyOilNotLikeThis-Y4LokoEk2-o6TxPq",
+      "streamer": "extraemily",
+      "series": "fail",
+      "hook": "ExtraEmily explains why she got banned \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3834,
+      "banger": 0.5,
+      "cut": {
+        "start": 3.8,
+        "end": 28.6
+      },
+      "director_cut": true
     }
   }
 }

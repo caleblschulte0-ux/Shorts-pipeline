@@ -1,58 +1,6 @@
 {
   "runs": [
     {
-      "date": "20261222",
-      "dry_run": false,
-      "ts": "2026-12-22T23:52:02+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 15,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 171,
-        "with_retention": 109,
-        "with_curve": 7,
-        "fetched_at": "2026-12-22T20:57:11.557396+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261222-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261222-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261222-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261222-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261222-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261222-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
       "date": "20261223",
       "dry_run": false,
       "ts": "2026-12-23T12:43:49+00:00",
@@ -5595,6 +5543,217 @@
           "slug": "clip-20261228-6",
           "ok": false,
           "skipped": "next wave"
+        }
+      ]
+    },
+    {
+      "date": "20261228",
+      "dry_run": false,
+      "ts": "2026-12-28T19:52:56+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 15,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 171,
+        "with_retention": 106,
+        "with_curve": 9,
+        "fetched_at": "2026-12-28T19:19:37.154946+00:00"
+      },
+      "brain": {
+        "ok": 19,
+        "fail": 1
+      },
+      "dead_sources": {
+        "twitch:tpain": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:alinity": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:disguisedtoast": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261228-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261228-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261228-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261228-4",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.55,
+              "why": "vague title, searched name",
+              "blind": false
+            },
+            "content": {
+              "score": 0.86,
+              "why": "GTA 6 scooter getaway ends busted",
+              "floor": 0.7,
+              "aspirational": 0.7,
+              "attempt": 1,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "IShowSpeed Screams \"Get Off Me\" In A Sudden Panic \ud83d\ude2d"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.82,
+              "problems": [
+                "Minor: the hook text overlaps the bottom of the game's 'busted' graphic in the last ~2s",
+                "Minor: the hook text sits over part of the arrest action in some gameplay frames",
+                "Minor: the profanity caption 'FUCK OFF ME!' appears around 6s"
+              ]
+            }
+          },
+          "took_s": 197.0
+        },
+        {
+          "slug": "clip-20261228-5",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (Routine gameplay, no visible payoff)",
+          "judges": {
+            "banger": {
+              "score": 0.6,
+              "why": "Searched names, vague caught-lacking mom",
+              "blind": false
+            },
+            "content": {
+              "score": 0.3,
+              "why": "Routine gameplay, no visible payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 59.5
+        },
+        {
+          "slug": "clip-20261228-6",
+          "ok": true,
+          "render_level": "full",
+          "layout": "wide",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "Garbage title, content unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.45,
+              "why": "Ban story, one laugh, mostly talking",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "ExtraEmily Got Banned For SpongeBob Autoplaying While She Slept"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.68,
+              "problems": [
+                "The sharp picture fills only about a third of the canvas, not the target three quarters; both faces are still large and ",
+                "The SpongeBob insert at about 15.5s briefly covers the hook line and the top of the right person's face, around the eyes"
+              ]
+            }
+          },
+          "took_s": 316.8
         }
       ]
     }
