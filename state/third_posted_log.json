@@ -30935,14 +30935,113 @@
       "director_cut": true
     },
     "clip-20261228-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/pokimane/clip/KindPlainBottleOptimizePrime-zpjxy846h-axrtie",
-      "story_key": null,
-      "streamer": "pokimane",
+      "url": "https://youtube.com/shorts/nBsDZYOdbI4",
       "title": "Pokimane Melts Over Her 'Little Babies': 'Us Three Are So In Love'",
       "kind": "twitch_clip",
-      "ts": "2026-12-28T12:37:48.553834+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-28T12:37:57.224399+00:00",
+      "uploaded_at": "2026-12-28T12:37:57.224415+00:00",
+      "publish_at": "2026-12-28T20:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261228-pokimane-melts-over-her-little-babies-us-three-a-146efd48",
+        "tiktok": "queued for 2026-12-28T20:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/pokimane/clip/KindPlainBottleOptimizePrime-zpjxy846h-axrtie",
+      "streamer": "pokimane",
+      "series": "wholesome",
+      "hook": "Pokimane is obsessed with her little babies",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3879,
+      "banger": 0.5,
+      "cut": {
+        "start": 42.9,
+        "end": 60.0
+      },
+      "director_cut": true
+    },
+    "rejected-steamycogentporpoisepastathat-5gs21gdxebioowxj": {
+      "source_url": "https://www.twitch.tv/lru_rose/clip/SteamyCogentPorpoisePastaThat-5GS21gdXeBioOwxj",
+      "streamer": "lru_rose",
+      "title": "\u042d\u042d\u042d\u042d\u042d\u042d",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.15 < 0.35 (Near-nude game scene, age-restriction ri)",
+      "ts": "2026-12-28T12:38:53.974606+00:00"
+    },
+    "rejected-lachrymoseslicklasagnathunbeast-0m_ivnsowdoqlmgj": {
+      "source_url": "https://www.twitch.tv/lru_rose/clip/LachrymoseSlickLasagnaThunBeast-0M_IvnsoWdoqlmgJ",
+      "streamer": "lru_rose",
+      "title": "\u0431\u0440\u0430\u0442\u043e\u043a \u0434\u043e\u0432\u0435\u0437\u0438",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.28 < 0.35 (mostly routine night driving, unclear)",
+      "ts": "2026-12-28T12:39:53.986124+00:00"
+    },
+    "rejected-obliquetenaciousrabbittrihard-bxq-m6guxjh4ruiv": {
+      "source_url": "https://www.twitch.tv/kaicenat/clip/ObliqueTenaciousRabbitTriHard-Bxq-M6GUxjH4ruiV",
+      "streamer": "kaicenat",
+      "title": "Kai Cenat Sees 'Your Comp' And Has To Say Hold On \ud83d\ude2d",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Framing failed: the sharp picture is an uncropped landscape strip filling only about one third of the canvas, not about ; vision: Players and ball are tiny and hard to read on a phone in most of the second half (about 9-23s); vision: No clear subject in the wide basketball shots, and it is h",
+      "ts": "2026-12-28T12:47:24.602464+00:00"
+    },
+    "rejected-openperfectchinchillabigbrother-spygfaef55whiolu": {
+      "source_url": "https://www.twitch.tv/tenz/clip/OpenPerfectChinchillaBigBrother-SPygfaEF55wHiolu",
+      "streamer": "tenz",
+      "title": "x",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.25 < 0.35 (routine Valorant round, calm facecam)",
+      "ts": "2026-12-28T12:48:10.881123+00:00"
+    },
+    "rejected-deliciouscrepuscularbeetebowing-ijj31pkiaodkv5hi": {
+      "source_url": "https://www.twitch.tv/kaicenat/clip/DeliciousCrepuscularBeeTebowing-IJJ31PkIAoDkV5HI",
+      "streamer": "kaicenat",
+      "title": "Kai Cenat Gun Explodes On Him And He Says Hell No \ud83d\ude2d",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "audio dead for 3.5s at 13.9s; audio dead for 7.1s at 20.2s; vision: The sharp picture is a thin 16:9 strip filling only about a third of the canvas, not the roughly three quarters expected; vision: From about 9s to the end Kai is tiny and far away in the wide room shot and hard to read on a phone, i",
+      "ts": "2026-12-28T12:56:27.932720+00:00"
+    },
+    "rejected-triumphantinquisitiveorca4head-dncefuvhnjbhvui2": {
+      "source_url": "https://www.twitch.tv/marlon/clip/TriumphantInquisitiveOrca4Head-DNcEfuVHnJbHvUI2",
+      "streamer": "marlon",
+      "title": "Marlon 3s",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "the clip ends mid-sentence on \"is\"",
+      "ts": "2026-12-28T12:57:10.351960+00:00"
+    },
+    "rejected-enthusiasticslickshrewdendiface-w2y5ew8ptckh4vvf": {
+      "source_url": "https://www.twitch.tv/lacy/clip/EnthusiasticSlickShrewDendiFace-W2y5Ew8PTCkH4VVf",
+      "streamer": "lacy",
+      "title": "a",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Santa costume, just talking plans)",
+      "ts": "2026-12-28T12:57:58.961443+00:00"
+    },
+    "rejected-plumpblindinghumandududu-nei54v9aqlhsgq8n": {
+      "source_url": "https://www.twitch.tv/xqc/clip/PlumpBlindingHumanDuDudu-neI54V9aQLHSGQ8N",
+      "streamer": "xqc",
+      "title": "twitch drama",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Just talking, nothing visibly happens)",
+      "ts": "2026-12-28T12:58:39.058347+00:00"
+    },
+    "rejected-faithfultenuousclipsdadjoncarnage-klwswov9defrlbmu": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/FaithfulTenuousClipsdadJonCarnage-KLWsWOV9dEFRLBMU",
+      "streamer": "jynxzi",
+      "title": "Mate in one",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.25 < 0.35 (Quiet chess, face barely changes)",
+      "ts": "2026-12-28T12:59:17.202268+00:00"
     }
   }
 }

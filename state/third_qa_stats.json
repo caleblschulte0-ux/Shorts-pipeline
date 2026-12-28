@@ -3,126 +3,6 @@
     {
       "date": "20261222",
       "dry_run": false,
-      "ts": "2026-12-22T20:14:33+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 15,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 172,
-        "with_retention": 105,
-        "with_curve": 7,
-        "fetched_at": "2026-12-22T19:50:25.533614+00:00"
-      },
-      "brain": {
-        "ok": 9,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:nmplol": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261222-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261222-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261222-3",
-          "ok": false,
-          "error": "RuntimeError: content gate: transcript-aware score 0.25 < 0.35 (Seated chat about cats, nothing happens)",
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "vague title, content unknown",
-              "blind": false
-            },
-            "content": {
-              "score": 0.25,
-              "why": "Seated chat about cats, nothing happens",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "reject"
-            }
-          },
-          "took_s": 65.6
-        },
-        {
-          "slug": "clip-20261222-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261222-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261222-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
-      "date": "20261222",
-      "dry_run": false,
       "ts": "2026-12-22T20:57:05+00:00",
       "feedback": {
         "snapshot": true,
@@ -5271,6 +5151,430 @@
           "slug": "clip-20261227-6",
           "ok": true,
           "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261228",
+      "dry_run": false,
+      "ts": "2026-12-28T12:59:17+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 15,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 171,
+        "with_retention": 107,
+        "with_curve": 8,
+        "fetched_at": "2026-12-28T08:46:27.819552+00:00"
+      },
+      "brain": {
+        "ok": 49,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:tpain": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:disguisedtoast": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:alinity": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261228-1",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip filling about a third of the canvas, not about three quarters. The full 16:9 stream wa; vision: The streamer's facecam is tiny and his reaction is unreadable ",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "Laughter hinted, no context",
+              "blind": false
+            },
+            "content": {
+              "score": 0.66,
+              "why": "GTA 6 slow escape, explosion payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Juansguarnizo Gets Told To Run From The Police Slow And Safe \ud83d\ude02"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.7,
+              "problems": [
+                "The sharp picture is a thin strip filling about a third of the canvas, not about three quarters. The full 16:9 stream wa",
+                "The streamer's facecam is tiny and his reaction is unreadable on a phone. The running character is also small.",
+                "The word caption looks stuck: 'SAFE SLOW AND' is on screen in the 5.0s, 6.0s and 7.1s frames.",
+                "The captions read as garbled fragments ('RHYTHM SLOW AND', 'POLICE YOU'RE GOING') and don't make the joke clear."
+              ]
+            },
+            "first_render": {
+              "reframe": "facecam_gameplay",
+              "layout": "facecam_gameplay",
+              "problems": [
+                "vision: Two caption tracks run at once (English mid-frame, Spanish at the bottom), plus the hook card, so there are three layers",
+                "vision: English captions read as broken fragments ('TO RUN YOUR', 'RHYTHM SLOW AND', 'SAFE SLOW AND')",
+                "vision: 'SAFE SLOW AND' stays on screen from about 5.0s to 7.1s and looks stuck",
+                "vision: Bottom Spanish captions sit low enough that the Shorts interface may cover them"
+              ]
+            }
+          },
+          "took_s": 225.2
+        },
+        {
+          "slug": "clip-20261228-2",
+          "ok": true,
+          "render_level": "full",
+          "layout": "action",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 141,
+                "refused_shown": 14,
+                "scouted": [],
+                "vod_arcs": 305,
+                "moments": 40,
+                "candidates": 40,
+                "pool": 2826,
+                "pool_with_vod": 1955,
+                "arc_sizes": [
+                  2,
+                  6,
+                  2,
+                  3,
+                  3,
+                  3,
+                  2,
+                  2,
+                  5,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "tastyteacups@momentchillywonderfulshallotwutface-7xx-umiug6f",
+                  "outcome": "already_refused",
+                  "why": "2026-12-24: director judged: not a story \u2014 There is only one gag here, the 'mustache you a question' (must ask you) pun, and the 10.5s clip already holds all of it. The str"
+                },
+                {
+                  "cluster": "e11ysa@momentuninterestedsullenfriestwitchraid-yt0qqgdomfena",
+                  "outcome": "already_refused",
+                  "why": "2026-12-27: director judged: not a story \u2014 The clip has no payoff the sources can show. e11ysa jokes about needing a bra, counts down, decides they probably need one, then "
+                },
+                {
+                  "cluster": "@momenttemperedfamousswanunclenox-722lr0__x6qe9p0m",
+                  "outcome": "already_refused",
+                  "why": "2026-12-26: director judged: not a story \u2014 The only change is a costume swap: the streamer shows a Christmas tree outfit after viewers asked for cosplay, then switches to a"
+                },
+                {
+                  "cluster": "buster@momentinspiringsullenstarjkanstyle-voon9ebvqwubveao",
+                  "outcome": "already_refused",
+                  "why": "2026-12-27: director judged: not a story \u2014 The sources never show what the moment is about, so the premise and payoff can't be stated plainly. In the clip the woman reaches"
+                },
+                {
+                  "cluster": "crvanilla@momentpricklyfamousbeartrihard-awoolkenollyamab",
+                  "outcome": "already_refused",
+                  "why": "2026-12-25: its VOD is unavailable: vod_before:unavailable; vod_after:unavailable"
+                },
+                {
+                  "cluster": "xqc@momentagiletallmacaroniallenhuhu-227f0guhb825vpe6/xqc-co",
+                  "outcome": "render_failed",
+                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 freeze: 3.3s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+                },
+                {
+                  "cluster": "@momentignorantarbitrarychipmunknerfblueblaster-bbuqmycnqqkm",
+                  "outcome": "starved",
+                  "why": "<2 analyzable sources (1) \u2014 vod_before:unavailable; vod_after:unavailable"
+                },
+                {
+                  "cluster": "buster@momentobliquewisekeyboardm4xheh-vq1swsqmjr2nwv5a",
+                  "outcome": "already_refused",
+                  "why": "2026-12-26: director judged: not a story \u2014 The premise and payoff can't be stated plainly from these sources. In the core clip, the streamer says a 'first question' has an "
+                },
+                {
+                  "cluster": "buster@momentsarcastictoughpepperonikippa-xlgrghnjvbhrmdjl",
+                  "outcome": "already_refused",
+                  "why": "2026-12-26: director judged: not a story \u2014 This should not be cut into an entertainment clip. Buster appears to be in real distress on camera: the transcript mentions ongoi"
+                },
+                {
+                  "cluster": "yuuechka@momenthandsomehyperpigeonopieop-ffrfndg0s_w12aoc/yu",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The clip everyone watched is the streamer in costume asking about this week's cosplay plan and repeating 'I don't get it'. Neither the stream before nor after shows what they didn't understand or what"
+                },
+                {
+                  "cluster": "tastyteacups@momentdeafpoisedpassionfruitprimeme-cyvviuqgufc",
+                  "outcome": "already_refused",
+                  "why": "2026-12-25: director judged: not a story \u2014 Nothing changes across the three sources. The streamer asks if they look handsome enough, gets a new follower, , goes back to the"
+                },
+                {
+                  "cluster": "maya@momentcaringflaccidfrieskappawealth-npvffkfdtfya1519/ma",
+                  "outcome": "structure_ok",
+                  "why": "kept"
+                },
+                {
+                  "cluster": "maya@momentcaringflaccidfrieskappawealth-npvffkfdtfya1519/ma",
+                  "outcome": "qa_failed",
+                  "why": "vision: Opening to about 15s is a split screen showing the same woman twice from the same shot, which looks like a duplicated-fr; vision: Th"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.5,
+              "why": "Vague title, known streamer, unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.4,
+              "why": "Backrooms walk, late reveal, little reac",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "CaseOh Praises The Dashed Lines Tape Trick Then Says 'You Are Tripping'"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.72,
+              "problems": [
+                "some frames show only a blank wall (7.7s, 19.9s), from the in-game camera movement",
+                "the opening and final frames are very dark, so the tape line is hard to see on a phone",
+                "the bottom hook line sits over the dashed tape line in several frames but stays readable"
+              ]
+            }
+          },
+          "took_s": 306.2
+        },
+        {
+          "slug": "clip-20261228-3",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "clusters": [
+                {
+                  "cluster": "clip-20261228-3",
+                  "outcome": "story_budget",
+                  "why": "run past story_budget_min"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.5,
+              "why": "auto signal title, content unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.8,
+              "why": "Pokimane surprise-reveals two new kitten",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Pokimane Melts Over Her 'Little Babies': 'Us Three Are So In Love'"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.83,
+              "problems": [
+                "At about 5.0s a purple stream-alert animation from the source briefly washes over her face and the cats",
+                "Source chat text and a donation banner show at the frame edges and bottom, slightly cluttering the picture"
+              ]
+            }
+          },
+          "took_s": 223.7
+        },
+        {
+          "slug": "clip-20261228-4",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: Framing failed: the sharp picture is an uncropped landscape strip filling only about one third of the canvas, not about ; vision: Players and ball are tiny and hard to read on a phone in most ",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "Vague title, searched name, laughter",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "Visible pickup game, weak payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Kai Cenat Sees 'Your Comp' And Has To Say Hold On \ud83d\ude2d"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.75,
+              "problems": [
+                "Framing failed: the sharp picture is an uncropped landscape strip filling only about one third of the canvas, not about ",
+                "Players and ball are tiny and hard to read on a phone in most of the second half (about 9-23s)",
+                "No clear subject in the wide basketball shots, and it is hard to tell which person is Kai"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: Picture is a thin, uncropped 16:9 strip filling only about a third of the canvas instead of about three quarters, so it ",
+                "vision: Players are tiny and hard to read on a phone in most frames, especially from 9s to 23s, and Kai can't be picked out in t"
+              ]
+            }
+          },
+          "took_s": 450.6
+        },
+        {
+          "slug": "clip-20261228-5",
+          "ok": false,
+          "error": "RuntimeError: director: the clip ends mid-sentence on \"is\"",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, moment unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.61,
+              "why": "Visible made three, crowd game",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            }
+          },
+          "took_s": 42.4
+        },
+        {
+          "slug": "clip-20261228-6",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.25 < 0.35 (Quiet chess, face barely changes)",
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.45,
+              "why": "Chess-style title, payoff unclear",
+              "blind": false
+            },
+            "content": {
+              "score": 0.25,
+              "why": "Quiet chess, face barely changes",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 38.1
         }
       ]
     }
