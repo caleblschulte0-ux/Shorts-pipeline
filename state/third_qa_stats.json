@@ -3,343 +3,6 @@
     {
       "date": "20261223",
       "dry_run": false,
-      "ts": "2026-12-23T12:43:49+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 14,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 172,
-        "with_retention": 106,
-        "with_curve": 7,
-        "fetched_at": "2026-12-23T08:46:16.256930+00:00"
-      },
-      "brain": {
-        "ok": 24,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "kick:adinross": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261223-1",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "vague title, unknown content",
-              "blind": false
-            },
-            "content": {
-              "score": 0.66,
-              "why": "GTA 6 selfie earns flirty reply",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "ohnePixel Thinks The Game Is Doing It On Purpose \ud83d\ude2d"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.7,
-              "problems": [
-                "19.2s frame is soft across the whole picture, possibly a transition or in-game focus effect",
-                "Phone chat text is clipped at the left edge around 4.6-6.4s",
-                "0.9s has a flat tan strip down the left side",
-                "Streamer facecam is absent in several frames (4.6-6.4s, 10.1s, 17.4-21.1s), so his reaction drops out, including at the "
-              ]
-            }
-          },
-          "took_s": 298.6
-        },
-        {
-          "slug": "clip-20261223-2",
-          "ok": true,
-          "render_level": "full",
-          "layout": "face_content",
-          "self_healed": false,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 147,
-                "refused_shown": 10,
-                "scouted": [],
-                "vod_arcs": 317,
-                "moments": 40,
-                "candidates": 40,
-                "pool": 2920,
-                "pool_with_vod": 2043,
-                "arc_sizes": [
-                  4,
-                  3,
-                  3,
-                  2,
-                  2,
-                  6,
-                  3,
-                  2,
-                  2,
-                  2
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "buster@momentcredulousnimblepheasantvohiyo-s5g0piorly1nilv_/",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 Neither the stream before the clip nor the stream after it gives the clip a cause or a result, so there is no meaningful change to tell. The clip shows a person carrying a large black bag down the car"
-                },
-                {
-                  "cluster": "buster@momententertainingcrackyporpoisedxcat-nc7_7pyshfygr21",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 Neither the stream before nor after gives the clip a cause or a consequence. The core clip is 12.7 silent seconds of a person in a green bodysuit bending over on a stage and then joining a line-up. Th"
-                },
-                {
-                  "cluster": "@momentattractiveprettycrocodilethisissparta-djokfi5csz-66gn",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 Neither the stream before nor the stream after gives the clip a cause or a consequence. The clip shows an orange helicopter near a second aircraft, a burst of sparks at about 12s, the helicopter still"
-                },
-                {
-                  "cluster": "@momentsuccessfulsparklyeeltbcheesepull-ydssgjnrbnmfqub3/nig",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 The sources show no setup, change or payoff that can be stated plainly. The clip is a boat ride at night with a fragmented, repeated 'He's lost' and talk of going home, and nothing shows who is lost, "
-                },
-                {
-                  "cluster": "crvanilla@momentspineyheartlesseggnogdududu-rh6bgqzx-ljwyhs9",
-                  "outcome": "starved",
-                  "why": "<2 analyzable sources (1) \u2014 vod_before:unavailable; vod_after:unavailable"
-                },
-                {
-                  "cluster": "jynxzi@momentlittlebombasticpangolindoublerainbow-85e1yrxtrc",
-                  "outcome": "structure_ok",
-                  "why": "kept"
-                },
-                {
-                  "cluster": "jynxzi@momentlittlebombasticpangolindoublerainbow-85e1yrxtrc",
-                  "outcome": "duration",
-                  "why": "19s outside 25-90s"
-                }
-              ]
-            },
-            "banger": {
-              "score": 0.5,
-              "why": "vague title, content unknown",
-              "blind": false
-            },
-            "content": {
-              "score": 0.6,
-              "why": "timer panic, rage at rejected word",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Jynxzi Rages At Website For Saying \"Nit\" Isn't A Poker Term \ud83d\ude2d"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.55,
-              "problems": [
-                "Game panel is cropped at both edges: the prompt reads 'oker term' and 'Name a p', so the question is hard to follow",
-                "Rejection message and typed word are tiny and barely readable on a phone",
-                "Input box at 13.8s shows 'knit' while the title says 'Nit'; check the wording against the audio",
-                "After about 16s the game moves to an accepted answer and a new prompt, so the ending drifts from the hook"
-              ]
-            }
-          },
-          "took_s": 224.8
-        },
-        {
-          "slug": "clip-20261223-3",
-          "ok": false,
-          "render_level": "full",
-          "self_healed": true,
-          "error": "RuntimeError: qa_rejected: vision: Framing failed: the sharp picture is a thin 16:9 strip filling only about a third of the canvas (target about three quar; vision: People are small and far away in most frames, so faces, reacti",
-          "judges": {
-            "story_director": {
-              "clusters": [
-                {
-                  "cluster": "clip-20261223-3",
-                  "outcome": "story_budget",
-                  "why": "run past story_budget_min"
-                }
-              ]
-            },
-            "banger": {
-              "score": 0.5,
-              "why": "vague title, known streamer",
-              "blind": false
-            },
-            "content": {
-              "score": 0.56,
-              "why": "Party game dispute, unclear payoff",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "JasonTheWeen VAR Moment: 'Out Out'"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.65,
-              "problems": [
-                "Framing failed: the sharp picture is a thin 16:9 strip filling only about a third of the canvas (target about three quar",
-                "People are small and far away in most frames, so faces, reactions and the foot-on-the-line 'out' call are hard to read o",
-                "Uncropped wide stream layout (chat overlay and sub counter included) looks reposted rather than edited; crop toward the "
-              ]
-            },
-            "first_render": {
-              "reframe": "cameras",
-              "layout": "cameras",
-              "problems": [
-                "vision: 13.8s: crop shows mostly an empty doorway and wall, with a man's head cut off at the right edge",
-                "vision: 16.2s: crop centres on an empty light-wrapped pillar and floor, with people cut in half at both edges",
-                "vision: 28.8s: same miss, an empty pillar fills the middle and the only person is pushed to the right edge",
-                "vision: 1.2-11.2s and 21.2s: the sharp picture is a thin strip, about a third of the frame instead of about three quarters, so t",
-                "vision: Framing jumps between a tiny wide strip and tight, off-target full-height crops, so it looks unintentional"
-              ]
-            }
-          },
-          "took_s": 381.4
-        },
-        {
-          "slug": "clip-20261223-4",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "vague title, content unknown",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "horror figure appears, visible flinch",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Joe Bartolozzi Sees A Dude Standing In The Bathroom \ud83d\ude33"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.7,
-              "problems": [
-                "Minor: the 'Daily Subs: 505' banner is sliced in half at the bottom edge of the facecam panel",
-                "Minor: the game panel is side-cropped, cutting off 'Was there any anomaly' around 3s, and the hook line sits over the Ye",
-                "Minor: facecam and gameplay are very dark and may be hard to read on a phone",
-                "Minor: the caption 'INSTANTANEOUS ANOMALY JUST' appears in both the 12.5s and 13.9s frames and may be lingering"
-              ]
-            }
-          },
-          "took_s": 209.3
-        },
-        {
-          "slug": "clip-20261223-5",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261223-6",
-          "ok": false,
-          "skipped": "next wave"
-        }
-      ]
-    },
-    {
-      "date": "20261223",
-      "dry_run": false,
       "ts": "2026-12-23T17:53:24+00:00",
       "feedback": {
         "snapshot": true,
@@ -5754,6 +5417,170 @@
             }
           },
           "took_s": 316.8
+        }
+      ]
+    },
+    {
+      "date": "20261228",
+      "dry_run": false,
+      "ts": "2026-12-28T20:00:30+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 15,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 171,
+        "with_retention": 106,
+        "with_curve": 9,
+        "fetched_at": "2026-12-28T19:19:37.154946+00:00"
+      },
+      "brain": {
+        "ok": 9,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:tpain": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:disguisedtoast": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:alinity": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261228-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261228-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261228-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261228-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261228-5",
+          "ok": false,
+          "render_level": "full",
+          "layout": "wide",
+          "self_healed": false,
+          "error": "RuntimeError: qa_rejected: vision: Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not about three q; vision: The thin balsa-coloured plane, which is the subject, is tiny o",
+          "judges": {
+            "banger": {
+              "score": 0.66,
+              "why": "DIY plane test, visible win/fail",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "Visible fail: plane nosedives, low stake",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Knut's 3D Printed Plane Goes Straight Down \ud83d\udc80"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.7,
+              "problems": [
+                "Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not about three q",
+                "The thin balsa-coloured plane, which is the subject, is tiny on a phone and hard or impossible to spot in several frames",
+                "Stream chat and source captions are unreadably small, so it looks like a reposted stream rather than an edit; a tighter "
+              ]
+            },
+            "self_heal": {
+              "verdict": "skipped",
+              "why": "the first render was already the blur fill; the simple render is the same picture"
+            }
+          },
+          "took_s": 190.9
+        },
+        {
+          "slug": "clip-20261228-6",
+          "ok": true,
+          "skipped": "already posted"
         }
       ]
     }

@@ -31171,6 +31171,33 @@
         "end": 28.6
       },
       "director_cut": true
+    },
+    "rejected-auspiciousdarlingoystercheffrank-uyjoe4mvmcvppbkl": {
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/AuspiciousDarlingOysterChefFrank-uYjoE4mvMcVPPbkl",
+      "streamer": "ohnepixel",
+      "title": "asafdasfa",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.15 < 0.35 (explicit lap dance, age-restriction risk)",
+      "ts": "2026-12-28T19:56:50.312255+00:00"
+    },
+    "rejected-callouswealthyhyenacorgiderp-hjdrxqt3hsnbozst": {
+      "source_url": "https://www.twitch.tv/brucedropemoff/clip/CallousWealthyHyenaCorgiDerp-HjDRxQT3HSnBozST",
+      "streamer": "brucedropemoff",
+      "title": "?",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.08 < 0.35 (Nude game shower, age-restriction risk)",
+      "ts": "2026-12-28T19:57:19.488029+00:00"
+    },
+    "rejected-amusedfrozensparrowstrawbeary-f56u61esztpp8q7y": {
+      "source_url": "https://www.twitch.tv/knut/clip/AmusedFrozenSparrowStrawBeary-f56u61eSztPP8Q7y",
+      "streamer": "knut",
+      "title": "Knut's 3D Printed Plane Goes Straight Down \ud83d\udc80",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not about three q; vision: The thin balsa-coloured plane, which is the subject, is tiny on a phone and hard or impossible to spot in several frames; vision: Stream chat and source captions ",
+      "ts": "2026-12-28T20:00:30.353248+00:00"
     }
   }
 }
