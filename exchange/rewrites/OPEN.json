@@ -1,11 +1,11 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-28T12:18:20Z",
+ "updated": "2026-12-28T12:20:57Z",
  "open": [
   {
    "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r48",
    "slug": "school-is-not-as-evenly-spread-as-you-think",
-   "filed": "2026-12-28T12:18:20Z",
+   "filed": "2026-12-28T12:20:57Z",
    "why": [
     "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
    ],
@@ -13,19 +13,19 @@
    "answer_path": "exchange/rewrites/20261228/school-is-not-as-evenly-spread-as-you-think__785e1c40_r48.answer.json"
   },
   {
-   "id": "secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r9",
+   "id": "secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r10",
    "slug": "secondary-school-enrollment-is-2-0x-higher-than-in-1972",
-   "filed": "2026-12-28T12:18:20Z",
+   "filed": "2026-12-28T12:20:57Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, surprising hook that frames a specific, picture‑able conflict or scale for the viewer."
    ],
-   "request": "exchange/rewrites/20261228/secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r9.request.json",
-   "answer_path": "exchange/rewrites/20261228/secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r9.answer.json"
+   "request": "exchange/rewrites/20261228/secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r10.request.json",
+   "answer_path": "exchange/rewrites/20261228/secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r10.answer.json"
   },
   {
    "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r44",
    "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
-   "filed": "2026-12-28T12:18:19Z",
+   "filed": "2026-12-28T12:20:56Z",
    "why": [
     "narration: beat 1 reads off 3 numbers: say one, and what it means",
     "narration: beat 2 reads off 2 numbers: say one, and what it means",
@@ -37,7 +37,7 @@
   {
    "id": "pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r10",
    "slug": "pol3-immunization-is-4-6x-higher-than-in-1980",
-   "filed": "2026-12-28T12:18:19Z",
+   "filed": "2026-12-28T12:20:56Z",
    "why": [
     "narration: beat 1 reads off 5 numbers: say one, and what it means",
     "narration: beat 2 reads off 3 numbers: say one, and what it means",
@@ -47,19 +47,9 @@
    "answer_path": "exchange/rewrites/20261228/pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r10.answer.json"
   },
   {
-   "id": "frog-fungus-mass-extinction__a0af0679_r2",
-   "slug": "frog-fungus-mass-extinction",
-   "filed": "2026-12-28T12:18:18Z",
-   "why": [
-    "premise: brain: The pitch is vague and lacks a concrete, surprising hook that gives viewers a clear stake or unexpected twist."
-   ],
-   "request": "exchange/rewrites/20261228/frog-fungus-mass-extinction__a0af0679_r2.request.json",
-   "answer_path": "exchange/rewrites/20261228/frog-fungus-mass-extinction__a0af0679_r2.answer.json"
-  },
-  {
    "id": "feet-are-getting-bigger__2eff01d1_r7",
    "slug": "feet-are-getting-bigger",
-   "filed": "2026-12-28T12:18:17Z",
+   "filed": "2026-12-28T12:20:55Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, surprising hook or clear stakes for the viewer beyond generic trends."
    ],
@@ -67,19 +57,19 @@
    "answer_path": "exchange/rewrites/20261228/feet-are-getting-bigger__2eff01d1_r7.answer.json"
   },
   {
-   "id": "cohabitation-overtakes-marriage__a21de2eb_r3",
-   "slug": "cohabitation-overtakes-marriage",
-   "filed": "2026-12-28T12:18:16Z",
+   "id": "frog-fungus-mass-extinction__a0af0679_r2",
+   "slug": "frog-fungus-mass-extinction",
+   "filed": "2026-12-28T12:20:55Z",
    "why": [
-    "thesis: seg2 ('Living Together Older') does not continue the story of the headline ('Living Together Replaced Marriage At Both Ends Of Adulthood') — brain: Introduces older‑adult cohabitation as a separate fact rather than a consequence or contrast of the previous beat"
+    "premise: brain: The pitch is vague and lacks a concrete, surprising hook that gives viewers a clear stake or unexpected twist."
    ],
-   "request": "exchange/rewrites/20261228/cohabitation-overtakes-marriage__a21de2eb_r3.request.json",
-   "answer_path": "exchange/rewrites/20261228/cohabitation-overtakes-marriage__a21de2eb_r3.answer.json"
+   "request": "exchange/rewrites/20261228/frog-fungus-mass-extinction__a0af0679_r2.request.json",
+   "answer_path": "exchange/rewrites/20261228/frog-fungus-mass-extinction__a0af0679_r2.answer.json"
   },
   {
    "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r33",
    "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
-   "filed": "2026-12-28T12:18:16Z",
+   "filed": "2026-12-28T12:20:54Z",
    "why": [
     "thesis: seg1 ('Tuberculosis cases cured') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Discusses tuberculosis cures, which does not support or explain the headline about Congo's malaria case numbers.",
     "thesis: seg2 ('Life expectancy despite malaria') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Focuses on life expectancy improvements, not directly proving the malaria case claim."
@@ -90,7 +80,7 @@
   {
    "id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r21",
    "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
-   "filed": "2026-12-28T12:18:15Z",
+   "filed": "2026-12-28T12:20:52Z",
    "why": [
     "narration: beat 1 reads off 2 numbers: say one, and what it means",
     "narration: beat 2 reads off 2 numbers: say one, and what it means",
@@ -102,7 +92,7 @@
   {
    "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r33",
    "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
-   "filed": "2026-12-28T12:18:14Z",
+   "filed": "2026-12-28T12:20:51Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stake for viewers."
    ],
