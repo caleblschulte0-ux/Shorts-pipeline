@@ -1,0 +1,108 @@
+{
+  "schema": "chatgpt-exchange-response/v1",
+  "date": "20261228",
+  "status": "fulfilled",
+  "contract": {
+    "registry_revision": 11,
+    "registry_sha256": "722972c1717d60a90d612052f9d3c523cb420a4b214d8545c09cd7f6e019bacd",
+    "source_commit": "25579a78ca6dc59ea6eb69887b4a3df8da77bb06",
+    "production_date": "20261228",
+    "bundle_sha256": "c69751f023ae86b37c2355de28bb195dd8c04eaef19b0e629fe91d6b23c300ea"
+  },
+  "media": [],
+  "packages": [],
+  "authored": [],
+  "authored_explainer": [
+    {
+      "slug": "cereal-production-is-1-5x-higher-than-in-1972",
+      "title": "Cereal production grew by half, but farmland is unevenly distributed",
+      "hook": "More grain came off the land, but look where the farmland sits.",
+      "closing": "A larger harvest tells us how much was grown, not how evenly farmland is spread.",
+      "question": "What does the farmland map show?",
+      "says": [
+        "Progression to secondary school rose from 77.8 in 1985 to 91.3 in 2017 — 1.2 times higher.",
+        "Cereal production went from 1083.7 million metric tons in 1972 to 1644.1 million metric tons in 2024 — 1.5 times higher.",
+        "Farmland totals: China 5.2 million square kilometers; United States 4.2 million; Australia 3.6 million; Brazil 2.4 million; Russia 2.2 million."
+      ]
+    },
+    {
+      "slug": "combustible-renewables-and-waste-is-3-0x-higher-than-in-1990",
+      "title": "Combustible renewables and waste gained share, but waste methane climbed too",
+      "hook": "A gain on the energy chart didn’t mean less methane from waste.",
+      "closing": "Check what happened to waste emissions before treating a larger energy share as a win.",
+      "question": "Which measure surprised you?",
+      "says": [
+        "From 1990 to 2024, combustible renewables and waste went from 10.2 % of total energy to 30.1 % — 3.0 times higher.",
+        "Electricity access climbed from 73.2 % of population in 1998 to 91.9 % in 2024 — 1.3 times higher.",
+        "Waste methane (ch4) emissions climbed from 903.8 Mt CO2e in 1972 to 1,652 Mt CO2e in 2024 — 1.8 times higher."
+      ]
+    },
+    {
+      "slug": "population-growth-fell-54-since-1972",
+      "title": "The population kept growing, but its growth rate more than halved",
+      "hook": "A growing population can still be slowing down.",
+      "closing": "Housing and school plans depend on the pace of growth as well as the population total.",
+      "question": "Where would slower growth show first?",
+      "says": [
+        "The rural share fell from 63.1 % of total population in 1972 to 42.2 % in 2025 — down to 67 percent of that.",
+        "The largest-city share barely moved, from 18.2 % of urban population in 1972 to 16.2 % in 2025.",
+        "Population growth fell from 2 annual % in 1972 to 0.91 annual % in 2025 — down to 46 percent of that."
+      ]
+    },
+    {
+      "slug": "pol3-immunization-is-4-6x-higher-than-in-1980",
+      "title": "Pol3 immunization rose much faster than childhood anemia declined",
+      "hook": "The vaccination chart climbed sharply. Childhood anemia moved far less.",
+      "closing": "Higher vaccination coverage doesn’t tell families how common childhood anemia remains.",
+      "question": "Which measure changed least?",
+      "says": [
+        "In 1972, 11.7 per 1,000 people; in 2024, 7.55 per 1,000 people — down to 65 percent of that.",
+        "In 2000, 48.9; in 2019, 40.5 — down to 83 percent of the earlier figure.",
+        "In 1980, 18.3; in 2024, 84.2 — 4.6 times higher.",
+        "In 1985, 625,000; in 2023, 260,000 — down to 42 percent of the earlier count."
+      ]
+    },
+    {
+      "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+      "title": "Passenger counts soared, but tourism’s share of exports got smaller",
+      "hook": "Flying multiplied while tourism took a smaller slice of exports.",
+      "closing": "A busier departure board doesn’t guarantee tourism a larger share of export earnings.",
+      "question": "Which trend surprised you?",
+      "says": [
+        "From 401.6 million in 1973 to 4269.0 million in 2023 — 10.6 times higher.",
+        "China leads with 946,499 million passenger-km; Korea, Rep. recorded 100,381 million passenger-km.",
+        "From 547.1 million in 2010 to 913.3 million in 2024 — 1.7 times higher.",
+        "In 1995, 8.54 % of total exports; in 2019, 7.39 % — down to 87 percent of that."
+      ]
+    },
+    {
+      "slug": "urban-people-practicing-open-defecation-fell-87-since-2000",
+      "title": "Urban open defecation fell even as forced displacement rose",
+      "hook": "Open defecation fell in cities while more people were forced from home.",
+      "closing": "Better sanitation matters most when families can still reach it after losing their homes.",
+      "question": "Who still lacks access?",
+      "says": [
+        "From 2191.8 million in 1972 to 5355.5 million in 2025 — 2.4 times higher.",
+        "Russian Federation leads at 17.1 million sq. km; Brazil covers 8.5 million sq. km.",
+        "In 2000, 5.14 % of urban population; in 2024, 0.69 % — down to 13 percent of that.",
+        "In 2010, 41.1 million; in 2025, 117.3 million — 2.9 times higher."
+      ]
+    },
+    {
+      "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
+      "title": "China’s vocational enrollment was 4.2x Mexico’s",
+      "hook": "China counted 15.9 million vocational pupils against Mexico’s 3.8 million.",
+      "closing": "A big vocational roster tells us nothing about how many children still miss primary school.",
+      "question": "Which education gap matters most?",
+      "says": [
+        "Nigeria leads at 9.1 million children out of school; Ethiopia has 4.2 million.",
+        "China leads with 15.9 million vocational pupils; India records 2.3 million.",
+        "From 28720.0 million in 1972 to 33327.0 million in 2025 — 1.2 times higher.",
+        "For all forms, 32 % in 2000 jumped to 78 % in 2024 — 2.4 times higher."
+      ]
+    }
+  ],
+  "notes": [
+    "Seven Explainer word edits; no package or Drive work assigned. Output verification is separate from this handoff."
+  ]
+}
