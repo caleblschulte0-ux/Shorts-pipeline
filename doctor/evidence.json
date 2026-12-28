@@ -1,27 +1,27 @@
 {
   "schema": "shorts-doctor-evidence/v1",
-  "date": "20261227",
-  "judged_date": "20261226",
+  "date": "20261228",
+  "judged_date": "20261227",
   "alarm": {
-    "date": "20261226",
+    "date": "20261227",
     "ok": false,
     "alarms": [
       {
         "code": "no_posts_trending",
         "severity": "critical",
-        "detail": "trending: ZERO videos posted for 20261226 (registry wants 3).",
-        "fix": "Check the trending workflow run for 20261226. A day that ships nothing has never once turned a check red \u2014 that is why this alarm exists."
+        "detail": "trending: ZERO videos posted for 20261227 (registry wants 3).",
+        "fix": "Check the trending workflow run for 20261227. A day that ships nothing has never once turned a check red \u2014 that is why this alarm exists."
       },
       {
         "code": "doctor_reviewer_silent",
         "severity": "critical",
-        "detail": "No doctor findings filed since 20260908 (109 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
+        "detail": "No doctor findings filed since 20260908 (110 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
         "fix": "An empty backlog looks identical whether every finding was ruled or nobody filed one. Check the doctor scheduled task in the ChatGPT app; it writes doctor/reports/<date>.json. The repo side is waiting and needs no changes."
       }
     ],
     "notes": [
       "chatgpt finalizer: artifact present",
-      "third: 8/6 posted"
+      "third: 6/6 posted"
     ],
     "deferred": false
   },
@@ -207,141 +207,6 @@
     }
   ],
   "showrunner_recent": [
-    {
-      "ts": "2026-12-22T04:55:14+00:00",
-      "slug": "sports_justice_haynes_nes_presents",
-      "score": 75,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 4,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 1,
-        "payoff": 2,
-        "temporal_craft": 3
-      },
-      "one_line": "A genuine, warm moment that pays off with an embrace and the check in Benjamin's hand, held back by one distant wide shot and a text line that covers both faces at the end.",
-      "auto_fails": [],
-      "problems": [
-        "payoff@-0.4: the on-screen line sits across both men's faces at the moment of reaction.",
-        "hook@0.3 to mid2: the sampled frames show the same distant wide framing for about 17 seconds, with no visible punch-in on either face.",
-        "mid3: the game cutaway shows neither man recognizably and adds blurred bands.",
-        "hook@0.3 to hook@2.2: the opening is two men standing in a room, so the text carries the hook alone.",
-        "mid5 and payoff@-1.8: the line runs across the clasped arms during the embrace."
-      ],
-      "fixes": [
-        "Move the line to the empty carpet in the lower part of the frame, or to the ceiling area, so it never covers faces or the handover.",
-        "Punch in on Haynes while he speaks and on Benjamin's face when he learns about the check.",
-        "Replace the mid3 cutaway with an identifiable shot of Haynes or Benjamin, or remove it.",
-        "Open on a one-second flash of the embrace or the check before the speech starts.",
-        "Trim the speech so the handover arrives sooner."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 122
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "mid3",
-        "index": 3,
-        "failure_class": "weak_broll",
-        "visible_evidence": "mid3 (t=24.20s) cuts to a wide broadcast play with Georgia leading 28-0. Players are small, neither Haynes nor Benjamin can be picked out, and blurred bands sit above and below.",
-        "root_cause": "The cutaway was chosen for the team, not for a recognizable shot of either man, and it interrupts the speech just before the handover.",
-        "repair_goal": "Replace it with a clear shot of Haynes or Benjamin, or drop it and punch in on the two men as the speech builds to the check."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.435,
-        "effective_fps": 13.6,
-        "max_dup_run": 25,
-        "measured": true,
-        "frozen_ratio": 0.168,
-        "frozen_fps": 20.0,
-        "max_frozen_run": 16,
-        "judder_ratio": 0.007,
-        "judder_fps": 23.8,
-        "held_s": 12.67,
-        "max_dup_at_s": 19.08,
-        "duration_s": 40.67
-      },
-      "fingerprint": "?|-|weak_broll"
-    },
-    {
-      "ts": "2026-12-22T05:01:48+00:00",
-      "slug": "sports_justice_haynes_nes_presents",
-      "score": 70,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "A genuine, warm moment with both men in frame, but it plays as one distant wide shot and the text line sits over the check handoff without ever saying what the gift is.",
-      "auto_fails": [],
-      "problems": [
-        "The on-screen line crosses both men's hands and torsos for the whole video, including the check handoff at mid5 and payoff@-1.8",
-        "The $7,500 for school is never shown or named in any sampled frame, so a stranger may not learn what the surprise was",
-        "The same wide two-shot holds from hook@0.3 to mid4 with no visible punch-in on either face",
-        "The opening is two men standing and talking, with a flat line that gives away the surprise without any stakes",
-        "The cut ends on the handshake at payoff@-0.4 with little time for Benjamin's reaction"
-      ],
-      "fixes": [
-        "Move the line to the empty ceiling area or the lower carpet so the hands and the check are clear",
-        "Punch in on the handoff and on Benjamin's face as he takes the check",
-        "Add a second line at the turn such as 'He gave him $7,500 for school'",
-        "Trim the middle of the speech so the handoff arrives sooner",
-        "Rewrite the hook around the stakes, e.g. a walk-on paying his own way who has no idea what is coming",
-        "Hold a beat longer on the reaction if the source footage allows"
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 94
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "mid5",
-        "index": 5,
-        "failure_class": "weak_payoff",
-        "visible_evidence": "At mid5 and payoff@-1.8 the paper changes hands right around the on-screen line 'Haynes surprises a walk-on teammate', which sits across both men's hands and torsos. No sampled frame shows the $7,500 or says it is a check for school, and the cut ends on the handshake at payoff@-0.4.",
-        "root_cause": "The text line sits at hand height for the whole video, the shot never punches in on the handoff, and the on-screen line never says what the surprise is.",
-        "repair_goal": "Move the line clear of the hands, punch in on the check handoff and Benjamin's face, and add a second line at the turn naming the $7,500 for school. Hold on his reaction before ending."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.577,
-        "effective_fps": 10.2,
-        "max_dup_run": 46,
-        "measured": true,
-        "frozen_ratio": 0.204,
-        "frozen_fps": 19.1,
-        "max_frozen_run": 9,
-        "judder_ratio": 0.007,
-        "judder_fps": 23.8,
-        "held_s": 12.62,
-        "max_dup_at_s": 23.38,
-        "duration_s": 31.25
-      },
-      "fingerprint": "?|-|weak_payoff"
-    },
     {
       "ts": "2026-12-22T05:12:03+00:00",
       "slug": "sports_justice_haynes_nes_presents",
@@ -4248,11 +4113,121 @@
         "duration_s": 54.25
       },
       "fingerprint": "?|empty_void|empty_void"
+    },
+    {
+      "ts": "2026-12-27T17:33:12+00:00",
+      "slug": "longform:foreign-aid-never-broke-0-32-of-health-spending",
+      "score": 14,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 0,
+        "data_demo": 0,
+        "mascot": 0,
+        "craft": 0,
+        "pace": 0,
+        "payoff": 0,
+        "temporal_craft": 3
+      },
+      "one_line": "blocked before vision review: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master",
+      "auto_fails": [
+        "temporal_gate: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
+      ],
+      "problems": [
+        "effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
+      ],
+      "fixes": [
+        "raise real motion per output frame (see temporal thresholds)"
+      ],
+      "motion": {
+        "longest_static_s": 7.33,
+        "static_at_s": 55.33,
+        "dark_fraction": 0.026,
+        "sampled": 189
+      },
+      "judge": "code-temporal-pregate",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": "longform",
+      "checks_hit": [
+        "temporal_gate"
+      ],
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.931,
+        "effective_fps": 1.7,
+        "max_dup_run": 83,
+        "measured": true,
+        "frozen_ratio": 0.395,
+        "frozen_fps": 14.5,
+        "max_frozen_run": 24,
+        "judder_ratio": 0.002,
+        "judder_fps": 24.0,
+        "held_s": 54.62,
+        "max_dup_at_s": 22.46,
+        "duration_s": 63.08
+      },
+      "fingerprint": "longform|temporal_gate|-"
+    },
+    {
+      "ts": "2026-12-27T21:23:07+00:00",
+      "slug": "longform:foreign-aid-never-broke-0-32-of-health-spending",
+      "score": 14,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 0,
+        "data_demo": 0,
+        "mascot": 0,
+        "craft": 0,
+        "pace": 0,
+        "payoff": 0,
+        "temporal_craft": 3
+      },
+      "one_line": "blocked before vision review: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master",
+      "auto_fails": [
+        "temporal_gate: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
+      ],
+      "problems": [
+        "effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
+      ],
+      "fixes": [
+        "raise real motion per output frame (see temporal thresholds)"
+      ],
+      "motion": {
+        "longest_static_s": 7.33,
+        "static_at_s": 55.33,
+        "dark_fraction": 0.026,
+        "sampled": 189
+      },
+      "judge": "code-temporal-pregate",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": "longform",
+      "checks_hit": [
+        "temporal_gate"
+      ],
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.931,
+        "effective_fps": 1.7,
+        "max_dup_run": 83,
+        "measured": true,
+        "frozen_ratio": 0.395,
+        "frozen_fps": 14.5,
+        "max_frozen_run": 24,
+        "judder_ratio": 0.002,
+        "judder_fps": 24.0,
+        "held_s": 54.62,
+        "max_dup_at_s": 22.46,
+        "duration_s": 63.08
+      },
+      "fingerprint": "longform|temporal_gate|-"
     }
   ],
   "showrunner_recurrence": {
     "?|-|weak_payoff": {
-      "count": 19,
+      "count": 18,
       "days": [
         "2026-12-22",
         "2026-12-23",
@@ -4303,10 +4278,10 @@
         "2026-12-24"
       ]
     },
-    "?|-|weak_broll": {
-      "count": 1,
+    "longform|temporal_gate|-": {
+      "count": 2,
       "days": [
-        "2026-12-22"
+        "2026-12-27"
       ]
     },
     "?|-|crop_off_subject": {
@@ -4419,13 +4394,12 @@
     }
   },
   "recent_commits": [
-    "5188e14 2026-12-27 third: checkpoint posted log (claim upload slot) [skip ci]",
-    "cd8c57b 2026-12-27 deadman: repaired 2026-12-27 [skip ci]"
+    "feb4c9e 2026-12-28 claim: mailbox verdicts 2026-12-28T04:48Z [skip ci]",
+    "1f88085 2026-12-28 claim: mailbox verdicts 2026-12-28T03:48Z [skip ci]"
   ],
   "channel_performance": {
     "trending": {
       "posted_by_day_14d": {
-        "2026-12-13": 6,
         "2026-12-14": 6,
         "2026-12-15": 3,
         "2026-12-16": 3,
@@ -4445,15 +4419,15 @@
       "posted_by_day_14d": {
         "2026-12-16": 3,
         "2026-12-18": 1,
-        "2026-12-21": 1
+        "2026-12-21": 1,
+        "2026-12-27": 1
       },
-      "total_posted": 439,
-      "attempted": 439,
+      "total_posted": 440,
+      "attempted": 440,
       "rejected_or_pending": 0
     },
     "third": {
       "posted_by_day_14d": {
-        "2026-12-13": 3,
         "2026-12-14": 8,
         "2026-12-15": 7,
         "2026-12-16": 6,
@@ -4467,11 +4441,12 @@
         "2026-12-24": 5,
         "2026-12-25": 2,
         "2026-12-26": 8,
-        "2026-12-27": 2
+        "2026-12-27": 6,
+        "2026-12-28": 2
       },
-      "total_posted": 782,
-      "attempted": 2075,
-      "rejected_or_pending": 1293
+      "total_posted": 788,
+      "attempted": 2085,
+      "rejected_or_pending": 1297
     },
     "analytics_curiosity": {
       "videos": 1,
@@ -4519,37 +4494,37 @@
       "videos": 171,
       "top_by_vph": [
         {
-          "title": "Vedal's Neuro And Evil Play Their First Live Concert At The Vermont Ho",
-          "vph": 1.98,
-          "views": 108
-        },
-        {
           "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-          "vph": 1.85,
+          "vph": 1.69,
           "views": 240
         },
         {
+          "title": "Vedal's Neuro And Evil Play Their First Live Concert At The Vermont Ho",
+          "vph": 1.66,
+          "views": 112
+        },
+        {
+          "title": "IShowSpeed Plays The GTA 6 Ending As The Cops Close In",
+          "vph": 0.68,
+          "views": 4
+        },
+        {
           "title": "QTCinderella Stream Hits $52K And Now Someone Has To Sing \ud83d\ude2d",
-          "vph": 0.69,
+          "vph": 0.46,
           "views": 18
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.31,
+          "vph": 0.3,
           "views": 175
-        },
-        {
-          "title": "IShowSpeed GTA 6 Ending Part 3 Reaction",
-          "vph": 0.29,
-          "views": 8
         }
       ],
       "full_data": "state/analytics_third/latest.json"
     },
     "retro_briefs": [
-      "retro/20261224/brief.json",
       "retro/20261225/brief.json",
-      "retro/20261226/brief.json"
+      "retro/20261226/brief.json",
+      "retro/20261227/brief.json"
     ],
     "format_scoreboard": "python scripts/format_scoreboard.py",
     "longform": {
