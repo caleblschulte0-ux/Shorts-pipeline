@@ -1,0 +1,136 @@
+{
+  "schema": "chatgpt-production-blocker/v1",
+  "date": "20261228",
+  "recorded_at": "2026-12-28T12:17:49Z",
+  "bundle": {
+    "identity": "c69751f023ae86b37c2355de28bb195dd8c04eaef19b0e629fe91d6b23c300ea",
+    "source_commit": "25579a78ca6dc59ea6eb69887b4a3df8da77bb06",
+    "registry_sha256": "722972c1717d60a90d612052f9d3c523cb420a4b214d8545c09cd7f6e019bacd"
+  },
+  "status": "blocked",
+  "failed_step": "Verify accepted upload URLs for the December 28 production slate.",
+  "attempts": [
+    "Read the Third, Trending and Explainer posted logs on main. No accepted URL matched the December 28 Third slate or Trending date; the two Third clips with December 28 UTC publish times belong to the December 27 slate.",
+    "Read December 28 sports_report.json: want=3, pool=0, slots=[].",
+    "Read Phase B report and logs: all seven assigned Explainer edits applied, no Drive requests, and render dispatch returned HTTP 204.",
+    "Read all three direct mailbox indexes twice, committed and read back 11 rewrite answers, inspected claim results, and answered the new revision filed following the thesis rejection."
+  ],
+  "channels": {
+    "explainer": {
+      "required": 0,
+      "verified_posted": 0,
+      "pending": 0,
+      "editorial_applied": 7
+    },
+    "third": {
+      "required": 6,
+      "verified_posted": 0,
+      "pending": 6,
+      "previous_slate_carryover": [
+        {
+          "id": "clip-20261227-5",
+          "url": "https://youtube.com/shorts/drmG7DODmCI",
+          "kind": "story",
+          "publish_at": "2026-12-28T00:30:00Z"
+        },
+        {
+          "id": "clip-20261227-6",
+          "url": "https://youtube.com/shorts/AyU5PcqfxB8",
+          "kind": "twitch_clip",
+          "publish_at": "2026-12-28T02:00:00Z"
+        }
+      ]
+    },
+    "trending": {
+      "required": 3,
+      "verified_posted": 0,
+      "pending": 3,
+      "sports_report": {
+        "date": "2026-12-28",
+        "pool": 0,
+        "want": 3,
+        "slots": []
+      }
+    }
+  },
+  "mailboxes": {
+    "round_1": {
+      "reviews": {
+        "open": 0,
+        "answered": 0,
+        "skipped": 0
+      },
+      "asks": {
+        "open": 56,
+        "answered": 0,
+        "reused": 20,
+        "skipped": 36,
+        "reason": "section 7 cap"
+      },
+      "rewrites": {
+        "open": 77,
+        "answered": 10,
+        "reused": 0,
+        "skipped": 67,
+        "reason": "section 7 cap"
+      }
+    },
+    "round_2": {
+      "reviews": {
+        "open": 0,
+        "answered": 0,
+        "skipped": 0
+      },
+      "asks": {
+        "open": 56,
+        "answered": 0,
+        "reused": 20,
+        "skipped": 36,
+        "reason": "section 7 cap"
+      },
+      "rewrites": {
+        "open": 77,
+        "answered": 1,
+        "reused": 9,
+        "skipped": 67,
+        "reason": "section 7 cap"
+      }
+    },
+    "latest_open": {
+      "reviews": 0,
+      "ask_keys": 56,
+      "rewrites": 77
+    },
+    "answer_commits": [
+      "a4d635678e75c66f8e5f1f74024b19a7ba8cb645",
+      "74e72364d83b2f29402d3f0b93cfe2088edeabb1",
+      "49cf6ecde6e8268d0290ae6a1ede09e7cc17e1af",
+      "4582db0e70f47af1a5d18f131227eaf95f2305e6",
+      "2c3262190f2877d9b1b017ce72001277397d7262",
+      "e83e4d2651326550eba269da13a39de6cffa7821",
+      "e6e2e8287def45744649d2e958961d61f397a67e",
+      "c844cd110048fddf114b9a2fb3e834ac2eafcb26",
+      "4d110b6e5f709e1268226b393f1ca9b40990dd83",
+      "856e7c221c8ad8e9aaef83ded2c208f9d18d7982",
+      "de38025e6451e3dbc0b89277b4e8ac7442fedce5"
+    ]
+  },
+  "phase_b_run": 52292749413,
+  "claim_runs": [
+    {
+      "id": 52292638233,
+      "status": "in_progress"
+    },
+    {
+      "id": 52293109065,
+      "status": "pending"
+    }
+  ],
+  "remaining_shortfall": {
+    "third": 6,
+    "trending": 3,
+    "total": 9
+  },
+  "workers_disabled_by_this_run": false,
+  "day_closed": false
+}
