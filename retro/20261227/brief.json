@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261227",
-  "generated_at": "2026-12-27T23:31:06Z",
+  "generated_at": "2026-12-28T00:31:17Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -36,7 +36,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 94.76,
+          "days": 94.8,
           "samples": 5,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -1590,10 +1590,12 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "d4571763",
-    "commits_since": "2026-12-26",
+    "head": "a241948f",
+    "commits_since": "2026-12-27",
     "commit_count": 50,
     "commits": [
+      "a241948f claim: mailbox verdicts 2026-12-27T23:48Z [skip ci]",
+      "7a1980e3 retro: brief + triage for 20261227 [skip ci]",
       "d4571763 third: analytics [skip ci]",
       "459ea74a third: update posted log + analytics [skip ci]",
       "1d464013 comments: saved viewer comments [skip ci]",
@@ -1631,9 +1633,7 @@
       "7dc3bbc1 watchdog: chatgpt task verdicts 20261227 [skip ci]",
       "9eede528 explainer: posted alaska-houses-sinking-into-ground-3d [skip ci]",
       "ef174e24 explainer: claim upload slot alaska-houses-sinking-into-ground-3d [skip ci]",
-      "bf404897 claim: mailbox verdicts 2026-12-27T14:47Z [skip ci]",
-      "82230f3c watchdog: chatgpt task verdicts 20261227 [skip ci]",
-      "03f13056 claim: mailbox verdicts 2026-12-27T13:48Z [skip ci]"
+      "bf404897 claim: mailbox verdicts 2026-12-27T14:47Z [skip ci]"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
