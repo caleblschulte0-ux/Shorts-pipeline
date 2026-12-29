@@ -494,3 +494,30 @@ looking at us, with the event already happening behind them, and the line introd
 `look_at`, `perform`, `walk_to`, `turn_to`. For the close version put the lens on them with `s.through` and let Data do
 the event behind. When line 1 names a place or a thing, the same idea holds with no person: that thing fills the
 first frame, doing what the line says. It is a concept, not a rule to open on a face.
+
+## The subject is the star, and the lens cuts every two seconds (caaleb, 2026-12-28)
+
+caaleb sent a 3D military explainer reel (2.8M plays in ten hours) and said "Why can't our stuff look like this".
+What it does that ours did not: the thing the story is about is large and moving in nearly every frame with no host
+beside it; the world is only sky, far land and one or two excellent models, seen from the air, so nothing cheap is
+ever near the lens; about forty set-ups in 89 seconds, one a phrase; diagram set-ups (a lineup for scale, the thing
+seen through); a short yellow label naming what is on screen and captions with the key word yellow; a last line
+that runs into the first. `stories/kilauea` is the first story made that way. The parts:
+
+- `s.cuts([(share, at, look, dict(lens=, fstop=, to=, look_to=)), ...])` (director): several lens set-ups inside one
+  shot, each drifting from `at` to `to`. One shot is still one spoken line. A line gets two or three set-ups: the
+  subject from far, the diagram, and Data where he watches from. Pass `fstop=22` on a set-up close on Data, or the
+  land behind him blurs into one flat region and EMPTY fails.
+- The frame checks still hold in every set-up. A sky with nothing in it is bare: put the subject's plume, the crater
+  wall or cloud in the top of the frame (`s.sky("evening", strength=0.34)` has cloud; "blue_hour" is one smooth
+  sheet). An overhead set-up is all ground, so it is at most a third of its shot.
+- A story builds its own far land when the director's tree hills are wrong for the place:
+  `FX.far_land(..., name="far land ...")` (any object named "far land" stops the director adding its own).
+- `FX.lava_fountain(until=seconds)`: a fountain that cuts out throws nothing after it; what is in the air lands.
+- A diagram stands IN the world: the ground cut open with the chamber and pipe (`section()` in the story), three
+  statues stacked beside the fountain for scale, a bottle as tall as the slice. Scanned models at any size:
+  `s.real(kind, height=metres / D.U)`.
+- script.json `labels`: one list a line of `[from, to, "text"]` (shares of the line's window), drawn yellow at the
+  top; none on line 1, where the hook title is. `keys`: one list a line of the words to turn yellow in the captions.
+- Data still walks into every shot (BODY), and he never stands inside a fountain's or a plume's volume (CLIPPING
+  measures the gas box: keep a vent `w + 0.54 h` clear of him).
