@@ -31336,6 +31336,79 @@
         "end": 31.47
       },
       "director_cut": true
+    },
+    "rejected-seductivedarlingpeachdududu-1rk-ydscsuithlsw": {
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/SeductiveDarlingPeachDuDudu-1RK-ydscSUithLSw",
+      "streamer": "stableronaldo",
+      "title": "ron is loosing it",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Crude remark, little visibly happens)",
+      "ts": "2026-12-29T20:16:57.972888+00:00"
+    },
+    "rejected-smallcoypelicanfrankerz-rz6uya5hlh_3j6eu": {
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/SmallCoyPelicanFrankerZ-Rz6uYa5Hlh_3J6Eu",
+      "streamer": "stableronaldo",
+      "title": "YouGoodMud ?",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.15 < 0.35 (Repeated phrase, nothing visibly changes)",
+      "ts": "2026-12-29T20:17:47.036136+00:00"
+    },
+    "rejected-coyhonorablesmoothiepetezarolltie-mcic2wul3as5cls_": {
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/CoyHonorableSmoothiePeteZarollTie-McIc2Wul3as5CLs_",
+      "streamer": "stableronaldo",
+      "title": "ayo",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.25 < 0.35 (curled on floor, explicit mumbling)",
+      "ts": "2026-12-29T20:18:18.356755+00:00"
+    },
+    "rejected-coldbloodedjollypepperonimvgame-o696_k9gcys_r_v4": {
+      "source_url": "https://www.twitch.tv/caseoh_/clip/ColdbloodedJollyPepperoniMVGame-o696_k9gCYS_r_v4",
+      "streamer": "caseoh_",
+      "title": "Case said a BEEP",
+      "qa_rejected": true,
+      "rejected_by": "preflight",
+      "rejected_why": "source only 5.0s \u2014 too short to edit",
+      "ts": "2026-12-29T20:18:26.006079+00:00"
+    },
+    "rejected-exquisiterefinedsalamanderbirb-gfxyty6xij8cg7ov": {
+      "source_url": "https://www.twitch.tv/caseoh_/clip/ExquisiteRefinedSalamanderBIRB-GFxYTY6XIj8cG7ov",
+      "streamer": "caseoh_",
+      "title": "tweaking",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.22 < 0.35 (routine fridge food show-and-tell)",
+      "ts": "2026-12-29T20:19:25.669428+00:00"
+    },
+    "rejected-healthyfancybottleargieb8--hmdzpcksu1laus8": {
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/HealthyFancyBottleArgieB8--hMdzpCKsU1lauS8",
+      "streamer": "stableronaldo",
+      "title": "Stable Ronaldo Yells Stop The Car As He Runs Reading Chat \ud83d\ude2d",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Sharp picture is a thin 16:9 strip filling only about a third of the canvas, not about three quarters; the rest is mostl; vision: The runner is absent or unreadably small from about 4s to 10s, although the hook says he is running after the car; vision: Burned-in source captions show alongsid",
+      "ts": "2026-12-29T20:24:41.136643+00:00"
+    },
+    "rejected-elegantscrumptiouswallabyprchase-rkt8p_prb-hijuxe": {
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/ElegantScrumptiousWallabyPRChase-rkT8p_pRB-hIJUXE",
+      "streamer": "stableronaldo",
+      "title": "iNO MORE REELS LOL",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.05 < 0.35 (racial slur visible on screen)",
+      "ts": "2026-12-29T20:25:25.570094+00:00"
+    },
+    "clip-20261229-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/HandsomeSavageMouseANELE-UuxBoicjbUTuaie9",
+      "story_key": null,
+      "streamer": "stableronaldo",
+      "title": "Stable Ronaldo Says Take Your Shoes Off For A Wellness Check \ud83d\udc5f",
+      "kind": "twitch_clip",
+      "ts": "2026-12-29T20:31:30.796039+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
