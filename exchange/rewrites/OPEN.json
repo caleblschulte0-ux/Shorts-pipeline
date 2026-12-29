@@ -1,16 +1,16 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-28T12:20:57Z",
+ "updated": "2026-12-29T12:14:51Z",
  "open": [
   {
-   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r48",
+   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r49",
    "slug": "school-is-not-as-evenly-spread-as-you-think",
-   "filed": "2026-12-28T12:20:57Z",
+   "filed": "2026-12-29T12:14:51Z",
    "why": [
     "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
    ],
-   "request": "exchange/rewrites/20261228/school-is-not-as-evenly-spread-as-you-think__785e1c40_r48.request.json",
-   "answer_path": "exchange/rewrites/20261228/school-is-not-as-evenly-spread-as-you-think__785e1c40_r48.answer.json"
+   "request": "exchange/rewrites/20261229/school-is-not-as-evenly-spread-as-you-think__785e1c40_r49.request.json",
+   "answer_path": "exchange/rewrites/20261229/school-is-not-as-evenly-spread-as-you-think__785e1c40_r49.answer.json"
   },
   {
    "id": "secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r10",
@@ -98,6 +98,16 @@
    ],
    "request": "exchange/rewrites/20261228/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r33.request.json",
    "answer_path": "exchange/rewrites/20261228/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r33.answer.json"
+  },
+  {
+   "id": "cohabitation-overtakes-marriage__a21de2eb_r3",
+   "slug": "cohabitation-overtakes-marriage",
+   "filed": "2026-12-28T12:18:16Z",
+   "why": [
+    "thesis: seg2 ('Living Together Older') does not continue the story of the headline ('Living Together Replaced Marriage At Both Ends Of Adulthood') — brain: Introduces older‑adult cohabitation as a separate fact rather than a consequence or contrast of the previous beat"
+   ],
+   "request": "exchange/rewrites/20261228/cohabitation-overtakes-marriage__a21de2eb_r3.request.json",
+   "answer_path": "exchange/rewrites/20261228/cohabitation-overtakes-marriage__a21de2eb_r3.answer.json"
   },
   {
    "id": "united-states-beats-everyone-on-military-expenditure-by-5-0x__81714379",
