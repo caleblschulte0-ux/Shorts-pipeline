@@ -115,7 +115,7 @@ def shot1():
         tq = vent + rt * 6.0; FX.glow_light((tq.x, tq.y, (i + 0.97) * sh), power=40.0, r=0.15, name=f"liberty torch {i + 1}")
     lq = vent + rt * 6.5 - fh * 5.0
     s.glow(Vector(P(lq, sh * 1.6)), power=1400.0, col=(1.0, 0.95, 0.85), r=1.5, name="statue flood light")
-    s.subject(Vector(P(vent, H * 0.6)), 3.0)
+    s.subject(Vector(P(vent, H * 0.6)), 3.0); s.subject(st[1], 3.0); s.subject(Vector(P(vent, 1.0)), 3.0)
     C0 = s.C.copy()
     air = vent - fh * 34 + rt * 14
     s.cuts([(0.0, P(air, 9.0), P(vent + rt * 2.0, H * 0.55), dict(lens=30, to=P(air + fh * 7 - rt * 5, 7.0))),
@@ -141,15 +141,28 @@ def shot2():
     hr, hf = Vector((hp.x, hp.y, 0)).dot(rt), Vector((hp.x, hp.y, 0)).dot(fh)
     vent = crater(s, fh, rt, seed=5, heat=0.3, rivers=False)
     wheel = s.real("valve_wheel", at=(hp.x + fh.x * 0.03, hp.y + fh.y * 0.03, hp.z - 0.09), yaw=math.degrees(yc), height=0.18, name="tap wheel")
-    st = _mat("tap red pipe", "#B3261E", rough=0.45, metal=0.2)
+    st = _mat("tap grey pipe", "#8A9096", rough=0.4, metal=0.7)
     ps = W(rt, fh, hr, hf + 0.15)
-    K.cyl("tap pipe stand", (ps.x, ps.y, (hp.z + 0.05) / 2 - 0.03), 0.07, hp.z + 0.11, st, v=20)
-    run = (W(rt, fh, hr + 0.3, hf + 14.0) - ps); run.z = 0
-    K.cyl("tap pipe run", (ps.x + run.x / 2, ps.y + run.y / 2, 0.07), 0.07, run.length, st, rot=(0, RAD(90), math.atan2(run.y, run.x)), v=20)
+    K.cyl("tap pipe stand", (ps.x, ps.y, (hp.z + 0.05) / 2 - 0.03), 0.03, hp.z + 0.11, st, v=20)
+    red = _mat("tap wheel red", "#C22A1F", rough=0.38, metal=0.55)
+    wz = hp.z - 0.12                                     # a red hand-wheel a viewer can read, wide of his hand, turning with the hub he winds
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.095, minor_radius=0.014, major_segments=48, minor_segments=10, location=(wheel.location.x, wheel.location.y, wz))
+    rim = bpy.context.active_object; parts = [rim]
+    for k in range(3):
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.01, depth=0.19, vertices=10, location=rim.location, rotation=(math.pi / 2, 0, k * math.pi / 3))
+        parts.append(bpy.context.active_object)
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in parts:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = rim
+    bpy.ops.object.join(); bpy.ops.object.shade_smooth()
+    rim.name = "tap wheel rim"; rim.data.materials.append(red)
+    bpy.context.view_layer.update()
+    rim.parent = wheel; rim.matrix_parent_inverse = wheel.matrix_world.inverted()
     s.crank(wheel, 0.3, 0.75, turns=1.0, r=0.045)
     CUT = 0.7
-    fountain(s, vent, keys=[(0.0, 1.0), (CUT, 1.0), (CUT + 0.05, 0.0), (1.0, 0.0)], seed=3, off=CUT - 0.03,
-             surge=[(0.0, 1.0), (CUT - 0.02, 1.0), (CUT + 0.05, 0.03), (1.0, 0.03)])
+    fountain(s, vent, keys=[(0.0, 1.0), (CUT, 1.0), (CUT + 0.05, 0.0), (1.0, 0.0)], seed=3, off=0.5,
+             surge=[(0.0, 1.0), (0.32, 1.0), (0.45, 0.72), (0.58, 0.4), (CUT, 0.1), (CUT + 0.05, 0.03), (1.0, 0.03)])       # it sinks as he winds, turn by turn
     caused(s, FX.steam(base=(vent.x, vent.y, 0.5), w=6.0, h=40.0, keys=KS(s, [(0.0, 0.0), (CUT, 0.0), (CUT + 0.14, 1.0), (1.0, 1.0)]), lean=(-0.3, 0.1), dens=3.0, seed=9.0, name="vent gas after"))
     fumes(s, vent, fh, rt, seed=5)
     hot = s._pond; cold = FX.lava_pool(centre=(vent.x, vent.y), r=7.0, z=0.035, seed=5, heat=0.04, glow=0.4, name="vent pond crusted", rim=False)
@@ -159,10 +172,10 @@ def shot2():
     s.subject(Vector(P(vent, H * 0.4)), 3.0)
     C0 = s.C.copy()
     s.cuts([(0.0, P(vent - fh * 19 - rt * 6, 2.0), P(vent, H * 0.42), dict(lens=28, to=P(vent - fh * 16 - rt * 4, 1.6))),
-            (0.24, (C0.x * 0.8, C0.y * 0.8, 0.4), (0.22, 0.0, 0.36), dict(lens=50, fstop=22, to=(C0.x * 0.8 + rt.x * 0.15, C0.y * 0.8 + rt.y * 0.15, 0.4))),
-            (0.78, P(vent - fh * 19 + rt * 9, 6.0), P(vent, 3.5), dict(lens=32, to=P(vent - fh * 16 + rt * 10, 5.0), look_to=P(vent, 3.0)))])
+            (0.24, (C0.x * 0.62, C0.y * 0.62, 0.74), (0.2, 0.0, 0.33), dict(lens=50, fstop=22, to=(C0.x * 0.62 + rt.x * 0.12, C0.y * 0.62 + rt.y * 0.12, 0.7))),
+            (0.84, P(vent - fh * 19 + rt * 9, 6.0), P(vent, 3.5), dict(lens=32, to=P(vent - fh * 16 + rt * 10, 5.0), look_to=P(vent, 3.0)))])
     s.glow(Vector((C0.x * 0.4, C0.y * 0.4, 0.8)), power=30.0, col=(1.0, 0.95, 0.9), r=0.3, name="rim light on Data")
-    s.act([(0.0, "face", "determined"), (0.76, "face", "surprised", 2.0)])
+    s.act([(0.0, "face", "determined"), (0.78, "face", "surprised", 2.0)])
     s.touch = TOUCH
     s.happens("the fountain of lava roars out of the black crater; Data winds a tap wheel shut on a pipe at the rim, and as the wheel stops the fountain behind him drops to nothing and the crater goes dark", [wheel], 0.3, 0.65)
     return s.done()
@@ -222,7 +235,7 @@ def section(s, seed=0, level=None, pipe=None, bubbles=0, grow=False, bottle=True
     for k in range(bubbles):
         t0 = 0.72 * k / max(1, bubbles - 1) + rnd.uniform(-0.01, 0.01); t0 = max(0.0, t0); r = rnd.uniform(0.08, 0.11); x = VX + rnd.uniform(-0.5, 0.5) * pipe_r
         o = K.sph(f"magma bubble {k}", (x, Y0 - pipe_r - 0.08, cz + 1.2), r, bb, seg=14, ring=10)
-        s.move(o, [(0.0, (x, Y0 - pipe_r - 0.08, cz + 1.2), None), (t0, (x, Y0 - pipe_r - 0.08, cz + 1.2), None), (min(1.0, t0 + 0.26), (x, Y0 - pipe_r - 0.08, -0.2), None), (1.0, (x, Y0 - pipe_r - 0.08, -0.2), None)], ease=False, by="water")
+        s.move(o, [(0.0, (x, Y0 - pipe_r - 0.08, cz + 1.2), None), (t0, (x, Y0 - pipe_r - 0.08, cz + 1.2), None), (min(1.0, t0 + 0.26), (x, Y0 - pipe_r - 0.08, -1.3), None), (1.0, (x, Y0 - pipe_r - 0.08, -1.3), None)], ease=False, by="water")
         if grow: _keyscale(s, o, [(t0, (1, 1, 1)), (min(1.0, t0 + 0.26), (3.2, 3.2, 3.2))])
         s.appear(o, t0); s.appear(o, min(1.0, t0 + 0.26), show=False); bs.append(o)
     for k in range(gas):                                                # the gas packed into the chamber: it is crowded with bubbles
@@ -294,10 +307,10 @@ def shot4():
     top = Vector((VX - 7.5, Y0 - 3.0, -0.4))
     caused(s, FX.steam(base=tuple(top), w=1.8, h=5.5, keys=KS(s, [(0.0, 0.0), (0.68, 0.0), (0.74, 1.0), (1.0, 1.0)]), dens=14.0, seed=2.0, name="soda foam", col=(1.0, 1.0, 1.0)))
     s.cuts([(0.0, (VX + 2.2, Y0 - 8.0, -6.5), (VX, Y0, -5.5), dict(lens=35, to=(VX + 1.6, Y0 - 7.0, -3.0), look_to=(VX, Y0, -2.2))),
-            (0.38, BESIDE["at"], BESIDE["look"], dict(lens=28, fstop=22, to=(BESIDE["at"][0] - 0.2, BESIDE["at"][1] - 0.15, 0.42), look_to=(3.2, 0.6, 2.4))),
+            (0.45, BESIDE["at"], (3.2, 0.85, 1.6), dict(lens=28, fstop=22, to=(BESIDE["at"][0] - 0.2, BESIDE["at"][1] - 0.15, 0.42), look_to=(3.2, 0.85, 2.4))),
             (0.70, (VX - 4.0, Y0 - 12.0, 4.0), (VX - 7.3, Y0 - 3.0, -2.6), dict(lens=32, to=(VX - 4.4, Y0 - 11.0, 3.4), look_to=(VX - 7.3, Y0 - 3.0, -1.8)))])
     s.glow(Vector((-0.9, Y0 - 0.6, 0.8)), power=14.0, col=(0.85, 0.88, 1.0), r=0.3, name="rim light on Data")
-    s.act([(0.0, "face", "determined"), (0.5, "recoil", (-0.35, 0.0)), (0.56, "face", "alarmed", 2.0)])
+    s.act([(0.0, "face", "determined"), (0.5, "recoil", (-0.6, 0.0)), (0.56, "face", "alarmed", 2.0)])
     s.touch = TOUCH
     s.happens("single bubbles of gas swell as they climb the narrow glowing pipe through the rock, and at the top the vent blasts a fountain of lava into the air behind Data and drives him back; the giant soda bottle beside the slice jets white foam out of its neck", [g["pipe"]], 0.0, 0.8)
     return s.done()
@@ -311,7 +324,7 @@ def shot5():
     s.hero(u=0.35, height=0.16, yaw=15)
     s.enter((-0.4, 0.0), t1=0.3)
     rt, fh, yc = basis(s)
-    vent = fh * 11.0
+    vent = fh * 10.0
     PR, PD = 8.5, 7.0                                     # the pit is a funnel: its radius at the top and its depth
     wide = lambda z: PR * (1 - (max(0.0, -z) / PD) ** (1 / 1.3))      # how wide the funnel is at that depth
 
@@ -331,11 +344,6 @@ def shot5():
     for t, z, a in DRAIN:
         k = max(0.03, (wide(z) + 0.4) / (wide(-1.0) + 0.4)); hub.location.z = z; hub.scale = (k, k, 1.0); hub.rotation_euler[2] = RAD(a)
         for dp in ("location", "scale", "rotation_euler"): hub.keyframe_insert(dp, frame=D._F(s.T(t)))
-    hole = K.cyl("vent hole", (vent.x, vent.y, -1.0 + 0.06), 1.1, 0.04, _mat("vent dark", "#030202", rough=0.95), v=24)      # the hole it goes down: it rides the lake's middle and stays its own size
-    hole.parent = hub; hole.location = (0.0, 0.0, 0.07)
-    for t, z, a in DRAIN:
-        k = max(0.03, (wide(z) + 0.4) / (wide(-1.0) + 0.4)); hole.scale = (1 / k, 1 / k, 1.0); hole.keyframe_insert("scale", frame=D._F(s.T(t)))
-        hole.hide_render = t < 0.2; hole.keyframe_insert("hide_render", frame=D._F(s.T(t)))
     tide = FX.lava_mat("tide line", heat=1.2, fresh=1.0)
     for k, z in enumerate((-1.4, -2.4, -3.4, -4.4)):                    # the tide lines it leaves glowing on the funnel's wall
         bpy.ops.mesh.primitive_torus_add(major_radius=wide(z) + 0.05, minor_radius=0.07, major_segments=64, minor_segments=8, location=(vent.x, vent.y, z))
@@ -349,11 +357,12 @@ def shot5():
     fumes(s, vent, fh, rt, seed=7)
     s.subject(Vector(P(vent, -2.0)), 3.0)
     s.cuts([(0.0, P(vent - fh * 12 + rt * 9, 3.0), P(vent, 1.6), dict(lens=30, to=P(vent - fh * 11 + rt * 10, 3.6), look_to=P(vent, 0.4))),
-            (0.3, P(vent - fh * 6.5 + rt * 4.0, 10.5), P(vent, -3.0), dict(lens=36, to=P(vent - fh * 5.0 + rt * 3.0, 8.5), look_to=P(vent, -5.0))),
-            (0.72, P(rt * 0.45 - fh * 1.5, 0.5), P(fh * 6.0 - rt * 0.3, 0.2), dict(lens=28, fstop=22, to=P(rt * 0.4 - fh * 1.35, 0.55)))])
+            (0.3, P(vent - fh * 11.0 + rt * 5.0, 4.6), P(vent + fh * 1.5, -2.6), dict(lens=30, to=P(vent - fh * 10.0 + rt * 4.0, 3.8), look_to=P(vent + fh * 1.5, -4.2))),
+            (0.72, P(rt * 0.9 + fh * 1.9, 0.12), P(fh * 0.55, 0.4), dict(lens=35, fstop=22, to=P(rt * 0.8 + fh * 1.8, 0.14)))])
     s.glow(Vector(P(vent, -1.5)), power=2500.0, col=(1.0, 0.4, 0.1), r=3.0, name="pit glow")
+    s.glow(Vector(P(fh * 1.6 + rt * 0.5, 0.1)), power=220.0, col=(1.0, 0.45, 0.15), r=0.5, name="pit light on Data")
     s.glow(Vector(P(rt * 0.6 - fh * 1.2, 0.9)), power=40.0, col=(0.85, 0.88, 1.0), r=0.3, name="rim light on Data")
-    s.act([(0.0, "face", "worried"), (0.6, "look", Vector(P(vent, -6.0)))])
+    s.act([(0.0, "face", "worried"), (0.3, "turn", 150, 2.3)])     # he turns to the pit, slowly: a step away from the lens spun him in four frames
     s.touch = TOUCH
     s.happens("the last of the fountain sinks into the vent, and the glowing lava lake turns like bathwater and drops down its own pit to a black hole at the bottom, while Data at the rim looks round and down into the dark", [hub], 0.26, 0.95, moves=[hub])
     return s.done()
