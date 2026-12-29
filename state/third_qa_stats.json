@@ -3,58 +3,6 @@
     {
       "date": "20261224",
       "dry_run": false,
-      "ts": "2026-12-24T12:14:44+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 13,
-        "opening_steer": true,
-        "retention_scope": true,
-        "videos": 172,
-        "with_retention": 103,
-        "with_curve": 8,
-        "fetched_at": "2026-12-24T08:46:23.549121+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261224-1",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261224-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261224-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261224-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261224-5",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261224-6",
-          "ok": false,
-          "skipped": "next wave"
-        }
-      ]
-    },
-    {
-      "date": "20261224",
-      "dry_run": false,
       "ts": "2026-12-24T17:41:08+00:00",
       "feedback": {
         "snapshot": true,
@@ -5508,6 +5456,361 @@
           "slug": "clip-20261229-6",
           "ok": false,
           "skipped": "next wave"
+        }
+      ]
+    },
+    {
+      "date": "20261229",
+      "dry_run": false,
+      "ts": "2026-12-29T20:31:41+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 11,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 169,
+        "with_retention": 107,
+        "with_curve": 9,
+        "fetched_at": "2026-12-29T18:46:09.920239+00:00"
+      },
+      "brain": {
+        "ok": 22,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:deshaefrost": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:tpain": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:qtcinderella": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:atrioc": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:dougdoug": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:forsen": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nymn": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:sypherpk": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:disguisedtoast": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:alinity": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261229-1",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.25 < 0.35 (curled on floor, explicit mumbling)",
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 135,
+                "refused_shown": 13,
+                "scouted": [],
+                "vod_arcs": 310,
+                "moments": 40,
+                "candidates": 40,
+                "pool": 2807,
+                "pool_with_vod": 1951,
+                "arc_sizes": [
+                  2,
+                  6,
+                  3,
+                  2,
+                  2,
+                  2,
+                  4,
+                  2,
+                  2,
+                  3
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "tastyteacups@momentchillywonderfulshallotwutface-7xx-umiug6f",
+                  "outcome": "already_refused",
+                  "why": "2026-12-24: director judged: not a story \u2014 There is only one gag here, the 'mustache you a question' (must ask you) pun, and the 10.5s clip already holds all of it. The str"
+                },
+                {
+                  "cluster": "@momenttemperedfamousswanunclenox-722lr0__x6qe9p0m",
+                  "outcome": "already_refused",
+                  "why": "2026-12-26: director judged: not a story \u2014 The only change is a costume swap: the streamer shows a Christmas tree outfit after viewers asked for cosplay, then switches to a"
+                },
+                {
+                  "cluster": "lota@momentcrepuscularmilddonutmvgame-binehrtbbwxfkwjr",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 Neither the stream before nor the stream after holds a setup or payoff for the clip. The clip shows a woman stepping out of a doo"
+                },
+                {
+                  "cluster": "crvanilla@momentpricklyfamousbeartrihard-awoolkenollyamab",
+                  "outcome": "already_refused",
+                  "why": "2026-12-25: its VOD is unavailable: vod_before:unavailable; vod_after:unavailable"
+                },
+                {
+                  "cluster": "xqc@momentagiletallmacaroniallenhuhu-227f0guhb825vpe6/xqc-bu",
+                  "outcome": "render_failed",
+                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 freeze: 3.6s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+                },
+                {
+                  "cluster": "kaicenat@momentrefinedobliquepresidentampenergy-ezfgfdooirpp",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 There's no change or payoff a stranger could follow. The clip is mostly a Fortnite event cutscene with scattered, unattributed li"
+                },
+                {
+                  "cluster": "kindalegoat@momenthonesthilariousdelicatakappapride-jyyffajc",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The only arc is kindalegoat teasing a shocking video, playing it, and saying the problem is that it isn't funny. That is one reaction with a weak payoff: nothing is answered, resolved or reversed, and"
+                },
+                {
+                  "cluster": "buster@momentsarcastictoughpepperonikippa-xlgrghnjvbhrmdjl",
+                  "outcome": "already_refused",
+                  "why": "2026-12-26: director judged: not a story \u2014 This should not be cut into an entertainment clip. Buster appears to be in real distress on camera: the transcript mentions ongoi"
+                },
+                {
+                  "cluster": "buster@momentendearingrounddragonpoooound-_rajj2selv3dmpug/b",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The clip has no clear payoff. A woman leans across the man, he then covers his mouth and nose, and someone asks \"you okay?\" and apologizes, but no source shows or says what happened: a bump, a hit or "
+                },
+                {
+                  "cluster": "buster@momentsilkyspeedyarmadillonerfredblaster-ve4ugr6agjxr",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 Neither the stream before nor after the clip shows a clear cause or payoff. The lead-in is the streamer musing about someone called Dima, then calling for Darina. The clip has no transcript, only part"
+                },
+                {
+                  "cluster": "sasatikk@momentdullcorrectthymecoolstorybro-k4u5sfp5fjrn9c06",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The clip is a crash: a red car, a police car, the character thrown onto the road, and a single 'God!'. Neither the before nor the after shows what caused it or what came of it in a way a stranger coul"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, fast rising",
+              "blind": false
+            },
+            "content": {
+              "score": 0.25,
+              "why": "curled on floor, explicit mumbling",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 31.3
+        },
+        {
+          "slug": "clip-20261229-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261229-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261229-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261229-5",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: Sharp picture is a thin 16:9 strip filling only about a third of the canvas, not about three quarters; the rest is mostl; vision: The runner is absent or unreadably small from about 4s to 10s,",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, event unclear",
+              "blind": false
+            },
+            "content": {
+              "score": 0.68,
+              "why": "Night car chase, visible chaos",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Stable Ronaldo Yells Stop The Car As He Runs Reading Chat \ud83d\ude2d"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.65,
+              "problems": [
+                "Sharp picture is a thin 16:9 strip filling only about a third of the canvas, not about three quarters; the rest is mostl",
+                "The runner is absent or unreadably small from about 4s to 10s, although the hook says he is running after the car",
+                "Burned-in source captions show alongside or in place of ours (doubled 'it?' at 2.4s; small source captions at 7.2s and 1"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: Word captions run off the frame edges: 'he? He's runni' at 4.0s (also cut at the bottom), 'out reading cha' at 5.6s, 'St",
+                "vision: Captions are off-center and jump side to side, so they look misaligned",
+                "vision: Last few seconds (16.7s-18.3s) are an extreme close-up of only a nose and mouth, with the eyes cut off, so it reads as a",
+                "vision: First half is very dark and blurry, and the runner is tiny or hard to see until about 10s"
+              ]
+            }
+          },
+          "took_s": 315.5
+        },
+        {
+          "slug": "clip-20261229-6",
+          "ok": true,
+          "render_level": "full",
+          "self_healed": true,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, content unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.67,
+              "why": "Friend locked inside white room",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Stable Ronaldo Says Take Your Shoes Off For A Wellness Check \ud83d\udc5f"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.55,
+              "problems": [
+                "Sharp picture fills only about a third of the canvas, well short of the three-quarters target. It is the uncropped 16:9 ",
+                "Subjects are small on a phone, especially in the room shots at 24.5s and 26.8s, though still readable.",
+                "From about 10.5s to 17.5s the shot is mostly a blank door with only the back of a head and hands, which is weak visually",
+                "A tiny purple 'This' at 17.5s looks like a stray or mismatched caption next to the large white captions."
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: At 26.8s the speech caption 'is actually nuts' prints over the hook line and emoji, so both are hard to read",
+                "vision: At 8.2s, 17.5s, 19.8s and 22.2s the sharp picture is a thin strip filling only about a third of the frame, with small su",
+                "vision: The opening frame at 1.2s shows only a dark shoulder or back against a wall, with no face or clear action",
+                "vision: At 10.5s-15.2s the shot is mostly blank wall and door, with the person seen from behind at the bottom edge and stream ch",
+                "vision: Framing jumps between tight crops and small letterboxed strips, which looks inconsistent"
+              ]
+            }
+          },
+          "took_s": 376.2
         }
       ]
     }

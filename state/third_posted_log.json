@@ -31401,14 +31401,32 @@
       "ts": "2026-12-29T20:25:25.570094+00:00"
     },
     "clip-20261229-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/stableronaldo/clip/HandsomeSavageMouseANELE-UuxBoicjbUTuaie9",
-      "story_key": null,
-      "streamer": "stableronaldo",
+      "url": "https://youtube.com/shorts/dlgDpV9yOgk",
       "title": "Stable Ronaldo Says Take Your Shoes Off For A Wellness Check \ud83d\udc5f",
       "kind": "twitch_clip",
-      "ts": "2026-12-29T20:31:30.796039+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-29T20:31:41.815861+00:00",
+      "uploaded_at": "2026-12-29T20:31:41.815878+00:00",
+      "publish_at": "2026-12-30T02:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261229-stable-ronaldo-says-take-your-shoes-off-for-a-we-31e06b58",
+        "tiktok": "queued for 2026-12-30T02:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/HandsomeSavageMouseANELE-UuxBoicjbUTuaie9",
+      "streamer": "stableronaldo",
+      "series": "chaos",
+      "hook": "Ronaldo's doing a shoe wellness check \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "simple_fallback",
+      "actual_structure": "simple_fallback",
+      "self_healed": true,
+      "source_views": 2878,
+      "banger": 0.5,
+      "cut": {
+        "start": 0.0,
+        "end": 28.0
+      },
+      "director_cut": true
     }
   }
 }
