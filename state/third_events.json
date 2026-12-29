@@ -8319,6 +8319,116 @@
       ],
       "published_versions": [],
       "last_updated": "2026-12-28"
+    },
+    "kaicenat-event-giant-2026w49": {
+      "event_id": "kaicenat-event-giant-2026w49",
+      "people": [
+        "kaicenat"
+      ],
+      "actions": [
+        "event",
+        "giant",
+        "random",
+        "through"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-29",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2950148853/3812-4052",
+        "https://www.twitch.tv/kaicenat/clip/RefinedObliquePresidentAMPEnergy-eZFGFdooIrPPviDS",
+        "vodmine://2950148853/4101-4341"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-29"
+    },
+    "xqc-copi-demo-2026w52": {
+      "event_id": "xqc-copi-demo-2026w52",
+      "people": [
+        "xqc"
+      ],
+      "actions": [
+        "copi",
+        "demo",
+        "from",
+        "indie"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-29",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2966164392/2321-2561",
+        "https://www.twitch.tv/xqc/clip/AgileTallMacaroniAllenHuhu-227f0gUhB825vpe6",
+        "vodmine://2966164392/2621-2861"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-29"
+    },
+    "lota-about-camera-2026w52": {
+      "event_id": "lota-about-camera-2026w52",
+      "people": [
+        "lota"
+      ],
+      "actions": [
+        "about",
+        "camera",
+        "room",
+        "woman"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-29",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2966702110/9073-9313",
+        "https://www.twitch.tv/lota/clip/CrepuscularMildDonutMVGame-bINeHRtBBwXfkWJR",
+        "vodmine://2966702110/9329-9569"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-29"
+    },
+    "jynxzi-cought-jynxzi-2026w49": {
+      "event_id": "jynxzi-cought-jynxzi-2026w49",
+      "people": [
+        "jynxzi"
+      ],
+      "actions": [
+        "cought",
+        "jynxzi",
+        "pocket",
+        "vape"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-29",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2949384961/1212-1452",
+        "https://www.twitch.tv/jynxzi/clip/FancyDeafGrassFeelsBadMan-q5T4GL2G5W-61iY6",
+        "vodmine://2949384961/1482-1722"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-29"
+    },
+    "yuuechka-charact-costume-2026w52": {
+      "event_id": "yuuechka-charact-costume-2026w52",
+      "people": [
+        "yuuechka"
+      ],
+      "actions": [
+        "charact",
+        "costume",
+        "dark",
+        "headpiece"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-29",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2965773082/1595-1835",
+        "https://www.twitch.tv/yuuechka/clip/HandsomeHyperPigeonOpieOP-FFRFNdg0S_w12aOc",
+        "vodmine://2965773082/1860-2100"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-29"
     }
   }
 }

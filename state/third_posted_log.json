@@ -31207,6 +31207,43 @@
       "rejected_by": "content gate",
       "rejected_why": "0.30 < 0.35 (bed scene risks age restriction)",
       "ts": "2026-12-28T21:31:55.820033+00:00"
+    },
+    "rejected-swissthoughtfulguanaconotatk-qea1atv8zujtyp-v": {
+      "source_url": "https://www.twitch.tv/caseoh_/clip/SwissThoughtfulGuanacoNotATK-qea1aTV8zuJtYP-V",
+      "streamer": "caseoh_",
+      "title": "CaseOh Warns Them Grandma Could Get Frostbite \ud83d\ude2d",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Sharp picture is only about a third of the canvas, an uncropped 16:9 strip instead of roughly three quarters, so it look; vision: Characters and action are tiny on a phone, especially around 14.5s-18.9s and 25.6s, with wide empty snow around them tha; vision: At 10.0s our word caption sits o",
+      "ts": "2026-12-29T03:13:18.866510+00:00"
+    },
+    "rejected-venomouscutesamosadancingbaby-csgpqq3m7pb6yr2h": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/VenomousCuteSamosaDancingBaby-CSgpqq3M7PB6yR2h",
+      "streamer": "jynxzi",
+      "title": "Jynxzi Names New Hampshire And Gets His 4th One In A Krillion",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin full-screen strip, about one third of the canvas instead of about three quarters, so it look; vision: The streamer's facecam is tiny in the lower-left corner and hard to read on a phone, though the reaction is the point of; vision: The game text (question, typed a",
+      "ts": "2026-12-29T03:18:01.218185+00:00"
+    },
+    "rejected-unsightlydeaffloofpetezaroll-u9ykv1cjx8bwtlue": {
+      "source_url": "https://www.twitch.tv/xalisa/clip/UnsightlyDeafFloofPeteZaroll-u9yKv1cjx8BwTLUe",
+      "streamer": "xalisa",
+      "title": "xAlisa Goes Flying At A Car And Can't Explain It \ud83d\udc80",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The flying-at-a-car moment the title promises is never shown full-size; it appears only as a tiny replay inside a clip-e; vision: Picture is a thin 16:9 strip filling about a third of the canvas, not the expected three quarters; subjects and webcam a; vision: About 3s to 15s is a blurred pau",
+      "ts": "2026-12-29T03:24:29.402082+00:00"
+    },
+    "clip-20261229-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/jinnytty/clip/UgliestAmusedFennelHoneyBadger-l9tF7X591EmtRW3K",
+      "story_key": null,
+      "streamer": "jinnytty",
+      "title": "Jinnytty Asks About IShowSpeed, xQc And Then Jinnytty \ud83d\udc80",
+      "kind": "twitch_clip",
+      "ts": "2026-12-29T03:27:09.966899+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
