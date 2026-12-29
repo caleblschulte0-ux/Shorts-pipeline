@@ -1,17 +1,10 @@
 {
-  "deliver": false,
-  "why": "78 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
-  "fixes": [
-    "Replace the red cylinder with a clear tap or valve wheel and show Data turning it as the fountain dies in the same shot",
-    "Give Data a job in seg2 and seg3, such as being knocked back by the blast or peering into the hole as the lava drains",
-    "Open closer on the statues and fountain, and move the hook caption off the lava base and statues",
-    "Reframe seg2:mid or hide the cutaway geometry so nothing clips in at the right edge",
-    "Shoot the drain from a three-quarter angle so the falling lava level is obvious",
-    "Drop the yellow keyword label when it repeats the spoken caption"
-  ],
+  "deliver": true,
+  "why": "87: at or over the target of 85",
+  "fixes": [],
   "best_take": {
-    "run": "52521161340",
+    "run": "52609214503",
     "verdict": "ship",
-    "score": 78
+    "score": 87
   }
 }
