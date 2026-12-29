@@ -31427,6 +31427,34 @@
         "end": 28.0
       },
       "director_cut": true
+    },
+    "rejected-thirstyamazoniantrayimglitch-mvqw3mi55oditigf": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/ThirstyAmazonianTrayImGlitch-MvqW3mi55oDiTigF",
+      "streamer": "jynxzi",
+      "title": "Jynxzi Threatens Hivise's Christmas Bonus Over Webcam Trolling \ud83d\ude2d",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Most of the video is black: frames from about 2.4s to 13.6s show only text and captions on a black screen, with almost n; vision: From about 15.2s to 18.4s the webcam is a tiny box on black, too small to read on a phone; vision: Only the first sampled frame (0.8s) fills the screen with the s",
+      "ts": "2026-12-29T21:22:47.631684+00:00"
+    },
+    "rejected-easyrenowneddumplingsdendiface-qb5th_uh1ej5zdd9": {
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/EasyRenownedDumplingsDendiFace-Qb5th_UH1Ej5ZdD9",
+      "streamer": "stableronaldo",
+      "title": "Stable Ronaldo Says He Feels Like The Tractor In Farming Simulator",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Sharp picture is only the uncropped 16:9 strip, about one third of the canvas instead of about three quarters; vision: Streamer is small and far from camera on a phone, with curtain, bed and floor that could be cropped away; vision: Looks like a letterboxed repost, not an edit: large blurred",
+      "ts": "2026-12-29T21:26:57.209972+00:00"
+    },
+    "clip-20261229-5": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/edybot/clip/ColorfulPiercingSparrowBatChest-StjufuYc1mq68ZtM",
+      "story_key": null,
+      "streamer": "edybot",
+      "title": "EdyBot: Dad Gets A Grinch Cut, One Strip Down The Middle",
+      "kind": "twitch_clip",
+      "ts": "2026-12-29T21:30:44.506525+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }

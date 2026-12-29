@@ -7071,7 +7071,7 @@
       "published_versions": [
         "story-fc9ae294389bedcb"
       ],
-      "last_updated": "2026-12-28"
+      "last_updated": "2026-12-29"
     },
     "kaicenat-cenat-fortnite-2026w49": {
       "event_id": "kaicenat-cenat-fortnite-2026w49",
@@ -8198,7 +8198,7 @@
         "vodmine://2966164392/2621-2861"
       ],
       "published_versions": [],
-      "last_updated": "2026-12-28"
+      "last_updated": "2026-12-29"
     },
     "buster-about-desk-2026w52": {
       "event_id": "buster-about-desk-2026w52",
@@ -8217,10 +8217,16 @@
       "candidate_sources": [
         "vodmine://2966785147/1858-2098",
         "https://www.twitch.tv/buster/clip/InspiringSullenStarJKanStyle-vOoN9eBvQwUbveao",
-        "vodmine://2966785147/2158-2398"
+        "vodmine://2966785147/2158-2398",
+        "vodmine://2966785147/1819-2059",
+        "https://www.twitch.tv/buster/clip/EndearingRoundDragonPoooound-_RajJ2SeLV3dmPUg",
+        "vodmine://2966785147/2079-2319",
+        "vodmine://2966785147/147-387",
+        "https://www.twitch.tv/buster/clip/SilkySpeedyArmadilloNerfRedBlaster-VE4ugr6aGjxrwisY",
+        "vodmine://2966785147/409-649"
       ],
       "published_versions": [],
-      "last_updated": "2026-12-27"
+      "last_updated": "2026-12-29"
     },
     "wardrobewinter-alexi-down-2026w52": {
       "event_id": "wardrobewinter-alexi-down-2026w52",
@@ -8430,38 +8436,16 @@
       "published_versions": [],
       "last_updated": "2026-12-29"
     },
-    "xqc-build-copi-2026w52": {
-      "event_id": "xqc-build-copi-2026w52",
-      "people": [
-        "xqc"
-      ],
-      "actions": [
-        "build",
-        "copi",
-        "copy",
-        "indie"
-      ],
-      "event_type": "storyline",
-      "first_seen": "2026-12-29",
-      "known_claims": [],
-      "candidate_sources": [
-        "vodmine://2966164392/2321-2561",
-        "https://www.twitch.tv/xqc/clip/AgileTallMacaroniAllenHuhu-227f0gUhB825vpe6",
-        "vodmine://2966164392/2621-2861"
-      ],
-      "published_versions": [],
-      "last_updated": "2026-12-29"
-    },
-    "kindalegoat-dieu-footage-2026w52": {
-      "event_id": "kindalegoat-dieu-footage-2026w52",
+    "kindalegoat-dieu-over-2026w52": {
+      "event_id": "kindalegoat-dieu-over-2026w52",
       "people": [
         "kindalegoat"
       ],
       "actions": [
         "dieu",
-        "footage",
-        "says",
-        "vertical"
+        "over",
+        "person",
+        "says"
       ],
       "event_type": "storyline",
       "first_seen": "2026-12-29",
@@ -8474,72 +8458,6 @@
       "published_versions": [],
       "last_updated": "2026-12-29"
     },
-    "buster-around-desk-2026w52": {
-      "event_id": "buster-around-desk-2026w52",
-      "people": [
-        "buster"
-      ],
-      "actions": [
-        "around",
-        "desk",
-        "ffff",
-        "woman"
-      ],
-      "event_type": "storyline",
-      "first_seen": "2026-12-29",
-      "known_claims": [],
-      "candidate_sources": [
-        "vodmine://2966785147/1819-2059",
-        "https://www.twitch.tv/buster/clip/EndearingRoundDragonPoooound-_RajJ2SeLV3dmPUg",
-        "vodmine://2966785147/2079-2319"
-      ],
-      "published_versions": [],
-      "last_updated": "2026-12-29"
-    },
-    "jynxzi-around-cought-2026w49": {
-      "event_id": "jynxzi-around-cought-2026w49",
-      "people": [
-        "jynxzi"
-      ],
-      "actions": [
-        "around",
-        "cought",
-        "jynxzi",
-        "pocket"
-      ],
-      "event_type": "storyline",
-      "first_seen": "2026-12-29",
-      "known_claims": [],
-      "candidate_sources": [
-        "vodmine://2949384961/1212-1452",
-        "https://www.twitch.tv/jynxzi/clip/FancyDeafGrassFeelsBadMan-q5T4GL2G5W-61iY6",
-        "vodmine://2949384961/1482-1722"
-      ],
-      "published_versions": [],
-      "last_updated": "2026-12-29"
-    },
-    "buster-about-briefly-2026w52": {
-      "event_id": "buster-about-briefly-2026w52",
-      "people": [
-        "buster"
-      ],
-      "actions": [
-        "about",
-        "briefly",
-        "desk",
-        "woman"
-      ],
-      "event_type": "storyline",
-      "first_seen": "2026-12-29",
-      "known_claims": [],
-      "candidate_sources": [
-        "vodmine://2966785147/147-387",
-        "https://www.twitch.tv/buster/clip/SilkySpeedyArmadilloNerfRedBlaster-VE4ugr6aGjxrwisY",
-        "vodmine://2966785147/409-649"
-      ],
-      "published_versions": [],
-      "last_updated": "2026-12-29"
-    },
     "sasatikk-about-charact-2026w52": {
       "event_id": "sasatikk-about-charact-2026w52",
       "people": [
@@ -8548,8 +8466,8 @@
       "actions": [
         "about",
         "charact",
-        "style",
-        "view"
+        "city",
+        "style"
       ],
       "event_type": "storyline",
       "first_seen": "2026-12-29",
