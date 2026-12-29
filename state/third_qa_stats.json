@@ -3,58 +3,6 @@
     {
       "date": "20261224",
       "dry_run": false,
-      "ts": "2026-12-24T17:41:08+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 13,
-        "opening_steer": true,
-        "retention_scope": true,
-        "videos": 172,
-        "with_retention": 103,
-        "with_curve": 8,
-        "fetched_at": "2026-12-24T15:50:48.468252+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261224-1",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261224-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261224-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261224-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261224-5",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261224-6",
-          "ok": false,
-          "skipped": "next wave"
-        }
-      ]
-    },
-    {
-      "date": "20261224",
-      "dry_run": false,
       "ts": "2026-12-24T20:34:20+00:00",
       "feedback": {
         "snapshot": true,
@@ -5811,6 +5759,295 @@
             }
           },
           "took_s": 376.2
+        }
+      ]
+    },
+    {
+      "date": "20261229",
+      "dry_run": false,
+      "ts": "2026-12-29T21:31:04+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 11,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 169,
+        "with_retention": 107,
+        "with_curve": 9,
+        "fetched_at": "2026-12-29T18:46:09.920239+00:00"
+      },
+      "brain": {
+        "ok": 11,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:tpain": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:atrioc": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:disguisedtoast": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:alinity": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261229-1",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: Sharp picture is only the uncropped 16:9 strip, about one third of the canvas instead of about three quarters; vision: Streamer is small and far from camera on a phone, with curtain, bed and f",
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 135,
+                "refused_shown": 13,
+                "scouted": [],
+                "vod_arcs": 313,
+                "moments": 40,
+                "candidates": 40,
+                "pool": 2803,
+                "pool_with_vod": 1946,
+                "arc_sizes": [
+                  2,
+                  6,
+                  3,
+                  2,
+                  2,
+                  2,
+                  2,
+                  4,
+                  2,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "tastyteacups@momentchillywonderfulshallotwutface-7xx-umiug6f",
+                  "outcome": "already_refused",
+                  "why": "2026-12-24: director judged: not a story \u2014 There is only one gag here, the 'mustache you a question' (must ask you) pun, and the 10.5s clip already holds all of it. The str"
+                },
+                {
+                  "cluster": "@momenttemperedfamousswanunclenox-722lr0__x6qe9p0m",
+                  "outcome": "already_refused",
+                  "why": "2026-12-26: director judged: not a story \u2014 The only change is a costume swap: the streamer shows a Christmas tree outfit after viewers asked for cosplay, then switches to a"
+                },
+                {
+                  "cluster": "lota@momentcrepuscularmilddonutmvgame-binehrtbbwxfkwjr",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 Neither the stream before nor the stream after holds a setup or payoff for the clip. The clip shows a woman stepping out of a doo"
+                },
+                {
+                  "cluster": "kindalegoat@momenthonesthilariousdelicatakappapride-jyyffajc",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The clip's core is footage of an unidentified person on all fours in a collar and leash beside a wire cage and a metal bowl. It reads as degrading or fetish content, so replaying it would expose that "
+                },
+                {
+                  "cluster": "xqc@momentagiletallmacaroniallenhuhu-227f0guhb825vpe6/xqc-co",
+                  "outcome": "render_failed",
+                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 freeze: 3.6s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+                },
+                {
+                  "cluster": "crvanilla@momentpricklyfamousbeartrihard-awoolkenollyamab",
+                  "outcome": "already_refused",
+                  "why": "2026-12-25: its VOD is unavailable: vod_before:unavailable; vod_after:unavailable"
+                },
+                {
+                  "cluster": "kaicenat@momentrefinedobliquepresidentampenergy-ezfgfdooirpp",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 There's no change or payoff a stranger could follow. The clip is mostly a Fortnite event cutscene with scattered, unattributed li"
+                },
+                {
+                  "cluster": "buster@momentsarcastictoughpepperonikippa-xlgrghnjvbhrmdjl",
+                  "outcome": "already_refused",
+                  "why": "2026-12-26: director judged: not a story \u2014 This should not be cut into an entertainment clip. Buster appears to be in real distress on camera: the transcript mentions ongoi"
+                },
+                {
+                  "cluster": "buster@momentendearingrounddragonpoooound-_rajj2selv3dmpug/b",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The clip shows the woman moving in close with her arms around the man, then him holding his mouth and nose while someone says \"you okay? sorry\". The reports don't establish what contact happened, whet"
+                },
+                {
+                  "cluster": "buster@momentsilkyspeedyarmadillonerfredblaster-ve4ugr6agjxr",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 There is no setup, turn and payoff that can be stated from these sources. The core clip is only fragments about a Sony camera, on-screen text mentioning sunglasses, and some partly censored remarks, a"
+                },
+                {
+                  "cluster": "sasatikk@momentdullcorrectthymecoolstorybro-k4u5sfp5fjrn9c06",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 Neither the stream before nor after the clip gives the crash a cause or a consequence that a stranger could follow. Before it, the only usable setup is the streamer saying several times that they're g"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, possible fail",
+              "blind": false
+            },
+            "content": {
+              "score": 0.45,
+              "why": "odd floor scooting, no payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Stable Ronaldo Says He Feels Like The Tractor In Farming Simulator"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.7,
+              "problems": [
+                "Sharp picture is only the uncropped 16:9 strip, about one third of the canvas instead of about three quarters",
+                "Streamer is small and far from camera on a phone, with curtain, bed and floor that could be cropped away",
+                "Looks like a letterboxed repost, not an edit: large blurred bands above and below",
+                "Some captions (about 2.0s, 4.7s and 6.1s: 'farm simulator i', 'now yeah') are tiny, hard to read and unlike the large ca"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: Word captions are drawn on top of the hook's second line ('like the tractor'), making both hard to read (about 0.7-3.4s,",
+                "vision: Caption position jumps: clear of the hook at 4.7s, overlapping it elsewhere"
+              ]
+            }
+          },
+          "took_s": 249.6
+        },
+        {
+          "slug": "clip-20261229-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261229-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261229-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261229-5",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.55,
+              "why": "holiday family bit, unclear payoff",
+              "blind": false
+            },
+            "content": {
+              "score": 0.76,
+              "why": "Daughter shaves stripe into dad's hair",
+              "floor": 0.7,
+              "aspirational": 0.7,
+              "attempt": 1,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "EdyBot: Dad Gets A Grinch Cut, One Strip Down The Middle"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.88,
+              "problems": [
+                "Minor: the title promises a strip down the middle, but no sampled frame clearly shows the finished strip"
+              ]
+            }
+          },
+          "took_s": 247.4
+        },
+        {
+          "slug": "clip-20261229-6",
+          "ok": true,
+          "skipped": "already posted"
         }
       ]
     }

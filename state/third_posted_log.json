@@ -31447,14 +31447,32 @@
       "ts": "2026-12-29T21:26:57.209972+00:00"
     },
     "clip-20261229-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/edybot/clip/ColorfulPiercingSparrowBatChest-StjufuYc1mq68ZtM",
-      "story_key": null,
-      "streamer": "edybot",
+      "url": "https://youtube.com/shorts/xejxT_o8BsY",
       "title": "EdyBot: Dad Gets A Grinch Cut, One Strip Down The Middle",
       "kind": "twitch_clip",
-      "ts": "2026-12-29T21:30:44.506525+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-29T21:31:04.647212+00:00",
+      "uploaded_at": "2026-12-29T21:31:04.647226+00:00",
+      "publish_at": "2026-12-30T05:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261229-edybot-dad-gets-a-grinch-cut-one-strip-down-the--1aa1658e",
+        "tiktok": "queued for 2026-12-30T05:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/edybot/clip/ColorfulPiercingSparrowBatChest-StjufuYc1mq68ZtM",
+      "streamer": "edybot",
+      "series": "chaos",
+      "hook": "Dad's haircut took a turn \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1434,
+      "banger": 0.55,
+      "cut": {
+        "start": 3.7,
+        "end": 28.0
+      },
+      "director_cut": true
     }
   }
 }
