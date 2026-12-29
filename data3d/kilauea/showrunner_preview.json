@@ -1,0 +1,130 @@
+{
+  "score": 78,
+  "verdict": "ship",
+  "dimensions": {
+    "hook": 3,
+    "data_demo": 4,
+    "mascot": 2,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 2,
+    "temporal_craft": 3
+  },
+  "auto_fails": [],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "Every object belongs to the story: lava fountain, Statues of Liberty for scale, magma chamber, and a soda bottle for the script's own simile (seg1:start, seg2:end). The 'Ajolote' label is a cola parody but on-topic."
+    },
+    "decorative_mascot": {
+      "present": false,
+      "evidence": "Data has his hand on a red cylinder as the fountain is said to shut off (seg0:start/mid) and has his hands at the soda bottle as it vents (seg1:end). He only watches in seg2:mid and seg3:end, so the performance is thin but not purely decorative."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "The only number, 1,000 feet, is shown by a lava fountain rising past three stacked Statues of Liberty (hook@0.3 to hook@2.2)."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest static stretch is 0.0s, and the sampled frames show new shots or moving lava, bubbles and vapor in every segment."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Measured dark fraction is 0.0. The lower third is dark empty ground in seg0:end, seg1:end and seg3:end, but the subject still holds each frame."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "All captions are large, outlined and inside the frame. The hook@0.3 caption sits over the lava base and touches the lowest statue, but the words stay legible."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 88
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.064,
+    "effective_fps": 22.5,
+    "max_dup_run": 11,
+    "measured": true,
+    "frozen_ratio": 0.01,
+    "frozen_fps": 23.8,
+    "max_frozen_run": 4,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 1.0,
+    "max_dup_at_s": 24.46,
+    "duration_s": 29.25
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg0",
+    "index": 0,
+    "failure_class": "unclear_mascot_action",
+    "visible_evidence": "In seg0:start and seg0:mid Data stands with a hand on a plain red cylinder with a pink rod behind it while the fountain still erupts at full height under the label 'SHUT OFF'. By seg0:end he is gone and the lava is falling.",
+    "root_cause": "The prop does not read as a tap or valve, and in the sampled frames his action and the fountain dying are never seen in the same shot, so he does not look like the cause.",
+    "repair_goal": "Make the prop an unmistakable tap or valve wheel, have Data visibly crank it, and show the fountain collapsing in the same shot as he turns it."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "The real fountain collapses into a darkening crater, but the red cylinder does not read as the tap in the narration."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "A cutaway magma chamber full of gas bubbles sits beside a giant soda bottle, so the simile reads without the label."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "Bubbles grow as they climb the narrow pipe, then the fountain blasts out and the bottle vents to match."
+    },
+    {
+      "id": "seg3",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "The fountain sputters out and the crater lake sinks into the hole, though the overhead drain shot is hard to parse at first."
+    },
+    {
+      "id": "closing",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "The chamber is full of gassy magma again and it climbs the pipe, setting up the loop back to the eruption."
+    }
+  ],
+  "one_line": "A strong cause-and-effect volcano explainer with a great scale hook and a clean loop, held back by a mascot who mostly watches and a shut-off prop that does not read.",
+  "problems": [
+    "seg0: the red cylinder Data touches does not read as a tap, and the fountain is still at full height under the 'SHUT OFF' label at seg0:mid",
+    "seg2:mid and seg3:end: Data stands with his arms at his sides and only watches",
+    "hook@0.3 to hook@1.5: the three statues are small in the wide shot and the caption sits over the lava base and the lowest statue, weakening the scale comparison in the first second",
+    "seg2:mid: a clipped piece of the underground cutaway pokes in at the right edge as a stray grey and orange block",
+    "seg3:mid: the overhead drain shot is visually confusing, with a dark rocky disc floating over the lava lake",
+    "Two stacked text lines often repeat each other, such as 'LAVA DRAINS BACK' over 'LAVA DRAINS BACK' at seg3:mid"
+  ],
+  "fixes": [
+    "Replace the red cylinder with a clear tap or valve wheel and show Data turning it as the fountain dies in the same shot",
+    "Give Data a job in seg2 and seg3, such as being knocked back by the blast or peering into the hole as the lava drains",
+    "Open closer on the statues and fountain, and move the hook caption off the lava base and statues",
+    "Reframe seg2:mid or hide the cutaway geometry so nothing clips in at the right edge",
+    "Shoot the drain from a three-quarter angle so the falling lava level is obvious",
+    "Drop the yellow keyword label when it repeats the spoken caption"
+  ],
+  "run": "52521161340",
+  "best_take": {
+    "run": "52521161340",
+    "verdict": "ship",
+    "score": 78
+  }
+}

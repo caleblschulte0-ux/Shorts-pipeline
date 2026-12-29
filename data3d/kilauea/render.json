@@ -1,0 +1,65 @@
+{
+ "frames_rendered": 908,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 878,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 29.278,
+ "bytes": 63569979,
+ "last_word_s": 29.158,
+ "tts": {
+  "engine": "speechify",
+  "voice": null,
+  "why_not_elevenlabs": "ELEVENLABS_API_KEY is not set",
+  "why_not_chatterbox": "not installed in this run",
+  "why_not_gemini": "a line came out at 4.7 words/s"
+ },
+ "lines": [
+  "This winter, Kilauea in Hawaii keeps shooting lava higher than three Statues of Liberty.",
+  "A few hours later it shuts off like a tap, and the crater goes dark.",
+  "The reason is gas. Deep down, the molten rock is packed with it, like a shaken bottle of soda.",
+  "As it climbs a narrow pipe, that gas bursts into bubbles and blasts the lava out of the top.",
+  "The gas runs out. The fountain dies, and the lava drains back down the hole.",
+  "Then the chamber below slowly fills back up with fresh, gassy rock, which is why,"
+ ],
+ "windows": [
+  [
+   0.0,
+   5.113938
+  ],
+  [
+   5.113938,
+   9.309313
+  ],
+  [
+   9.309313,
+   15.31398
+  ],
+  [
+   15.31398,
+   20.291543
+  ],
+  [
+   20.291543,
+   24.919189000000003
+  ],
+  [
+   24.919189000000003,
+   29.627460000000003
+  ]
+ ]
+}
