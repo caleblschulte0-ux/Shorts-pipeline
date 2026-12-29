@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "feet-are-getting-bigger__2eff01d1_r7",
+  "slug": "feet-are-getting-bigger",
+  "by": "chatgpt",
+  "written_at": "2026-12-29T12:12:40Z",
+  "title": "Larger shoe sizes don’t solve wider feet, and adult weight doesn’t explain the change",
+  "hook": "An old size-eight shoe would fall short of today’s average UK men’s size.",
+  "closing": "If the sides pinch but the toes have room, try a wider fit before sizing up.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "men’s shoe sizes",
+      "say": "The average UK men’s shoe size reached 10. Shoes made for the earlier average would now be too short."
+    },
+    {
+      "topic": "wider feet",
+      "say": "Among women surveyed, 67 percent said their feet widened in adulthood. A longer shoe alone won’t solve a width problem."
+    },
+    {
+      "topic": "adult weight",
+      "say": "In England, 66 percent of adults were overweight or obese. That figure doesn’t tell us what caused anyone’s feet to widen."
+    }
+  ]
+}
