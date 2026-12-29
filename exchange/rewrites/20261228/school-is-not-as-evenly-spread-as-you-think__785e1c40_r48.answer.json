@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r48",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-29T12:12:34Z",
+  "title": "School enrollment quadrupled at both ends, but seats aren’t the same as literacy",
+  "hook": "Preschool and college enrollment both climbed to roughly four times their starting levels.",
+  "closing": "More seats matter when students leave school able to read.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "primary school pupils",
+      "say": "Primary school reached about 781 million pupils. That is the broad middle of an education system spreading in both directions."
+    },
+    {
+      "topic": "secondary school pupils",
+      "say": "India counted about 133 million secondary pupils. Even beyond primary school, the number of seats can be enormous."
+    },
+    {
+      "topic": "tertiary school enrollment",
+      "say": "Gross tertiary enrollment reached 43.6 percent. Education’s reach extended beyond secondary school instead of stopping at its last classroom."
+    },
+    {
+      "topic": "youth literacy",
+      "say": "Youth literacy reached 93.1 percent. Counting seats measures access; this counts young people who can actually read and write."
+    },
+    {
+      "topic": "preprimary school enrollment",
+      "say": "Gross preprimary enrollment reached 60.9 percent. The expansion also moved earlier, before children even get to those primary school seats."
+    }
+  ]
+}
