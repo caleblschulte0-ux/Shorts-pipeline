@@ -31236,13 +31236,50 @@
       "ts": "2026-12-29T03:24:29.402082+00:00"
     },
     "clip-20261229-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/jinnytty/clip/UgliestAmusedFennelHoneyBadger-l9tF7X591EmtRW3K",
-      "story_key": null,
-      "streamer": "jinnytty",
+      "url": "https://youtube.com/shorts/8oLUp1cT7wE",
       "title": "Jinnytty Asks About IShowSpeed, xQc And Then Jinnytty \ud83d\udc80",
       "kind": "twitch_clip",
-      "ts": "2026-12-29T03:27:09.966899+00:00",
+      "ts": "2026-12-29T03:27:20.968505+00:00",
+      "uploaded_at": "2026-12-29T03:27:20.968521+00:00",
+      "publish_at": "2026-12-29T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261229-jinnytty-asks-about-ishowspeed-xqc-and-then-jinn-7419d51d",
+        "tiktok": "queued for 2026-12-29T18:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/jinnytty/clip/UgliestAmusedFennelHoneyBadger-l9tF7X591EmtRW3K",
+      "streamer": "jinnytty",
+      "series": "fail",
+      "hook": "Jinnytty checks who knows Jinnytty \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3611,
+      "banger": 0.5,
+      "cut": {
+        "start": 0.3,
+        "end": 22.2
+      },
+      "director_cut": true
+    },
+    "rejected-funnylaconiceggnogderp-vihw1hpzfmcips1d": {
+      "source_url": "https://www.twitch.tv/kaicenat/clip/FunnyLaconicEggnogDerp-VIHw1HPzFmCIpS1d",
+      "streamer": "kaicenat",
+      "title": "kai play gta to much lol",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.34 < 0.35 (Jewelry store chat, no payoff)",
+      "ts": "2026-12-29T03:29:10.272041+00:00"
+    },
+    "clip-20261229-3": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/staryuuki/clip/FrailResilientWolverineSoBayed-gMuUQ2EoRt6clUzP",
+      "story_key": null,
+      "streamer": "staryuuki",
+      "title": "Staryuuki Keeps Asking 'What Is This?' (Qu\u00e9 Es Eso) \ud83d\ude33",
+      "kind": "twitch_clip",
+      "ts": "2026-12-29T03:31:59.947320+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
