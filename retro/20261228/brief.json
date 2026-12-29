@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261228",
-  "generated_at": "2026-12-28T23:31:11Z",
+  "generated_at": "2026-12-29T00:31:25Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -36,7 +36,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 95.76,
+          "days": 95.8,
           "samples": 6,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -1602,10 +1602,15 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "3a488bfa",
-    "commits_since": "2026-12-27",
+    "head": "00ab4522",
+    "commits_since": "2026-12-28",
     "commit_count": 50,
     "commits": [
+      "00ab4522 watchdog: chatgpt task verdicts 20261229 [skip ci]",
+      "50277cbc comments: saved viewer comments [skip ci]",
+      "6b235e2a claim: mailbox verdicts 2026-12-28T23:49Z [skip ci]",
+      "4eefc94e watchdog: chatgpt task verdicts 20261228 [skip ci]",
+      "d43d7f06 retro: brief + triage for 20261228 [skip ci]",
       "3a488bfa watchdog: chatgpt task verdicts 20261228 [skip ci]",
       "ab18265d credentials: heartbeat [skip ci]",
       "62e002a8 claim: mailbox verdicts 2026-12-28T22:48Z [skip ci]",
@@ -1640,12 +1645,7 @@
       "f376ebef third: analytics [skip ci]",
       "2a8146c3 third: update posted log + analytics [skip ci]",
       "1b6c25e6 third: checkpoint posted log (claim upload slot) [skip ci]",
-      "da77e3ce third: analytics [skip ci]",
-      "0addd0a4 third: update posted log + analytics [skip ci]",
-      "c24beac1 claim: mailbox verdicts 2026-12-28T12:47Z [skip ci]",
-      "d272ce35 third: checkpoint posted log (claim upload slot) [skip ci]",
-      "ff59e41e third: checkpoint posted log (claim upload slot) [skip ci]",
-      "a11490f2 watchdog: chatgpt task verdicts 20261228 [skip ci]"
+      "da77e3ce third: analytics [skip ci]"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
