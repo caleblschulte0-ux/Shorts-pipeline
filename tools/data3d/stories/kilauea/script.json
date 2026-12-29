@@ -1,0 +1,234 @@
+{
+ "slug": "kilauea",
+ "pipeline": "daily",
+ "ending": "loop",
+ "title": "Why Hawaii's Volcano Keeps Shooting Lava Sky High",
+ "hook_text": "LAVA 1,000 FEET HIGH",
+ "cold_open_shot": 1,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-29: the first made the way the reference reel caaleb sent on 12-28 is made. The volcano is the subject of nearly every set-up, seen from the air, with a cut about every two seconds (s.cuts), diagram set-ups (a lineup against the Statue of Liberty, a see-through pipe), yellow labels and key words, and a last line that runs into the first. Data is the watcher on the crater rim in a few set-ups.",
+ "pick": {
+  "date": "2026-12-29",
+  "id": "kilauea_fountains",
+  "why": "The lava fountain stops a thumb with the sound off, the soda-bottle science is easy to repeat, and the five pictures really differ."
+ },
+ "brief": {
+  "belief": "a volcano erupts once, in one long blast, and then it is over",
+  "surprise": "this one erupts in bursts: a giant fountain for a few hours, then nothing for days, again and again",
+  "question": "why does it shoot lava so high and then just stop?",
+  "payoff": "it is gas, like a shaken soda: the gas blasts the lava out, and when the gas is spent the fountain stops until the chamber has filled again",
+  "payoff_line": 5,
+  "hooks": [
+   "This winter, Kilauea in Hawaii keeps shooting lava higher than three Statues of Liberty.",
+   "A volcano in Hawaii turns on and off like a tap.",
+   "This volcano has erupted dozens of times in two years, and every time it just stops.",
+   "Lava is not supposed to fly a thousand feet into the air.",
+   "Under Hawaii there is a bottle of soda the size of a mountain."
+  ],
+  "hook_pick": "the first: one giant picture with a yardstick everyone knows, and it leaves open how lava gets that high"
+ },
+ "learns": [
+  "Kilauea in Hawaii throws lava higher than three Statues of Liberty",
+  "each fountain shuts off after a few hours",
+  "the molten rock deep down is full of dissolved gas, like a shaken soda",
+  "in the narrow pipe the gas comes out as bubbles and blasts the foam out",
+  "when the gas is spent the fountain dies, the lava drains back, and the chamber refills for the next one",
+  "the chamber slowly fills back up, and a few days later it happens again"
+ ],
+ "lines": [
+  "This winter, Kilauea in Hawaii keeps shooting lava higher than three Statues of Liberty.",
+  "A few hours later it shuts off like a tap, and the crater goes dark.",
+  "The reason is gas. Deep down, the molten rock is packed with it, like a shaken bottle of soda.",
+  "As it climbs a narrow pipe, that gas bursts into bubbles and blasts the lava out of the top.",
+  "The gas runs out. The fountain dies, and the lava drains back down the hole.",
+  "Then the chamber below slowly fills back up with fresh, gassy rock, which is why,"
+ ],
+ "links": [
+  "but",
+  "so",
+  "so",
+  "but",
+  "so"
+ ],
+ "context": {
+  "who": "Kilauea",
+  "what": "keeps shooting lava higher than three Statues of Liberty",
+  "when": "This winter",
+  "where": "in Hawaii",
+  "why": "that gas bursts into bubbles and blasts the lava out of the top"
+ },
+ "data": {
+  "finding": "By August 2026 Kilauea's summit eruption had produced 54 episodes of lava fountaining since December 2024, with peak heights exceeding 500 meters; USGS says gas coming out of the rising magma as bubbles drives the fountains.",
+  "source": "https://www.usgs.gov/observatories/hvo/news/new-usgs-data-release-kilauea-lava-fountain-heights"
+ },
+ "sources": [
+  {
+   "url": "https://www.usgs.gov/observatories/hvo/news/new-usgs-data-release-kilauea-lava-fountain-heights",
+   "says": "54 episodes of lava fountaining had occurred, with peak heights exceeding 500 meters"
+  },
+  {
+   "url": "https://www.pbs.org/newshour/nation/kilauea-displays-lava-fountains-for-the-37th-time-since-its-eruption-began-last-year",
+   "says": "has been traveling to the surface through narrow, pipelike vents"
+  },
+  {
+   "url": "https://www.usgs.gov/observatories/hvo/news/volcano-watch-when-have-lava-fountains-formed-kilauea-and-what-are-their",
+   "says": "lava fountains"
+  }
+ ],
+ "labels": [
+  [],
+  [
+   [
+    0.0,
+    0.5,
+    "hours later"
+   ],
+   [
+    0.5,
+    1.0,
+    "shut off"
+   ]
+  ],
+  [
+   [
+    0.0,
+    0.4,
+    "molten rock"
+   ],
+   [
+    0.4,
+    1.0,
+    "shaken soda"
+   ]
+  ],
+  [
+   [
+    0.0,
+    0.5,
+    "narrow pipe"
+   ],
+   [
+    0.5,
+    1.0,
+    "gas bubbles"
+   ]
+  ],
+  [
+   [
+    0.0,
+    0.5,
+    "gas spent"
+   ],
+   [
+    0.5,
+    1.0,
+    "lava drains back"
+   ]
+  ],
+  [
+   [
+    0.0,
+    1.0,
+    "refilling"
+   ]
+  ]
+ ],
+ "keys": [
+  [
+   "lava",
+   "three"
+  ],
+  [
+   "shuts",
+   "off",
+   "dark"
+  ],
+  [
+   "gas",
+   "soda"
+  ],
+  [
+   "bubbles",
+   "blasts"
+  ],
+  [
+   "dies",
+   "drains"
+  ],
+  [
+   "fills",
+   "why"
+  ]
+ ],
+ "sets": [
+  "crater_night_fountain_over_the_rim",
+  "crater_fountain_shuts_off_black",
+  "magma_chamber_and_shaken_soda_bottle",
+  "narrow_pipe_bubbles_blast_out",
+  "fountain_dies_lava_drains_down_vent",
+  "chamber_refills_glow_returns"
+ ],
+ "sets_why": "the black crater at night seen from the air with the fountain standing out of it, the same crater a few hours on as the fountain cuts out and the crater goes dark, a see-through slice of the ground with the glowing chamber far below beside a shaken soda bottle, the narrow pipe up close where bubbles swell and blast out of the vent, the vent from above as the fountain sinks and the lava runs back down it, and the chamber filling again until the vent glows",
+ "world": {
+  "logline": "Kilauea's summit crater in Hawaii over a few days: a fountain of lava stands out of the black crater floor at night while Data watches from the rim, it cuts out, and the ground is opened to show why: a chamber of gassy molten rock, a narrow pipe where the gas turns to bubbles and blasts out, the drain back, and the slow refill",
+  "place": "Halemaumau crater at the summit of Kilauea, Hawaii",
+  "hero": "the lava fountain; Data is a watcher on the crater rim",
+  "goal": "see why it shoots so high and then stops",
+  "time": "one night, then a few days",
+  "weather": "clear night, then dusk",
+  "path": [
+   "crater_night_fountain_over_the_rim",
+   "crater_fountain_shuts_off_black",
+   "magma_chamber_and_shaken_soda_bottle",
+   "narrow_pipe_bubbles_blast_out",
+   "fountain_dies_lava_drains_down_vent",
+   "chamber_refills_glow_returns"
+  ],
+  "continuity": {
+   "the crater": "the same black crater floor with the same vent in every outdoor set-up",
+   "the lava": "the same orange-white molten rock above and below ground"
+  }
+ },
+ "score": [
+  "awe",
+  "surprise",
+  "curiosity",
+  "wonder",
+  "unease",
+  "suspense"
+ ],
+ "draft_windows": [
+  [
+   0,
+   4.2
+  ],
+  [
+   4.2,
+   10.0
+  ],
+  [
+   10.0,
+   16.5
+  ],
+  [
+   16.5,
+   22.5
+  ],
+  [
+   22.5,
+   27.5
+  ],
+  [
+   27.5,
+   31.5
+  ]
+ ],
+ "storyboard": [
+  "From the air at night: a black crater with a fountain of orange lava standing far taller than three Statues of Liberty stacked beside it; cut to Data small on the rim, lit orange, looking up.",
+  "The same fountain from close, then it cuts out in a second and the crater is dark with only a glowing vent; a counter of fountains ticks over above the crater.",
+  "The ground sliced open: far below the crater a chamber of glowing molten rock; cut to a shaken soda bottle the size of a house standing on the crater floor, fizzing under its cap.",
+  "Inside the narrow pipe: bubbles swell in the rising lava and crowd upward; cut to the vent from the rim as foam blasts out into a fountain; the bottle's cap flies off and foam jets out.",
+  "The fountain sinks to nothing; from straight above, glowing lava runs back across the floor and down the vent like water down a drain.",
+  "The sliced ground again: the chamber slowly fills and brightens, the vent begins to glow, Data on the rim leans in."
+ ]
+}

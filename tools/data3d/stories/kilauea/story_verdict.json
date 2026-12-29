@@ -1,0 +1,86 @@
+{
+ "retell": "Kilauea keeps blasting lava three Statues of Liberty high and then shutting off within hours, because gas in the molten rock pops like a shaken soda, runs out, and then the chamber underground refills and it goes again.",
+ "twist": "A fountain that huge shuts off like a tap after a few hours and the crater goes dark, and it is only reloading.",
+ "payoff": "Yes. The title asks why it keeps happening: gas drives the blast, the gas runs out, and line 6 shows the chamber refilling with gassy rock, which explains the 'keeps'. The payoff is a tidy explanation more than a surprise.",
+ "chain": "Every line follows. Line 2 turns against 1, 3 and 4 explain the blast, 5 happens because the gas is spent, 6 resets it. Slight wobble: 'The reason is gas' comes right after the shut-off, so for a moment it is unclear whether it explains the blast or the stop.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "Kilauea's crater with a glowing lava fountain towering over three Statues of Liberty stacked end to end beside it",
+  "The same crater at dusk, the fountain gone, only a dim glow and smoke over a dark floor",
+  "A cutaway through the ground under the crater: a chamber of glowing molten rock fizzing with trapped gas, the character beside it shaking a soda bottle",
+  "The cutaway pipe, narrow, with bubbles swelling as they rise and lava bursting out of the top",
+  "The same cutaway with the bubbles gone, the fountain collapsed and lava pouring back down the hole",
+  "The cutaway chamber half full and rising with fresh glowing, bubbly rock, the crater quiet above"
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "loop": "Why does the volcano keep shooting lava that high, over and over?",
+ "answered_at": 6,
+ "repeats": [],
+ "generic_question": false,
+ "loops": true,
+ "context": {
+  "who": "Kilauea, a volcano in Hawaii",
+  "what": "It keeps shooting lava fountains higher than three Statues of Liberty, which stop within hours and then return",
+  "when": "This winter",
+  "where": "Hawaii, at Kilauea's crater",
+  "why": "Gas packed in the molten rock bursts into bubbles and drives the lava out; when it runs out the fountain dies until the chamber refills"
+ },
+ "learned": "Gas bubbling out of molten rock, like a shaken soda, can throw lava higher than three Statues of Liberty, and the fountain stops when the gas runs out and returns when the chamber refills.",
+ "score": 77,
+ "pass": true,
+ "problems": [
+  "The surprise comes in line 2; after that it is a clear explainer with no second turn or human stakes",
+  "Line 5's 'the fountain dies' partly replays line 2's shut-off, though it adds the cause",
+  "Line 3's 'The reason is gas' does not say the reason for what",
+  "No source is named for the explanation or the height"
+ ],
+ "scores": [
+  77,
+  77,
+  77
+ ],
+ "panel": [
+  {
+   "score": 77,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why does Kilauea keep shooting lava that high, again and again?",
+   "answered_at": 6,
+   "repeats": [],
+   "generic_question": false,
+   "loops": true
+  },
+  {
+   "score": 77,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why does the volcano keep shooting lava that high, over and over?",
+   "answered_at": 6,
+   "repeats": [],
+   "generic_question": false,
+   "loops": true
+  },
+  {
+   "score": 77,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why does Kilauea keep shooting lava that high, over and over?",
+   "answered_at": 6,
+   "repeats": [],
+   "generic_question": false,
+   "loops": true
+  }
+ ],
+ "key": "703a6d068b260b77"
+}
