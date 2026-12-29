@@ -1,27 +1,21 @@
 {
   "schema": "shorts-doctor-evidence/v1",
-  "date": "20261228",
-  "judged_date": "20261227",
+  "date": "20261229",
+  "judged_date": "20261228",
   "alarm": {
-    "date": "20261227",
+    "date": "20261228",
     "ok": false,
     "alarms": [
       {
-        "code": "chatgpt_task_failed_doctor",
-        "severity": "critical",
-        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261227 (the doctor is a daily read).",
-        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261227.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
-      },
-      {
         "code": "no_posts_trending",
         "severity": "critical",
-        "detail": "trending: ZERO videos posted for 20261227 (registry wants 3).",
-        "fix": "Check the trending workflow run for 20261227. A day that ships nothing has never once turned a check red \u2014 that is why this alarm exists."
+        "detail": "trending: ZERO videos posted for 20261228 (registry wants 3).",
+        "fix": "Check the trending workflow run for 20261228. A day that ships nothing has never once turned a check red \u2014 that is why this alarm exists."
       },
       {
         "code": "doctor_reviewer_silent",
         "severity": "critical",
-        "detail": "No doctor findings filed since 20260908 (110 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
+        "detail": "No doctor findings filed since 20260908 (111 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
         "fix": "An empty backlog looks identical whether every finding was ruled or nobody filed one. Check the doctor scheduled task in the ChatGPT app; it writes doctor/reports/<date>.json. The repo side is waiting and needs no changes."
       }
     ],
@@ -4400,13 +4394,12 @@
     }
   },
   "recent_commits": [
-    "7236b0d 2026-12-28 claim: mailbox verdicts 2026-12-28T13:48Z [skip ci]",
-    "8b4fce6 2026-12-28 deadman: repaired 2026-12-28 [skip ci]"
+    "cb97546 2026-12-29 claim: mailbox verdicts 2026-12-29T04:48Z [skip ci]",
+    "ec081ce 2026-12-29 claim: mailbox verdicts 2026-12-29T03:52Z [skip ci]"
   ],
   "channel_performance": {
     "trending": {
       "posted_by_day_14d": {
-        "2026-12-14": 6,
         "2026-12-15": 3,
         "2026-12-16": 3,
         "2026-12-17": 3,
@@ -4434,7 +4427,6 @@
     },
     "third": {
       "posted_by_day_14d": {
-        "2026-12-14": 8,
         "2026-12-15": 7,
         "2026-12-16": 6,
         "2026-12-17": 5,
@@ -4448,11 +4440,12 @@
         "2026-12-25": 2,
         "2026-12-26": 8,
         "2026-12-27": 6,
-        "2026-12-28": 5
+        "2026-12-28": 6,
+        "2026-12-29": 4
       },
-      "total_posted": 791,
-      "attempted": 2103,
-      "rejected_or_pending": 1312
+      "total_posted": 796,
+      "attempted": 2120,
+      "rejected_or_pending": 1324
     },
     "analytics_curiosity": {
       "videos": 1,
@@ -4497,40 +4490,40 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 171,
+      "videos": 172,
       "top_by_vph": [
         {
+          "title": "IShowSpeed Plays The GTA 6 Ending As The Cops Close In",
+          "vph": 1.7,
+          "views": 59
+        },
+        {
           "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-          "vph": 1.54,
-          "views": 241
+          "vph": 1.42,
+          "views": 243
         },
         {
           "title": "Vedal's Neuro And Evil Play Their First Live Concert At The Vermont Ho",
-          "vph": 1.42,
-          "views": 116
-        },
-        {
-          "title": "IShowSpeed Plays The GTA 6 Ending As The Cops Close In",
-          "vph": 1.34,
-          "views": 27
+          "vph": 1.26,
+          "views": 121
         },
         {
           "title": "QTCinderella Stream Hits $52K And Now Someone Has To Sing \ud83d\ude2d",
-          "vph": 0.38,
-          "views": 20
+          "vph": 0.31,
+          "views": 21
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.3,
+          "vph": 0.29,
           "views": 175
         }
       ],
       "full_data": "state/analytics_third/latest.json"
     },
     "retro_briefs": [
-      "retro/20261225/brief.json",
       "retro/20261226/brief.json",
-      "retro/20261227/brief.json"
+      "retro/20261227/brief.json",
+      "retro/20261228/brief.json"
     ],
     "format_scoreboard": "python scripts/format_scoreboard.py",
     "longform": {
