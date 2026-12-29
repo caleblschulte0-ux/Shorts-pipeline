@@ -1,0 +1,80 @@
+{
+ "retell": "Scientists in Chile found that thick ice age glaciers sat on volcanoes like a lid and kept the magma down. When the ice melted, the eruptions came back harder, and now the ice over Antarctica's buried volcanoes is thinning.",
+ "twist": "The ice wasn't just covering the volcanoes, it was holding them shut. Take the weight off and the magma blasts out harder than before.",
+ "payoff": "Yes. The title promises a reason melting ice could wake volcanoes. Lines 3-4 give the reason (the lid comes off and the magma erupts harder), and line 5 brings it to the present with Antarctica's thinning ice before the comment question.",
+ "chain": "Every line follows from the one before. 1 makes the claim, 2 gives the evidence (eruptions stopped under the ice), 3 explains it because of 2 (the weight was a lid), 4 turns it around (the lid comes off and the eruptions get worse), and 5 follows from 4 (the same thing is starting in Antarctica now). No line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A snow-capped volcano cut open like a cake: a thick glacier on top and glowing magma stirring far below it.",
+  "A Chilean cliff face cut into stacked lava layers: thick layers, then a band of thin layers where the ice age was, with scientists' picks in the rock.",
+  "Cutaway: a huge glacier pressing down on the volcano's cone, and the magma squeezed flat in its chamber under the weight.",
+  "The same volcano with the glacier gone: the cone uncovered and a tall eruption column twice the size of a small earlier plume drawn beside it.",
+  "Antarctic ice sheet with the ice visibly thinner over a buried cone that is starting to steam, and a small research station's huts on the ice right above it."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "Scientists in Chile; volcanoes buried under glaciers in Chile and Antarctica",
+  "what": "Lava layers showed eruptions nearly stopped while thick glaciers pressed down on the volcanoes, then came back harder when the ice melted",
+  "when": "During the ice age; the study was in 2025; the ice is thinning now",
+  "where": "Chile, and Antarctica now",
+  "why": "The ice's weight acts as a lid on the magma, so melting ice can unleash bigger eruptions, and the ice over Antarctic volcanoes is thinning"
+ },
+ "learned": "A thick glacier's weight holds magma down like a lid, so when it melts, the volcano under it can erupt harder than before.",
+ "loop": "How could melting ice wake up a volcano?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "The learned fact has no number. 'Harder than before' and 'nearly stopped' are never sized, so the picture for line 4 has to make up the 'twice the size' comparison and nothing in the narration backs it.",
+  "Line 2 packs two clauses into one breath ('chipped through layers of old lava and found eruptions nearly stopped during the ice age'). It is still sayable, but it is the longest line and close to the pace cap.",
+  "The closing question is specific to this story, but it is weakly framed: nobody really 'parks' a research station on top of a volcano."
+ ],
+ "scores": [
+  80,
+  80,
+  80
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How could melting ice wake up a volcano? Ice sounds like it should cool things down.",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How could melting ice wake up a volcano?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How could melting ice possibly wake a volcano up?",
+   "answered_at": 3,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "e547b0e23b2a33aa"
+}

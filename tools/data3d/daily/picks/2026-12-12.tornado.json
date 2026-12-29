@@ -1,0 +1,261 @@
+{
+ "date": "2026-12-12",
+ "note": "2026-12-12 batch 1 (the 23:17 Central fire, 05:17 UTC). The eight candidates of the 12-11 batch 2 the stranger ranked and nobody has made yet, re-ranked under today's date so the story is held to the 12-12 script rules (idea brief, one open question paid off late). Scoreboard as 12-11: every 3D short STALLED near 930-1045 views; lava walls FLOPPED (127). Most like: chicago_dust like lightning (STALLED 1045, the sky doing something huge over a city); tornado_east like lightning; helene_mountains like fjordwave (water wrecking a town); the rest as noted on 12-11. Batch 2 of the day (the 13:17 UTC fire): batch 1 minus chicago_dust, which the 05:17 UTC fire made, plus one new candidate.",
+ "candidates": [
+  {
+   "id": "iceland_mosquitoes",
+   "stake": "you",
+   "when": 2025,
+   "hook": "Iceland just got mosquitoes for the first time ever.",
+   "story": "Iceland was one of the last places on Earth with no mosquitoes. In October 2025 Bj\u00f6rn Hjaltason, an insect fan in Kj\u00f3s just north of Reykjav\u00edk, caught three on a wine-soaked rope he hangs to lure moths. Scientists confirmed them: Culiseta annulata, a mosquito that survives winter hidden in barns. Iceland is warming about four times faster than the rest of the Northern Hemisphere, and that spring it broke heat records, so a bug that always died there can now live. Now only Antarctica is mosquito-free.",
+   "seen": "a man with a flashlight finding three mosquitoes on a wine-soaked rope in an Icelandic garden at night",
+   "question": "How did mosquitoes finally reach Iceland?",
+   "data": {
+    "finding": "Iceland is warming about four times faster than the Northern Hemisphere, and now only Antarctica has no mosquitoes",
+    "publisher": "Natural Science Institute of Iceland via NPR",
+    "url": "https://www.npr.org/2025/10/22/nx-s1-5582748/iceland-mosquitoes-first-time"
+   },
+   "w5": {
+    "who": "Bj\u00f6rn Hjaltason, an insect fan in Kj\u00f3s, and Iceland's scientists",
+    "what": "he caught the first mosquitoes ever found living in Iceland",
+    "when": "October 2025",
+    "where": "Kj\u00f3s, just north of Reykjav\u00edk, Iceland",
+    "why": "Iceland warms four times faster than the rest of the north, so a bug that always froze can now live through winter"
+   },
+   "sources": [
+    "https://www.npr.org/2025/10/22/nx-s1-5582748/iceland-mosquitoes-first-time",
+    "https://e360.yale.edu/digest/iceland-mosquitoes"
+   ],
+   "beats": [
+    "a wine-soaked rope glowing on a fence under the northern lights",
+    "a mosquito landing on it, huge in close-up",
+    "a frozen barn where the mosquito hides through winter",
+    "a thermometer in an Icelandic town climbing past its record",
+    "a world map with every country lit up but Antarctica"
+   ]
+  },
+  {
+   "id": "coral_white",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Eighty-four percent of the world's coral reefs turned ghost white.",
+   "story": "From 2023 to 2025 the world's oceans ran so hot that bleaching-level heat hit about 84% of all coral reef area, in at least 83 countries, the worst on record, beating 68% in 2014-2017. In July 2023 the water at Manatee Bay in Florida reached 101 degrees, hot-tub hot. Corals live with algae that feed them and give them colour; when the water stays too hot the coral spits the algae out and turns white, and if the heat lasts it starves.",
+   "seen": "a bright reef fading to bone white as a diver watches",
+   "question": "Why are coral reefs turning white?",
+   "data": {
+    "finding": "bleaching-level heat hit about 84% of the world's coral reef area from 2023 to 2025, the record before was 68%",
+    "publisher": "NOAA Coral Reef Watch",
+    "url": "https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php"
+   },
+   "w5": {
+    "who": "reef scientists and divers in Florida and around the world",
+    "what": "84% of the world's reefs were hit by bleaching heat, the worst ever",
+    "when": "2023 to 2025, Florida's water hit 101 degrees in July 2023",
+    "where": "Florida Keys, the Great Barrier Reef and 83 countries",
+    "why": "hot water makes coral spit out the algae that feed and colour it, so it turns white and starves"
+   },
+   "sources": [
+    "https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php",
+    "https://www.nbcnews.com/science/climate-change/84-worlds-coral-reefs-hit-worst-bleaching-event-record-rcna202575"
+   ],
+   "beats": [
+    "a reef full of colour and fish",
+    "a thermometer in the sea passing hot-tub heat",
+    "coral spitting out its coloured algae",
+    "the whole reef fading to bone white",
+    "fish leaving a white, dead reef"
+   ]
+  },
+  {
+   "id": "everest_taller",
+   "stake": "extreme",
+   "when": 2024,
+   "hook": "Mount Everest is still growing, and a river is pushing it up.",
+   "story": "In 2024 scientists at University College London found why Everest stands about 250 m taller than the next mountains: 89,000 years ago a nearby river, the Arun, was captured by another river system and began carving a huge gorge. It washed away so much rock that the crust, floating on hot rock beneath, sprang up like a boat unloaded, lifting Everest 15 to 50 m. It is still rising about 2 mm a year.",
+   "seen": "a river carving a gorge while the world's tallest peak rises beside it",
+   "question": "How is Mount Everest still getting taller?",
+   "data": {
+    "finding": "river erosion has lifted Everest 15 to 50 m, and it still rises about 2 mm a year",
+    "publisher": "University College London, Nature Geoscience",
+    "url": "https://www.ucl.ac.uk/mathematical-physical-sciences/news/2024/sep/river-pushing-mount-everests-peak"
+   },
+   "w5": {
+    "who": "geologists at University College London and climbers on Everest",
+    "what": "a river carving rock away made Everest spring up taller",
+    "when": "published September 2024, the river capture 89,000 years ago",
+    "where": "Mount Everest and the Arun river, Nepal and Tibet",
+    "why": "removing rock from the crust lets it float up, like a boat when you unload it"
+   },
+   "sources": [
+    "https://www.ucl.ac.uk/mathematical-physical-sciences/news/2024/sep/river-pushing-mount-everests-peak",
+    "https://www.nbcnews.com/news/world/everest-worlds-tallest-mountain-growing-even-taller-rcna173395"
+   ],
+   "beats": [
+    "a river breaking through a ridge into another valley",
+    "the river carving a giant gorge, rock washing away",
+    "the crust under the mountains bobbing up like an unloaded boat",
+    "Everest rising above its neighbours",
+    "a summit survey pole showing it is still climbing"
+   ]
+  },
+  {
+   "id": "magnetic_pole",
+   "stake": "you",
+   "when": 2025,
+   "hook": "Magnetic north is racing toward Siberia, and your phone has to keep up.",
+   "story": "Magnetic north, where every compass points, crept around Canada for 400 years at about 10 km a year. Then it took off toward Siberia at up to 50 km a year. In December 2024 NOAA and the British Geological Survey had to publish a new World Magnetic Model, the map inside every phone, plane and ship that corrects for it. The cause is in the molten iron of Earth's core: a tug of war between two magnetic lobes, one under Canada and one under Siberia, and Siberia is winning.",
+   "seen": "a giant compass needle swinging across the Arctic as the pole slides toward Russia",
+   "question": "Why is magnetic north moving to Siberia?",
+   "data": {
+    "finding": "magnetic north moved about 10 km a year for 400 years, then sped up to about 50 km a year toward Siberia",
+    "publisher": "NOAA and British Geological Survey, World Magnetic Model 2025",
+    "url": "https://www.smithsonianmag.com/smart-news/earths-magnetic-north-pole-is-shifting-toward-siberia-and-raising-questions-about-unusual-movement-180985892/"
+   },
+   "w5": {
+    "who": "NOAA and British Geological Survey scientists, and every phone, plane and ship that navigates",
+    "what": "magnetic north raced toward Siberia and the world's navigation map had to be redrawn",
+    "when": "December 2024",
+    "where": "the Arctic, from Canada toward Siberia",
+    "why": "two magnetic lobes in Earth's molten iron core are in a tug of war, and Siberia's is winning"
+   },
+   "sources": [
+    "https://www.smithsonianmag.com/smart-news/earths-magnetic-north-pole-is-shifting-toward-siberia-and-raising-questions-about-unusual-movement-180985892/",
+    "https://explorersweb.com/the-magnetic-north-poles-mad-dash-is-slowing-down/"
+   ],
+   "beats": [
+    "a compass needle on an Arctic ice field swinging",
+    "the pole's flag sliding across the ice toward Russia",
+    "a cutaway of Earth's core with two iron lobes pulling",
+    "an airport runway sign repainted with new numbers",
+    "a phone map arrow spinning to its new north"
+   ]
+  },
+  {
+   "id": "helene_mountains",
+   "stake": "threat",
+   "when": 2024,
+   "hook": "A hurricane drowned a mountain town 400 miles from the sea.",
+   "story": "In September 2024 Hurricane Helene came ashore in Florida and kept going into the Blue Ridge Mountains of North Carolina, dumping up to 30 inches of rain. The Broad River tore through Chimney Rock, a tourist village in a narrow gorge, and swept most of its main street away. Hotter Gulf water fed Helene more moisture: scientists found climate change made its rain about 10% heavier and the three-day downpour about 70% more likely.",
+   "seen": "a mountain river tearing a village's main street off its banks",
+   "question": "Why do hurricanes now flood mountains?",
+   "data": {
+    "finding": "climate change made Helene's rain about 10% heavier, and the inland three-day total about 70% more likely",
+    "publisher": "World Weather Attribution via NPR",
+    "url": "https://www.npr.org/2024/10/09/nx-s1-5144216/climate-change-hurricane-helene"
+   },
+   "w5": {
+    "who": "the people of Chimney Rock, North Carolina",
+    "what": "Hurricane Helene's rain swept the village's main street away",
+    "when": "late September 2024",
+    "where": "Chimney Rock in the Blue Ridge Mountains, North Carolina",
+    "why": "a hotter Gulf loads a hurricane with more water, and mountains wring it out"
+   },
+   "sources": [
+    "https://www.npr.org/2024/10/09/nx-s1-5144216/climate-change-hurricane-helene",
+    "https://climate.gov/news-features/event-tracker/hurricane-helenes-extreme-rainfall-and-catastrophic-inland-flooding"
+   ],
+   "beats": [
+    "a hot Gulf steaming into a spiral storm",
+    "the storm climbing over the mountains",
+    "a rain gauge overflowing at 30 inches",
+    "the river tearing the main street off its banks",
+    "a house carried down the gorge"
+   ]
+  },
+  {
+   "id": "tornado_east",
+   "stake": "threat",
+   "when": 2024,
+   "hook": "Tornado Alley is moving east, toward more people.",
+   "story": "For decades Tornado Alley meant Kansas, Oklahoma and Texas. A 2024 study of tornadoes since 1951 found the action has shifted: tornadoes fell 25% in the western Plains and rose 12% in the East, peaking in Mississippi, Louisiana and Alabama, where more people live, there are more trees, and more storms come at night and in winter. In March 2025 an outbreak of more than 100 tornadoes tore across the South.",
+   "seen": "a night tornado ripping through a pine forest toward a town of mobile homes",
+   "question": "Why is Tornado Alley moving east?",
+   "data": {
+    "finding": "tornadoes fell 25% in the western Plains and rose 12% in the East between 1951 and 2020",
+    "publisher": "Coleman, Thompson and Forbes, Journal of Applied Meteorology and Climatology, via CBS News",
+    "url": "https://www.cbsnews.com/news/maps-show-tornado-alley-shift-storms-weather"
+   },
+   "w5": {
+    "who": "families in Mississippi, Alabama and the South",
+    "what": "tornadoes have shifted from the Plains toward the Southeast",
+    "when": "studied 1951 to 2020, the March 2025 outbreak",
+    "where": "Mississippi, Louisiana and Alabama, USA",
+    "why": "the warm, wet air that feeds tornadoes now meets storms farther east, often at night and in winter"
+   },
+   "sources": [
+    "https://www.cbsnews.com/news/maps-show-tornado-alley-shift-storms-weather",
+    "https://www.pbs.org/newshour/amp/nation/tornadoes-are-spinning-up-farther-east-in-u-s-study-finds"
+   ],
+   "beats": [
+    "an empty Kansas plain with a fading storm",
+    "warm Gulf air flowing north-east",
+    "a night tornado in a pine forest",
+    "the funnel crossing a town of mobile homes",
+    "a map of tornado dots sliding east"
+   ]
+  },
+  {
+   "id": "days_longer",
+   "stake": "you",
+   "when": 2024,
+   "hook": "Melting ice is making your day longer.",
+   "story": "NASA and ETH Zurich scientists found in 2024 that melting ice in Greenland and Antarctica is slowing Earth's spin. Water that leaves the poles spreads toward the equator and makes the planet bulge, like a skater opening her arms. Since 2000 days have stretched by 1.33 milliseconds a century, faster than at any time in 3.6 million years.",
+   "seen": "a spinning globe slowing down as ice from its poles melts into a band of water around its middle",
+   "question": "How is melting ice making days longer?",
+   "data": {
+    "finding": "melting ice is lengthening the day by 1.33 milliseconds per century since 2000, a rate unprecedented in 3.6 million years",
+    "publisher": "ETH Zurich / NASA JPL (PNAS 2024)",
+    "url": "https://www.npr.org/2024/07/18/nx-s1-5042001/days-are-getting-slightly-longer-and-its-due-to-climate-change"
+   },
+   "w5": {
+    "who": "NASA JPL's Surendra Adhikari and ETH Zurich scientists",
+    "what": "melting polar ice is slowing Earth's rotation",
+    "when": "published July 2024",
+    "where": "the whole planet, from Greenland and Antarctica",
+    "why": "meltwater moves mass toward the equator and slows the spin like a skater opening her arms"
+   },
+   "sources": [
+    "https://www.npr.org/2024/07/18/nx-s1-5042001/days-are-getting-slightly-longer-and-its-due-to-climate-change",
+    "https://www.scientificamerican.com/article/earths-days-are-getting-longer-climate-change-is-to-blame"
+   ],
+   "beats": [
+    "a figure skater spins fast with arms tucked",
+    "she opens her arms and slows",
+    "Greenland's ice sheet pours meltwater",
+    "the water spreads around the equator",
+    "an atomic clock ticks one extra blink"
+   ]
+  },
+  {
+   "id": "sargassum_record",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "A brown seaweed belt wider than America is choking Caribbean beaches.",
+   "story": "The Great Atlantic Sargassum Belt, a floating band of brown seaweed stretching from West Africa to the Gulf of Mexico, hit a record of about 38 million tons in June 2025. It piles up waist-deep on beaches from Mexico to Florida, rots and gives off rotten-egg hydrogen sulfide gas, and closes resorts. Scientists link the booms to nutrients from rivers like the Amazon and warmer water.",
+   "seen": "a beach buried waist-deep in rotting brown seaweed while bulldozers try to push it back",
+   "question": "Why is the Atlantic seaweed belt getting bigger every year?",
+   "data": {
+    "finding": "the Great Atlantic Sargassum Belt reached a record of about 38 million tons in June 2025",
+    "publisher": "University of South Florida Optical Oceanography Lab",
+    "url": "https://optics.marine.usf.edu/projects/SaWS.html"
+   },
+   "w5": {
+    "who": "beach towns from Mexico to Florida",
+    "what": "a record bloom of floating seaweed",
+    "when": "June 2025",
+    "where": "the tropical Atlantic, the Caribbean and the Gulf",
+    "why": "nutrients from rivers and warmer water feed the bloom"
+   },
+   "sources": [
+    "https://optics.marine.usf.edu/projects/SaWS.html"
+   ],
+   "beats": [
+    "a satellite view of a brown belt across the ocean",
+    "a boat ploughing into a floating seaweed mat",
+    "a beach buried waist-deep in seaweed",
+    "a bulldozer pushing a seaweed wall",
+    "river water pouring nutrients into the sea"
+   ]
+  }
+ ]
+}

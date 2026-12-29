@@ -1,0 +1,328 @@
+{
+ "date": "2026-12-16",
+ "note": "Third batch for 2026-12-16 (batch a made beachhouses, batch b made glaciervolc; both kept as 2026-12-16.a/.b). The last three days were all ice and sea (icelake, beachhouses, glaciervolc, kingtide), so five new candidates leave the coast: mexico_city_sinking (most like slidingtown, STALLED near the median), iceland_mosquitoes and atlanta_pollen_record (most like dengue / tickmeat, health-for-you stories), turtles_all_female (an animal with a why), ghost_forests. Carried: michigan_ice_shove, joro_spiders, tornado_alley_east, sargassum_record, folly_waterspouts.",
+ "candidates": [
+  {
+   "id": "mexico_city_sinking",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Mexico City is sinking so fast its famous monument needed fourteen extra steps.",
+   "story": "In April 2026 NASA's new NISAR radar satellite mapped Mexico City dropping more than half an inch a month in places. The Angel of Independence, built in 1910 on the old lakebed, has had fourteen steps added to its base as the street around it fell away. The why: the city pumps its drinking water out of the clay under an ancient lake, and the wet clay squeezes flat like a sponge, so the ground drops and cracks the Metro, pipes and buildings.",
+   "seen": "A golden-winged monument standing on a growing stack of new steps while the street around it sinks.",
+   "question": "Why is Mexico City sinking half an inch a month?",
+   "data": {
+    "finding": "NISAR data from October 2025 to January 2026 show parts of Mexico City sinking more than half an inch (2 cm) a month; the Angel of Independence has had 14 steps added since 1910.",
+    "publisher": "NASA Jet Propulsion Laboratory",
+    "url": "https://www.jpl.nasa.gov/news/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/"
+   },
+   "w5": {
+    "who": "The 22 million people of Mexico City",
+    "what": "The city is sinking, cracking streets, pipes and the Metro",
+    "when": "Mapped October 2025 to January 2026, released April 2026",
+    "where": "Mexico City, built on the bed of ancient Lake Texcoco",
+    "why": "Groundwater pumped out of the old lakebed clay lets it squeeze flat"
+   },
+   "sources": [
+    "https://www.jpl.nasa.gov/news/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/",
+    "https://www.nasa.gov/missions/nisar/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/"
+   ],
+   "beats": [
+    "Workers bolt another step onto the base of a golden monument",
+    "A radar satellite sweeps over the city painting it red where it drops",
+    "A cutaway of wet lakebed clay squeezing flat as a pump sucks the water out",
+    "A street cracks and a Metro track sags",
+    "A family's front door ends up below the sidewalk"
+   ]
+  },
+  {
+   "id": "iceland_mosquitoes",
+   "stake": "you",
+   "when": 2025,
+   "hook": "Iceland was one of the last places on Earth with no mosquitoes. Not anymore.",
+   "story": "In October 2025 Björn Hjaltason, a moth hobbyist on a farm in Kjós near Reykjavík, checked his red-wine-soaked ropes and found mosquitoes on them, the first ever recorded in the wild in Iceland; the Natural Science Institute confirmed them as Culiseta annulata, a cold-hardy species. The why: Iceland is warming about four times faster than the rest of the Northern Hemisphere, and a mosquito that hitches in on freight can now survive the winter.",
+   "seen": "A mosquito landing on a wine-soaked rope in the Icelandic night, next to a stunned moth hunter.",
+   "question": "How did mosquitoes finally reach the last country without them?",
+   "data": {
+    "finding": "In October 2025 the first mosquitoes recorded in the wild in Iceland (Culiseta annulata) were caught on red wine ropes in Kjós; Iceland is warming about four times faster than the Northern Hemisphere average.",
+    "publisher": "NPR / Natural Science Institute of Iceland",
+    "url": "https://www.npr.org/2025/10/22/nx-s1-5582748/iceland-mosquitoes-first-time"
+   },
+   "w5": {
+    "who": "Björn Hjaltason, an insect hobbyist",
+    "what": "The first wild mosquitoes ever found in Iceland",
+    "when": "October 2025",
+    "where": "A farm in Kjós, north of Reykjavík",
+    "why": "Fast warming lets cold-hardy mosquitoes that arrive by freight survive"
+   },
+   "sources": [
+    "https://www.npr.org/2025/10/22/nx-s1-5582748/iceland-mosquitoes-first-time",
+    "https://www.opb.org/article/2025/10/23/mosquitoes-appear-in-iceland-for-the-first-time/",
+    "https://unric.org/en/the-last-mosquito-free-bastion-has-fallen/"
+   ],
+   "beats": [
+    "A moth hunter's wine-soaked rope in the night with a mosquito on it",
+    "A cargo ship unloads containers with a mosquito riding a crate",
+    "A thermometer on a glacier climbing as the ice runs off",
+    "A mosquito survives a snowy winter tucked in a barn",
+    "Data in a geothermal hot pool swatting the first bite"
+   ]
+  },
+  {
+   "id": "turtles_all_female",
+   "stake": "extreme",
+   "when": 2026,
+   "hook": "Florida's sea turtles keep hatching almost all girls, and the sand is to blame.",
+   "story": "Florida Atlantic University's sea turtle lab reported in 2025 and 2026 that most of the hatchlings it tracks are female, with leatherbacks only about 11% male and loggerheads about 5%; Jeanette Wyneken has seen whole years with no males at all. The why: a turtle's sex is set by the heat of its nest, and sand over about 31°C (88°F) makes only females, so hotter summers on the beach are making a generation of girls.",
+   "seen": "Hatchlings bursting out of hot sand under a thermometer in the red, every one of them a girl.",
+   "question": "Why are Florida's baby sea turtles nearly all girls?",
+   "data": {
+    "finding": "FAU's lab found 2025 hatchlings only about 11% male for leatherbacks and 5% for loggerheads; nests over about 31°C (88°F) produce all females.",
+    "publisher": "Florida Atlantic University",
+    "url": "https://biology.fau.edu/news/2025-sea-turtle-hatchling-sex-ratio/index.php"
+   },
+   "w5": {
+    "who": "Jeanette Wyneken's sea turtle lab at Florida Atlantic University",
+    "what": "Hatchlings coming out nearly all female",
+    "when": "The 2025 nesting season, reported 2026",
+    "where": "Florida's Atlantic beaches",
+    "why": "Nest heat sets the sex, and sand over 31°C makes only females"
+   },
+   "sources": [
+    "https://biology.fau.edu/news/2025-sea-turtle-hatchling-sex-ratio/index.php",
+    "https://www.fau.edu/news/2026/sea-turtle-release-sex-ratios/"
+   ],
+   "beats": [
+    "Hatchlings boil out of the sand at night and race for the surf",
+    "A thermometer pushed into a nest climbs past the line",
+    "A cutaway of eggs in hot and cool sand",
+    "Shade cloth rigged over a nest to cool it",
+    "A beach of hatchlings with one lone boy"
+   ]
+  },
+  {
+   "id": "atlanta_pollen_record",
+   "stake": "you",
+   "when": 2025,
+   "hook": "Atlanta turned yellow last spring, and it broke the pollen record.",
+   "story": "In March 2025 Atlanta's pollen count broke its all-time record, coating cars, roads and porches in yellow dust; Houston logged its worst counts since its records began in 2013. The why: warmer winters make trees bloom earlier and the season run weeks longer, and more carbon dioxide makes plants pump out more pollen.",
+   "seen": "A yellow cloud blowing off pine trees and burying a parked car in a layer of pollen.",
+   "question": "Why is pollen season getting longer and worse?",
+   "data": {
+    "finding": "Atlanta broke its pollen count record in March 2025; warming has lengthened North American pollen seasons by about 20 days since 1990.",
+    "publisher": "NPR / ABC News, citing a 2021 PNAS study",
+    "url": "https://www.npr.org/2025/03/12/nx-s1-5325953/allergy-season-is-changing-heres-why-symptoms-may-be-hitting-earlier-and-harder"
+   },
+   "w5": {
+    "who": "People in Atlanta and Houston",
+    "what": "Record pollen counts",
+    "when": "March 2025",
+    "where": "Atlanta, Georgia",
+    "why": "Warmer, longer seasons and more CO2 make trees release more pollen"
+   },
+   "sources": [
+    "https://www.npr.org/2025/03/12/nx-s1-5325953/allergy-season-is-changing-heres-why-symptoms-may-be-hitting-earlier-and-harder",
+    "https://abcnews.com/Health/feels-allergy-season-longer-severe/story?id=121511143"
+   ],
+   "beats": [
+    "A yellow cloud blows off pines and buries a car",
+    "A pollen counter's needle pins past the record",
+    "Trees bloom while snow is still on the ground",
+    "A cutaway of a pine cone puffing pollen bigger with more CO2",
+    "Data sneezes a yellow cloud"
+   ]
+  },
+  {
+   "id": "ghost_forests",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Whole forests on the East Coast are dying standing up, and the sea is killing them.",
+   "story": "Along North Carolina's coast, about 59,000 acres of forest turned to marsh, shrub and ghost forest between 1985 and 2021, and the ghost-forest part sped up most, gaining about 18,700 acres after 2010. The why: as the sea rises and storms push salt water inland, salt soaks into the soil and the trees' roots drink it, so they die and stand there as grey trunks.",
+   "seen": "A forest of bleached grey dead trunks standing in a salt marsh as the tide creeps in.",
+   "question": "How is the ocean killing forests miles from the beach?",
+   "data": {
+    "finding": "North Carolina lost about 59,000 acres of coastal forest to marsh, shrub and ghost forest from 1985 to 2021, ghost forest gaining about 18,700 acres between 2010 and 2021.",
+    "publisher": "PLOS One study, reported by Smithsonian",
+    "url": "https://www.smithsonianmag.com/science-nature/why-ecologists-are-haunted-rapid-growth-ghost-forests-180977674/"
+   },
+   "w5": {
+    "who": "Coastal landowners and wildlife refuges in North Carolina",
+    "what": "Forests turning into dead ghost forests",
+    "when": "Accelerating since 2010",
+    "where": "North Carolina's Albemarle-Pamlico peninsula",
+    "why": "Sea rise and storm surge push salt into the soil, poisoning the roots"
+   },
+   "sources": [
+    "https://www.smithsonianmag.com/science-nature/why-ecologists-are-haunted-rapid-growth-ghost-forests-180977674/",
+    "https://oceanservice.noaa.gov/facts/ghost-forest.html"
+   ],
+   "beats": [
+    "Grey dead trunks stand in a marsh as the tide creeps in",
+    "A storm surge pushes sea water through a living forest",
+    "A cutaway of a root drinking salty water",
+    "A farmer's field turns white with salt",
+    "An owl's tree goes grey under it"
+   ]
+  },
+  {
+   "id": "michigan_ice_shove",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "In Michigan the frozen lake climbed out of the water and smashed into people's houses.",
+   "story": "In April 2026, after heavy rain and snowmelt flooded Cheboygan County, wind drove the breaking lake ice of Black Lake and Mullett Lake onto shore. The sheets piled into walls of ice that rammed through windows, doors and walls of lakeside homes, in places as high as the roof; one woman's house was damaged beyond repair. The why: a lake's ice sheet is a raft miles wide; when a thaw loosens it from the shore and floodwater lifts it, a steady wind pushes the whole sheet, and the shore is where it has to go.",
+   "seen": "A wall of broken lake ice grinding up a lawn and punching through the side of a lake cottage.",
+   "question": "How does a frozen lake crawl into people's houses?",
+   "data": {
+    "finding": "In April 2026 wind-driven ice shoves on Black Lake and Mullett Lake pushed ice into homes, in places reaching rooftop height, after nearly every waterway in Cheboygan County overflowed.",
+    "publisher": "Associated Press (via WTOP)",
+    "url": "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/"
+   },
+   "w5": {
+    "who": "Lakeside homeowners in Cheboygan County, Michigan",
+    "what": "Ice shoves: lake ice pushed ashore into houses",
+    "when": "April 2026",
+    "where": "Black Lake and Mullett Lake, northern Michigan",
+    "why": "Floodwater lifted and loosened the ice sheet and the wind shoved the whole sheet ashore"
+   },
+   "sources": [
+    "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/",
+    "https://bridgemi.com/michigan-environment-watch/after-floods-ice-chunks-battering-homes-in-northern-michigan/",
+    "https://fortune.com/2026/04/23/its-raining-ice-in-michigan-theyre-mini-glaciers-if-you-will/"
+   ],
+   "beats": [
+    "A wall of ice punches through a lake cottage",
+    "Rain and snowmelt flood the lake and lift the ice",
+    "The ice sheet breaks free of the shore",
+    "Wind shoves the whole sheet up the lawn",
+    "Ice stacks as high as the roof"
+   ]
+  },
+  {
+   "id": "joro_spiders",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Spiders the size of your hand are spreading up the East Coast.",
+   "story": "Joro spiders from East Asia arrived in Georgia around 2013, likely in a shipping container. Their bright yellow bodies and golden webs now cover porches across the South, with sightings from Florida to Ohio and, in 2025, Bucks County, Pennsylvania. Babies spread by ballooning on silk on the wind a few dozen miles, but the big jumps follow interstates: they hitch rides on cars and trucks. They survive cold better than their cousins, so they can keep moving north. Harmless to people, but they crowd out native spiders.",
+   "seen": "A porch wrapped in golden webs with huge yellow-striped spiders.",
+   "question": "Why are giant Joro spiders spreading so fast?",
+   "data": {
+    "finding": "Joro spiders were spotted numerous times in Bucks County, Pennsylvania in 2025.",
+    "publisher": "Scientific American / National Geographic",
+    "url": "https://www.nationalgeographic.com/animals/article/invasive-joro-spiders-spreading-boston-philadelphia"
+   },
+   "w5": {
+    "who": "Homeowners; UGA researcher Andy Davis",
+    "what": "An invasive giant spider spreading north",
+    "when": "2013 to 2025",
+    "where": "Eastern US, Georgia to Pennsylvania",
+    "why": "Ballooning on silk plus hitching rides on vehicles"
+   },
+   "sources": [
+    "https://www.nationalgeographic.com/animals/article/invasive-joro-spiders-spreading-boston-philadelphia",
+    "https://www.scientificamerican.com/article/millions-of-joro-spiders-are-moving-up-the-east-coast-heres-what-to-expect/"
+   ],
+   "beats": [
+    "Golden webs across a front door",
+    "A shipping container opens at a port",
+    "Baby spiders float away on silk threads",
+    "A spider rides a truck mirror up the interstate",
+    "Frost on a web and the spider still moving"
+   ]
+  },
+  {
+   "id": "tornado_alley_east",
+   "stake": "you",
+   "when": 2024,
+   "hook": "Tornado Alley is moving, and it is heading for more people.",
+   "story": "A 2024 study in the Journal of Applied Meteorology and Climatology found tornadoes rising most in southern Mississippi, middle Tennessee and southwestern Kentucky and falling most in northern Texas and southern Oklahoma, with the gain in the cold season. The new zone has more trees, more mobile homes and more storms after dark, when people are asleep.",
+   "seen": "A tornado tearing through a wooded Tennessee town at night, far from the open plains.",
+   "question": "Why is Tornado Alley moving east?",
+   "data": {
+    "finding": "Summer tornadoes fell by 37% while the most new tornadoes turned up east, in southern Mississippi, middle Tennessee and southwestern Kentucky.",
+    "publisher": "Journal of Applied Meteorology and Climatology (via PBS NewsHour)",
+    "url": "https://www.axios.com/2024/06/10/weather-tornado-alley-east"
+   },
+   "w5": {
+    "who": "Tornado researchers and the families in the new alley",
+    "what": "Tornado Alley shifting east",
+    "when": "Study published 2024",
+    "where": "From the Texas plains to Mississippi, Tennessee and Kentucky",
+    "why": "Warm moist air now meets storm winds farther east and in the cold season"
+   },
+   "sources": [
+    "https://www.pbs.org/newshour/nation/tornadoes-are-spinning-up-farther-east-in-u-s-study-finds",
+    "https://www.axios.com/2024/06/10/weather-tornado-alley-east"
+   ],
+   "beats": [
+    "A tornado hits a wooded town at night",
+    "The old alley on the plains goes quiet",
+    "Warm air meets storm winds farther east",
+    "Trees and darkness hide the funnel",
+    "Is your town in the new alley?"
+   ]
+  },
+  {
+   "id": "sargassum_record",
+   "stake": "extreme",
+   "when": 2026,
+   "hook": "A seaweed blob bigger than the US is rotting on beaches and gassing tourists.",
+   "story": "In June 2026 about 34 million tons of sargassum floated in the Atlantic belt, and the Gulf of Mexico had almost twice its previous June record. It piles meters high on beaches from Florida to Mexico; as it rots it gives off hydrogen sulfide, the rotten-egg gas. The Great Atlantic Sargassum Belt has grown since 2011, fed by warm water and nutrient-rich currents, and last year's record bloom left enough behind to seed this one.",
+   "seen": "A beach buried under a brown wall of seaweed, waves pushing more in.",
+   "question": "Why is a giant seaweed belt burying beaches every summer now?",
+   "data": {
+    "finding": "About 34 million metric tons of sargassum in June 2026; Gulf June levels almost twice the previous June record.",
+    "publisher": "Associated Press",
+    "url": "https://abcnews.com/International/wireStory/caribbean-gulf-mexico-beaches-swathed-record-levels-seaweed-135269046"
+   },
+   "w5": {
+    "who": "Beachgoers and towns from Florida to Mexico",
+    "what": "Record seaweed piles rotting on beaches",
+    "when": "Summer 2026",
+    "where": "Caribbean and Gulf of Mexico coasts",
+    "why": "Warm water and nutrient-rich currents feed a belt that has grown since 2011"
+   },
+   "sources": [
+    "https://abcnews.com/International/wireStory/caribbean-gulf-mexico-beaches-swathed-record-levels-seaweed-135269046",
+    "https://www.wlrn.org/2026-06-09/record-sargassum-bloom-makes-landfall-along-coastlines-from-florida-to-texas"
+   ],
+   "beats": [
+    "Waves dump a wall of seaweed on a resort beach",
+    "The floating belt stretches across the ocean from space",
+    "Warm river water full of fertilizer feeds it",
+    "Rotting piles bubble rotten-egg gas",
+    "Bulldozers push mountains of it off the sand"
+   ]
+  },
+  {
+   "id": "folly_waterspouts",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "A waterspout walked out of the ocean onto a packed beach, twice in one week.",
+   "story": "On August 1, 2026 a waterspout spun up from a shower off Folly Beach, South Carolina, crossed onto the sand as an EF0 tornado with 55 mph winds, and sent swimmers running; just over a week later a second one did the same. The why: warm summer water heats the air above it so it rises fast, and when a shower's updraft stretches that spinning air it tightens into a funnel that can roll ashore.",
+   "seen": "A spinning column of water crossing the surf onto a crowded beach while umbrellas fly.",
+   "question": "How does a tornado grow out of the ocean and land on a beach?",
+   "data": {
+    "finding": "The August 1, 2026 Folly Beach waterspout came ashore as an EF0 tornado with an estimated 55 mph peak wind, the second to do so in just over a week.",
+    "publisher": "National Weather Service Charleston (via AccuWeather)",
+    "url": "https://www.accuweather.com/en/weather-news/waterspout-tears-across-crowded-south-carolina-beach-for-second-time-in-a-week/1922280"
+   },
+   "w5": {
+    "who": "Beachgoers at Folly Beach and the National Weather Service",
+    "what": "Waterspouts coming ashore as tornadoes",
+    "when": "August 2026",
+    "where": "Folly Beach, South Carolina",
+    "why": "Warm water drives rising air that a shower's updraft stretches into a funnel"
+   },
+   "sources": [
+    "https://www.accuweather.com/en/weather-news/waterspout-tears-across-crowded-south-carolina-beach-for-second-time-in-a-week/1922280",
+    "https://www.southcarolinapublicradio.org/sc-news/2026-08-03/nws-confirms-tornado-on-folly-beach"
+   ],
+   "beats": [
+    "A waterspout crosses the surf onto a crowded beach",
+    "Warm water heats the air over the ocean",
+    "A shower's updraft stretches the spinning air",
+    "The funnel tightens and touches the water",
+    "It rolls ashore and umbrellas fly"
+   ]
+  }
+ ]
+}

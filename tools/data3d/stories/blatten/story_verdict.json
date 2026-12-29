@@ -1,0 +1,63 @@
+{
+ "retell": "In May 2025 the Swiss village of Blatten emptied out days after geologists saw the mountain above it moving, and then the crumbling peak loaded so much rock onto the glacier that it snapped and buried nearly the whole village.",
+ "twist": "It wasn't the glacier melting that did it. Rock kept crashing down from the peak onto the glacier until the glacier broke under the weight and came down all at once.",
+ "payoff": "Yes. The title promises a glacier burying a whole village, and line 4 delivers it: nine tenths of Blatten under rock and ice, plus the river dammed into a lake. Line 5 then gives the reason (melting frozen ground in warming peaks) before the required question.",
+ "chain": "Every line follows from the one before. Line 2 explains why they left (so), line 3 says the mountain kept going (but), line 4 is the result of the snap (so), and line 5 gives the cause behind it all. None of the lines is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A small Alpine village of wooden chalets in a green valley, a white glacier tongue hanging on the steep peak directly above it, and the ice front cracking loose.",
+  "The same village with cars and families streaming out down the valley road with packed bags, while loose rock trickles and slides on the mountainside above.",
+  "A cutaway of the peak above the glacier: rock slabs breaking off and piling onto the glacier, the glacier bowing and then cracking clean through as the whole mass lurches downhill.",
+  "Ten chalets in a row, nine swallowed under a grey heap of rock and ice with only one roof still showing, and the river behind the debris backing up into a brown lake.",
+  "A cutaway through a jagged Alpine peak: ice veins in the rock thawing to water and cracks opening as a slab starts to slide, with other sharp peaks behind it."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "The villagers of Blatten and the geologists who watched the mountain",
+  "what": "A glacier, overloaded by rock falling from the peak above, snapped and buried 90% of the village under rock and ice and dammed the river into a lake",
+  "when": "May 2025",
+  "where": "Blatten, a village in the Swiss Alps",
+  "why": "The Alps are warming and the frozen ground that holds their peaks together is melting, so the peaks crumble"
+ },
+ "learned": "Warming is thawing the frozen ground that holds Alpine peaks together. The crumbling rock can overload a glacier until it breaks, and here that buried nine tenths of a village.",
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "The lines never say whether everyone got out alive. The evacuation is set up and never closed, so a viewer is left wondering if anyone was still there.",
+  "The learned fact has no number of its own. Nothing says how fast the Alps are warming or how much frozen ground is gone, so the only figure is the village's nine tenths."
+ ],
+ "scores": [
+  80,
+  80,
+  82
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  },
+  {
+   "score": 82,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  }
+ ],
+ "key": "7a6d3f55c9b370ad"
+}

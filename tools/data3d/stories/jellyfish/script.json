@@ -1,0 +1,160 @@
+{
+ "slug": "jellyfish",
+ "pipeline": "daily",
+ "title": "Jellyfish Shut Down Four Nuclear Reactors in France",
+ "hook_text": "JELLYFISH SHUT DOWN A NUCLEAR PLANT",
+ "cold_open_shot": 3,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-11 (the 7:17 Central run). The stranger's 2026-12-11 batch-2 ranking put jellyfish_reactor first. Facts from Al Jazeera, 12 August 2025, quoting EDF and marine biologists.",
+ "pick": {
+  "date": "2026-12-11",
+  "id": "jellyfish_reactor",
+  "why": "the stranger: jellyfish beating a nuclear plant is absurd enough to send, the pink grate is a strong image, and the warming-water why holds up",
+  "why_not_first": ""
+ },
+ "lines": [
+  "Jellyfish shut down four nuclear reactors in France.",
+  "In August 2025, engineers at the Gravelines nuclear plant watched a pink swarm pour into its cooling water.",
+  "The jellyfish jammed the plant's giant filter drums until four reactors switched themselves off.",
+  "It wasn't a fluke: one year later, a new swarm knocked out three of its six reactors.",
+  "Scientists say the warming North Sea turns a few jellyfish into giant swarms. Would you swim in it?"
+ ],
+ "links": [
+  "so",
+  "so",
+  "but",
+  "so"
+ ],
+ "context": {
+  "who": "engineers at the Gravelines nuclear plant",
+  "what": "Jellyfish shut down four nuclear reactors",
+  "when": "In August 2025",
+  "where": "in France",
+  "why": "the warming North Sea turns a few jellyfish into giant swarms"
+ },
+ "data": {
+  "finding": "a swarm of jellyfish in the filter drums of the pumping stations forced four reactor units at Gravelines to shut down automatically on 10-11 August 2025 (Al Jazeera, quoting EDF); in August 2026 jellyfish took three of its six reactors offline again (Euronews); jellyfish breed faster when water is warmer, and the North Sea is warming",
+  "source": "https://www.aljazeera.com/news/2025/8/12/swarm-of-jellyfish-forces-shutdown-at-french-nuclear-power-plant"
+ },
+ "sources": [
+  {
+   "claim": "jellyfish shut down four reactors in France",
+   "says": "Four reactor units at one of France's largest nuclear power stations have been forced to shut down",
+   "url": "https://www.aljazeera.com/news/2025/8/12/swarm-of-jellyfish-forces-shutdown-at-french-nuclear-power-plant",
+   "publisher": "Al Jazeera (12 August 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "August 2025 at Gravelines",
+   "says": "Four units at the Gravelines nuclear power plant (Nord) were shut down on August 11, 2025",
+   "url": "https://www.aljazeera.com/news/2025/8/12/swarm-of-jellyfish-forces-shutdown-at-french-nuclear-power-plant",
+   "publisher": "Al Jazeera (12 August 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "the plant's cooling water comes from the sea",
+   "says": "is cooled from a canal connected to the North Sea",
+   "url": "https://www.aljazeera.com/news/2025/8/12/swarm-of-jellyfish-forces-shutdown-at-french-nuclear-power-plant",
+   "publisher": "Al Jazeera (12 August 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "the jellyfish packed the filter drums",
+   "says": "the massive and unpredictable presence of jellyfish in the filter drums of the pumping stations",
+   "url": "https://www.aljazeera.com/news/2025/8/12/swarm-of-jellyfish-forces-shutdown-at-french-nuclear-power-plant",
+   "publisher": "Al Jazeera (12 August 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "the reactors shut themselves down",
+   "says": "Three reactor units were automatically shut down on Sunday evening at Gravelines on the English Channel",
+   "url": "https://www.aljazeera.com/news/2025/8/12/swarm-of-jellyfish-forces-shutdown-at-french-nuclear-power-plant",
+   "publisher": "Al Jazeera (12 August 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "jellyfish breed faster in warm water",
+   "says": "Jellyfish breed faster when water is warmer",
+   "url": "https://www.aljazeera.com/news/2025/8/12/swarm-of-jellyfish-forces-shutdown-at-french-nuclear-power-plant",
+   "publisher": "Al Jazeera (12 August 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "a year later, in August 2026, three reactors knocked out again",
+   "says": "Three reactors were taken offline on Monday",
+   "url": "https://www.euronews.com/2026/08/11/jellyfish-surge-forces-edf-to-shut-three-reactors-at-gravelines-nuclear-plant",
+   "publisher": "Euronews (11 August 2026)",
+   "year": 2026
+  },
+  {
+   "claim": "it happened again a year after the first",
+   "says": "The nuclear power plant was temporarily taken offline a year ago after jellyfish clogged its seawater pumping stations",
+   "url": "https://www.euronews.com/2026/08/11/jellyfish-surge-forces-edf-to-shut-three-reactors-at-gravelines-nuclear-plant",
+   "publisher": "Euronews (11 August 2026)",
+   "year": 2026
+  },
+  {
+   "claim": "the plant has six reactors",
+   "says": "is the largest in Western Europe, with six 900-megawatt reactors",
+   "url": "https://www.euronews.com/2026/08/11/jellyfish-surge-forces-edf-to-shut-three-reactors-at-gravelines-nuclear-plant",
+   "publisher": "Euronews (11 August 2026)",
+   "year": 2026
+  },
+  {
+   "claim": "scientists say the warming North Sea turns a few jellyfish into giant swarms",
+   "says": "Scientists say warmer waters in the North Sea due to climate change have created conditions allowing jellyfish to thrive and reproduce",
+   "url": "https://www.aljazeera.com/news/2025/8/12/swarm-of-jellyfish-forces-shutdown-at-french-nuclear-power-plant",
+   "publisher": "Al Jazeera (12 August 2025)",
+   "year": 2025
+  }
+ ],
+ "sets": [
+  "gravelines_intake_channel_night",
+  "north_sea_beach_jelly_vortex",
+  "pump_house_filter_drum",
+  "turbine_hall_lights_out",
+  "summer_slipway_warm_tide"
+ ],
+ "sets_why": "a floodlit concrete intake canal at night under reactor domes, a dusk beach before the plant with the bloom swirling into an offshore intake, a grey concrete pump house round a giant filter drum, a vast turbine hall whose lights die bank by bank, and a sunny summer slipway in a seaside town at noon: five different grounds, skies and lights",
+ "world": {
+  "logline": "At night a pink tide of jellyfish piles against the plant's intake grate and one is flung onto the quay at Data's feet; at dusk the bloom swirls into the offshore intake while engineers run along the seawall; in the pump house the giant filter drum clogs and stops and Data hits the alarm as every light turns red; a year later in the turbine hall the giant turbines spin down and the lights die bank by bank around him; on a summer slipway the warm tide washes up over his boots thick with jellyfish",
+  "place": "Gravelines nuclear plant and the North Sea coast of northern France",
+  "hero": "Data as the night-shift helper at the plant, then out at sea",
+  "goal": "show why jellyfish shut down a nuclear plant",
+  "time": "August 2025 and August 2026",
+  "weather": "a warm summer night, dusk, noon sun, an overcast sea",
+  "path": [
+   "gravelines_intake_channel_night",
+   "north_sea_beach_jelly_vortex",
+   "pump_house_filter_drum",
+   "turbine_hall_lights_out",
+   "summer_slipway_warm_tide"
+  ],
+  "continuity": {
+   "the jellyfish": "pink glassy moon jellyfish, the same model in every shot",
+   "the plant": "white reactor domes seen in shots 1 and 2"
+  }
+ },
+ "draft_windows": [
+  [
+   0,
+   4.0
+  ],
+  [
+   4.0,
+   10.4
+  ],
+  [
+   10.4,
+   15.8
+  ],
+  [
+   15.8,
+   21.4
+  ],
+  [
+   21.4,
+   27.6
+  ]
+ ]
+}

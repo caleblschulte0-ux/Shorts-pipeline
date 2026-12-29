@@ -1,0 +1,175 @@
+{
+ "slug": "rustrivers",
+ "pipeline": "daily",
+ "title": "Why Alaska's Rivers Are Turning Orange",
+ "hook_text": "ALASKA'S RIVERS ARE RUSTING ORANGE",
+ "cold_open_shot": 4,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-18 (05:17Z run). Second in the stranger's order for the second 2026-12-17 batch (blue_pigs was made). Facts: NASA Earth Observatory, 'Wild, Scenic, and Increasingly Rusty', 13 Jul 2026 (more than 600 miles across the Brooks Range; clear to orange in more than 200 watersheds; thawing permafrost the most likely cause; chemical weathering leaches iron, sulfuric acid and trace metals; akin to acid mine drainage; communities rely on these rivers for drinking water and subsistence fisheries); UC Davis, 20 May 2024 (O'Donnell first noticed in 2018 a river rusty that was clear the year prior; no mines are near any of the impaired rivers; fewer fish and invertebrates); USGS Alaska Science Center (declines in macroinvertebrate diversity and fish abundance). Checked 2026-12-18. Most like the saffron/colour shorts for the picture; nearest posted is hailstone (STALLED, 930). After bluepigs 69 (the cold open showed the before state; a colour mask read as paint; the knife never cut): the cold open is shot 1, which holds both river colours from its first frame, the colour is real water and real objects, and in every shot Data's tool touches the thing.",
+ "pick": {
+  "date": "2026-12-17",
+  "id": "rusting_rivers",
+  "why": "It fits the liked 'ocean changing color' pattern and the science is strong, but the two-colored river is a gentler first frame than meat or a bear.",
+  "why_not_first": "blue_pigs, first in the order, was made on 2026-12-17"
+ },
+ "brief": {
+  "belief": "a river in untouched wilderness, with no mine or factory near it, stays clean",
+  "surprise": "hundreds of Alaska's wildest streams have turned rust orange by themselves",
+  "question": "what turns a wild river orange when nobody dumped anything in it?",
+  "payoff": "warming is thawing the frozen ground, which opens rock that was sealed in ice; water seeps in and bleeds out iron, like a mine draining with no mine",
+  "payoff_line": 4,
+  "hooks": [
+   "Alaska's clearest rivers are turning bright orange.",
+   "A river in Alaska went from drinking-water clear to rust orange in one year.",
+   "Hundreds of wild Alaska streams now look like they drain a mine, and there is no mine.",
+   "An Alaska park ecologist came back to his clear river and found it rusty.",
+   "You'd think a river with no people near it stays clean. In Alaska they are rusting."
+  ],
+  "hook_pick": "the first: it names the place, the thing and the strange colour in seven words and leaves the why for the middle"
+ },
+ "learns": [
+  "rivers in Alaska that ran clear are turning bright orange",
+  "one Brooks Range river went from clear to rusty in a single year, seen by a park ecologist in 2018",
+  "nobody polluted it: the frozen ground is breaking open as the Arctic warms",
+  "thaw water leaches iron out of the rock like mine drainage, and fish decline where streams turn orange",
+  "villages downstream drink from these rivers and depend on their fish"
+ ],
+ "lines": [
+  "Alaska's clearest rivers are turning bright orange.",
+  "In 2018 park ecologist Jon O'Donnell went back to a Brooks Range river, and in a single year it had gone from clear to rust.",
+  "Nobody dumped anything. The ground here was frozen solid, and as the Arctic warms it is breaking open.",
+  "As it thaws, water seeps into the rock and bleeds out iron, the way an old mine leaks. Where the stream turns orange, the fish thin out.",
+  "Villages downstream drink this water and live on these fish. How long before the orange reaches them?"
+ ],
+ "links": [
+  "so",
+  "but",
+  "so",
+  "so"
+ ],
+ "context": {
+  "who": "park ecologist Jon O'Donnell",
+  "what": "Alaska's clearest rivers are turning bright orange",
+  "when": "In 2018",
+  "where": "Brooks Range river",
+  "why": "As it thaws, water seeps into the rock and bleeds out iron"
+ },
+ "data": {
+  "finding": "NASA and the National Park Service report streams turned from clear to orange in more than 200 watersheds across 600 miles of Alaska's Brooks Range, most within the past 10 to 12 years, as thawing permafrost lets water weather iron and sulfide minerals; fish and stream insects decline where it happens.",
+  "source": "https://science.nasa.gov/earth/earth-observatory/wild-scenic-and-increasingly-rusty/"
+ },
+ "sources": [
+  {
+   "url": "https://science.nasa.gov/earth/earth-observatory/wild-scenic-and-increasingly-rusty/",
+   "says": "observed stream water changing from clear to orange in more than 200 watersheds"
+  },
+  {
+   "url": "https://science.nasa.gov/earth/earth-observatory/wild-scenic-and-increasingly-rusty/",
+   "says": "spanning more than 600 miles (1,000 kilometers) across Alaska’s Brooks Range"
+  },
+  {
+   "url": "https://www.ucdavis.edu/climate/news/alaskas-rusting-waters-pristine-rivers-and-streams-turning-orange",
+   "says": "O’Donnell first noticed an issue when he visited a river in 2018 that appeared rusty despite having been clear the year prior."
+  },
+  {
+   "url": "https://www.ucdavis.edu/climate/news/alaskas-rusting-waters-pristine-rivers-and-streams-turning-orange",
+   "says": "thought the staining looked similar to what happens with acid mine drainage, except no mines are near any of the impaired rivers"
+  },
+  {
+   "url": "https://science.nasa.gov/earth/earth-observatory/wild-scenic-and-increasingly-rusty/",
+   "says": "Thawing permafrost soils, accelerated by warming air and ground temperatures, are the most likely cause"
+  },
+  {
+   "url": "https://science.nasa.gov/earth/earth-observatory/wild-scenic-and-increasingly-rusty/",
+   "says": "Chemical weathering of minerals leaches iron, sulfuric acid, and trace metals into streams"
+  },
+  {
+   "url": "https://www.ucdavis.edu/climate/news/alaskas-rusting-waters-pristine-rivers-and-streams-turning-orange",
+   "says": "turning healthy areas into degraded habitats with fewer fish and invertebrates"
+  },
+  {
+   "url": "https://www.usgs.gov/centers/alaska-science-center/science/rusting-arctic-rivers-freshwater-ecosystems-respond-rapidly",
+   "says": "Stream discoloration has also been associated with declines in macroinvertebrate diversity and fish abundance."
+  },
+  {
+   "url": "https://science.nasa.gov/earth/earth-observatory/wild-scenic-and-increasingly-rusty/",
+   "says": "Communities rely on these river systems for drinking water and subsistence fisheries"
+  },
+  {
+   "url": "https://science.nasa.gov/earth/earth-observatory/wild-scenic-and-increasingly-rusty/",
+   "says": "the switch has largely taken place within the past 10 to 12 years"
+  },
+  {
+   "url": "https://www.ucdavis.edu/climate/news/alaskas-rusting-waters-pristine-rivers-and-streams-turning-orange",
+   "says": "pinpointing 75 locations across a Texas-sized area of northern Alaska’s Brooks Range"
+  },
+  {
+   "url": "https://www.ucdavis.edu/climate/news/alaskas-rusting-waters-pristine-rivers-and-streams-turning-orange",
+   "says": "Thawing permafrost is exposing minerals to weathering, increasing the acidity of the water"
+  }
+ ],
+ "sets": [
+  "brooks_confluence_gravel_bar",
+  "clear_creek_cutbank_jar",
+  "frozen_bluff_pickaxe",
+  "orange_riffle_bear_net",
+  "village_fish_rack_cabin"
+ ],
+ "sets_why": "a gravel bar in a clear river in a spruce valley of the Brooks Range where the rust orange spreads across the water and swallows the duck Data throws in, a cut bank where the river turns orange and he sets a jar of it beside a jar of clear water from the year before, a frozen bluff where his pickaxe breaks off a slab and orange water bleeds out of the rock into a creek, a riffle where the fish stop jumping as the orange arrives and his net lifts out only a skeleton while a grizzly gives up, and a river village where he is about to drink a jar of clear water as the orange runs past the cabins",
+ "world": {
+  "logline": "Data is a river scientist in Alaska's Brooks Range: the rust orange spreads across the clear river and swallows the duck he throws in, he sets a jar of the orange water beside last year's clear one, breaks open a frozen bank with a pickaxe so orange water bleeds from the rock, nets only a fish skeleton once the orange has passed, and stops before drinking as it runs past a village",
+  "place": "a river valley in the Brooks Range, northern Alaska",
+  "hero": "Data as a field scientist following one river downstream",
+  "goal": "find out what is turning the clear river orange",
+  "time": "one long summer day",
+  "weather": "clear, cool, low arctic sun",
+  "path": [
+   "brooks_confluence_gravel_bar",
+   "clear_creek_cutbank_jar",
+   "frozen_bluff_pickaxe",
+   "orange_riffle_bear_net",
+   "village_fish_rack_cabin"
+  ],
+  "continuity": {
+   "the orange": "the same rust orange water spreading through clear blue water in every shot",
+   "the valley": "spruce and grey mountains behind every shot",
+   "the jar": "the same glass jar in shots 2 and 5"
+  }
+ },
+ "score": [
+  "curiosity",
+  "curiosity",
+  "dread",
+  "unease",
+  "unease"
+ ],
+ "draft_windows": [
+  [
+   0,
+   4.2
+  ],
+  [
+   4.2,
+   12.0
+  ],
+  [
+   12.0,
+   19.0
+  ],
+  [
+   19.0,
+   27.5
+  ],
+  [
+   27.5,
+   36.0
+  ]
+ ],
+ "storyboard": [
+  "On a gravel bar in a clear blue river in a spruce valley Data throws a yellow rubber duck onto the water; bright rust orange water spreads across the river from the right, swallows the duck and turns it orange, and closes round his gravel bar.",
+  "On a cut bank a clear blue river turns bright rust orange from the far bank to Data's feet; he lowers an empty glass jar on a wire into it, lifts it out full of orange water and sets it on a flat rock beside a jar of clear water, over tags that read 2017 and 2018.",
+  "At a tall bluff of frozen ground with pale blue ice wedges in it Data swings a pickaxe into the bank; a slab breaks off and drops, dark rock shows behind it, and bright orange water bleeds out of the rock, down the bluff and along the ground toward the lens.",
+  "On the bank of a clear blue river fish are jumping and a grizzly waits in the shallows; rust orange water comes down the river and the fish stop jumping; Data dips his net into the orange water and lifts out only a fish skeleton, and the bear turns and walks away.",
+  "On the bank of a clear blue river, across from a village of log cabins, by a bare fish drying rack, Data lifts a jar of clear river water to drink; rust orange water comes down the river behind him and runs past the cabins; he stops and lowers the jar."
+ ]
+}

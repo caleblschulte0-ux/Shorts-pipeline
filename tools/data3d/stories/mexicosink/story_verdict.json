@@ -1,0 +1,80 @@
+{
+ "retell": "Mexico City is sinking so fast that its Angel monument needed fourteen extra steps, and the reason is that the city sits on an old lakebed of wet clay and pumps its drinking water out of that clay, so the ground shrinks under it like a squeezed sponge.",
+ "twist": "Nothing is pushing the city down from above. The city is causing it by drinking the water that holds the ground up.",
+ "payoff": "Yes. The title asks why the city sinks, and line 1 promises a cause big enough to need fourteen new steps. Lines 3 and 4 give the cause (lakebed clay drained by the city's own pumping). Line 5 shows it is still happening and getting measured right now, which raises the stakes before the comment question.",
+ "chain": "Lines 1 to 4 chain well. Line 2 turns against the obvious guess ('nothing on the surface is pushing it down'), line 3 answers it ('the trouble is underneath'), and line 4 follows from line 3 (the clay is wet, the city pumps it dry, it shrinks). Line 5 is the weakest link. It is evidence that the sinking continues rather than something that happens because of line 4, but it earns its place by setting up the pumping dilemma the question asks about.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "The golden Angel of Independence on its column, with the old base at street level beside the same base now, fourteen new stone steps climbing up to it from the sunken street",
+  "A Mexico City subway line where the elevated track visibly sags and bends between two pillars, the street below sunken, and an empty sky above with nothing pressing down",
+  "A cutaway through the city: streets and buildings on top, and below them a thick layer of soft, wet, grey lakebed clay with old shoreline shells in it",
+  "The same cutaway with a well pipe drawing water up out of the clay to a city tap; the clay layer visibly shrinks and cracks like a sponge being squeezed, and the street above drops with it",
+  "A Mexico City street corner shown last year and now, where the road has dropped a full curb's height so the old curb stands out like a step, with a satellite passing overhead"
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "Mexico City and the people who live there, measured by NASA",
+  "what": "The city is sinking: its monument needed fourteen new steps, subway tracks are bending, and streets keep dropping",
+  "when": "Still happening now; some streets dropped a curb's height since last year, measured by a new NASA satellite",
+  "where": "Mexico City, built on the clay bed of a dried-up lake",
+  "why": "The city pumps its drinking water out of the lakebed clay, and the drained clay shrinks"
+ },
+ "learned": "Pumping groundwater out of old lakebed clay makes the clay shrink like a squeezed sponge, which is why parts of Mexico City sink by as much as a curb's height in one year.",
+ "loop": "Why would a city sink so fast that a monument needs fourteen new steps?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 81,
+ "pass": true,
+ "problems": [
+  "Line 5 partly restates line 2 ('still dropping' after 'keeps falling'). The satellite is extra proof, not a new turn, so the ending has evidence but no twist of its own.",
+  "Line 4's 'pumps the water it drinks out of that clay' briefly misleads the ear ('drinks out of that clay'). 'The city pumps its drinking water out of that clay' says it more cleanly.",
+  "The NASA satellite in line 5 is easy to draw as a readout on a screen. The picture has to stay on the curb drop in the real street, or the line stops being a physical event."
+ ],
+ "scores": [
+  80,
+  81,
+  82
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why is Mexico City sinking so fast that a monument needed fourteen new steps?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 81,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why would a city sink so fast that a monument needs fourteen new steps?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 82,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why is Mexico City sinking so fast that a monument needed fourteen new steps?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "6f6e6e6d351038e4"
+}

@@ -1,0 +1,86 @@
+name: Data 3D short - LOOK (the showrunner's eye on the stills, before the full render; renders no video, posts nothing)
+
+# tools/data3d/daily/look.py, 2026-11-29. The hailstone short was rendered in full twice in one night for defects its
+# stills already showed (a blob for a hailstone, the can hidden). The showrunner only ever saw the finished video. This
+# shows the same judge four stills of every shot, ten minutes before anyone spends two hours of runners.
+#
+# .github/triggers/data3d_look:  story=<folder>   rev=<n>
+# Result: preview-renders:data3d/<story>/look/look.json + look.jpg
+on:
+  push:
+    branches: ['claude/data3d-video2', 'claude/data3d-daily']
+    paths: ['.github/triggers/data3d_look']
+
+permissions:
+  contents: write   # preview-renders only
+
+concurrency:
+  group: data3d-look-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {fetch-depth: 1, path: branch}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {ref: main, fetch-depth: 1, path: main}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: '3.11'}
+      - id: c
+        working-directory: branch
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || { echo "::error::no CLAUDE_CODE_OAUTH_TOKEN: no judge, so no look"; exit 1; }
+          story=$(sed -n 's/^story=//p' .github/triggers/data3d_look | tr -cd 'a-z0-9_')
+          test -f tools/data3d/stories/$story/script.json || { echo "::error::no story $story"; exit 1; }
+          echo "story=$story" >> $GITHUB_OUTPUT
+          echo "n=$(python3 -c "import json;print(len(json.load(open('tools/data3d/stories/$story/script.json'))['lines']))")" >> $GITHUB_OUTPUT
+      - name: Deps
+        working-directory: branch
+        run: |
+          timeout 300 sudo apt-get install -y -q libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 || true
+          pip install -q bpy==5.0.0 numpy==1.26.4 pillow
+          git fetch -q --depth 1 origin data3d-assets && mkdir -p cache && git archive FETCH_HEAD polyhaven | tar -x -C cache
+          command -v claude >/dev/null 2>&1 || npm install -g @anthropic-ai/claude-code >/dev/null 2>&1
+      - name: Four stills of every shot
+        working-directory: branch/tools/data3d/store
+        env:
+          LOOK: NYC
+          STORY: ${{ steps.c.outputs.story }}
+        run: |
+          for n in $(seq 1 ${{ steps.c.outputs.n }}); do
+            ( SHOT=$n QUICK=1 KEYS=4 python -I shots.py "$GITHUB_WORKSPACE/stills/q$n" 6 30 > "$GITHUB_WORKSPACE/q$n.log" 2>&1 || { echo "::error::shot $n did not build"; tail -25 "$GITHUB_WORKSPACE/q$n.log"; } ) &
+          done; wait
+          ls "$GITHUB_WORKSPACE"/stills/*/
+      - name: Which look this is (daily/ship.py allows three; the round is counted from the last one published)
+        id: r
+        working-directory: branch
+        run: |
+          git fetch -q --depth 1 origin preview-renders 2>/dev/null && prev=$(git show "FETCH_HEAD:data3d/${{ steps.c.outputs.story }}/look/look.json" 2>/dev/null || true)
+          echo "round=$(printf '%s' "$prev" | python3 -c "import json,sys
+          try: print(int(json.load(sys.stdin).get('round') or 1) + 1)
+          except Exception: print(1)")" >> $GITHUB_OUTPUT
+      - name: The showrunner looks
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          REPO: ${{ github.workspace }}/main
+          LOOK_ROUND: ${{ steps.r.outputs.round }}
+        run: python3 branch/tools/data3d/daily/look.py stills branch/tools/data3d/stories/${{ steps.c.outputs.story }}/script.json out
+      - name: Push to preview-renders/data3d/<story>/look
+        if: always()
+        run: |
+          cd branch
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          rev=$(sed -n 's/^rev=//p' .github/triggers/data3d_look)
+          [ -s ../out/look.json ] || { mkdir -p ../out; echo '{"ok": false, "error": "the look did not finish: read the run log"}' > ../out/look.json; }
+          python3 -c "import json;p='../out/look.json';d=json.load(open(p));d['rev']='$rev';d['sha']='${{ github.sha }}';json.dump(d,open(p,'w'),indent=1)"
+          for i in 1 2 3 4; do
+            git fetch -q --depth 1 origin preview-renders && git checkout -q -B pr FETCH_HEAD
+            d=data3d/${{ steps.c.outputs.story }}/look; mkdir -p $d && cp ../out/* $d/
+            git add -f data3d && git commit -qm "data3d look ${{ steps.c.outputs.story }} $(date -u +%FT%TZ)" && git push -q origin pr:preview-renders && break
+            sleep $((i*3))
+          done

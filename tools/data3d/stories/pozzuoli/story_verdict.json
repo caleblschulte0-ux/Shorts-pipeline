@@ -1,0 +1,64 @@
+{
+ "retell": "A town beside Naples sits on a supervolcano whose hot gas has pushed the ground up four and a half feet since 2005, and in 2025 the rising rock cracked into a record quake that drove families from homes that are still being lifted.",
+ "twist": "The rising ground stops being a curiosity at line 4: the rock cracks, a record quake splits walls and families run.",
+ "payoff": "Yes. The title promises ground that is rising. The first line shows the strange result, boats left in grass. The ending gives the human cost: families still can't go home and the ground is still rising, so the threat hasn't ended. The closing question is the channel's comment prompt and isn't counted.",
+ "chain": "Every line follows from the one before. 1 shows the strange sight. 2 measures it and names the place. 3 explains why it happens (BECAUSE). 4 turns against it, as the swelling cracks the rock. 5 is what the quake leaves behind, with the rise still going on. No line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A row of wooden fishing boats tipped over on green grass, with a harbour wall and the sea far off behind them.",
+  "The same harbour wall in two moments: an old dark waterline low on the stone and today's waterline a man's height lower, with a fisherman standing beside the gap for scale.",
+  "A cutaway through the ground under the town: steam rising from glowing rock deep down heats a layer of water, which bulges upward and lifts the streets and houses above it.",
+  "A pastel apartment block shaking, with a crack running down its wall, plaster falling and a family running into the street at night.",
+  "A family on the pavement outside their taped-off, cracked home with bags at their feet, as the kerb under them visibly lifts."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "Fishermen and families of Pozzuoli",
+  "what": "The ground has risen four and a half feet, and a record earthquake split homes and drove families out",
+  "when": "Since 2005; the quake in June 2025",
+  "where": "Pozzuoli, a port beside Naples, Italy",
+  "why": "A supervolcano underneath heats water with its gas and pushes it up, so the ground swells and cracks"
+ },
+ "learned": "The ground above a supervolcano can rise like a blister, four and a half feet in twenty years at Pozzuoli, because volcanic gas heats the water underground and pushes it up until the rock cracks.",
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "Line 1 needs a fact check: the old port in Pozzuoli has risen and become too shallow, but 'boats now sit in grass' may be an invented image. If the source doesn't back it, rewrite it as something documented, such as the dock steps standing high out of the water.",
+  "Line 2 states a measured rise without saying who measured it. The channel's who-says rule would be met by a short attribution such as 'Italian volcano scientists say'.",
+  "Line 4's 'record' quake: the record events were in May and June 2025 (the June 30 quake was about magnitude 4.6). The month matches, but check it against the dataset."
+ ],
+ "scores": [
+  80,
+  80,
+  81
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  },
+  {
+   "score": 81,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  }
+ ],
+ "key": "768a67c2532856ac"
+}

@@ -1,0 +1,79 @@
+{
+ "retell": "Houses on North Carolina's Outer Banks keep collapsing into the sea because the island itself is sand that keeps moving, and the beach in Rodanthe has slid back two hundred feet out from under homes that were built far from the water.",
+ "twist": "The houses didn't get closer to the ocean. The ocean came to them, because the whole island is drifting sand that slid back two hundred feet.",
+ "payoff": "Yes. The title promises houses falling one after another. Line 4 explains why: the island drifts, and the beach lost two hundred feet in twenty years. Line 5 closes the 'one after another' promise by showing storm swells already reaching the next house in line. The question after that asks the viewer to take a side on that exact problem.",
+ "chain": "It holds together. Line 2 makes the claim in line 1 concrete with a real place and a count. Line 3 sets up the expectation that the houses were safe. Line 4 turns against it ('But the island is just drifting sand'). Line 5 follows from line 4: because the beach moved, the next house is now in reach. No line is just 'and here is another fact'.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A long Outer Banks beach at dusk: a stilted beach house tilting and crashing into breaking surf, with a row of similar houses behind it, the nearest one already leaning.",
+  "The Rodanthe shoreline from above: eleven stilted houses lying broken and tipped in the surf along one stretch of beach, a Park Service truck parked on the dune.",
+  "The same house when new: tall stilts standing on a wide, dry, sunlit beach, with the waterline far off in the distance and a family carrying boxes up the stairs.",
+  "The same stretch of beach at two sizes in one frame: a faded 'then' shoreline two hundred feet out beside today's waterline lapping at the stilts, with sand visibly streaming along the island as the waves pull it.",
+  "A storm swell surging under the stilts of the next house in the row, foam slamming the pilings while the house shakes."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "Families who own beach houses in Rodanthe, and the Park Service that has tracked the collapses",
+  "what": "Beach houses on stilts keep toppling into the surf; eleven have fallen",
+  "when": "Since 2020, after the beach retreated two hundred feet over twenty years",
+  "where": "Rodanthe, on the Outer Banks of North Carolina",
+  "why": "The barrier island is loose, drifting sand, so the beach slides back toward the houses and every storm swell reaches the next one in line"
+ },
+ "learned": "Barrier islands like the Outer Banks are drifting sand that moves, and Rodanthe's beach has slid back about two hundred feet in twenty years, so houses built far from the waves end up in the surf.",
+ "loop": "Why do the beach houses in North Carolina keep falling into the ocean?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 82,
+ "pass": true,
+ "problems": [
+  "Line 4 opens on 'But'. Here it marks a real turn rather than filler, but a stricter ear may still trip on it.",
+  "'Twenty years' and 'since 2020' rely on a then-and-now frame; if the render shows only the 'now' state, the two-hundred-foot retreat loses its scale."
+ ],
+ "scores": [
+  80,
+  82,
+  82
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why do these houses keep falling into the ocean?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 82,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why do the beach houses in North Carolina keep falling into the ocean?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 82,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why do the beach houses in North Carolina keep falling into the ocean?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "72d6731b07ce62b5"
+}

@@ -1,0 +1,159 @@
+{
+"slug": "zombiefires",
+"pipeline": "daily",
+"title": "These Wildfires Are Burning Under the Snow",
+"hook_text": "WILDFIRES BURNING UNDER THE SNOW",
+"cold_open_shot": 5,
+"voice": "am_fenrir",
+"note": "Daily-pipeline 3D short, 2026-12-18 (05:17Z 12-19 run). Third in the stranger's order for the afternoon 2026-12-18 batch (the first had no scanned model, the second was built as jellynuke). Facts kept to what the readable sources state: NASA Earth Observatory 'Overwintering Fires on the Rise' (fires start above ground, then smolder in the soil or under tree roots through winter; smoldered under a layer of snow; when the snow melted the heat and oxygen made flames re-emerge; Alaska and Canada's Northwest Territories especially prone); Eos 'The Rise of Zombie Fires' (after surface flames are extinguished they smolder belowground through peat; insulated by a layer of snow; reignite in spring as soil dries); Scientific American 2023 (smolder underground all winter, in woody tree roots). The candidate's British Columbia share (18 percent) could not be re-read tonight (the page returned no text), so it is NOT said in the lines.",
+"pick": {
+"date": "2026-12-18",
+"id": "zombie_fires",
+"why": "Smoke rising out of a snowfield is a picture that stops you, and the question of how fire survives under snow has an answer you can watch.",
+"why_not_first": "The stranger's first, poisoned_sea_lions, needs a scanned sea lion the model library does not hold; the second, jellyfish_reactor, was built this afternoon as jellynuke. The third in the order is built now."
+},
+"brief": {
+"belief": "snow puts a fire out",
+"surprise": "some wildfires burn all winter under the snow and climb back out in spring",
+"question": "how does a wildfire keep burning under snow all winter?",
+"payoff": "the fire sinks into peat and roots where it smoulders with no flame, the snow holds its heat in like a blanket, and when the snow melts and air returns it climbs back out",
+"payoff_line": 4,
+"hooks": [
+"Some wildfires don't die in winter. They keep burning under the snow.",
+"Snow does not put these wildfires out. It keeps them warm.",
+"Last summer's wildfire is still alive, under the snow.",
+"Smoke is rising out of the snow, and there is a wildfire under it.",
+"Some wildfires sleep under the snow all winter and wake up in spring."
+],
+"hook_pick": "the first: it states the shock plainly, says it is happening now, and opens the how that lines 3 to 5 pay off"
+},
+"learns": [
+"some wildfires never go out and burn under the snow",
+"NASA tracked one Alaska fire whose flames died in September 2015 while the fire sank into the ground",
+"underground it smoulders with no flame through peat and tree roots out of reach of water",
+"snow on top held the heat in like a blanket all winter, to April",
+"in late May the snow melted, air got in and the same fire climbed back out"
+],
+"lines": [
+"Some wildfires don't die in winter. They keep burning under the snow.",
+"NASA scientists tracked one in Alaska: the flames died in September 2015, but the fire had already sunk into the ground.",
+"Down there it smoulders with no flame, creeping through deep peat and tree roots where no water reaches it.",
+"Then snow buried it, and the snow held the heat in like a blanket all the way to April.",
+"In late May the snow melted, air got back in, and the same fire climbed out again. Would you dig them up in winter, or fight them twice?"
+],
+"links": [
+"but",
+"so",
+"so",
+"but"
+],
+"context": {
+"who": "NASA scientists",
+"what": "They keep burning under the snow",
+"when": "September 2015",
+"where": "Alaska",
+"why": "the snow held the heat in like a blanket"
+},
+"data": {
+"finding": "NASA Earth Observatory followed the Soda Creek Fire in southwest Alaska from September 24, 2015 to June 15, 2016: it smoldered in the soil under snow in April 2016 and flames re-emerged when the snow melted in late May; in 2008 overwintering fires accounted for 38 percent of Alaska's burned area.",
+"source": "https://science.nasa.gov/earth/earth-observatory/overwintering-fires-on-the-rise-148342"
+},
+"sources": [
+{
+"url": "https://science.nasa.gov/earth/earth-observatory/overwintering-fires-on-the-rise-148342",
+"says": "The fires start above ground, then continue to smolder in the soil or under tree roots through winter."
+},
+{
+"url": "https://eos.org/articles/the-rise-of-zombie-fires",
+"says": "After flaming wildfires are extinguished on the surface, they can continue to smolder belowground, burning through peat and other organic matter."
+},
+{
+"url": "https://www.scientificamerican.com/article/how-zombie-fires-rise-from-the-dead-in-spring/",
+"says": "the find suggested fires had instead smoldered underground in woody tree roots."
+},
+{
+"url": "https://eos.org/articles/the-rise-of-zombie-fires",
+"says": "Fueled by methane deposits and insulated by a layer of snow, zombie fires can burn all the way through the cold and wet Arctic winters."
+},
+{
+"url": "https://science.nasa.gov/earth/earth-observatory/overwintering-fires-on-the-rise-148342",
+"says": "When the snow finally melted in late May (bottom-left), the additional heat and oxygen caused flames to re-emerge quickly spread."
+},
+{
+"url": "https://science.nasa.gov/earth/earth-observatory/overwintering-fires-on-the-rise-148342",
+"says": "In their research, Scholten and colleagues show that the boreal forests of Alaska and Canada’s Northwest Territories are especially prone to overwintering fires"
+},
+{
+"url": "https://science.nasa.gov/earth/earth-observatory/overwintering-fires-on-the-rise-148342",
+"says": "In April 2016 (top-right), the fire continued to smolder in the soil under a layer of snow."
+},
+{
+"url": "https://science.nasa.gov/earth/earth-observatory/overwintering-fires-on-the-rise-148342",
+"says": "In 2008 in Alaska, for example, overwintering fires accounted for 38 percent of the burned area."
+}
+],
+"sets": [
+"snowfield_pickaxe_smoke",
+"summer_burn_watering_can",
+"peat_cut_face_probe",
+"snow_blanket_cutaway_yeti",
+"spring_thaw_fan_flames"
+],
+"sets_why": "a white spruce snowfield where Data's pickaxe breaks a drift and smoke and an orange glow burst out, a burnt summer forest floor beside a fire truck where his watering can kills the flames but the cracks in the ground keep glowing, a cut face of black peat where the steel probe he pushes down vents smoke and a glowing front eats along the roots until a spruce sinks, a winter cutaway where the snow he sweeps over a vent shuts it while the glowing tunnel under the white layer grows and a yeti warms its hands at the next vent, and a thawed spring clearing where the fan he switches on blows a smoking hole into flames that climb a spruce",
+"world": {
+"logline": "Data is a lone fire ranger in the northern forest who follows one fire through a year: he breaks a snowdrift and smoke bursts out, waters out the summer flames while the ground keeps glowing, drives a probe into the peat and watches the glow eat the roots, sweeps snow over a vent while the tunnel below grows and a yeti warms its hands, and switches on a fan in spring that brings the same fire roaring back",
+"place": "a boreal spruce forest in southwest Alaska",
+"hero": "Data as a fire ranger",
+"goal": "find out why last summer's fire will not die",
+"time": "one year: winter first, then summer, the ground below, winter again, spring",
+"weather": "cold and still in winter, hot and dry in summer",
+"path": [
+"snowfield_pickaxe_smoke",
+"summer_burn_watering_can",
+"peat_cut_face_probe",
+"snow_blanket_cutaway_yeti",
+"spring_thaw_fan_flames"
+],
+"continuity": {
+"the fire": "the same orange glow in every shot",
+"the forest": "the same spruces",
+"the ground": "the same black peat under the surface"
+}
+},
+"score": [
+"curiosity",
+"curiosity",
+"unease",
+"unease",
+"dread"
+],
+"draft_windows": [
+[
+0,
+5.0
+],
+[
+5.0,
+12.5
+],
+[
+12.5,
+19.0
+],
+[
+19.0,
+25.0
+],
+[
+25.0,
+34.5
+]
+],
+"storyboard": [
+"A flat white snowfield ringed with snowy spruces under a pale sky, thin smoke rising here and there straight out of the snow. Data swings a pickaxe into a drift; the snow breaks open, a thick jet of smoke bursts out and the hole glows orange.",
+"Summer on a burnt forest floor, black trunks and a red fire truck behind. Data tips a watering can over a line of low flames and they hiss out into steam, but the cracks in the black ground go on glowing orange.",
+"Close on a cut face of ground, black peat and tree roots in section, Data standing on top. He pushes a long steel probe down into the ground and smoke puffs out of the hole; in the cut face an orange glowing front creeps along the roots and a small spruce sinks and tilts.",
+"A wide winter cutaway: a white layer of snow over black peat with a glowing orange tunnel inside it. On top Data pushes a heap of snow over a smoking vent with a broom and the smoke stops, while below the tunnel glows brighter and grows longer; a yeti crouches at the next vent warming its hands.",
+"Spring in a clearing of brown thawed ground with patches of old snow. Data switches on a tall fan aimed at a smoking hole; the smoke turns to flames that climb out of the ground and up a spruce."
+]
+}

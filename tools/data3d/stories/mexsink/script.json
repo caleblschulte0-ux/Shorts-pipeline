@@ -1,0 +1,149 @@
+{
+  "slug": "mexsink",
+  "pipeline": "daily",
+  "title": "Why Mexico City Is Sinking Into the Ground",
+  "hook_text": "MEXICO CITY IS SINKING",
+  "cold_open_shot": 2,
+  "voice": "am_fenrir",
+  "note": "Daily-pipeline 3D short, 2026-12-05 (fourth slot, the 15:17 Central run). A GROUNDED WHY: NASA's NISAR satellite (launched July 2025) measured parts of Mexico City sinking more than half an inch a month between October 2025 and January 2026 (JPL, April 29, 2026), around 14 inches a year in places; the Angel of Independence has had steps added to its base as the land drops; the cause is groundwater pumped out of the aquifer in the ancient lakebed under the city, which compacts; the result is fractured roads, buildings, water lines and the Metro. Topic: second in the stranger's ranking of the second batch of 2026-12-05 (the first, the Houston meteorite, was made today).",
+  "pick": {
+    "date": "2026-12-05",
+    "id": "mexico_city_sinking",
+    "why": "Steps appearing under a monument is a strange, clear first frame, and the inch-a-month number plus the sponge explanation is something you can actually repeat to someone.",
+    "why_not_first": "the first in that order, the Houston meteorite, was made earlier today."
+  },
+  "lines": [
+    "Mexico City is sinking so fast the Angel of Independence keeps needing new steps.",
+    "But the steps are the small part: in 2026 the streets under its people cracked open, and in spots the ground sat a foot lower than a year before.",
+    "But the cause is under their feet: the city pumps its drinking water up out of an old lakebed.",
+    "So as the water leaves, the wet ground squeezes down like a sponge being wrung out, and the city sinks with it.",
+    "But the city still drinks from that lakebed, so every glass it pours pulls the Angel and its streets a little lower."
+  ],
+  "links": [
+    "but",
+    "but",
+    "so",
+    "but"
+  ],
+  "context": {
+    "who": "its people",
+    "what": "sinking",
+    "when": "in 2026",
+    "where": "mexico city",
+    "why": "pumps its drinking water up out of an old lakebed"
+  },
+  "data": {
+    "finding": "NASA's NISAR satellite measured parts of Mexico City sinking more than half an inch a month between October 2025 and January 2026, around 14 inches (35 centimeters) a year in places, because groundwater pumping compacts the ancient lakebed under the city (NASA JPL, April 29, 2026)",
+    "source": "https://www.jpl.nasa.gov/news/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/"
+  },
+  "sources": [
+    {
+      "claim": "a kid grows a few inches a year, far less than a foot",
+      "says": "After age 2, a child grows about 2 1/2 inches (6 centimeters) a year until adolescence.",
+      "url": "https://kidshealth.org/en/parents/growth-charts.html",
+      "publisher": "Nemours KidsHealth",
+      "year": 2024
+    },
+    {
+      "claim": "a NASA satellite measured Mexico City sinking",
+      "says": "sinking by more than half an inch per month due in large part to groundwater pumping",
+      "url": "https://www.jpl.nasa.gov/news/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/",
+      "publisher": "NASA JPL",
+      "year": 2026
+    },
+    {
+      "claim": "the measurements were taken October 2025 to January 2026 and released April 2026",
+      "says": "preliminary measurements taken by NISAR between October 2025 and January 2026",
+      "url": "https://www.jpl.nasa.gov/news/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/",
+      "publisher": "NASA JPL",
+      "year": 2026
+    },
+    {
+      "claim": "the Angel of Independence has had steps added as the land sinks",
+      "says": "has had 14 steps added to its base as the land around it gradually sinks",
+      "url": "https://www.jpl.nasa.gov/news/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/",
+      "publisher": "NASA JPL",
+      "year": 2026
+    },
+    {
+      "claim": "the city sits on an aquifer",
+      "says": "Home to some 20 million people, the Mexico City area is built atop an aquifer.",
+      "url": "https://www.jpl.nasa.gov/news/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/",
+      "publisher": "NASA JPL",
+      "year": 2026
+    },
+    {
+      "claim": "the lakebed under the city is compacting",
+      "says": "has resulted in the compaction of the ancient lakebed beneath the city for more than a century",
+      "url": "https://www.jpl.nasa.gov/news/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/",
+      "publisher": "NASA JPL",
+      "year": 2026
+    },
+    {
+      "claim": "pumping compresses the layers",
+      "says": "the resulting groundwater pumping and the weight of its urban sprawl is compressing those sedimentary layers",
+      "url": "https://www.space.com/astronomy/earth/mexico-city-is-sinking-up-to-14-inches-per-year-satellite-images-show",
+      "publisher": "Space.com",
+      "year": 2026
+    },
+    {
+      "claim": "over a foot a year in places",
+      "says": "parts of the metropolitan area were sinking by around 14 inches (35 centimeters) per year",
+      "url": "https://www.jpl.nasa.gov/news/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/",
+      "publisher": "NASA JPL",
+      "year": 2026
+    },
+    {
+      "claim": "it fractures roads and damages the Metro",
+      "says": "fracturing roads, buildings, and water lines",
+      "url": "https://www.jpl.nasa.gov/news/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/",
+      "publisher": "NASA JPL",
+      "year": 2026
+    },
+    {
+      "claim": "the Metro is damaged",
+      "says": "damaging infrastructure including the Metro, one of the largest rapid transit systems in the Americas",
+      "url": "https://www.jpl.nasa.gov/news/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/",
+      "publisher": "NASA JPL",
+      "year": 2026
+    }
+  ],
+  "sets": [
+    "sunny_plaza_golden_angel_steps",
+    "night_street_metro_crack",
+    "lamplit_well_pump_vault",
+    "dusk_yard_soil_press",
+    "noon_colonia_street_tap"
+  ],
+  "sets_why": "a sunny plaza round a golden column, a night street at a Metro entrance, a lamplit stone vault with a well pump, a dusk work yard with a giant press, and a noon street of painted houses with a water tap: five different grounds and skies",
+  "world": {
+    "logline": "Mexico City stands on the wet floor of an old lake; it pumps that water up to drink, the ground squeezes down like a wrung sponge, a satellite sees it drop, the Angel needs new steps and the streets crack.",
+    "hero": "Data as the one who does it and the one it happens to: laying a new step under the Angel as the street drops, at a Metro entrance as the street splits and drops past a kid's height marks, cranking the well pump that pulls the water up, turning the press that wrings the soaked ground flat, and filling a glass at a street tap as the whole painted block sinks around him.",
+    "place": "Mexico City, Mexico",
+    "continuity": {
+      "the ground": "soaked grey lakebed, pumped dry and squeezed down; the street on top of it drops and cracks"
+    }
+  },
+  "draft_windows": [
+    [
+      0,
+      5.6
+    ],
+    [
+      5.6,
+      16.7
+    ],
+    [
+      16.7,
+      24.1
+    ],
+    [
+      24.1,
+      32.6
+    ],
+    [
+      32.6,
+      41.1
+    ]
+  ]
+}

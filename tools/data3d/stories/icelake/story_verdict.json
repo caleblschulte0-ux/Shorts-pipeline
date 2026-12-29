@@ -1,0 +1,80 @@
+{
+ "retell": "Meltwater pooled in a hidden lake under Greenland's ice, and because the ice was frozen to the ground and the water couldn't drain out underneath, the pressure blew it straight up through the ice. Satellites later found the hole it left, deep enough to swallow a twenty-five storey building.",
+ "twist": "Water under ice normally leaks out underneath. Here the ice was frozen to the ground, so the water had nowhere to go but up, and it burst through the ice.",
+ "payoff": "Yes. The title and line 1 promise a lake exploding up through the ice. Line 4 explains how it happened and the words before the question in line 5 show the blast itself (ice blocks taller than houses torn up). The closing question is the required comment prompt and is not counted against it.",
+ "chain": "Each line follows from the one before. Line 1 makes the claim, line 2 shows the evidence (the hole), line 3 goes back to how the lake formed, line 4 turns against the usual case ('usually leaks out... but here') and gives the cause, and line 5 shows the result. The story jumps back in time between lines 2 and 3, but that jump is the explanation, not a new fact. No line is just 'and here is another fact'.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A cutaway of Greenland's ice sheet: a dark lake trapped under the ice erupts upward, and a column of water and shattered ice bursts out of the white surface.",
+  "Seen from above, a huge dark crater sits in the flat white ice of northern Greenland, with a 25-storey tower block standing inside it and its roof level with the rim. A small satellite drifts overhead.",
+  "A cutaway through the ice: summer meltwater on the bright surface runs down blue cracks and collects in a dark pool at the bottom, against the rock.",
+  "A cutaway through the ice: at its base the ice is fused to the rock, so the water can't seep out to the side. The pool swells, and one crack splits upward from it through the ice.",
+  "On the ice surface after the blast, jagged ice blocks lie scattered and tilted, each taller than a two-storey house standing beside it for scale."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "Scientists using satellites; a hidden lake under the ice",
+  "what": "A meltwater lake trapped under the ice burst straight up through it and left a hole deep enough to swallow a 25-storey building",
+  "when": "Found last year",
+  "where": "Northern Greenland's ice sheet",
+  "why": "The ice was frozen to the ground, so the meltwater couldn't leak out underneath, and the pressure cracked a path straight up. It matters because other hidden lakes could do the same."
+ },
+ "learned": "Meltwater under an ice sheet usually drains away underneath, but where the ice is frozen to the ground the pressure has nowhere to go and can blast up through the ice, leaving a hole deep enough to swallow a 25-storey building.",
+ "loop": "How can a lake explode upward through solid ice?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "Line 2 tells us the hole was found before lines 3 and 4 explain how the lake formed and burst, so the timeline runs out of order. It holds up because line 2 is the evidence.",
+  "Line 4 is long for one six-second beat: two sentences, with the twist arriving halfway through.",
+  "The 'why it matters' is only implied, by the closing question about other hidden lakes. No line says what a lake like this threatens."
+ ],
+ "scores": [
+  76,
+  80,
+  80
+ ],
+ "panel": [
+  {
+   "score": 76,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How can a lake explode upward through solid ice?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How can a lake explode upward through solid ice?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How can a lake explode UP through solid ice?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "7bffe5891cad0f20"
+}

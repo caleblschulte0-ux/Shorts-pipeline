@@ -1,0 +1,365 @@
+{
+ "date": "2026-12-17",
+ "note": "Batch for 2026-12-17. The last week was lakes, ice and sinking ground (hotlake, saltdust, mexicosink, glaciervolc, icelake, beachhouses). Five new: japan_bears (an animal threat with a why, most like dengue/tickmeat, never posted; the nearest posted is the hailstone short, STALLED at the median), kilauea_lava_fountains (most like the Grindavik lava short, a FLOP at 127 views, but that one was about walls, this is the fountain itself; the stranger decides), texas_river_29_feet (most like kipnuk), lac_rouge_vanished (most like sinkhole), nepal_ice_avalanche (most like blatten). Carried, unranked-first before: konya_sinkholes, phoenix_twin_haboobs, michigan_ice_shove, folly_waterspouts, turtles_all_female, dubai_year_of_rain.",
+ "candidates": [
+  {
+   "id": "japan_bears",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Bears are walking into Japan's supermarkets, and the army had to be called in.",
+   "story": "In 2025 bears killed a record 13 people in Japan and injured more than 200, most in the northern prefectures of Akita and Iwate; one walked into a supermarket, and in November the government sent soldiers to Akita to set traps. Sightings in Akita jumped six-fold to more than 8,000, and 2026 opened with record sightings again. The why: the acorns the bears fatten on failed in the mountain forests, and the farm villages that used to stand between forest and town have emptied of people, so hungry bears walk straight down into the streets.",
+   "seen": "A black bear pushing a shopping trolley aside in a supermarket aisle while soldiers carry a steel box trap past the door.",
+   "question": "Why are bears walking into Japan's towns?",
+   "data": {
+    "finding": "Japan's Environment Ministry counted a record 13 people killed by bears in the year from April 2025, more than double the old record of six; Akita's sightings rose six-fold to over 8,000, and the ministry blames a poor acorn crop.",
+    "publisher": "NPR / Japan Ministry of the Environment",
+    "url": "https://www.npr.org/2025/11/06/nx-s1-5600582/japan-bear-attacks"
+   },
+   "w5": {
+    "who": "People in the towns of Akita and Iwate, northern Japan",
+    "what": "Record bear attacks in streets, homes and shops; soldiers sent to trap them",
+    "when": "Autumn 2025, with record sightings again in 2026",
+    "where": "Akita and Iwate prefectures, Japan",
+    "why": "The mountain acorn crop failed and the emptying villages no longer keep bears away from towns"
+   },
+   "sources": [
+    "https://www.npr.org/2025/11/06/nx-s1-5600582/japan-bear-attacks",
+    "https://www.nbcnews.com/world/asia/japan-bear-attacks-troops-deployed-akita-record-sightings-rcna242058",
+    "https://www.popsci.com/environment/japan-deploys-army-bears/"
+   ],
+   "beats": [
+    "A bear walks into a supermarket aisle and shoppers scatter",
+    "An oak forest with bare branches: no acorns, a thin bear shaking a tree",
+    "An abandoned farm village the bear strolls straight through",
+    "Soldiers haul a steel box trap baited with honey",
+    "A sightings board spins past 8,000 as a bear rings a doorbell"
+   ]
+  },
+  {
+   "id": "kilauea_lava_fountains",
+   "stake": "extreme",
+   "when": 2026,
+   "hook": "A volcano in Hawaii keeps shooting lava higher than the Empire State Building.",
+   "story": "Since December 2024 Kilauea's summit has erupted in dozens of separate fountain shows, each lasting hours and then switching off for days; on October 17, 2025 one fountain reached 1,574 feet, taller than the Empire State Building, and episode 48 came in June 2026. Scientists at the Hawaiian Volcano Observatory published the why in Science in October 2026: gas-rich magma rises into a narrow vent like a shaken soda bottle, the gas bursts out and drives the lava up as a jet, then the drained, heavy lava plugs the vent until pressure builds again.",
+   "seen": "A jet of orange lava standing taller than a skyscraper drawn beside it, with a tiny figure at the crater rim.",
+   "question": "How does a volcano shoot lava higher than a skyscraper, again and again?",
+   "data": {
+    "finding": "On October 17, 2025 (episode 35) Kilauea's south vent fountain reached 1,574 feet (480 m), the record for this eruption; episode 48 fountained on June 1, 2026.",
+    "publisher": "USGS Hawaiian Volcano Observatory",
+    "url": "https://www.usgs.gov/observatories/hvo/news/volcano-watch-will-kilauea-summit-lava-fountains-get-taller-time-and"
+   },
+   "w5": {
+    "who": "Scientists and visitors at Hawaii Volcanoes National Park",
+    "what": "Dozens of on-off lava fountains, the tallest 1,574 feet",
+    "when": "December 2024 to 2026; the record on October 17, 2025",
+    "where": "Kilauea's summit crater, Hawaii",
+    "why": "Gas bursting out of magma in a narrow vent drives a jet, then drained lava plugs it until pressure rebuilds"
+   },
+   "sources": [
+    "https://www.usgs.gov/observatories/hvo/news/volcano-watch-will-kilauea-summit-lava-fountains-get-taller-time-and",
+    "https://sciencenews.org/article/kilauea-why-volcanoes-spew-fountains",
+    "https://www.usgs.gov/publications/insights-more-a-year-ongoing-episodic-lava-fountaining-kilauea"
+   ],
+   "beats": [
+    "A lava jet climbs past a skyscraper outline at the crater rim",
+    "A calendar of dozens of eruptions switching on and off",
+    "A shaken soda bottle beside a cutaway vent: gas drives the jet",
+    "Heavy drained lava slides back and plugs the vent",
+    "Glassy lava hair rains on a town miles away"
+   ]
+  },
+  {
+   "id": "texas_river_29_feet",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "A Texas river rose twenty-nine feet in three hours, for the second July in a row.",
+   "story": "On July 16, 2026 the Guadalupe River in the Texas Hill Country rose 29 feet in three hours at Hunt, and at Comfort it topped the mark of the deadly 2025 flood. This time new sirens and gauges got people out. The why is the ground: the Hill Country is steep limestone under a skin of soil, so rain cannot soak in; it sheets off the rock into narrow valleys that funnel it into one river, which is why the region is called Flash Flood Alley.",
+   "seen": "A river gauge pole with the brown water racing up it past the height of a two-storey house while a siren spins.",
+   "question": "How does a river rise twenty-nine feet in three hours?",
+   "data": {
+    "finding": "USGS gauges showed the Guadalupe River rising 29 feet in three hours at Hunt on July 16, 2026, and reaching 37 feet at Comfort, 1.5 feet above the 2025 flood.",
+    "publisher": "Texas Tribune / U.S. Geological Survey",
+    "url": "https://www.texastribune.org/2026/07/17/texas-south-central-july-floods-lives-saved/"
+   },
+   "w5": {
+    "who": "Families along the Guadalupe River",
+    "what": "A flash flood that rose 29 feet in three hours",
+    "when": "July 16, 2026, a year after the 2025 flood",
+    "where": "Hunt, Kerrville and Comfort, Texas Hill Country",
+    "why": "Thin soil over steep limestone sheds rain straight into narrow river valleys"
+   },
+   "sources": [
+    "https://www.texastribune.org/2026/07/17/texas-south-central-july-floods-lives-saved/",
+    "https://npr.org/2026/07/16/nx-s1-5896458/flood-sirens-texas-rivers-reach-dangerous-heights",
+    "https://abcnews.com/US/wireStory/weather-conditions-brought-devastating-floods-vulnerable-swath-texas-134833120"
+   ],
+   "beats": [
+    "Water races up a river gauge past a cabin roof",
+    "Rain sheets off a bare limestone slope like a tin roof",
+    "A cutaway: a finger of soil over solid rock, nothing soaks in",
+    "Narrow valleys funnel three streams into one wall of water",
+    "A new siren spins and a family drives uphill in time"
+   ]
+  },
+  {
+   "id": "lac_rouge_vanished",
+   "stake": "extreme",
+   "when": 2026,
+   "hook": "A whole lake in Canada emptied itself and left a mud crater behind.",
+   "story": "In May 2025 Cree hunters near Waswanipi, Quebec found Lac Rouge gone: the lake had burst through its own bank, cut a brand new channel and poured six miles through ponds and forest into another lake, a drain NASA's satellites then photographed. It had no dam and no glacier. Scientists think wildfires in 2019 and 2023 stripped the forest that held the soft bank together, and a heavy winter's snowmelt filled the lake until the weak shore gave way.",
+   "seen": "A lake bed of cracked red mud with stranded boats and a raw new canyon torn out of one side.",
+   "question": "How does a whole lake pull its own plug?",
+   "data": {
+    "finding": "Satellite images show Lac Rouge in Quebec drained between April 29 and May 14, 2025, cutting a new channel about 10 km (6 miles) to Lac Doda.",
+    "publisher": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/the-disappearance-of-lac-rouge-154526"
+   },
+   "w5": {
+    "who": "Cree hunters and trappers of Waswanipi",
+    "what": "A lake burst its bank and drained away",
+    "when": "Spring 2025, studied since",
+    "where": "Lac Rouge, northern Quebec, Canada",
+    "why": "Burnt forest left the soft shore weak and a big snowmelt overfilled the lake"
+   },
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/the-disappearance-of-lac-rouge-154526",
+    "https://www.space.com/astronomy/earth/big-lake-in-quebec-suddenly-disappears-satellite-finds-space-photo-of-the-day-for-august-1-2025"
+   ],
+   "beats": [
+    "A hunter's boat sits on cracked mud where a lake was",
+    "The bank bursts and the lake pours out through a new canyon",
+    "Burnt tree stumps on a crumbling sandy shore",
+    "Snowmelt fills the lake to the brim",
+    "The flood ploughs six miles through forest into the next lake"
+   ]
+  },
+  {
+   "id": "nepal_ice_avalanche",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "A mountain in Nepal dropped a wall of ice and rock that hit like an earthquake.",
+   "story": "On August 26, 2026 a slab of rock and ice broke off Langtang Lirung in Nepal and fell into the valley, sending a flood down the Bhotekoshi and Trishuli rivers; at the town of Galchhi the river rose nine metres in thirty minutes, and seismometers read the fall as a magnitude 5.2 quake. Everyone first blamed a glacier lake. The why scientists found: the ice that glues high rock faces together is thawing, so whole cliffs let go and turn to a slurry that outruns any warning.",
+   "seen": "A grey wave of mud, boulders and ice blocks taller than the bridge it is about to hit.",
+   "question": "How does a falling mountain turn into a flood?",
+   "data": {
+    "finding": "ICIMOD scientists reported the Trishuli River at Galchhi rose nine metres within 30 minutes on August 26, 2026; the mass movement released energy equal to a magnitude 5.2 earthquake.",
+    "publisher": "Mongabay India / ICIMOD",
+    "url": "https://india.mongabay.com/2026/09/why-is-disaster-risk-increasing-in-the-himalayas-explainer/"
+   },
+   "w5": {
+    "who": "Villagers and border traders along the Bhotekoshi",
+    "what": "A rock and ice avalanche became a debris flood",
+    "when": "August 26, 2026",
+    "where": "Rasuwa, Nepal, below Langtang Lirung",
+    "why": "Thawing ice no longer holds steep rock faces together"
+   },
+   "sources": [
+    "https://india.mongabay.com/2026/09/why-is-disaster-risk-increasing-in-the-himalayas-explainer/",
+    "https://www.sciencenews.org/article/nepal-debris-flow-risk-mountain-climate",
+    "https://eos.org/thelandslideblog/langtang-lirung-landslide-imagery"
+   ],
+   "beats": [
+    "A grey wave of ice blocks and boulders hits a border bridge",
+    "A slab peels off a Himalayan face",
+    "A seismograph needle jumps to 5.2",
+    "Ice veins in a rock wall melt and the wall lets go",
+    "A river gauge climbs nine metres as a town runs uphill"
+   ]
+  },
+  {
+   "id": "konya_sinkholes",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Turkey's wheat fields are being swallowed by giant holes, nearly seven hundred of them.",
+   "story": "In Turkey's Konya plain, the country's breadbasket, farmers keep finding craters opening overnight in their fields, some deep enough to swallow a house; by December 2025 the disaster agency AFAD had mapped about 700. The why: drought plus thousands of wells pumping groundwater for thirsty crops, so the water that held up caves in the soft limestone below drains away and the roofs fall in.",
+   "seen": "A round crater dozens of metres deep opening in a green wheat field beside a tractor.",
+   "question": "Why are hundreds of giant sinkholes opening in Turkey's farmland?",
+   "data": {
+    "finding": "Turkey's disaster agency AFAD has identified 684 sinkholes in the Konya Basin, driven by drought and groundwater pumping for irrigation (December 2025).",
+    "publisher": "The Star (Reuters)",
+    "url": "https://www.thestar.com.my/news/world/2025/12/23/sinkholes-in-turkey039s-agricultural-heartland-fuel-farmers039-concerns"
+   },
+   "w5": {
+    "who": "Wheat farmers of the Konya plain such as Mustafa Sik",
+    "what": "Hundreds of sinkholes swallowing farmland",
+    "when": "2025",
+    "where": "Konya plain, central Turkey",
+    "why": "Wells drain the groundwater that holds up caves in soluble limestone and the roofs collapse"
+   },
+   "sources": [
+    "https://www.thestar.com.my/news/world/2025/12/23/sinkholes-in-turkey039s-agricultural-heartland-fuel-farmers039-concerns",
+    "https://unu.edu/inweh/article/massive-sinkholes-open-across-turkiye-it-struggles-drought-and-climate-change",
+    "https://www.intellinews.com/number-of-mapped-sinkholes-in-turkey-s-konya-basin-reaches-739-462578/"
+   ],
+   "beats": [
+    "A crater opens in a wheat field next to a tractor",
+    "A farmer's well pumps water out of the ground",
+    "A cutaway: water drains out of a limestone cave",
+    "The cave roof cracks and falls",
+    "A map of the plain dotted with hundreds of holes"
+   ]
+  },
+  {
+   "id": "phoenix_twin_haboobs",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Two walls of dust swallowed Phoenix in one week, and that never happened before.",
+   "story": "In August 2026 two Category 5 haboobs hit Phoenix days apart, with 50 mph winds and a dust wall that turned noon dark; one lasted a record 16 hours. Researchers at Arizona State say it was unprecedented in their records: only the fifth and sixth Category 5 dust storms in 16 years. A storm's cold downdraft slams into dry ground and shoves the dust ahead of it as a wall, and the drier the desert, the more dust it lifts. Drought and heavier storms are expected to make them worse.",
+   "seen": "A brown wall of dust a mile high rolling over Phoenix's freeways and swallowing the skyline.",
+   "question": "How does a thunderstorm build a mile-high wall of dust?",
+   "data": {
+    "finding": "Two Category 5 haboobs struck Phoenix in one week in August 2026, only the fifth and sixth in 16 years; one lasted a record 16 hours.",
+    "publisher": "Associated Press",
+    "url": "https://abcnews.com/US/wireStory/unusually-intense-haboob-dust-storms-strike-phoenix-week-135437676"
+   },
+   "w5": {
+    "who": "Drivers and residents of Phoenix",
+    "what": "Two Category 5 dust storms blacked out the city",
+    "when": "August 2026",
+    "where": "Phoenix, Arizona",
+    "why": "A storm's downdraft hits bone-dry ground and pushes the dust ahead as a wall"
+   },
+   "sources": [
+    "https://abcnews.com/US/wireStory/unusually-intense-haboob-dust-storms-strike-phoenix-week-135437676",
+    "https://ktar.com/arizona-weather-news/twin-category-5-haboobs-a-first"
+   ],
+   "beats": [
+    "A dust wall rolls over a Phoenix freeway and turns noon dark",
+    "A thunderstorm's cold air crashes down and spreads along the ground",
+    "Dry cracked desert dirt is ripped up into the wind",
+    "A car's headlights vanish a few feet ahead in the brown-out",
+    "A second wall comes back days later, bigger"
+   ]
+  },
+  {
+   "id": "michigan_ice_shove",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "In Michigan the frozen lake climbed out of the water and smashed into people's houses.",
+   "story": "In April 2026, after heavy rain and snowmelt flooded Cheboygan County, wind drove the breaking lake ice of Black Lake and Mullett Lake onto shore. The sheets piled into walls of ice that rammed through windows, doors and walls of lakeside homes, in places as high as the roof; one woman's house was damaged beyond repair. The why: a lake's ice sheet is a raft miles wide; when a thaw loosens it from the shore and floodwater lifts it, a steady wind pushes the whole sheet, and the shore is where it has to go.",
+   "seen": "A wall of broken lake ice grinding up a lawn and punching through the side of a lake cottage.",
+   "question": "How does a frozen lake crawl into people's houses?",
+   "data": {
+    "finding": "In April 2026 wind-driven ice shoves on Black Lake and Mullett Lake pushed ice into homes, in places reaching rooftop height, after nearly every waterway in Cheboygan County overflowed.",
+    "publisher": "Associated Press (via WTOP)",
+    "url": "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/"
+   },
+   "w5": {
+    "who": "Lakeside homeowners in Cheboygan County, Michigan",
+    "what": "Ice shoves: lake ice pushed ashore into houses",
+    "when": "April 2026",
+    "where": "Black Lake and Mullett Lake, northern Michigan",
+    "why": "Floodwater lifted and loosened the ice sheet and the wind shoved the whole sheet ashore"
+   },
+   "sources": [
+    "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/",
+    "https://bridgemi.com/michigan-environment-watch/after-floods-ice-chunks-battering-homes-in-northern-michigan/",
+    "https://fortune.com/2026/04/23/its-raining-ice-in-michigan-theyre-mini-glaciers-if-you-will/"
+   ],
+   "beats": [
+    "A wall of ice punches through a lake cottage",
+    "Rain and snowmelt flood the lake and lift the ice",
+    "The ice sheet breaks free of the shore",
+    "Wind shoves the whole sheet up the lawn",
+    "Ice stacks as high as the roof"
+   ]
+  },
+  {
+   "id": "folly_waterspouts",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "A waterspout walked out of the ocean onto a packed beach, twice in one week.",
+   "story": "On August 1, 2026 a waterspout spun up from a shower off Folly Beach, South Carolina, crossed onto the sand as an EF0 tornado with 55 mph winds, and sent swimmers running; just over a week later a second one did the same. The why: warm summer water heats the air above it so it rises fast, and when a shower's updraft stretches that spinning air it tightens into a funnel that can roll ashore.",
+   "seen": "A spinning column of water crossing the surf onto a crowded beach while umbrellas fly.",
+   "question": "How does a tornado grow out of the ocean and land on a beach?",
+   "data": {
+    "finding": "The August 1, 2026 Folly Beach waterspout came ashore as an EF0 tornado with an estimated 55 mph peak wind, the second to do so in just over a week.",
+    "publisher": "National Weather Service Charleston (via AccuWeather)",
+    "url": "https://www.accuweather.com/en/weather-news/waterspout-tears-across-crowded-south-carolina-beach-for-second-time-in-a-week/1922280"
+   },
+   "w5": {
+    "who": "Beachgoers at Folly Beach and the National Weather Service",
+    "what": "Waterspouts coming ashore as tornadoes",
+    "when": "August 2026",
+    "where": "Folly Beach, South Carolina",
+    "why": "Warm water drives rising air that a shower's updraft stretches into a funnel"
+   },
+   "sources": [
+    "https://www.accuweather.com/en/weather-news/waterspout-tears-across-crowded-south-carolina-beach-for-second-time-in-a-week/1922280",
+    "https://www.southcarolinapublicradio.org/sc-news/2026-08-03/nws-confirms-tornado-on-folly-beach"
+   ],
+   "beats": [
+    "A waterspout crosses the surf onto a crowded beach",
+    "Warm water heats the air over the ocean",
+    "A shower's updraft stretches the spinning air",
+    "The funnel tightens and touches the water",
+    "It rolls ashore and umbrellas fly"
+   ]
+  },
+  {
+   "id": "turtles_all_female",
+   "stake": "extreme",
+   "when": 2026,
+   "hook": "Florida's sea turtles keep hatching almost all girls, and the sand is to blame.",
+   "story": "Florida Atlantic University's sea turtle lab reported in 2025 and 2026 that most of the hatchlings it tracks are female, with leatherbacks only about 11% male and loggerheads about 5%; Jeanette Wyneken has seen whole years with no males at all. The why: a turtle's sex is set by the heat of its nest, and sand over about 31°C (88°F) makes only females, so hotter summers on the beach are making a generation of girls.",
+   "seen": "Hatchlings bursting out of hot sand under a thermometer in the red, every one of them a girl.",
+   "question": "Why are Florida's baby sea turtles nearly all girls?",
+   "data": {
+    "finding": "FAU's lab found 2025 hatchlings only about 11% male for leatherbacks and 5% for loggerheads; nests over about 31°C (88°F) produce all females.",
+    "publisher": "Florida Atlantic University",
+    "url": "https://biology.fau.edu/news/2025-sea-turtle-hatchling-sex-ratio/index.php"
+   },
+   "w5": {
+    "who": "Jeanette Wyneken's sea turtle lab at Florida Atlantic University",
+    "what": "Hatchlings coming out nearly all female",
+    "when": "The 2025 nesting season, reported 2026",
+    "where": "Florida's Atlantic beaches",
+    "why": "Nest heat sets the sex, and sand over 31°C makes only females"
+   },
+   "sources": [
+    "https://biology.fau.edu/news/2025-sea-turtle-hatchling-sex-ratio/index.php",
+    "https://www.fau.edu/news/2026/sea-turtle-release-sex-ratios/"
+   ],
+   "beats": [
+    "Hatchlings boil out of the sand at night and race for the surf",
+    "A thermometer pushed into a nest climbs past the line",
+    "A cutaway of eggs in hot and cool sand",
+    "Shade cloth rigged over a nest to cool it",
+    "A beach of hatchlings with one lone boy"
+   ]
+  },
+  {
+   "id": "dubai_year_of_rain",
+   "stake": "extreme",
+   "when": 2024,
+   "hook": "The desert city of Dubai got a year and a half of rain in a single day.",
+   "story": "On 16 April 2024 the UAE recorded its heaviest rain since records began, about 254 mm at one station, more than a year's worth; Dubai airport's runways flooded and cars floated on its highways. People blamed cloud seeding; scientists said no seeding targeted the storm, and that warmer air holds more water, so a normal storm dumped far more.",
+   "seen": "A jumbo jet taxiing through a runway turned into a lake.",
+   "question": "Why did a desert city get a year of rain in one day?",
+   "data": {
+    "finding": "The UAE recorded its heaviest rainfall in 75 years of records on 16 April 2024; experts said no cloud seeding targeted the storm and warmer air holding more water made it heavier.",
+    "publisher": "Al Jazeera",
+    "url": "https://www.aljazeera.com/news/2024/4/18/was-cloud-seeding-responsible-for-the-floodings-in-dubai"
+   },
+   "w5": {
+    "who": "Dubai residents and travellers, and weather scientists",
+    "what": "A year and more of rain in one day flooding Dubai",
+    "when": "16 April 2024",
+    "where": "Dubai, United Arab Emirates",
+    "why": "Warmer air holds more water, so the storm dumped far more rain"
+   },
+   "sources": [
+    "https://www.aljazeera.com/news/2024/4/18/was-cloud-seeding-responsible-for-the-floodings-in-dubai",
+    "https://reading.ac.uk/news/2024/Expert-Comment/Cloud-seeding-did-not-cause-Dubai-floods-expert-says",
+    "https://www.cbsnews.com/news/what-is-cloud-seeding-and-did-it-impact-dubai-floods"
+   ],
+   "beats": [
+    "A jet taxis through a flooded runway",
+    "Cars float on a desert highway",
+    "A cloud-seeding plane that never flew",
+    "Warm air soaks up sea water like a sponge",
+    "A rain gauge overflows past a year's line"
+   ]
+  }
+ ]
+}

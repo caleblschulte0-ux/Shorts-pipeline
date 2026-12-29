@@ -1,0 +1,299 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "A fire-like jet of glowing blobs shoots out of a cracked glowing disc beside three small Statues of Liberty stacked on each other, the camera pushes in and tilts up, then cuts to a worried teal cartoon character in front of it.",
+   "props": [
+    {
+     "name": "lava fountain",
+     "visible": true,
+     "reads_as": "a pale orange fire jet or giant firework with floating round sparks",
+     "size_reads": true
+    },
+    {
+     "name": "three Statues of Liberty",
+     "visible": true,
+     "reads_as": "three pale green Statue of Liberty figurines stacked on white blocks",
+     "size_reads": true
+    },
+    {
+     "name": "Kilauea volcano / crater",
+     "visible": true,
+     "reads_as": "a flat cracked glowing disc on dark ground with jagged grey mountains behind, not a volcano",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Absent for three stills, then stands with his back to the fountain, hands out, and reacts.",
+   "problems": [
+    "The statue stack is thin and small in the opening still, about a fifth of the frame high, so the size comparison does not land in the first second.",
+    "The solid bright column is only about as tall as the statue stack in the first two stills; only loose sparks and smoke go clearly higher, so 'higher than three statues' is not a plain, huge win.",
+    "In the third still the fountain's top is lost in smoke at the frame top and its left side is cropped, so the winner cannot be read there.",
+    "There is no height mark or label on either the fountain or the statues.",
+    "In the last still the statues shrink to a pale sliver at the right edge and no longer read as statues.",
+    "Data only stands and reacts, and he is missing from the opening second.",
+    "The bright top of the fountain sits around 28% to 40% down in the opening stills with its smoke and sparks in the 14% to 28% band, so the hook text will cover the part that shows the height.",
+    "The lower third of the opening still is mostly dark empty ground and a lava strip."
+   ],
+   "fix": "Open with the statue stack at centre right filling about 40% of the frame height, from 90% up to 50% down, and the solid lava column at left rising past it to 30% down, at least one and a half times as tall, with a bright line across the top statue's torch labelled '3 STATUES'; put Data at the foot of the stack from the first frame, ducking as the lava surges past the line.",
+   "line": "This winter, Kilauea in Hawaii keeps shooting lava higher than three Statues of Liberty."
+  },
+  {
+   "shot": 2,
+   "sees": "A tall fire jet burns, the teal character stands with a hand on a red cylinder while the jet breaks into scattered blobs, then a dim cracked disc is left smoking.",
+   "props": [
+    {
+     "name": "lava fountain shutting off",
+     "visible": true,
+     "reads_as": "a fire jet that breaks into loose orange dots and goes out",
+     "size_reads": true
+    },
+    {
+     "name": "tap",
+     "visible": true,
+     "reads_as": "a red cylinder like a fire extinguisher or a post, with a pink pole lying behind it",
+     "size_reads": null
+    },
+    {
+     "name": "dark crater",
+     "visible": true,
+     "reads_as": "a dim cracked stone disc with faint orange seams",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Rests one hand on top of a red cylinder and watches; no turning motion can be seen.",
+   "problems": [
+    "The tap does not read as a tap: it is a plain red cylinder with no spout, wheel or cross handle, closer to a fire extinguisher.",
+    "The cylinder is a smooth featureless lump with almost no surface detail or working parts.",
+    "His hand sits in the same place in both stills, so no turn is seen causing the shut-off.",
+    "The pink pole behind the cylinder is unexplained and changes angle between stills, and it could be read as something rude.",
+    "Nothing suggests a few hours passing; the sky stays the same daylight blue.",
+    "The crater reads as a flat paved disc rather than a hole that has gone dark.",
+    "The bottom third of the Data stills is empty dark ground."
+   ],
+   "fix": "Put a waist-high brass garden tap with a big red cross wheel and a curved spout in the foreground at centre left, a third of the frame high, with the fountain directly behind it at right; Data grips the wheel with both hands and cranks it a quarter turn per still while the fountain drops from full to half to a dribble to dark and the sky goes from day to dusk.",
+   "line": "A few hours later it shuts off like a tap, and the crater goes dark."
+  },
+  {
+   "shot": 3,
+   "sees": "A giant green soda bottle stands beside a glowing orange oval on a stem underground, then a close view of the oval full of white balls, then the teal character stands facing the bottle as faint vapour rises from it.",
+   "props": [
+    {
+     "name": "molten rock deep down",
+     "visible": true,
+     "reads_as": "a glowing orange oval dish or lollipop with a lava pattern",
+     "size_reads": null
+    },
+    {
+     "name": "gas in the rock",
+     "visible": true,
+     "reads_as": "white balls or pearls stuck on the surface of the oval",
+     "size_reads": true
+    },
+    {
+     "name": "shaken bottle of soda",
+     "visible": true,
+     "reads_as": "a dark green cola bottle with a red label, looking empty or opaque, with no fizz",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Stands with his hands at the side of the bottle; it stays upright and in the same spot, so no shaking is visible.",
+   "problems": [
+    "The bottle is never seen being shaken; its position and angle are the same in both Data stills.",
+    "No liquid, bubbles or foam can be seen inside the bottle, so the 'packed with gas' comparison is missing.",
+    "The bottle and the magma chamber share only one still, and there the bottle shows no bubbles to match the chamber's.",
+    "The gas bubbles look like solid white beads lying on the surface rather than gas inside molten rock.",
+    "The magma chamber is a flat hanging oval that reads as a lollipop or a pan, not a chamber deep in rock.",
+    "The label text is cut by the curve of the bottle in the first still and in the Data stills, so the word is not whole.",
+    "The last two stills are nearly identical, with only wisps of vapour and an empty dark band of rock below.",
+    "Data is a tiny speck on the horizon in the first still."
+   ],
+   "fix": "Keep one split frame for the whole shot: Data at left hugging a clear-glass bottle half the frame high and shaking it hard, tilted left then right in successive stills, with brown soda filling with bubbles and foam pressing the cap; at right, the same height, the magma chamber cutaway swells with matching translucent bubbles in time with each shake.",
+   "line": "The reason is gas. Deep down, the molten rock is packed with it, like a shaken bottle of soda."
+  },
+  {
+   "shot": 4,
+   "sees": "A few white balls sit low in a glowing vertical tube, then the teal character stands on dark empty ground, then a fire jet goes up beside them, then a close-up of a soda bottle venting white vapour.",
+   "props": [
+    {
+     "name": "narrow pipe",
+     "visible": true,
+     "reads_as": "a glowing orange lava-patterned tube through dark rock, in one clear still only",
+     "size_reads": true
+    },
+    {
+     "name": "gas bubbles",
+     "visible": true,
+     "reads_as": "five white balls at the bottom of the tube, in one still only",
+     "size_reads": false
+    },
+    {
+     "name": "lava blasted out of the top",
+     "visible": true,
+     "reads_as": "a fire jet with sparks, in one full still",
+     "size_reads": null
+    },
+    {
+     "name": "soda bottle",
+     "visible": true,
+     "reads_as": "a large green cola bottle puffing steam",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Stands at the left edge and watches the jet go up.",
+   "problems": [
+    "The bubbles are never seen climbing, growing or bursting; there are five small balls in one still and then a cut away.",
+    "The pipe and the blast are never clearly in one still, so the cause and the result are not linked.",
+    "The second still is almost all empty sky, mountains and ground, with a cropped orange sliver at the right edge.",
+    "That cropped piece at the right edge of the second and third stills reads as a rendering mistake.",
+    "The last still leaves the volcano for a bottle giving off steam, not a foam jet, just when the line says lava blasts out.",
+    "A stray cropped orange shape sits at the right edge of the bottle still.",
+    "The bottle label is cut on its left side by the curve of the bottle.",
+    "Data only stands beside the event and is partly cropped at the left edge in the third still.",
+    "gas bubbles: its size does not read"
+   ],
+   "fix": "Hold one cutaway for the whole shot with the pipe in the centre from 85% up to 40% down and open ground and sky above: small bubbles enter at the bottom, double in size at each still as they climb, crowd the pipe at the top and burst into a fountain filling the top 40% of the frame, while Data leans over the rim and is thrown backwards by the blast.",
+   "line": "As it climbs a narrow pipe, that gas bursts into bubbles and blasts the lava out of the top."
+  },
+  {
+   "shot": 5,
+   "sees": "A low spurt of fire on a glowing cracked disc dies down, the disc is seen from above with a bright spot, then a dark crusted slab lies on it inside glowing rings, then the teal character stands looking glum.",
+   "props": [
+    {
+     "name": "dying fountain",
+     "visible": true,
+     "reads_as": "a small campfire-like spurt, in one still",
+     "size_reads": true
+    },
+    {
+     "name": "lava draining",
+     "visible": true,
+     "reads_as": "a glowing cracked disc, then a smaller disc with a dark crust piece floating over it",
+     "size_reads": false
+    },
+    {
+     "name": "hole",
+     "visible": false,
+     "reads_as": "a bright glowing spot or a dark slab, not a hole",
+     "size_reads": null
+    },
+    {
+     "name": "gas running out",
+     "visible": false,
+     "reads_as": "nothing in the picture stands for it",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Stands with his arms down looking sad, away from the crater, with his back to it.",
+   "problems": [
+    "No hole is visible, so the lava does not read as draining down anything.",
+    "The third still is confusing: a jagged dark slab appears to float over the glowing disc and clip through it.",
+    "The concentric glowing rings read as a target or a graphic effect, not as marks left by a falling lava level.",
+    "The gas running out is not shown at all.",
+    "The top-down stills have no object of known size, so the drop in level cannot be judged.",
+    "The cracked disc reads as a glowing football or a giraffe pattern rather than liquid lava.",
+    "Data only stands and reacts after the event is over, and his still is mostly empty ground and sky.",
+    "lava draining: its size does not read",
+    "hole: not visible",
+    "gas running out: not visible"
+   ],
+   "fix": "Use a three-quarter view down into a deep bowl with a black hole at its centre taking up a third of the frame width; the lava swirls like bathwater and drops past three rock ledges, one per still, leaving glowing tide lines, while Data lies at the rim at upper left peering in, and his dropped clipboard slides round and is sucked down the hole.",
+   "line": "The gas runs out. The fountain dies, and the lava drains back down the hole."
+  },
+  {
+   "shot": 6,
+   "sees": "A thin layer of glowing orange with white balls fills up into a full oval underground, the view pulls back to show the oval and its tube, then a fire jet erupts at the surface beside a column of white vapour.",
+   "props": [
+    {
+     "name": "chamber below",
+     "visible": true,
+     "reads_as": "a glowing orange oval in dark rock, like a lollipop or a pan once the stem shows",
+     "size_reads": true
+    },
+    {
+     "name": "fresh gassy rock",
+     "visible": true,
+     "reads_as": "orange lava pattern dotted with white beads",
+     "size_reads": true
+    },
+    {
+     "name": "eruption starting again",
+     "visible": true,
+     "reads_as": "a small fire jet with a white steam column next to it, in one still",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Nothing readable; he is a tiny teal speck at the left edge of the last still.",
+   "problems": [
+    "Data is absent from three stills and a speck in the fourth, so the ending has no host.",
+    "The first two stills are an orange band in dark rock with no surface or pipe, so a stranger cannot tell where they are.",
+    "The bottom third of the first two stills is empty brown floor.",
+    "The white balls read as beads on the surface rather than gas in the rock.",
+    "The last still makes the eruption small, in the upper right, with more than half the frame dark rock, so the payoff is weaker than the opening.",
+    "The white vapour column beside the fountain has no visible source and competes with it.",
+    "The chamber and pipe repeat the picture already used in shots 3 and 4.",
+    "The refill has no sense of slowness or of time passing."
+   ],
+   "fix": "Keep the whole cutaway in frame throughout, chamber in the bottom third and crater in the middle, with Data at the rim at a quarter of the frame height tapping a big pressure gauge; the chamber fills from empty to full as day and night flick past and the needle climbs to red, then the fountain erupts to the top of the frame and flings him up, matching the opening frame for the loop.",
+   "line": "Then the chamber below slowly fills back up with fresh, gassy rock, which is why,"
+  }
+ ],
+ "unjudged": [],
+ "worst": 5,
+ "repeats": [
+  {
+   "what": "The same fire-jet fountain with sparks and a dark smoke plume in front of the same grey mountains",
+   "shots": [
+    1,
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "what": "The fountain dying down to a dim cracked disc; shots 2 and 5 show the same event and are hard to tell apart",
+   "shots": [
+    2,
+    5
+   ]
+  },
+  {
+   "what": "The glowing orange oval chamber and/or tube dotted with white balls in dark rock; the shot 3 close-up and the shot 6 full chamber are nearly the same picture",
+   "shots": [
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "what": "Data standing still on dark ground watching or reacting",
+   "shots": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 3,
+   "why": "The bottle is never seen shaking or fizzing and the last two stills are almost identical, so nothing happens."
+  },
+  {
+   "shot": 5,
+   "why": "The lava fades and a confusing slab appears, with no visible hole or suction, then Data just stands there looking sad."
+  },
+  {
+   "shot": 6,
+   "why": "Most of it is an orange band slowly thickening in dark rock with no host, and the final eruption is small and already seen."
+  }
+ ],
+ "repeat_fix": "Fountain: keep the full jet for shot 1 and the loop ending of shot 6; in shot 2 make the turning tap wheel the main picture with the jet choking behind it, and in shot 4 stay inside the pipe riding up with the swelling bubbles until they burst out. Dying fountain: let shot 2 own the shut-off and make shot 5 only a whirlpool draining down a black hole that swallows Data's clipboard. Chamber: in shot 3 make the violently shaken, foaming clear bottle the main picture with the chamber as a small matching inset, and save the full chamber for shot 6, where a pressure gauge climbs to red as days flick past. Data: give him a different action each time, ducking in 1, cranking the wheel in 2, shaking the bottle in 3, thrown back in 4, losing his clipboard in 5 and launched in 6.",
+ "one_line": "The opening fountain is bright and the statue stack is a clear idea, but the tap, the shake, the bubble burst and the drain are never seen happening, the same jet and orange oval keep coming back, and Data mostly stands and watches.",
+ "shots_hash": "d10e21304f50f3b1",
+ "round": 3,
+ "rev": "3",
+ "sha": "b37c2c39f54e92bb5a89b3d8cd565a2759b967cc"
+}

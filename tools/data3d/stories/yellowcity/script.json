@@ -1,0 +1,154 @@
+{
+ "slug": "yellowcity",
+ "pipeline": "daily",
+ "title": "Why a Whole City Turned Yellow",
+ "hook_text": "A WHOLE CITY TURNED YELLOW",
+ "cold_open_shot": 2,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-20. First story written for the hands-on verbs from the script up: each beat's event is on a thing at least Data's size and his hands do it (shove a pine, push a broom, carry ice, wind a valve, carry a sack). Facts: AJC / Atlanta Allergy and Asthma (14,801 grains per cubic metre on 29 March 2025, the highest in 35 years of records; no hard freeze and a quick warm-up); Carbon Brief on Anderegg et al., PNAS 2021 (season about 20 days earlier and about 21% more pollen than 1990; temperature and carbon dioxide); Lancet Countdown in Europe 2026 (season one to two weeks longer than the 1990s).",
+ "pick": {
+  "date": "2026-12-20",
+  "id": "yellow_city",
+  "why": "An unreal yellow-coated street plus a 'why is it getting worse' tied to my own sneezing, much like the owner's liked allergy-season topic but with a far stronger picture."
+ },
+ "brief": {
+  "belief": "a bad pollen day is just bad luck with the weather",
+  "surprise": "our own exhaust feeds the trees, and a winter with no hard freeze set them all off at once",
+  "question": "why did a whole city turn yellow?",
+  "payoff": "winter let go early so every tree burst open in the same week, and carbon dioxide from our exhaust feeds them so each one grows more pollen",
+  "payoff_line": 5,
+  "hooks": [
+   "One morning, the whole city of Atlanta woke up yellow.",
+   "A whole American city turned yellow overnight, and it's going to happen again.",
+   "Atlanta's air just held more pollen than anyone had ever measured.",
+   "The trees are dumping more pollen on you every single year.",
+   "Your allergies aren't in your head. The trees really are getting worse."
+  ],
+  "hook_pick": "the first: it is one picture said in one breath, and it leaves open what turned it yellow and why"
+ },
+ "learns": [
+  "one morning the whole city of Atlanta was coated yellow",
+  "in March 2025 pollen lay on every car and porch thick enough to write in",
+  "it beat the doctors' old record by half and poured off the pines in visible clouds",
+  "winter let go early that year, so every tree burst open in the same week",
+  "carbon dioxide from exhaust is plant food, so each tree grows more pollen"
+ ],
+ "lines": [
+  "One morning, the whole city of Atlanta woke up yellow.",
+  "It was March 2025, and pollen lay on every car and porch, thick enough to write your name in.",
+  "It smashed the allergy doctors' old record by half, and you could watch it pour off the pines like smoke.",
+  "It wasn't a fluke. Winter let go early that year, and every tree in the city burst open in the same week.",
+  "Our own exhaust did the rest. Its carbon dioxide is plant food, so each tree grows more pollen than it used to. Would you give up your car for a spring without it?"
+ ],
+ "links": [
+  "so",
+  "so",
+  "but",
+  "so"
+ ],
+ "context": {
+  "who": "the whole city of Atlanta",
+  "what": "woke up yellow",
+  "when": "March 2025",
+  "where": "Atlanta",
+  "why": "each tree grows more pollen than it used to"
+ },
+ "data": {
+  "finding": "Atlanta Allergy and Asthma counted 14,801 pollen grains per cubic metre of air on March 29, 2025, the highest in its 35 years of records; across North America the pollen season starts about 20 days earlier and carries about 21% more pollen than in 1990, driven by warming and carbon dioxide (Anderegg et al., PNAS 2021).",
+  "source": "https://ajc.com/news/atlanta-news/atlanta-records-highest-level-of-pollen-in-35-years/UXXRROPPH5D4JI4G66OLA53RS4"
+ },
+ "sources": [
+  {
+   "url": "https://ajc.com/news/atlanta-news/atlanta-records-highest-level-of-pollen-in-35-years/UXXRROPPH5D4JI4G66OLA53RS4",
+   "says": "Atlanta records highest level of pollen in 35 years"
+  },
+  {
+   "url": "https://www.yahoo.com/lifestyle/bad-pollen-georgia-saturday-set-172924772.html",
+   "says": "The group recorded 14,801 pollen grains per cubic meter of air over the past 24 hours on Saturday"
+  },
+  {
+   "url": "https://www.carbonbrief.org/climate-change-has-worsened-north-americas-pollen-season/",
+   "says": "pollen season starts 20 days earlier, is 10 days longer, and features 21% more pollen than in 1990"
+  },
+  {
+   "url": "https://www.carbonbrief.org/climate-change-has-worsened-north-americas-pollen-season/",
+   "says": "Climate change has 'worsened' North America's pollen season"
+  },
+  {
+   "url": "https://news.stv.tv/world/hay-fever-season-two-weeks-longer-compared-to-the-90s-review-claims",
+   "says": "prolonged the pollen season"
+  },
+  {
+   "url": "https://ajc.com/news/atlanta-news/atlanta-records-highest-level-of-pollen-in-35-years/UXXRROPPH5D4JI4G66OLA53RS4",
+   "says": "the lack of a hard freeze, plus continuously sunny and dry weather, created the perfect environment for the pollen to thrive"
+  },
+  {
+   "url": "https://ajc.com/news/atlanta-news/atlanta-records-highest-level-of-pollen-in-35-years/UXXRROPPH5D4JI4G66OLA53RS4",
+   "says": "the weather warmed up quicker than usual"
+  }
+ ],
+ "sets": [
+  "yellow_street_pusher_drift",
+  "yellow_car_written_name",
+  "pine_shove_pollen_cloud",
+  "garden_last_snowman_trees_burst",
+  "car_shoved_exhaust_pine"
+ ],
+ "sets_why": "his own street where the road, lawns and every car are coated yellow and the pusher blade he shoves builds a drift, his own car at the kerb where his hand writes a name in the yellow powder on its bonnet, the kerb where the pine he shoves lets go a yellow cloud that rolls down the street, a late-winter garden where he shoves the last snowman out and the bare trees behind him burst into leaf, and a lawn where the valve he winds sends a car's exhaust into a glass greenhouse and the pine inside doubles",
+ "world": {
+  "logline": "Data is a homeowner on the yellowest morning Atlanta has measured: he shoves a pusher down his yellow pavement until the dust is a drift, writes his name in the powder on his car's bonnet, shoves the pine at the kerb and it lets go a cloud like smoke, shoves the last snowman out of the garden as the trees wake behind him, and winds a car's exhaust into a greenhouse where the pine inside doubles",
+  "place": "a house, street and garden in Atlanta, Georgia",
+  "hero": "Data as the homeowner",
+  "goal": "find out why his whole street turned yellow",
+  "time": "one spring morning, with a look back at winter's end",
+  "weather": "warm, dry, sunny, the air hazy yellow",
+  "path": [
+   "yellow_street_pusher_drift",
+   "yellow_car_written_name",
+   "pine_shove_pollen_cloud",
+   "garden_last_snowman_trees_burst",
+   "car_shoved_exhaust_pine"
+  ],
+  "continuity": {
+   "the pollen": "the same yellow-green dust in every shot",
+   "the pine": "the same pine in shots 3 and 5 (small in the greenhouse)",
+   "the street": "the same suburban street and houses in shots 1, 2 and 3"
+  }
+ },
+ "score": [
+  "curiosity",
+  "unease",
+  "unease",
+  "curiosity",
+  "unease"
+ ],
+ "draft_windows": [
+  [
+   0,
+   4.0
+  ],
+  [
+   4.0,
+   10.5
+  ],
+  [
+   10.5,
+   18.5
+  ],
+  [
+   18.5,
+   25.5
+  ],
+  [
+   25.5,
+   35.0
+  ]
+ ],
+ "storyboard": [
+  "A sunny suburban street where the road, the lawns and every parked car are coated yellow. Data walks up to a wide blue pusher blade standing on the pavement, puts both hands on it and shoves it along; a clean dark strip opens behind it and a drift of yellow dust builds in front of it up to his knees.",
+  "A yellow street. Data stands at his parked car, its bonnet buried in thick yellow powder, and writes the letters D A T A in it with his hand; the dark paint shows in the furrows and a yellow puff comes up into his face.",
+  "The yellow street, a tall pine at the kerb. Data walks up to the pine and shoves its trunk with both hands; the tree shakes and a huge yellow cloud bursts out of its branches and rolls away down the street over the parked cars like smoke.",
+  "A late-winter garden with patches of old snow and a row of four bare trees. Data shoves the last snowman out of the garden with both hands; as it goes, the bare trees behind him burst into green leaf one after another.",
+  "A lawn with a glass greenhouse, a small pine inside it, and a parked car whose exhaust pipe runs into the glass through a red valve. Data winds the valve wheel; grey exhaust fills the greenhouse, the little pine grows to twice its height and puffs out a yellow cloud."
+ ]
+}

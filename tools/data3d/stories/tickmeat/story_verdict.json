@@ -1,0 +1,64 @@
+{
+ "retell": "A healthy pilot in New Jersey got bitten by what he thought were chiggers, but they were baby lone star ticks that made him allergic to red meat, and a burger at a barbecue killed him.",
+ "twist": "The 'chigger' bites on his ankle were baby lone star ticks, and they had made red meat deadly to him.",
+ "payoff": "Yes. The title and line 1 promise that a burger killed a healthy man. Lines 2 to 4 explain how a tick bite turned red meat into a poison for him, and line 5 closes the loop: he eats the burger and dies that evening. The question at the end is the required comment prompt and is not counted.",
+ "chain": "Every line follows from the one before. The bites (2) lead to the first reaction (3). The reaction turns against his chigger guess (4). The allergy makes the burger fatal (5). No line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A sunny backyard barbecue: a fit man in a pilot's jacket holds a half-eaten burger beside the grill, with smoke rising.",
+  "A close-up of an ankle in the grass with twelve small red bites you can count, and a New Jersey state sign or shoreline behind it.",
+  "A tent at night by a dying campfire, with a plate of steak bones outside and the man doubled over at the tent flap.",
+  "A magnified view of the ankle: tiny eight-legged lone star ticks, each with a white dot on its back, latched on. A steak beside him and his lips and hands visibly puffing up.",
+  "An evening backyard with the barbecue gone cold, the bitten burger on a plate, and a teenage son in the doorway frozen in shock."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "A healthy pilot and his son",
+  "what": "Lone star tick bites he mistook for chigger bites made him allergic to red meat, and a burger killed him",
+  "when": "2024",
+  "where": "New Jersey, then a camping trip and a barbecue",
+  "why": "The tick bites made red meat trigger a swelling reaction in his body"
+ },
+ "learned": "A bite from a baby lone star tick can make a person allergic to red meat, and a single burger can then kill them.",
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "The 'learned' fact has no measured number (how common it is, or how many cases there are). The dozen bites is the only count.",
+  "Line 5 repeats line 1's 'ate the burger' almost word for word. It works as a callback but uses up some of the line.",
+  "The allergy is never named (alpha-gal), and how a tick causes it is never shown, so 'why' rests on the voice alone."
+ ],
+ "scores": [
+  78,
+  80,
+  80
+ ],
+ "panel": [
+  {
+   "score": 78,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  }
+ ],
+ "key": "d732e542acfff018"
+}

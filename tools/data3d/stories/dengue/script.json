@@ -1,0 +1,145 @@
+{
+ "slug": "dengue",
+ "pipeline": "daily",
+ "title": "How a Tropical Fever Moved Into Los Angeles",
+ "hook_text": "TROPICAL FEVER IN LOS ANGELES",
+ "cold_open_shot": 3,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-08 (the 07:17 Central run). The stranger's ranking of the 2026-12-08 batch put dengue_la second after vibrio_north, which is already made. The striped Aedes mosquito is staged big, black with white bands, so it reads at phone size.",
+ "pick": {
+  "date": "2026-12-08",
+  "id": "dengue_la",
+  "why": "A tropical fever caught in your own backyard, plus a mosquito-in-a-saucer detail you can act on, makes it personal and unusual.",
+  "why_not_first": "vibrio_north, the first, was made in the previous run"
+ },
+ "lines": [
+  "In 2025, a Los Angeles local caught tropical dengue without leaving home.",
+  "And they weren't the first. The year before, fourteen people in Los Angeles caught it the same way.",
+  "The striped mosquito behind it rode into California on shipped cargo, and it never left.",
+  "It bites a traveler sick with dengue, picks up the virus, then passes it to the next person it bites.",
+  "It lays its eggs in the water of a flower pot, so your yard could be next. Will you dump yours tonight?"
+ ],
+ "links": [
+  "but",
+  "so",
+  "so",
+  "so"
+ ],
+ "context": {
+  "who": "a Los Angeles local",
+  "what": "caught tropical dengue without leaving home",
+  "when": "In 2025",
+  "where": "Los Angeles",
+  "why": "It lays its eggs in the water of a flower pot"
+ },
+ "data": {
+  "finding": "Los Angeles County reported 14 locally acquired dengue cases in 2024 and its first of 2025 in October, in a resident who had not traveled; the invasive Aedes mosquito that spreads it arrived about a decade ago and is now in at least 24 California counties",
+  "source": "https://www.foxla.com/news/la-county-reports-1st-local-dengue-case-2025"
+ },
+ "sources": [
+  {
+   "claim": "in October 2025 someone in Los Angeles caught dengue and they hadn't been anywhere tropical",
+   "says": "Los Angeles County has confirmed its first locally acquired case of dengue fever of the 2025 season ... a San Gabriel Valley resident developed symptoms of dengue fever in late September ... The patient, who did not travel to an area with endemic dengue",
+   "url": "https://www.foxla.com/news/la-county-reports-1st-local-dengue-case-2025",
+   "publisher": "FOX 11 Los Angeles",
+   "year": 2025
+  },
+  {
+   "claim": "dengue is a tropical fever spread by the striped Aedes mosquito",
+   "says": "Dengue is a mosquito-borne illness transmitted primarily by the bite of an infected Aedes mosquito ... a dangerous mosquito-borne disease present mainly in more tropical climates",
+   "url": "https://www.foxla.com/news/la-county-reports-1st-local-dengue-case-2025",
+   "publisher": "FOX 11 Los Angeles",
+   "year": 2025
+  },
+  {
+   "claim": "the striped mosquito rode into California on shipped cargo, and it never left (it appeared about a decade ago and began to spread)",
+   "says": "invasive Aedes mosquito species that can carry the virus appeared in Los Angeles about a decade ago and began to spread, likely introduced by international trade",
+   "url": "https://kffhealthnews.org/public-health/california-los-angeles-dengue-fever-public-health-mosquitoes/",
+   "publisher": "KFF Health News",
+   "year": 2024
+  },
+  {
+   "claim": "it bites a person sick with dengue, then passes it to the next person it bites",
+   "says": "The Aedes mosquitoes spread the disease by biting an infected person and then biting a previously uninfected person",
+   "url": "https://kffhealthnews.org/public-health/california-los-angeles-dengue-fever-public-health-mosquitoes/",
+   "publisher": "KFF Health News",
+   "year": 2024
+  },
+  {
+   "claim": "by 2024 fourteen people in Los Angeles had caught it locally, up from none two years before (California's first-known local case was October 2023)",
+   "says": "Last year, the Department of Public Health reported a total of 14 locally acquired dengue cases in Los Angeles County",
+   "url": "https://www.foxla.com/news/la-county-reports-1st-local-dengue-case-2025",
+   "publisher": "FOX 11 Los Angeles",
+   "year": 2025
+  },
+  {
+   "claim": "it lays its eggs in the water of flower pots",
+   "says": "flower pots, standing flower vases ... that can collect water should be filled with sand or fine gravel to prevent mosquitoes from laying their eggs in them",
+   "url": "https://en.wikipedia.org/wiki/Aedes_albopictus",
+   "publisher": "Wikipedia (Aedes albopictus)",
+   "year": 2025
+  },
+  {
+   "claim": "California's first local case was in 2023",
+   "says": "in October 2023, an email came from the Pasadena Public Health Department: A person in the city had contracted California's first-known case of dengue from a local mosquito",
+   "url": "https://kffhealthnews.org/public-health/california-los-angeles-dengue-fever-public-health-mosquitoes/",
+   "publisher": "KFF Health News",
+   "year": 2024
+  },
+  {
+   "claim": "before, dengue mattered only to travelers who caught it abroad",
+   "says": "tropical diseases, such as chikungunya, Zika, and yellow fever, that were once of concern only to international travelers",
+   "url": "https://kffhealthnews.org/public-health/california-los-angeles-dengue-fever-public-health-mosquitoes/",
+   "publisher": "KFF Health News",
+   "year": 2024
+  }
+ ],
+ "sets": [
+  "san_gabriel_backyard_patio_dusk",
+  "palm_street_afternoon",
+  "container_port_yard_noon",
+  "golden_hills_picnic_noon",
+  "garden_patio_pots_morning"
+ ],
+ "sets_why": "a stucco backyard patio at dusk under a lemon tree, a street of bungalows at night under porch lights, a shipping container yard at hard noon, a picnic on dry golden hills under a hot noon sky, and a garden patio of flower pots in morning sun: five different floors, skies and lights",
+ "world": {
+  "logline": "On a Los Angeles patio at dusk he swings a fly swatter at a big striped mosquito, misses, and it bites the resident's ankle and he flushes with fever; on a bungalow street at night his flashlight sweeps the houses and fourteen porch lights glow red, then one more; at a container port he presses the button that swings a shipping container open and the striped mosquitoes pour out of old tyres full of water; at a hot picnic on golden hills he lifts a big thermometer and as its red climbs the mosquito bites a sick man and flies to bite his healthy friend, who flushes too; on a garden patio he picks up a flower pot's saucer squirming with larvae and tips it out, then asks us.",
+  "hero": "Data as the mosquito hunter: swats and misses, counts the sick houses with his flashlight, opens the container they rode in on, lifts the thermometer that lets them breed, and dumps the saucer they breed in.",
+  "goal": "stop the striped mosquito before it reaches the viewer's yard",
+  "place": "Los Angeles County, California, from a backyard to a port to a garden",
+  "time": "2015 to October 2025",
+  "weather": "dry warm Southern California days and nights",
+  "path": [
+   "san_gabriel_backyard_patio_dusk",
+   "palm_street_afternoon",
+   "container_port_yard_noon",
+   "golden_hills_picnic_noon",
+   "garden_patio_pots_morning"
+  ],
+  "continuity": {
+   "the mosquito": "the same big black-and-white striped Aedes mosquito in every place"
+  }
+ },
+ "draft_windows": [
+  [
+   0,
+   6.0
+  ],
+  [
+   6.0,
+   12.5
+  ],
+  [
+   12.5,
+   19.0
+  ],
+  [
+   19.0,
+   26.0
+  ],
+  [
+   26.0,
+   33.0
+  ]
+ ]
+}

@@ -1,0 +1,249 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "Data stands on a dark wooden boardwalk in the rain beside grey floodwater full of floating planks. Red and grey cabins sit behind him, and three small people stand on the porch of one red cabin, which drifts slightly left between stills.",
+   "props": [
+    {
+     "name": "whole houses floating away",
+     "visible": true,
+     "reads_as": "cabins standing in shallow flooded water",
+     "size_reads": null
+    },
+    {
+     "name": "families still inside",
+     "visible": true,
+     "reads_as": "three tiny figures standing on a porch, thumbnail-small",
+     "size_reads": null
+    },
+    {
+     "name": "storm",
+     "visible": true,
+     "reads_as": "light rain streaks and grey sky",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands and reacts, mouth open",
+   "problems": [
+    "No house is clearly seen floating away: the cabins look parked in shallow water, and the red cabin's small drift is hard to read.",
+    "The families are tiny figures on a porch, not people trapped inside a house that is moving.",
+    "Data's ears and the top of his head, plus the background cabins and the porch with the people, sit inside the 14\u201328% hook-text band.",
+    "The lower half of the frame is empty boardwalk planks.",
+    "It would not stop a scrolling thumb in one second: the picture is a calm, grey, wet scene with no motion.",
+    "Data only stands beside the event."
+   ],
+   "fix": "Put the camera low on the water. A big red house, about 40% of the frame wide, is torn off its stilts and swings past in the current, with a family visible in a lit window and waving. Data clings to a porch post in the foreground at the bottom third, staring up. Keep his head below 30% of the frame and leave the 14\u201328% band as sky and roofline.",
+   "line": "A storm in Alaska floated whole houses away, some with families still inside."
+  },
+  {
+   "shot": 2,
+   "sees": "In driving rain, Data holds a lantern beside a red barrel in front of a cabin with a 'KIPNUK ALASKA' sign, while a grey roof panel blows down and lands behind him.",
+   "props": [
+    {
+     "name": "Typhoon Halong / storm",
+     "visible": true,
+     "reads_as": "light rain",
+     "size_reads": null
+    },
+    {
+     "name": "Kipnuk village",
+     "visible": true,
+     "reads_as": "a wooden cabin with a clear 'KIPNUK ALASKA' sign",
+     "size_reads": null
+    },
+    {
+     "name": "tiny village in western Alaska",
+     "visible": false,
+     "reads_as": "two cabins",
+     "size_reads": false
+    },
+    {
+     "name": "slammed into",
+     "visible": true,
+     "reads_as": "a grey roof sheet falling flat to the ground",
+     "size_reads": null
+    }
+   ],
+   "he_does": "holds up a lantern next to a red barrel and leans away from the falling sheet",
+   "problems": [
+    "The typhoon 'slamming' reads as ordinary drizzle: no wind-bent grass, no spray, no clear storm.",
+    "Nothing shows 'tiny village in western Alaska'. There is no map and no wide view of a small village on an empty coast.",
+    "The red barrel and the lantern do nothing for the story.",
+    "The falling roof sheet is the only event, and it lands flat behind Data, who barely notices.",
+    "The date October 2025 is never shown.",
+    "tiny village in western Alaska: not visible",
+    "tiny village in western Alaska: its size does not read"
+   ],
+   "fix": "Open on a map of Alaska that fills the top half, with a red typhoon spiral sweeping in from the Pacific and hitting a tiny dot labelled 'KIPNUK'. Cut to Data on the boardwalk, bent sideways into the wind with his coat flapping, as the roof panel rips off the cabin next to the sign and cartwheels past him. Show the date on a weather-alert card he holds up at chest height.",
+   "line": "In October 2025, the tail end of Typhoon Halong slammed into Kipnuk, a tiny village in western Alaska."
+  },
+  {
+   "shot": 3,
+   "sees": "Data stands on a boardwalk as water rises over a blue cabin with a red door and a tide marker, until only its roof shows above the water.",
+   "props": [
+    {
+     "name": "sea / water level",
+     "visible": true,
+     "reads_as": "grey water rising around a house",
+     "size_reads": true
+    },
+    {
+     "name": "six and a half feet above high tide (marker)",
+     "visible": true,
+     "reads_as": "a small white ruler with tiny red labels '6FT' and 'HIGH TIDE'",
+     "size_reads": false
+    },
+    {
+     "name": "front door",
+     "visible": true,
+     "reads_as": "a red door",
+     "size_reads": true
+    }
+   ],
+   "he_does": "stands and points loosely toward the flooding house, then reacts",
+   "problems": [
+    "The '6FT' and 'HIGH TIDE' labels are tiny and low-contrast, and unreadable at phone size.",
+    "The tide ruler goes under early, so you never see the water pass the 6.5 ft mark.",
+    "Data's body covers much of the frame between him and the house. He only stands beside the event.",
+    "The house seems to sink rather than the sea rising past the door, which muddles the claim.",
+    "Nothing of known size (a person) is next to the door to show that 6.5 ft is taller than a man.",
+    "six and a half feet above high tide (marker): its size does not read"
+   ],
+   "fix": "Use a side-on shot of the cabin front filling 60% of the frame, with a big yellow tide pole beside the door and thick black marks 'HIGH TIDE' and '+6.5 FT'. Have Data, who comes up to about the doorknob, stand beside the door while the water climbs past his head, past the top of the door and up to the +6.5 FT mark. He floats up clinging to the pole, with the numbers clear of his body.",
+   "line": "Its winds shoved the sea six and a half feet above high tide, higher than a front door."
+  },
+  {
+   "shot": 4,
+   "sees": "Data stands in a dark grassy marsh beside a black box with white lumps and a dark pool, while far signs read '1 MI', '2 MI' and '3 MI' and water spreads across the marsh toward the stilt houses.",
+   "props": [
+    {
+     "name": "frozen ground (permafrost)",
+     "visible": true,
+     "reads_as": "a black sofa or a sushi tray with white pillows",
+     "size_reads": null
+    },
+    {
+     "name": "thawing and sinking",
+     "visible": false,
+     "reads_as": "the box drops a little and the pool grows",
+     "size_reads": false
+    },
+    {
+     "name": "sea going inland for miles",
+     "visible": true,
+     "reads_as": "water creeping across the marsh, with small mile signs on the horizon",
+     "size_reads": true
+    }
+   ],
+   "he_does": "stands and reacts",
+   "problems": [
+    "The frozen-ground block reads as a black couch or a tray with white cushions, not frozen soil with ice.",
+    "Thawing and sinking is not visible. The block hardly changes, and nothing melts or drips.",
+    "The mile signs are small and on the far horizon. The water reaching '3 MI' is only faintly visible in the last still.",
+    "Data only stands beside the event and does nothing.",
+    "The frame is mostly dark ground and grass, and the scene is dim and murky.",
+    "thawing and sinking: not visible",
+    "thawing and sinking: its size does not read"
+   ],
+   "fix": "Show a cutaway soil block filling the left half of the frame: brown earth layers with chunky blue-white ice veins and a frosty top, with Data's boot on it. As he presses a thermometer in, the ice veins turn to water, and the block slumps a full head-height down with Data dropping along with it. Then the camera tilts up as sea water pours over the low ground and races past big, high-contrast '1 MI', '2 MI', '3 MI' posts in the middle distance, chasing a running Data.",
+   "line": "And the frozen ground there is thawing and sinking, so the sea just kept going, for miles."
+  },
+  {
+   "shot": 5,
+   "sees": "On a helipad, people are loaded into a green helicopter that lifts off over dry stilt houses, while Data stands at a table with his hand on a yellow box.",
+   "props": [
+    {
+     "name": "rescuers pulling people out",
+     "visible": false,
+     "reads_as": "one soldier figure standing under a helicopter",
+     "size_reads": null
+    },
+    {
+     "name": "drifting homes",
+     "visible": false,
+     "reads_as": "dry stilt houses standing still",
+     "size_reads": null
+    },
+    {
+     "name": "military helicopter",
+     "visible": true,
+     "reads_as": "green helicopter with people inside",
+     "size_reads": null
+    },
+    {
+     "name": "flew the village out",
+     "visible": true,
+     "reads_as": "one helicopter lifting off",
+     "size_reads": null
+    }
+   ],
+   "he_does": "rests his hand on a yellow box on a table, which does nothing",
+   "problems": [
+    "No one is pulled from a drifting home. The houses stand dry and still on their stilts.",
+    "The yellow box and table do nothing, so Data is holding something useless while the event happens without him.",
+    "One small helicopter carrying four people does not read as a whole village flown out.",
+    "The houses look fine and dry, which contradicts the flood and drains the ending of stakes.",
+    "The question 'Would you go back?' has no picture. Nothing shows the wrecked village they would return to.",
+    "rescuers pulling people out: not visible",
+    "drifting homes: not visible"
+   ],
+   "fix": "In the first half, a rescuer in an orange suit hauls a child out through the window of a house drifting at an angle in the floodwater, while Data holds the house's porch rope to steady it. In the second half, two big military helicopters lift away with faces in their windows. Data turns from the helicopter door to look back at the half-sunk, tilted village and shrugs at the camera on 'Would you go back?'.",
+   "line": "Rescuers pulled people out of drifting homes, and military helicopters flew the village out. Would you go back?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 2,
+ "repeats": [
+  {
+   "what": "Data stands still on a dark wooden boardwalk beside flooded cabins in the rain (the same set, pose and angle)",
+   "shots": [
+    1,
+    3
+   ]
+  },
+  {
+   "what": "The same row of red- and blue-roofed stilt houses sits on the horizon as backdrop",
+   "shots": [
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "what": "Data stands beside the event and reacts instead of doing anything",
+   "shots": [
+    1,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 1,
+   "sees_nothing": "",
+   "why": "The houses don't visibly float and the people just stand on a porch: it is a quiet grey rain scene with no motion that would hook anyone."
+  },
+  {
+   "shot": 2,
+   "why": "Drizzle, a lantern and a barrel; the only event is a roof panel falling flat behind Data."
+  },
+  {
+   "shot": 4,
+   "why": "Dim marsh, a black box that barely moves, and water creeping toward tiny far signs, so nothing reads as alarming."
+  },
+  {
+   "shot": 5,
+   "why": "A calm helicopter lift-off on a dry helipad, with intact houses and Data idling at a table."
+  }
+ ],
+ "repeat_fix": "Shot 1: show a house actually ripping loose and swinging past the camera with a family in the window. Shot 3: switch to a side-on tide pole with water climbing over Data's head and past the door. Shot 4: drop the boardwalk set for a soil cutaway that collapses under Data, then the sea racing past big mile posts. Shot 5: show a hands-on window rescue from a drifting house, then a helicopter view of the ruined village to give 'Would you go back?' a picture.",
+ "one_line": "None of the five shots is ready to render: no house is ever seen floating away, the frozen ground reads as a couch, the 6 ft marker is unreadable, the rescue never shows a drifting home, and Data stands beside every event instead of being caught up in it.",
+ "shots_hash": "8306469b30af286b",
+ "round": 3,
+ "rev": "15",
+ "sha": "80e12c5ef94c1f34a2611cc9c2f0be07775a460e"
+}

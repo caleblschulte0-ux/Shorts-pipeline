@@ -1,0 +1,30 @@
+{
+ "rule": "A WHY about a real, physical thing you can see getting bigger, stranger or worse, answered by science. Write new ones in this shape; never reuse one in used.json.",
+ "good": [
+  "Why hailstones are getting bigger",
+  "Why there is plastic in your brain, and more every year",
+  "Why turbulence on planes is getting worse",
+  "Why hurricanes now blow up overnight, from storm to Category 5",
+  "Why tornado alley is moving east",
+  "Why rainstorms are getting heavier",
+  "Why wildfires now make their own thunderstorms",
+  "Why giant craters keep exploding open in Siberia",
+  "Why US cities are sinking into the ground",
+  "Why the days are getting longer as melting ice slows Earth's spin",
+  "Why coral reefs are turning ghost white",
+  "Why the ocean is changing color",
+  "Why allergy season keeps getting longer and worse",
+  "Why ticks are spreading north, and one bite can make you allergic to meat",
+  "Why a deadly fungus is learning to survive inside us",
+  "Why half the world will need glasses by 2050",
+  "Why kidney stones go up when it gets hot"
+ ],
+ "bad": [
+  "How thieves steal your car without the key",
+  "scams, prices, money tips and gadgets",
+  "a highway buckle that launched a truck (things like that happen all the time)",
+  "tumbleweeds, flowers, honey, a supermarket checkout (boring)",
+  "a pickup driven into a card shop, a freight-train heist (no why, nothing explained)"
+ ],
+ "source": "operator, 2026-12-05/06, in the 3D Data shorts thread"
+}

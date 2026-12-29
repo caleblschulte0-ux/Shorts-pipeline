@@ -1,0 +1,107 @@
+{
+ "ok": true,
+ "pick": "fake_boss_video_call",
+ "order": [
+  "fake_boss_video_call",
+  "power_bank_burned_a_plane",
+  "gold_bar_courier",
+  "skydiver_on_the_tail",
+  "sinkhole_not_covered",
+  "neighborhood_on_a_mine"
+ ],
+ "ranking": [
+  {
+   "id": "fake_boss_video_call",
+   "stop": 9,
+   "send": 9,
+   "so_what": false,
+   "message_to_friend": "if I ever call you asking for money, ask me something only I'd know. this is terrifying",
+   "why": "It's a threat to anyone who's ever been on a work call, there's a jaw-dropping $25M number, and the twist that the faces were fake makes you rethink every call you've had.",
+   "score": 18
+  },
+  {
+   "id": "power_bank_burned_a_plane",
+   "stop": 9,
+   "send": 8,
+   "so_what": false,
+   "message_to_friend": "uh, the power bank in your carry-on, maybe don't",
+   "why": "The thing burning is sitting in my bag right now, and the burned-out plane is shocking enough to stop on.",
+   "score": 17
+  },
+  {
+   "id": "gold_bar_courier",
+   "stop": 8,
+   "send": 9,
+   "so_what": false,
+   "message_to_friend": "send this to grandma. seriously, nobody from the FBI is coming for her gold",
+   "why": "Everyone has a grandparent this could happen to, there's a scammer to be furious at, and it's the kind of thing you forward to your family group chat.",
+   "score": 17
+  },
+  {
+   "id": "skydiver_on_the_tail",
+   "stop": 9,
+   "send": 7,
+   "so_what": false,
+   "message_to_friend": "dude cut ELEVEN lines with a pocket knife hanging off a plane",
+   "why": "Watching a man hang off a plane three miles up is so extreme you have to see how it ends, though it's a thrill rather than a threat to me.",
+   "score": 16
+  },
+  {
+   "id": "sinkhole_not_covered",
+   "stop": 7,
+   "send": 7,
+   "so_what": false,
+   "message_to_friend": "they paid for SINKHOLE insurance and it won't cover a sinkhole. check your policy",
+   "why": "An insurer refusing to pay a retired couple makes me angry and makes me wonder what my own policy won't cover.",
+   "score": 14
+  },
+  {
+   "id": "neighborhood_on_a_mine",
+   "stop": 7,
+   "send": 6,
+   "so_what": false,
+   "message_to_friend": "imagine still paying a mortgage on a house you can't live in because nobody told you about the mine",
+   "why": "Families stuck paying for homes they can't live in, with someone who should have told them, gives me a reason to be angry and a fear for my own house.",
+   "score": 13
+  },
+  {
+   "id": "atm_jackpot",
+   "stop": 7,
+   "send": 5,
+   "so_what": true,
+   "message_to_friend": "an ATM just empties itself with a USB stick??",
+   "why": "The cash pouring out is fun to look at, but nobody's own account gets touched, so there's nothing at stake for me.",
+   "score": 12
+  },
+  {
+   "id": "vault_through_the_wall",
+   "stop": 7,
+   "send": 5,
+   "so_what": true,
+   "message_to_friend": "real life heist movie, garden hose and all",
+   "why": "It plays like a heist movie, and the uninsured box owners are some stakes, but most people don't have a safe deposit box.",
+   "score": 12
+  },
+  {
+   "id": "street_swallowed",
+   "stop": 7,
+   "send": 4,
+   "so_what": true,
+   "message_to_friend": "",
+   "why": "The street falling in looks great, but everyone got out and it's a far-off city, so after the visual it's just 'whoa' and I keep scrolling.",
+   "score": 11
+  },
+  {
+   "id": "eight_million_dimes",
+   "stop": 6,
+   "send": 3,
+   "so_what": true,
+   "message_to_friend": "",
+   "why": "A highway covered in coins is a neat picture, but nothing is at stake for anyone and it's a pure 'huh, neat' moment.",
+   "score": 9
+  }
+ ],
+ "note": "The top four have real stakes for the viewer or a strong thrill, while the bottom few rely on a striking picture with no personal threat or anyone to be angry at.",
+ "why_not": "",
+ "date": "2026-12-02"
+}

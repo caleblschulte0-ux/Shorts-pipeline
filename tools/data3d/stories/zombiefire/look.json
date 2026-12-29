@@ -1,0 +1,262 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "Data stands in a snowy pine forest with a shovel resting on a smooth snow mound; the mound then bursts into a cloud of brown smoke with small glowing embers in a dark pit, and Data's face turns worried.",
+   "props": [
+    {
+     "name": "wildfire (fire under the snow)",
+     "visible": true,
+     "reads_as": "brown dust puff with a few orange sparks in a dark hole",
+     "size_reads": null
+    },
+    {
+     "name": "snow covering the fire",
+     "visible": true,
+     "reads_as": "smooth white blob / boulder",
+     "size_reads": null
+    },
+    {
+     "name": "winter",
+     "visible": true,
+     "reads_as": "snowy pine forest",
+     "size_reads": null
+    }
+   ],
+   "he_does": "rests a shovel on the mound and keeps it there while the smoke bursts out, then reacts",
+   "problems": [
+    "Still 1 is a calm man-with-shovel-in-snow picture, so nothing would stop a scrolling thumb in the first second.",
+    "The snow mound is a smooth, featureless white blob that reads as a rock or boulder, not a snowdrift with something hidden under it.",
+    "The 'fire' reads as a brown dust cloud with tiny sparks. There are no flames, so a stranger sees dust, not a wildfire.",
+    "The shovel just rests on the mound. It never digs or lifts snow, so the burst looks unrelated to what Data does.",
+    "The fire is one small pit at his feet, not wildfires across Canada, and the scale of the claim never shows.",
+    "The upper half of the frame is empty sky and trees."
+   ],
+   "fix": "Open on a cut-away of the snow: the top half of the frame is a crisp, textured snowbank with a single wisp of smoke coming through it, and the bottom half is a cross-section where bright orange embers glow in the dark peat under the snow. Data kneels at frame centre-bottom (face below 30% down) and drives the shovel blade into the bank in still 1. In stills 2\u20134 the snow he lifts shows red coals and real flames licking up, smoke billows, and he jumps back. Behind him, several more snow mounds start smoking among the trees to show it's happening across the forest.",
+   "line": "Canada's wildfires didn't go out when winter came in 2023. They hid under the snow."
+  },
+  {
+   "shot": 2,
+   "sees": "Data holds binoculars in a snowy clearing at dusk; the camera pulls far back until he is a tiny figure, and the one smoke column on the horizon grows into a row of six or seven.",
+   "props": [
+    {
+     "name": "four fires still smoking",
+     "visible": true,
+     "reads_as": "row of dark smoke columns behind the treeline",
+     "size_reads": false
+    },
+    {
+     "name": "one fire in a normal winter (comparison)",
+     "visible": false,
+     "reads_as": "not shown; the single column in still 2 just turns into many",
+     "size_reads": false
+    },
+    {
+     "name": "BC fire service count",
+     "visible": false,
+     "reads_as": "nothing; no counter, tally or official",
+     "size_reads": null
+    },
+    {
+     "name": "New Year's Day",
+     "visible": false,
+     "reads_as": "plain dusk, no date cue",
+     "size_reads": null
+    }
+   ],
+   "he_does": "holds binoculars at his chest without raising them, and stands while the smoke appears",
+   "problems": [
+    "The line says four fires, but the last still shows about six or seven smoke columns, so the number the viewer sees is wrong.",
+    "The comparison of four versus one is never shown side by side or labelled. There is no 'normal winter: 1' next to 'this winter: 4'.",
+    "Nothing shows the counting: there is no tally board, numbers or ticks.",
+    "Data shrinks to thumbnail size and the frame is mostly empty ice and grey sky.",
+    "The binoculars are never raised, so it's a prop that does nothing while the smoke rises without him.",
+    "Only smoke shows. Nothing shows the fires are in snow or why that is strange.",
+    "There is no New Year's cue (calendar, fireworks, '1 Jan').",
+    "four fires still smoking: its size does not read",
+    "one fire in a normal winter (comparison): not visible",
+    "one fire in a normal winter (comparison): its size does not read",
+    "BC fire service count: not visible",
+    "New Year's Day: not visible"
+   ],
+   "fix": "Keep Data large in the lower third and split the background into two labelled panels. On the left, 'NORMAL WINTER' shows a snowy hillside with ONE smoke column. On the right, 'JAN 1, 2024' shows the same hillside with FOUR columns, each popping up in turn as Data raises the binoculars, says the count, and flips a big tally board beside him from 1 to 4 in high-contrast numerals. Hang a small 'Happy New Year' banner or a New Year's calendar page in frame.",
+   "line": "On New Year's Day, BC's fire service counted four fires still smoking where a normal winter has one."
+  },
+  {
+   "shot": 3,
+   "sees": "Data stands grinning beside a pine at the edge of a highway as a smoke column turns into a wall of orange fire, and two cars drive away towards the camera.",
+   "props": [
+    {
+     "name": "fire bursting out",
+     "visible": true,
+     "reads_as": "flat orange-red wall behind the trees with grey smoke",
+     "size_reads": null
+    },
+    {
+     "name": "melting snow",
+     "visible": false,
+     "reads_as": "none; the roadside is bare brown dirt",
+     "size_reads": null
+    },
+    {
+     "name": "Fort Nelson (the town)",
+     "visible": false,
+     "reads_as": "one tiny cabin at the right edge in still 1 only, then gone",
+     "size_reads": null
+    },
+    {
+     "name": "the whole town fleeing",
+     "visible": true,
+     "reads_as": "two cars on a road",
+     "size_reads": false
+    }
+   ],
+   "he_does": "stands at the roadside and smiles at the camera",
+   "problems": [
+    "Data grins happily while a town flees a wildfire, which reads as callous or silly.",
+    "There is no snow at all, so 'burst out of the melting snow' is not shown.",
+    "No town is visible. One cabin appears in still 1 and disappears, so 'Fort Nelson' never reads.",
+    "'The whole town fled' shows as two cars, which reads as normal traffic, not an evacuation.",
+    "The fire is a flat orange backdrop that appears behind the trees. It never bursts out of the ground.",
+    "Data only stands beside the event, and the tree covers a third of the frame.",
+    "melting snow: not visible",
+    "Fort Nelson (the town): not visible",
+    "the whole town fleeing: its size does not read"
+   ],
+   "fix": "Still 1: a melting, slushy snowfield at frame middle with dark wet patches, a town sign reading 'FORT NELSON' in bold black on white, and houses behind it. Stills 2\u20133: flames punch up through the slush and send steam, then spread towards the houses. Still 4: a long jammed line of cars and trucks with headlights on streams down the highway past the sign. Data, alarmed, waves the cars on at the roadside, kept in the lower-left quarter so he doesn't hide the sign.",
+   "line": "In May 2024, one burst out of the melting snow toward Fort Nelson, and the whole town fled."
+  },
+  {
+   "shot": 4,
+   "sees": "Data stands at a big cutaway block of ground showing layers; the grassy top turns to snow, and a small patch of orange embers glows in the dark lower layer while he holds a black stick.",
+   "props": [
+    {
+     "name": "deep, rotten moss (peat layer)",
+     "visible": true,
+     "reads_as": "brown and dark-brown soil layers / a layered cake",
+     "size_reads": null
+    },
+    {
+     "name": "record dry summer (baking)",
+     "visible": true,
+     "reads_as": "green grass top on a sunny day in still 1 only; nothing looks dry or baked",
+     "size_reads": false
+    },
+    {
+     "name": "fire sleeping down there",
+     "visible": true,
+     "reads_as": "small orange speckled patch / glitter smear",
+     "size_reads": null
+    },
+    {
+     "name": "winter snow on top",
+     "visible": true,
+     "reads_as": "grey-white slab with lumpy shapes on top",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands beside the block, then holds a black stick or probe at his chest that never touches the ground",
+   "problems": [
+    "The moss layer reads as plain brown soil or cake layers. Nothing about its texture says moss or peat.",
+    "The dry summer baking it is not shown: there is no sun beating down, no cracking or browning, no heat shimmer.",
+    "The ember patch is small and flat, a speckled orange smear rather than a smouldering fire.",
+    "Data holds a black stick that does nothing. It never probes the layer while the glow appears.",
+    "Data blocks the left third of the cross-section, and in still 4 the frame edge cuts him off.",
+    "The snow top is a smooth grey slab with odd lumps that read as blobs, not snow.",
+    "record dry summer (baking): its size does not read"
+   ],
+   "fix": "Build the block with a clearly fibrous, stringy orange-brown moss/peat layer (visible strands and roots) under a thin grass skin, with Data at the right edge. Still 1: a big blazing sun in the corner; the grass browns and the peat cracks and steams. Still 2: Data pushes a long thermometer into the peat and its readout jumps to red. Still 3: snow falls and piles thick and fluffy on top. Still 4: embers deep in the peat pulse brightly, with a thin thread of smoke under the snow, while the thermometer stays red.",
+   "line": "A record dry summer had baked the deep, rotten moss, so the fire slept down there all winter."
+  },
+  {
+   "shot": 5,
+   "sees": "At night in a snowy camp, Data holds up a phone showing a blue screen with an orange blob; the camera then pulls back to a yellow tent, tripods and two workers with box-shaped heads.",
+   "props": [
+    {
+     "name": "heat cameras",
+     "visible": true,
+     "reads_as": "Data's phone with an abstract blue-and-orange picture; box lamps on yellow tripods",
+     "size_reads": null
+    },
+    {
+     "name": "crews",
+     "visible": true,
+     "reads_as": "two grey robots with camera or box heads",
+     "size_reads": null
+    },
+    {
+     "name": "forest burning under snow (the hidden fire being hunted)",
+     "visible": false,
+     "reads_as": "none; the snow is unbroken white",
+     "size_reads": null
+    },
+    {
+     "name": "living beside it (homes next to the forest)",
+     "visible": false,
+     "reads_as": "none",
+     "size_reads": null
+    }
+   ],
+   "he_does": "holds a phone up at chest height and stands",
+   "problems": [
+    "The crew members have box-shaped heads and read as robots or something silly, not firefighters.",
+    "The phone screen is tiny and shows an abstract blob. It never shows a hot spot in the snow, so 'heat camera' doesn't read.",
+    "Nobody hunts anything. No camera points at the ground and no hidden fire is found.",
+    "The last shot doesn't show the answer or payoff: there's no fire under snow and no house next to the forest for the closing question.",
+    "Data just stands holding a phone, and the frame is static and dark.",
+    "forest burning under snow (the hidden fire being hunted): not visible",
+    "living beside it (homes next to the forest): not visible"
+   ],
+   "fix": "Night shot with a human crew in red jackets and helmets sweeping a handheld thermal camera over a plain white snowfield. Cut to the camera's screen filling a third of the frame: a bright orange-white hot spot glows under the snow. A crew member jabs a shovel down there and smoke and embers puff up. Data, in the foreground, points from the hot spot to a lit cabin window a few metres away at the forest edge as he asks the question.",
+   "line": "Crews now hunt them all winter with heat cameras. Would you live beside a forest burning under snow?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 2,
+ "repeats": [
+  {
+   "what": "Smoke columns or a fire wall rising behind the scene as the main reveal",
+   "shots": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "what": "Data stands still and reacts or holds an unused prop while the event happens without him",
+   "shots": [
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "what": "An orange glow appearing in dark ground as the hidden-fire reveal",
+   "shots": [
+    1,
+    4
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 2,
+   "why": "Data is tiny in a wide, empty dusk landscape while smoke slowly multiplies far away. Nothing happens close to the camera."
+  },
+  {
+   "shot": 4,
+   "why": "A static diagram block where the only change is a small orange smear fading in, and Data stands still."
+  },
+  {
+   "shot": 5,
+   "why": "Data holds a phone in a dark camp. No fire is found and nothing moves except the camera pulling back."
+  }
+ ],
+ "repeat_fix": "Shot 1 keeps the dig-and-burst. Shot 2 drops the smoke-on-the-horizon reveal for a labelled tally board flipping from 1 to 4 next to two side-by-side hillside panels. Shot 3 shows flames bursting up through slushy melting snow beside a FORT NELSON sign, then a jammed evacuation line. Shot 4 stays a cutaway but adds the sun baking the peat and a thermometer going red, with no smoke. Shot 5 has crew members using a thermal camera to find a hot spot under the snow, then dig it up, with Data pointing to a cabin nearby, so he acts instead of standing.",
+ "one_line": "The storyboard has the right beats, but key claims never show. The fire is a dust puff, the four-versus-one count shows six or seven columns with nothing to compare, the town and the melting snow are missing, Data grins through the evacuation, the crew look like robots, and the ending never shows a fire under snow.",
+ "shots_hash": "7443a113f7400817",
+ "round": 3,
+ "rev": "3",
+ "sha": "e843d58d343c0ea454548ce0ff7e33091388f975"
+}

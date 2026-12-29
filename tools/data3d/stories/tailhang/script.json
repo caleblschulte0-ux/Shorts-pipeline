@@ -1,0 +1,147 @@
+{
+ "slug": "tailhang",
+ "pipeline": "daily",
+ "title": "A Skydiver Got Stuck on the Plane's Tail 15,000 Feet Up",
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-02 (second of the day, after the operator's notes on fakecall). The Tully, Queensland skydiving incident of 20 September 2025 (ATSB report December 2025). Topic from the stranger's pick (daily/picks/2026-12-03.pick.json, first), pitched as five different pictures. Built places only. Data plays the skydiver.",
+ "pick": {
+  "date": "2026-12-03",
+  "id": "skydiver_on_the_tail",
+  "why": "A man hanging off a plane's tail is a picture you have to see, and every one of the five pictures moves the story forward to a payoff.",
+  "why_not_first": ""
+ },
+ "lines": [
+  "A skydiver's parachute snagged on the plane's tail nearly three miles up and left the jumper hanging underneath.",
+  "But nobody pulled it: the spare chute's handle caught on the wing on the way out, and it wrapped around the tail.",
+  "So the plane pitched up and slowed, and thirteen other jumpers leapt out past the one left hanging.",
+  "But the skydiver was carrying a small hook knife, and cut through eleven lines with it in fifty seconds.",
+  "So the skydiver fell free and landed safely, and that knife is not even required gear. Would you jump without one?"
+ ],
+ "links": [
+  "but",
+  "so",
+  "but",
+  "so"
+ ],
+ "sources": [
+  {
+   "claim": "the plane was at 15,000 feet, nearly three miles up, with seventeen parachutists aboard",
+   "says": "stranding them at 15,000 feet.",
+   "url": "https://www.nbcnews.com/world/australia/skydiver-suspended-15000-feet-parachute-gets-snagged-planes-tail-rcna248785",
+   "publisher": "NBC News",
+   "year": 2025
+  },
+  {
+   "claim": "the reserve chute opened by accident when its handle caught on the wing flap as the first skydiver went out",
+   "says": "got caught on the plane's flap over the wing, prompting the chute to deploy inadvertently",
+   "url": "https://www.nbcnews.com/world/australia/skydiver-suspended-15000-feet-parachute-gets-snagged-planes-tail-rcna248785",
+   "publisher": "NBC News",
+   "year": 2025
+  },
+  {
+   "claim": "the chute wrapped around the tail and left the skydiver hanging",
+   "says": "the chute became wrapped around it, leaving the skydiver suspended.",
+   "url": "https://www.nbcnews.com/world/australia/skydiver-suspended-15000-feet-parachute-gets-snagged-planes-tail-rcna248785",
+   "publisher": "NBC News",
+   "year": 2025
+  },
+  {
+   "claim": "the reserve chute was orange and the jumper was flung backwards",
+   "says": "The jumper was flung backwards - their legs striking the aircraft - as the orange reserve parachute wrapped itself around the plane's tail.",
+   "url": "https://www.rnz.co.nz/news/top/581579/skydiver-survives-plane-tail-dangling-incident-in-australia",
+   "publisher": "RNZ",
+   "year": 2025
+  },
+  {
+   "claim": "the plane pitched up and lost speed",
+   "says": "felt the aircraft suddenly pitch up, and noticed the airspeed rapidly decreasing.",
+   "url": "https://www.nbcnews.com/world/australia/skydiver-suspended-15000-feet-parachute-gets-snagged-planes-tail-rcna248785",
+   "publisher": "NBC News",
+   "year": 2025
+  },
+  {
+   "claim": "thirteen other parachutists left the plane",
+   "says": "Thirteen other parachutists exited the plane in quick succession, while two remained in the doorway.",
+   "url": "https://www.nbcnews.com/world/australia/skydiver-suspended-15000-feet-parachute-gets-snagged-planes-tail-rcna248785",
+   "publisher": "NBC News",
+   "year": 2025
+  },
+  {
+   "claim": "the skydiver cut eleven lines with a hook knife, which is not required equipment, in about fifty seconds",
+   "says": "used a hook knife — which is not mandatory equipment — to cut through 11 ropes connected to the chute",
+   "url": "https://www.nbcnews.com/world/australia/skydiver-suspended-15000-feet-parachute-gets-snagged-planes-tail-rcna248785",
+   "publisher": "NBC News",
+   "year": 2025
+  },
+  {
+   "claim": "it took about fifty seconds",
+   "says": "enabling it to tear free in about 50 seconds.",
+   "url": "https://www.nbcnews.com/world/australia/skydiver-suspended-15000-feet-parachute-gets-snagged-planes-tail-rcna248785",
+   "publisher": "NBC News",
+   "year": 2025
+  },
+  {
+   "claim": "everyone landed safely and the plane landed too",
+   "says": "All parachutists landed safely",
+   "url": "https://www.nbcnews.com/world/australia/skydiver-suspended-15000-feet-parachute-gets-snagged-planes-tail-rcna248785",
+   "publisher": "NBC News",
+   "year": 2025
+  },
+  {
+   "claim": "the pilot landed the damaged plane",
+   "says": "the pilot had limited control of the plane, issuing a mayday distress call, but managed to safely land the plane.",
+   "url": "https://www.rnz.co.nz/news/top/581579/skydiver-survives-plane-tail-dangling-incident-in-australia",
+   "publisher": "RNZ",
+   "year": 2025
+  },
+  {
+   "claim": "a hook knife is not a regulatory requirement",
+   "says": "Carrying a hook knife — although it is not a regulatory requirement — could be lifesaving",
+   "url": "https://www.nbcnews.com/world/australia/skydiver-suspended-15000-feet-parachute-gets-snagged-planes-tail-rcna248785",
+   "publisher": "NBC News",
+   "year": 2025
+  }
+ ],
+ "sets": [
+  "tail_over_the_fields",
+  "jump_door_side",
+  "stalling_plane_wide_sky",
+  "knife_on_the_lines",
+  "grass_airstrip"
+ ],
+ "sets_why": "the accident in five different pictures: hanging under the tail, the side of the plane at the jump door where it went wrong, the whole plane nose up with jumpers pouring out, close on the knife and the lines, and the grass airstrip where both came down",
+ "beats": [
+  "he hangs under the plane's tail by an orange chute wrapped around it, clouds far below",
+  "at the open jump door a red handle catches the wing flap, an orange chute bursts out and the tail slams in beside him",
+  "seen wide, the whole plane tips nose up and thirteen jumpers pour out of the door and fall past him",
+  "close up he saws through the lines with a small hook knife and they whip away one by one until he drops",
+  "on a grass airstrip his blue canopy settles behind him, the plane lands with an orange rag on its tail, and he holds up the little knife"
+ ],
+ "world": {
+  "logline": "A skydiver's spare chute opens by accident on the way out, wraps the plane's tail and leaves the jumper hanging nearly three miles up, until a small knife nobody is required to carry cuts them free.",
+  "hero": "Data as the skydiver",
+  "place": "a jump plane over Tully, Queensland, and the grass airstrip under it"
+ },
+ "draft_windows": [
+  [
+   0,
+   6.6
+  ],
+  [
+   6.6,
+   13.8
+  ],
+  [
+   13.8,
+   19.6
+  ],
+  [
+   19.6,
+   26.8
+  ],
+  [
+   26.8,
+   33.6
+  ]
+ ]
+}

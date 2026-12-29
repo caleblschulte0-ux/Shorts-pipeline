@@ -1,0 +1,151 @@
+{
+ "slug": "hotlake",
+ "pipeline": "daily",
+ "title": "How an Amazon Lake Got Hot Enough to Cook Its Dolphins",
+ "hook_text": "THIS LAKE COOKED ITS DOLPHINS",
+ "cold_open_shot": 2,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-17 (05:17Z run). Second in the stranger's order from the first 2026-12-16 batch (the first, salt_lake_poison_dust, is made). Facts: UC Santa Barbara news, 6 Nov 2025, on the Science paper led by Ayan Fleischmann (Mamiraua Institute): Lake Tefe water column over 40 C (104 F) in Sept-Oct 2023; surface area down about 75%, 379 to 95 square km; most of what remained under half a metre deep; more than 200 dolphins died; four factors: intense sun, turbid water, low volume, and above all lack of wind ('like a child blowing on a bowl of soup'); 24 Amazon lakes warming 0.6 C a decade 1990-2023; another extreme drought in 2024. Checked 2026-12-17. Most like yellowstone/icelake on the scoreboard (a real place doing something violent, with a clear why).",
+ "pick": {
+  "date": "2026-12-16",
+  "id": "amazon_hot_lake",
+  "why": "Dolphins cooked in a lake is shocking and rare with a clear why, but it is far from the viewer's life and pictures 3 and 4 are abstract.",
+  "why_not_first": "the first in the order, salt_lake_poison_dust, is already made (saltdust); this is the next in the stranger's order, with pictures 3 and 4 restaged as things you can watch: a capybara soaking in the knee-deep water, and a fan switched off over the lake"
+ },
+ "brief": {
+  "belief": "a lake in the rainforest is too big and too wet to overheat",
+  "surprise": "a drought left it knee deep and muddy, the sun heated it past hot-tub temperature, and the thing that finished it was the wind stopping",
+  "question": "how does a whole lake get hotter than a hot tub?",
+  "payoff": "wind cools a lake like blowing on soup; with shallow muddy water, hard sun and still air the lake cooked, and it is happening more often",
+  "payoff_line": 4,
+  "hooks": [
+   "An Amazon lake got so hot it cooked its own dolphins.",
+   "A lake in Brazil turned into a hot tub and killed two hundred dolphins.",
+   "The Amazon's pink dolphins were boiled alive by their own lake.",
+   "Scientists found a rainforest lake hotter than a jacuzzi.",
+   "This lake hit a hundred and four degrees, and the dolphins had nowhere to go."
+  ],
+  "hook_pick": "the first: it names the place, the animal and the shock in ten words and leaves how for the middle"
+ },
+ "learns": [
+  "an Amazon lake overheated and killed its dolphins",
+  "in the 2023 drought Lake Tefe lost three quarters of its area and dead dolphins lined its shores",
+  "the water left was knee deep and muddy, and the sun heated it hotter than a hot tub",
+  "the biggest cause was still air, because wind cools a lake",
+  "the drought came back the next fall and the lake overheated again"
+ ],
+ "lines": [
+  "An Amazon lake got so hot it cooked its own dolphins.",
+  "In the fall of 2023, a drought drained three quarters of Brazil's Lake Tefé, and scientists found dead dolphins all along its shores.",
+  "The water left was only knee deep and muddy, so the sun cooked it hotter than a hot tub.",
+  "The sun wasn't the real killer, though. Wind cools a lake like blowing on hot soup, and that fall the wind stopped.",
+  "The next fall the drought came back, and the lake cooked again. So when the wind stops next time, who saves the dolphins?"
+ ],
+ "links": [
+  "so",
+  "so",
+  "but",
+  "so"
+ ],
+ "context": {
+  "who": "scientists",
+  "what": "an Amazon lake",
+  "when": "the fall of 2023",
+  "where": "Brazil's Lake Tefé",
+  "why": "that fall the wind stopped"
+ },
+ "data": {
+  "finding": "In September and October 2023 the water of Lake Tefe passed 40 C (104 F) after drought cut its area by about 75%; more than 200 river dolphins died, and 24 Amazon lakes have warmed about 0.6 C a decade since 1990 (Science, November 2025).",
+  "source": "https://news.ucsb.edu/2025/022213/hotter-your-average-spa-rising-temps-amazon-lakes-sound-alarm-over-climate-change"
+ },
+ "sources": [
+  {
+   "url": "https://news.ucsb.edu/2025/022213/hotter-your-average-spa-rising-temps-amazon-lakes-sound-alarm-over-climate-change",
+   "says": "Between September and October, afternoon temperatures in the lake's water column reached over 40° Celsius (104º Fahrenheit)."
+  },
+  {
+   "url": "https://news.ucsb.edu/2025/022213/hotter-your-average-spa-rising-temps-amazon-lakes-sound-alarm-over-climate-change",
+   "says": "its surface area was reduced by about 75%, shrinking from 379 km² to just 95 km². Most of the remaining area became shallow water less than half a meter deep."
+  },
+  {
+   "url": "https://news.ucsb.edu/2025/022213/hotter-your-average-spa-rising-temps-amazon-lakes-sound-alarm-over-climate-change",
+   "says": "more than 200 dolphins that perished in Lake Tefé during the unprecedented 2023 drought and a heat wave"
+  },
+  {
+   "url": "https://news.ucsb.edu/2025/022213/hotter-your-average-spa-rising-temps-amazon-lakes-sound-alarm-over-climate-change",
+   "says": "Intense solar radiation — aggravated by low cloud cover — warmed the water like a heating lamp each day. since the water was more turbid than normal, it absorbed more heat than usual"
+  },
+  {
+   "url": "https://news.ucsb.edu/2025/022213/hotter-your-average-spa-rising-temps-amazon-lakes-sound-alarm-over-climate-change",
+   "says": "the results imply that the low water levels and increased air temperature were less decisive factors than the lack of wind. Wind can cool bodies of water like a child blowing on a bowl of soup."
+  },
+  {
+   "url": "https://news.ucsb.edu/2025/022213/hotter-your-average-spa-rising-temps-amazon-lakes-sound-alarm-over-climate-change",
+   "says": "According to satellite measurements of 24 Amazonian lakes between 1990 and 2023, temperatures have increased by 0.6° C (1.1º F) per decade, on average. In 2024, the Amazon suffered another extreme drought that raised lake temperatures to alarming levels."
+  }
+ ],
+ "sets": [
+  "tefe_shore_thermometer_dolphins",
+  "shrunken_lake_stranded_canoe",
+  "knee_deep_shallows_capybara_soak",
+  "still_shore_fan_and_flag",
+  "dusk_shore_ice_bucket_dolphin"
+ ],
+ "sets_why": "the steaming brown shore of Lake Tefe where a dolphin floats beside the mud spit and Data plunges a giant thermometer into the bubbling water, the shrunken lake where the water drains away down a gauge post and dolphins lie along the cracked mud by a stranded canoe, the knee-deep shallows under a hard noon sun where a capybara soaks like it is a hot tub while he wades in, a windless shore where he switches off a fan and the flag drops and the steam closes back over the lake, and the shore at dusk where he tips a bucket of ice into the lake and a dolphin spits it back at him",
+ "world": {
+  "logline": "Data is a river scientist on Brazil's Lake Tefe in the 2023 drought: he pulls a thermometer out of steaming water as dolphins circle, hauls his canoe over mud the lake left behind, sounds knee-deep water beside a capybara soaking like it is a hot tub, switches off the only wind over the lake, and tips ice into it at dusk until a dolphin spits it back",
+  "place": "Lake Tefé, a brown floodplain lake in the Amazon rainforest of Brazil",
+  "hero": "Data as a river scientist: he measures the lake's heat and depth",
+  "goal": "show how a rainforest lake got hot enough to kill its dolphins",
+  "time": "the fall of 2023, the dry season",
+  "weather": "hard sun, no clouds, no wind, steam on the water",
+  "path": [
+   "tefe_shore_thermometer_dolphins",
+   "shrunken_lake_stranded_canoe",
+   "knee_deep_shallows_capybara_soak",
+   "still_shore_fan_and_flag",
+   "dusk_shore_ice_bucket_dolphin"
+  ],
+  "continuity": {
+   "the steam": "the same white steam on the brown water in shots 1, 3, 4 and 5",
+   "the dolphins": "the same pink river dolphins in shots 1, 2 and 5",
+   "the brown water": "the same muddy brown lake water in every shot"
+  }
+ },
+ "score": [
+  "danger",
+  "dread",
+  "curiosity",
+  "unease",
+  "wonder"
+ ],
+ "draft_windows": [
+  [
+   0,
+   4.2
+  ],
+  [
+   4.2,
+   11.6
+  ],
+  [
+   11.6,
+   19.6
+  ],
+  [
+   19.6,
+   27.0
+  ],
+  [
+   27.0,
+   34.5
+  ]
+ ],
+ "storyboard": [
+  "On a mud spit in the steaming brown lake he plunges a giant thermometer into the bubbling water and its red column shoots up while a pink dolphin floats on its side right beside him.",
+  "Where the lake has drained away down a tall gauge post he walks over cracked mud to pink dolphins lying dead all along the shore.",
+  "He wades into the brown water under a hard sun and it only comes up his legs, while a capybara soaks in the steam beside him with a rubber duck on its head.",
+  "On a windless shore he switches off a fan: the flag drops and the steam closes back over the brown water.",
+  "At dusk he tips a bucket of ice into the steaming brown water and one of the dolphins surfaces and spits it back at him."
+ ]
+}

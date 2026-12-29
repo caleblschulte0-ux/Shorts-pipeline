@@ -1,0 +1,82 @@
+{
+ "retell": "A man in an Alaskan village is watching his house sink because the always-frozen ground under it is thawing into mush, and he can't even jack it back up because the jack sinks too.",
+ "twist": "The obvious fix fails: when Wilson jacks the house up, the jack sinks into the same mush.",
+ "payoff": "Yes. The title asks why houses are sinking and line 1 shows one going down; line 4 gives the cause (the frozen ground thaws, its ice drains off, mush is left) and line 5 turns it into a trap, since there is nothing solid left to push on. It stops at the trap rather than saying how it ends for Wilson.",
+ "chain": "Mostly tight: 2 shows how bad 1 is, 4 turns against 3, 5 happens because of 4. Line 3 steps back from the house to the ground, but it sets up line 4 and is not a stray fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A small wooden house on open tundra tilted hard, one side sunk well into the ground, Wilson standing by the high side",
+  "From inside a tilted kitchen, the window sits at ground level and a neighbour's knees and boots walk past it",
+  "A cutaway under a row of village houses: solid ice-hard ground, a pickaxe bouncing off it",
+  "The same cutaway thawing: ice in the soil melts, water runs off, the ground slumps into wet mud and the house drops",
+  "Wilson cranks a jack under the low corner and the jack drives down into the mud while the house stays put"
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "Wilson Twitchell, a homeowner in the village of Kasigluk",
+  "what": "His house is sinking one side first, and jacking it up fails because the jack sinks too",
+  "when": "Now; it was already very low two years ago",
+  "where": "Kasigluk, Alaska",
+  "why": "Alaska is warming, so the ground that stayed frozen all year is thawing, its ice drains off and it turns to mush"
+ },
+ "learned": "Ground that stays frozen all year holds buildings up like rock, but when it thaws the ice in it melts and drains away and leaves mush that can't hold a house or even a jack. The lines give no number for it.",
+ "loop": "Why is Wilson's house sinking into the ground?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 79,
+ "pass": true,
+ "problems": [
+  "Line 2's knees image takes a beat to decode by ear: it never says the view is from inside the kitchen looking out.",
+  "Line 2 describes two years ago and never says how low the house is now, so the sinking does not visibly escalate.",
+  "The title says houses, plural, but only Wilson's is shown; nothing says how many others are sinking.",
+  "No measured number and no source: how much Alaska has warmed or how far the house has dropped is left out.",
+  "Line 4 packs warming, thawing, melting, draining and mush into one beat."
+ ],
+ "scores": [
+  78,
+  79,
+  80
+ ],
+ "panel": [
+  {
+   "score": 78,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why is Wilson's house sinking into the ground?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 79,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why is Wilson's house sinking into the ground?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why is Wilson's house sinking into the ground?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "a51e3ba8927f82d0"
+}

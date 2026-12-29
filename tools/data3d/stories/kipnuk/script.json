@@ -1,0 +1,145 @@
+{
+ "slug": "kipnuk",
+ "pipeline": "daily",
+ "title": "A Storm Floated an Alaska Village's Houses Away",
+ "hook_text": "A STORM FLOATED THEIR HOUSES AWAY",
+ "cold_open_shot": 4,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-11 (the 23:17 Central run). The stranger's 2026-12-11 ranking put kipnuk_houses alone in its order. Facts from Alaska Public Media (Eric Stone, 22 Oct 2025) and Rick Thoman (UAF) in The Conversation via PBS NewsHour (18 Oct 2025).",
+ "pick": {
+  "date": "2026-12-11",
+  "id": "kipnuk_houses",
+  "why": "the stranger: a house floating across the tundra is a great picture and the permafrost why is solid",
+  "why_not_first": ""
+ },
+ "lines": [
+  "A storm in Alaska floated whole houses away, some with families still inside.",
+  "In October 2025, the tail end of Typhoon Halong slammed into Kipnuk, a tiny village in western Alaska.",
+  "Its winds shoved the sea six and a half feet above high tide, higher than a front door.",
+  "And the frozen ground there is thawing and sinking, so the sea just kept going, for miles.",
+  "Rescuers pulled people out of drifting homes, and military helicopters flew the village out. Would you go back?"
+ ],
+ "links": [
+  "so",
+  "so",
+  "but",
+  "so"
+ ],
+ "context": {
+  "who": "families",
+  "what": "floated whole houses away",
+  "when": "In October 2025",
+  "where": "Kipnuk, a tiny village in western Alaska",
+  "why": "the frozen ground there is thawing and sinking"
+ },
+ "data": {
+  "finding": "the remnants of Typhoon Halong pushed seawater more than six and a half feet above the normal high tide line at Kipnuk on 12 October 2025, and the state estimates 90% of the village's structures were destroyed; some homes were deposited miles away (Alaska Public Media)",
+  "source": "https://alaskapublic.org/2025-western-alaska-storm/2025-10-22/we-got-hope-the-few-who-remain-in-storm-ravaged-kipnuk-race-to-rebuild"
+ },
+ "sources": [
+  {
+   "claim": "houses floated away, some with families inside",
+   "says": "The water pushed homes off their foundations and set some afloat with people inside, officials said.",
+   "url": "https://www.pbs.org/newshour/nation/why-recovery-will-be-tough-for-alaskas-villages-flooded-by-an-unusually-powerful-storm",
+   "publisher": "PBS NewsHour / The Conversation (Rick Thoman, University of Alaska Fairbanks, 18 October 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "October 2025, the remains of Typhoon Halong hit Kipnuk",
+   "says": "A week earlier, on Sunday, Oct. 12, Kipnuk endured the worst storm anyone can remember.",
+   "url": "https://alaskapublic.org/2025-western-alaska-storm/2025-10-22/we-got-hope-the-few-who-remain-in-storm-ravaged-kipnuk-race-to-rebuild",
+   "publisher": "Alaska Public Media (Eric Stone, 22 October 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "Halong's surge in a western Alaska village",
+   "says": "In this village, four miles from the Bering Sea on the east bank of the Kugkaktlik River, Halong's high winds and storm surge left a catastrophe.",
+   "url": "https://alaskapublic.org/2025-western-alaska-storm/2025-10-22/we-got-hope-the-few-who-remain-in-storm-ravaged-kipnuk-race-to-rebuild",
+   "publisher": "Alaska Public Media (Eric Stone, 22 October 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "Halong's winds shoved the sea above high tide",
+   "says": "Halong's hurricane-force winds pushed seawater more than six and a half feet above the normal high tide line.",
+   "url": "https://alaskapublic.org/2025-western-alaska-storm/2025-10-22/we-got-hope-the-few-who-remain-in-storm-ravaged-kipnuk-race-to-rebuild",
+   "publisher": "Alaska Public Media (Eric Stone, 22 October 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "frozen ground thawing and sinking",
+   "says": "Permafrost is also thawing, land is subsiding, and sea-level rise is adding to the risk.",
+   "url": "https://www.pbs.org/newshour/nation/why-recovery-will-be-tough-for-alaskas-villages-flooded-by-an-unusually-powerful-storm",
+   "publisher": "PBS NewsHour / The Conversation (Rick Thoman, University of Alaska Fairbanks, 18 October 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "homes drifted miles",
+   "says": "It lifted homes off their foundations and deposited some of them miles away.",
+   "url": "https://alaskapublic.org/2025-western-alaska-storm/2025-10-22/we-got-hope-the-few-who-remain-in-storm-ravaged-kipnuk-race-to-rebuild",
+   "publisher": "Alaska Public Media (Eric Stone, 22 October 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "most families left on military helicopters",
+   "says": "Most of Kipnuk's residents evacuated on military helicopters in the days after the storm.",
+   "url": "https://alaskapublic.org/2025-western-alaska-storm/2025-10-22/we-got-hope-the-few-who-remain-in-storm-ravaged-kipnuk-race-to-rebuild",
+   "publisher": "Alaska Public Media (Eric Stone, 22 October 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "rescuers pulled people out of drifting homes",
+   "says": "More than 50 people had to be rescued in Kipnuk and Kwigillingok",
+   "url": "https://www.pbs.org/newshour/nation/why-recovery-will-be-tough-for-alaskas-villages-flooded-by-an-unusually-powerful-storm",
+   "publisher": "PBS NewsHour / The Conversation (Rick Thoman, University of Alaska Fairbanks, 18 October 2025)",
+   "year": 2025
+  }
+ ],
+ "sets": [
+  "kipnuk_flooded_boardwalk_house_afloat",
+  "storm_porch_boarding_window",
+  "bering_sea_steaming_tide_staff",
+  "flat_tundra_surge_sinking_ground",
+  "evacuation_helicopter_pad"
+ ],
+ "sets_why": "a flooded village of houses on posts with a plank boardwalk at storm light, a house porch at dusk in driving wind, a steaming grey-green sea beside a pier with a tall tide staff under a towering storm cloud, flat brown tundra to the horizon under a low sun as a sheet of sea races across it, and a gravel airstrip pad at morning with a grey military helicopter: five different grounds, skies and lights",
+ "world": {
+  "logline": "In a flooded village a house lifts off its posts and floats past Data on the boardwalk; on a porch he hammers a board over a window as the storm hits; on a pier he plunges a thermometer into a steaming warm sea while it climbs the tide staff past the high-tide mark; on flat tundra he drives a stake that sinks into the thawed mush as the sea races in across the plain; on the airstrip he carries a family's suitcase to a military helicopter that lifts off",
+  "place": "Kipnuk, a village of houses on posts on the flat tundra of western Alaska, near the Bering Sea",
+  "hero": "Data as the village helper in the storm: watches a house float off, is hit by the storm, sounds the siren as the sea climbs, tests the thawing ground, loads a family's suitcase for the helicopter.",
+  "goal": "show why an Alaska village's houses floated away",
+  "time": "October 2025",
+  "weather": "storm, then a grey morning after",
+  "path": [
+   "kipnuk_flooded_boardwalk_house_afloat",
+   "storm_porch_boarding_window",
+   "bering_sea_steaming_tide_staff",
+   "flat_tundra_surge_sinking_ground",
+   "evacuation_helicopter_pad"
+  ],
+  "continuity": {
+   "the village": "small wooden houses on posts, seen in the flooded village (shot 1) and the storm street (shot 2)"
+  }
+ },
+ "draft_windows": [
+  [
+   0,
+   4.6
+  ],
+  [
+   4.6,
+   11.0
+  ],
+  [
+   11.0,
+   17.4
+  ],
+  [
+   17.4,
+   23.6
+  ],
+  [
+   23.6,
+   30.0
+  ]
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "date": "2026-12-08",
+ "note": "Second batch of 2026-12-08 (the first batch's order held only vibrio_north and dengue_la, both now made). Carried over unchanged: orange_rivers, iceland_mosquitoes, hurricane_melissa, texas_flood, turbulence_worse, myopia_kids, cities_sinking, glacier_village. New: sargassum_blob (most like the superfungus/vibrio shorts, a threat on the viewer's own beach, not yet scored) and jellyfish_reactor (most like lightning, STALLED 1045, a strange true event). None is most like a FLOP (lava walls, checkout, jet flip).",
+ "candidates": [
+  {
+   "id": "iceland_mosquitoes",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "Iceland had zero mosquitoes. Until this October.",
+   "story": "Iceland was one of the last places on Earth with no mosquitoes, too cold for them to finish their life cycle. In October 2025 a man in Kjos who sets wine-soaked ropes to catch moths found three Culiseta annulata mosquitoes on them, and scientists said a warming climate plus freight let them in.",
+   "seen": "a man with a torch finding mosquitoes on a wine-soaked rope in a dark Icelandic garden",
+   "question": "How did mosquitoes finally reach Iceland?",
+   "data": {
+    "finding": "three Culiseta annulata mosquitoes, the first ever found in Iceland's natural environment, confirmed by the Natural Science Institute of Iceland in October 2025",
+    "publisher": "NPR",
+    "url": "https://www.npr.org/2025/10/22/nx-s1-5582748/iceland-mosquitoes-first-time"
+   },
+   "w5": {
+    "who": "Bjorn Hjaltason, an insect watcher in Kjos",
+    "what": "found the first mosquitoes ever caught in Iceland",
+    "when": "October 2025",
+    "where": "Kjos, north of Reykjavik, Iceland",
+    "why": "a warmer climate lets cold-hardy mosquitoes survive, and freight brings them in"
+   },
+   "sources": [
+    "https://www.npr.org/2025/10/22/nx-s1-5582748/iceland-mosquitoes-first-time",
+    "https://www.dawn.com/news/1950496",
+    "https://unric.org/en/the-last-mosquito-free-bastion-has-fallen/"
+   ],
+   "beats": [
+    "a wine-soaked rope swinging in a dark garden",
+    "a mosquito lands on it",
+    "a cargo ship unloads containers in a cold harbour",
+    "the ice-cold pond that used to freeze them out thaws",
+    "the mosquito map of the world with Iceland going dark"
+   ]
+  },
+  {
+   "id": "orange_rivers",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Alaska's clear rivers are turning rust orange.",
+   "story": "Park scientists found more than 75 streams in Alaska's Brooks Range that ran clear a decade ago now run orange; thawing permafrost exposes iron-bearing rock, and in 2025 researchers found some of these wild streams more acidic and metal-laden than drainage from metal mines, killing fish people rely on.",
+   "seen": "a crystal-clear mountain river turning bright orange around a fisherman's boots",
+   "question": "Why are Alaska's rivers turning orange?",
+   "data": {
+    "finding": "more than 75 Brooks Range streams turned from clear to orange in about a decade as thawing permafrost releases iron and metals",
+    "publisher": "US National Park Service",
+    "url": "https://www.nps.gov/articles/000/new-research-shows-why-arctic-streams-are-turning-orange.htm"
+   },
+   "w5": {
+    "who": "National Park Service and university scientists, and the villages that fish these rivers",
+    "what": "clear rivers turning rust orange and toxic to fish",
+    "when": "found 2024, measured worse in 2025",
+    "where": "the Brooks Range, Alaska",
+    "why": "thawing permafrost exposes iron sulfide rock to air and water"
+   },
+   "sources": [
+    "https://www.nps.gov/articles/000/new-research-shows-why-arctic-streams-are-turning-orange.htm",
+    "https://www.ucdavis.edu/climate/news/alaskas-rusting-waters-pristine-rivers-and-streams-turning-orange",
+    "https://www.nationalgeographic.com/environment/article/alaska-orange-rivers-rusting"
+   ],
+   "beats": [
+    "a clear river runs orange round his boots",
+    "the frozen ground under the tundra cracks and slumps as it thaws",
+    "rock inside rusts like an old nail",
+    "orange water pours into the main river",
+    "a fish net comes up empty"
+   ]
+  },
+  {
+   "id": "hurricane_melissa",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "A hurricane plane measured a 252 mile an hour gust.",
+   "story": "On 27-28 October 2025 Hurricane Melissa blew up over the hottest water in the Caribbean, gaining more than 58 mph in a day, and hit Jamaica at 185 mph, tying the strongest Atlantic landfall ever. A NOAA Hurricane Hunter crew dropped a sensor into it that clocked a 252 mph gust, the strongest ever measured by one; warmer, deeper ocean heat is the fuel.",
+   "seen": "a hurricane hunter plane bucking inside the eyewall as a sensor drops into the storm",
+   "question": "Why do hurricanes now blow up overnight?",
+   "data": {
+    "finding": "a dropsonde measured a 252 mph gust in Hurricane Melissa, the strongest ever recorded by a dropsonde; it struck Jamaica at 185 mph sustained",
+    "publisher": "Scientific American (NSF NCAR verification)",
+    "url": "https://scientificamerican.com/article/hurricane-melissas-252-mph-gust-sets-new-wind-record"
+   },
+   "w5": {
+    "who": "NOAA Hurricane Hunter crews and the people of Jamaica",
+    "what": "Hurricane Melissa exploded to Category 5 and set a wind record",
+    "when": "27-28 October 2025",
+    "where": "the Caribbean Sea and southwest Jamaica",
+    "why": "unusually hot, deep ocean water fed it"
+   },
+   "sources": [
+    "https://scientificamerican.com/article/hurricane-melissas-252-mph-gust-sets-new-wind-record",
+    "https://www.foxweather.com/extreme-weather/hurricane-melissa-registers-unearthly-252-mph-wind-reading",
+    "https://news.miami.edu/stories/2025/11/how-hurricane-melissa-exploded-into-a-monster.html"
+   ],
+   "beats": [
+    "inside a bucking hurricane plane, he drops the sensor tube",
+    "the sensor falls through the screaming eyewall",
+    "the storm sucks heat out of bath-hot ocean water and spins faster",
+    "palm trees and roofs tear loose on the Jamaican coast",
+    "a ruined street after the eye passes"
+   ]
+  },
+  {
+   "id": "texas_flood",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "A Texas river rose 26 feet in 45 minutes.",
+   "story": "Before dawn on 4 July 2025 a storm stalled over Texas Hill Country and dumped months of rain in hours on drought-hardened ground; the Guadalupe River rose 26 feet in 45 minutes and swept through riverside camps and homes. Hotter air holds more water, so storms like it now wring out more rain at once.",
+   "seen": "a calm river becoming a brown wall of water over a cabin porch in the dark",
+   "question": "Why are rainstorms getting so much heavier?",
+   "data": {
+    "finding": "the Guadalupe River rose 26 feet in 45 minutes on 4 July 2025",
+    "publisher": "Scientific American",
+    "url": "https://www.scientificamerican.com/article/why-did-texas-flash-flood-waters-rise-so-quickly/"
+   },
+   "w5": {
+    "who": "families and campers along the Guadalupe River",
+    "what": "a flash flood rose faster than anyone could flee",
+    "when": "4 July 2025",
+    "where": "Kerr County, Texas Hill Country",
+    "why": "a stalled storm full of tropical moisture over hard, dry ground"
+   },
+   "sources": [
+    "https://www.scientificamerican.com/article/why-did-texas-flash-flood-waters-rise-so-quickly/",
+    "https://www.npr.org/2025/07/08/g-s1-76471/guadalupe-river-texas-flood-map",
+    "https://www.cbsnews.com/texas/news/why-guadalupe-river-rises-so-fast-texas-hill-country-flash-floods/"
+   ],
+   "beats": [
+    "rain hammers a tin roof at night",
+    "rain bounces off rock-hard dry ground instead of soaking in",
+    "the river gauge pole goes under as water climbs",
+    "a wall of water tears through riverside trees",
+    "he climbs to a high branch above the flood"
+   ]
+  },
+  {
+   "id": "turbulence_worse",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Nine people hurt, and the sky looked perfect.",
+   "story": "On 9 October 2026 an Avianca jet from Medellin to New York hit severe turbulence in clear sky; nine people were hurt and it diverted to Miami. It is not bad luck: University of Reading scientists found severe clear-air turbulence over the North Atlantic rose 55% from 1979 to 2020, because a warmer planet makes the jet stream's winds shear harder, and clear-air turbulence is invisible to the radar pilots use.",
+   "seen": "people in a jet cabin thrown up out of their seats in perfectly clear sky",
+   "question": "Why is turbulence getting worse?",
+   "data": {
+    "finding": "severe clear-air turbulence over the North Atlantic rose 55% from 1979 to 2020",
+    "publisher": "University of Reading",
+    "url": "https://www.reading.ac.uk/news/2023/Research-News/Aviation-turbulence-strengthened-as-the-world-warmed"
+   },
+   "w5": {
+    "who": "Avianca passengers, and anyone who flies",
+    "what": "severe turbulence that hides in clear sky is rising",
+    "when": "9 October 2026; 1979 to 2020",
+    "where": "a Medellin to New York flight; the North Atlantic",
+    "why": "warmer air makes the jet stream's winds shear harder"
+   },
+   "sources": [
+    "https://www.cbsnews.com/miami/",
+    "https://www.reading.ac.uk/news/2023/Research-News/Aviation-turbulence-strengthened-as-the-world-warmed",
+    "https://news.agu.org/press-release/hazardous-clear-air-turbulence-up-55-from-1979-study-shows"
+   ],
+   "beats": [
+    "a calm cabin with a drink cart rolling",
+    "the cabin dropping and coffee flying to the ceiling",
+    "invisible layers of wind sliding past each other at cruise height",
+    "the jet stream twisting tighter over a warming ocean",
+    "a seatbelt clicking shut"
+   ]
+  },
+  {
+   "id": "myopia_kids",
+   "stake": "threat",
+   "when": 2024,
+   "hook": "One in three kids can't see far anymore.",
+   "story": "A 2024 study of five million children in 50 countries found about one in three is short-sighted, up from about one in four in 1990, and it heads for 40% by 2050: kids spend less time outdoors, and eyes that grow up indoors stretch too long.",
+   "seen": "a child's eyeball stretching into an egg shape as the faraway world goes blurry",
+   "question": "Why are so many kids becoming short-sighted?",
+   "data": {
+    "finding": "about one in three children is short-sighted, up from about one in four in 1990, heading for 40% by 2050",
+    "publisher": "British Journal of Ophthalmology via BMJ",
+    "url": "https://bmjgroup.com/8612-2"
+   },
+   "w5": {
+    "who": "children and teens",
+    "what": "short-sightedness rising",
+    "when": "1990 to 2023, study in 2024",
+    "where": "50 countries",
+    "why": "less time outdoors lets the eye grow too long"
+   },
+   "sources": [
+    "https://bmjgroup.com/8612-2",
+    "https://pubmed.ncbi.nlm.nih.gov/39317432/"
+   ],
+   "beats": [
+    "a kid squinting at a blurry board",
+    "the eyeball stretching like an egg",
+    "a kid indoors under a lamp all day",
+    "bright sunlight outside slowing the stretch",
+    "a world of kids in glasses"
+   ]
+  },
+  {
+   "id": "cities_sinking",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Every big city in America is sinking.",
+   "story": "In May 2025 Virginia Tech scientists used satellite radar on the 28 US cities with more than 600,000 people and found every one is sinking, Houston fastest; about 80% of it comes from pumping groundwater out from under the streets.",
+   "seen": "a city street cracking and tilting as the ground under it drops",
+   "question": "Why are America's biggest cities sinking?",
+   "data": {
+    "finding": "all 28 of the biggest US cities are sinking, and about 80% of it is from pumping out groundwater",
+    "publisher": "Virginia Tech",
+    "url": "https://news.vt.edu/articles/2025/05/science-nature-sinking-cities.html"
+   },
+   "w5": {
+    "who": "33 million Americans in big cities",
+    "what": "the ground sinking under cities",
+    "when": "2025 study",
+    "where": "Houston, New York, Chicago and 25 more",
+    "why": "groundwater is pumped out and the soil collapses"
+   },
+   "sources": [
+    "https://news.vt.edu/articles/2025/05/science-nature-sinking-cities.html",
+    "https://eos.org/articles/33-8-million-people-in-the-united-states-live-on-sinking-land"
+   ],
+   "beats": [
+    "a satellite sweeping radar over a city",
+    "a well pump drawing water from under the streets",
+    "the soil squeezing flat like a drained sponge",
+    "a building's walls cracking as it tilts",
+    "a flood reaching a street that used to be dry"
+   ]
+  },
+  {
+   "id": "glacier_village",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "A glacier fell on a whole Swiss village.",
+   "story": "On 28 May 2025 the Birch Glacier above Blatten, Switzerland collapsed and a river of ice and rock buried most of the village; its 300 people had been evacuated days before because geologists saw the mountain moving. Scientists link it to thawing permafrost under and around the glacier and rock piling onto it from a crumbling peak.",
+   "seen": "a wall of ice and rock pouring down a valley over a village of chalets",
+   "question": "Why are mountains in the Alps falling apart?",
+   "data": {
+    "finding": "about 90% of the village of Blatten was covered or destroyed when about 3 million cubic metres of rock and ice came down",
+    "publisher": "CBC News",
+    "url": "https://www.cbc.ca/lite/story/1.7545949"
+   },
+   "w5": {
+    "who": "the people of Blatten",
+    "what": "a glacier collapse buried their village",
+    "when": "28 May 2025",
+    "where": "Blatten, Valais, Switzerland",
+    "why": "permafrost thaw and rockfall loading on the glacier"
+   },
+   "sources": [
+    "https://www.scientificamerican.com/article/what-causes-glaciers-to-collapse-like-the-event-that-buried-a-swiss-village/",
+    "https://npr.org/2025/05/29/g-s1-69527/switzerland-village-blatten-birch-glacier-landslide-alps",
+    "https://www.swissinfo.ch/eng/climate-adaptation/unstable-slopes-and-warming-peaks-scientists-race-to-understand-blatten-collapse/90574505",
+    "https://www.cbc.ca/lite/story/1.7545949"
+   ],
+   "beats": [
+    "a chalet village under a glacier",
+    "geologists see the mountain move and everyone leaves",
+    "the glacier breaks and pours down the valley",
+    "the frozen ground that held the mountain together thawing",
+    "the river dammed behind the debris"
+   ]
+  },
+  {
+   "id": "sargassum_blob",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "A seaweed blob bigger than the US is burying beaches.",
+   "story": "In 2025 the Great Atlantic Sargassum Belt hit a record 38 million tons, stretching from West Africa to the Gulf; it washes onto Caribbean and Florida beaches in brown walls that rot and give off rotten-egg hydrogen sulfide gas, and scientists link its growth to nutrients pouring out of rivers like the Amazon and warmer water.",
+   "seen": "a turquoise Caribbean beach buried waist-deep in rotting brown seaweed",
+   "question": "Why is a giant seaweed blob getting bigger every year?",
+   "data": {
+    "finding": "the Atlantic held a record 38 million metric tons of sargassum in 2025, 40% above the previous all-time high of June 2022",
+    "publisher": "University of South Florida Optical Oceanography Lab",
+    "url": "https://www.wusf.org/environment/2026-03-21/largest-marine-bioinvasion-of-sargassum-ever-recorded-heading-to-florida-caribbean"
+   },
+   "w5": {
+    "who": "USF satellite scientists and Caribbean beach towns",
+    "what": "a record seaweed belt burying beaches",
+    "when": "summer 2025",
+    "where": "the Atlantic, from West Africa to the Caribbean and Florida",
+    "why": "extra nutrients from rivers and warmer water feed it"
+   },
+   "sources": [
+    "https://www.wusf.org/environment/2026-03-21/largest-marine-bioinvasion-of-sargassum-ever-recorded-heading-to-florida-caribbean",
+    "https://www.nationalgeographic.com/environment/article/seaweed-blob-great-atlantic-sargassum-belt-beach-threat",
+    "https://science.nasa.gov/earth/earth-observatory/sizing-up-the-sargassum-belt/",
+    "https://www.fau.edu/newsdesk/articles/sargassum-story-forty-years-data"
+   ],
+   "beats": [
+    "a beach buried in a brown wall of seaweed",
+    "the belt seen from orbit stretching across an ocean",
+    "a river mouth pouring fertilizer-green water into the sea",
+    "the rotting pile gives off rotten-egg gas",
+    "the next wave rolls in heavier"
+   ]
+  },
+  {
+   "id": "jellyfish_reactor",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "Jellyfish just shut down a nuclear power plant.",
+   "story": "On August 10 and 11, 2025, a swarm of jellyfish clogged the seawater filters of the Gravelines nuclear plant in northern France, France's biggest, and four of its six reactors shut down automatically; jellyfish around the plant have increased as the water warms, and it happened again later.",
+   "seen": "a cooling-water intake screen clogged solid with glowing jellyfish as reactor alarms go off",
+   "question": "How did jellyfish shut down a nuclear power plant?",
+   "data": {
+    "finding": "a jellyfish swarm took four of Gravelines' six reactors offline in August 2025 by clogging the filter drums that pump in cooling seawater",
+    "publisher": "Al Jazeera / EDF",
+    "url": "https://www.aljazeera.com/news/2025/8/12/swarm-of-jellyfish-forces-shutdown-at-french-nuclear-power-plant"
+   },
+   "w5": {
+    "who": "EDF's Gravelines plant crews",
+    "what": "jellyfish shut down four nuclear reactors",
+    "when": "August 10-11, 2025",
+    "where": "Gravelines, northern France",
+    "why": "warmer water lets jellyfish multiply and swarm into cooling intakes"
+   },
+   "sources": [
+    "https://www.aljazeera.com/news/2025/8/12/swarm-of-jellyfish-forces-shutdown-at-french-nuclear-power-plant",
+    "https://www.sciencealert.com/frances-largest-nuclear-plant-was-brought-to-a-halt-by-jellyfish",
+    "https://www.neimagazine.com/news/jellyfish-trigger-shutdown-at-gravelines/"
+   ],
+   "beats": [
+    "a reactor control room goes red",
+    "the intake screen clogged with jellyfish",
+    "warm water full of pulsing jellyfish",
+    "a pump drum jammed solid",
+    "the plant goes dark"
+   ]
+  }
+ ]
+}

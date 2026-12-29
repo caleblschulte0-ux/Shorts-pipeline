@@ -1,0 +1,37 @@
+{
+ "retell": "A Yellowstone hot spring blew up next to tourists in 2024. It wasn't a volcano. Minerals had sealed boiling water under the rock like a lid on a pot until the pressure burst it, and the cracks sealed back over, so in June 2026 the same spot blew again.",
+ "twist": "No volcano erupted. The blast came from plain water. Then the same spot sealed itself back up and blew again two years later.",
+ "payoff": "Yes. The title asks how it exploded, and lines 3-4 explain it: a mineral lid traps near-boiling water until the lid cracks and the water flashes to steam. Line 5 shows the cycle starting over and ends on a question to the viewer, so the danger is still there.",
+ "chain": "Strong. Line 1 is the event. Line 2 shows the damage, then turns: no volcano, just water. Line 3 explains where that water is and why it is trapped. Line 4 follows from line 3 with 'so', as the pressure breaks the lid. Line 5 turns again: the lid seals back over and it happens again. No line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A wide shot of Biscuit Basin's steaming turquoise pool beside a wooden boardwalk with tourists on it. The pool erupts in a tall column of grey mud and rock right next to them.",
+  "Rocks and mud slam down on the splintering boardwalk while tourists run. Debris lands past a goalpost-marked football field length laid out beyond it. There is no mountain or lava anywhere, just a steaming hole in the ground.",
+  "A cutaway through the ground under the pool: near-boiling water bubbling in rock cracks, capped by a pale crust of minerals sealing the top like a pot lid.",
+  "The same cutaway. The mineral crust bulges and splits, and the water bursts into white steam. Beside it, a single cup of water flashes into steam that fills a full-size bathtub.",
+  "The crater in the present day, with fresh mineral crust re-forming over the cracks. It erupts again beside the broken, roped-off boardwalk, while Data hesitates at the boardwalk's edge."
+ ],
+ "unshowable": [],
+ "context": {
+  "who": "Tourists at a Yellowstone hot spring",
+  "what": "A hot spring exploded, threw rocks and mud and wrecked the boardwalk, then blew again",
+  "when": "July 2024, and again in June 2026",
+  "where": "Biscuit Basin, Yellowstone",
+  "why": "Minerals seal near-boiling water into rock cracks, pressure builds until the seal breaks, and the water flashes into steam"
+ },
+ "learned": "Hot springs can explode without any volcano. Minerals seal boiling water in like a lid, and when the lid cracks a cup of that water flashes into a bathtub's worth of steam.",
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "Line 2 crams too much in: the damage, the distance, people running and the turn to 'it was water'. That is a lot for about six seconds, and the twist could get lost.",
+  "Line 5 packs three things together: the reseal, the second blast and the question. The June 2026 repeat is the scariest moment and could use more room.",
+  "The 'who' is only 'tourists'. No named or described person gives the viewer someone to feel for."
+ ],
+ "scores": [
+  80,
+  80,
+  80
+ ],
+ "key": "e3ffc90e7cc0dea4"
+}

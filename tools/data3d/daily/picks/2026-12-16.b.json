@@ -1,0 +1,327 @@
+{
+ "date": "2026-12-16",
+ "note": "Second batch for 2026-12-16 (the first is 2026-12-16.a.json: its pick rodanthe is being made as beachhouses, and its second, siberia_craters, repeats the yamal short of 2026-12-10). phoenix_twin_haboobs dropped as most like chicagodust. Three new: michigan_ice_shove, a23a_iceberg, folly_waterspouts. Scoreboard: posted 3D shorts mostly STALLED near the median; none here is most like a FLOP.",
+ "candidates": [
+  {
+   "id": "michigan_ice_shove",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "In Michigan the frozen lake climbed out of the water and smashed into people's houses.",
+   "story": "In April 2026, after heavy rain and snowmelt flooded Cheboygan County, wind drove the breaking lake ice of Black Lake and Mullett Lake onto shore. The sheets piled into walls of ice that rammed through windows, doors and walls of lakeside homes, in places as high as the roof; one woman's house was damaged beyond repair. The why: a lake's ice sheet is a raft miles wide; when a thaw loosens it from the shore and floodwater lifts it, a steady wind pushes the whole sheet, and the shore is where it has to go.",
+   "seen": "A wall of broken lake ice grinding up a lawn and punching through the side of a lake cottage.",
+   "question": "How does a frozen lake crawl into people's houses?",
+   "data": {
+    "finding": "In April 2026 wind-driven ice shoves on Black Lake and Mullett Lake pushed ice into homes, in places reaching rooftop height, after nearly every waterway in Cheboygan County overflowed.",
+    "publisher": "Associated Press (via WTOP)",
+    "url": "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/"
+   },
+   "w5": {
+    "who": "Lakeside homeowners in Cheboygan County, Michigan",
+    "what": "Ice shoves: lake ice pushed ashore into houses",
+    "when": "April 2026",
+    "where": "Black Lake and Mullett Lake, northern Michigan",
+    "why": "Floodwater lifted and loosened the ice sheet and the wind shoved the whole sheet ashore"
+   },
+   "sources": [
+    "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/",
+    "https://bridgemi.com/michigan-environment-watch/after-floods-ice-chunks-battering-homes-in-northern-michigan/",
+    "https://fortune.com/2026/04/23/its-raining-ice-in-michigan-theyre-mini-glaciers-if-you-will/"
+   ],
+   "beats": [
+    "A wall of ice punches through a lake cottage",
+    "Rain and snowmelt flood the lake and lift the ice",
+    "The ice sheet breaks free of the shore",
+    "Wind shoves the whole sheet up the lawn",
+    "Ice stacks as high as the roof"
+   ]
+  },
+  {
+   "id": "a23a_iceberg",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "The biggest iceberg on Earth, the size of a city, is falling apart.",
+   "story": "A23a broke off Antarctica in 1986 and sat stuck on the seabed for over thirty years. Freed, it drifted north and in March 2025 grounded near South Georgia, an island full of penguins and seals. Then it hit water well above freezing and began rapidly breaking into very large chunks, shrinking toward the size of London, about 600 square miles. The why: warm water eats the berg from below and waves crack its edges, so a slab that survived decades in the cold falls apart in months.",
+   "seen": "A flat-topped iceberg as big as a city cracking into huge blocks beside a penguin island.",
+   "question": "Why is the world's biggest iceberg suddenly falling apart?",
+   "data": {
+    "finding": "Once near the size of Rhode Island, A23a shrank to just over 600 square miles, about the size of London, as it broke apart in 2025.",
+    "publisher": "FOX Weather",
+    "url": "https://www.foxweather.com/earth-space/a23a-iceberg-breaks-apart-antarctic"
+   },
+   "w5": {
+    "who": "British Antarctic Survey scientists watching the berg",
+    "what": "The world's largest iceberg breaking up",
+    "when": "2025",
+    "where": "The South Atlantic near South Georgia",
+    "why": "Water well above freezing melts it from below and waves crack its edges"
+   },
+   "sources": [
+    "https://www.foxweather.com/earth-space/a23a-iceberg-breaks-apart-antarctic",
+    "https://www.npr.org/2025/09/05/nx-s1-5527058/largest-iceberg-a23a-breaking-up"
+   ],
+   "beats": [
+    "A city-sized iceberg cracks into giant blocks",
+    "It sat stuck on the seabed for thirty years",
+    "It drifts north toward a penguin island",
+    "Warm water carves it from underneath",
+    "Waves snap off chunks the size of towns"
+   ]
+  },
+  {
+   "id": "folly_waterspouts",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "A waterspout walked out of the ocean onto a packed beach, twice in one week.",
+   "story": "On August 1, 2026 a waterspout spun up from a shower off Folly Beach, South Carolina, crossed onto the sand as an EF0 tornado with 55 mph winds, and sent swimmers running; just over a week later a second one did the same. The why: warm summer water heats the air above it so it rises fast, and when a shower's updraft stretches that spinning air it tightens into a funnel that can roll ashore.",
+   "seen": "A spinning column of water crossing the surf onto a crowded beach while umbrellas fly.",
+   "question": "How does a tornado grow out of the ocean and land on a beach?",
+   "data": {
+    "finding": "The August 1, 2026 Folly Beach waterspout came ashore as an EF0 tornado with an estimated 55 mph peak wind, the second to do so in just over a week.",
+    "publisher": "National Weather Service Charleston (via AccuWeather)",
+    "url": "https://www.accuweather.com/en/weather-news/waterspout-tears-across-crowded-south-carolina-beach-for-second-time-in-a-week/1922280"
+   },
+   "w5": {
+    "who": "Beachgoers at Folly Beach and the National Weather Service",
+    "what": "Waterspouts coming ashore as tornadoes",
+    "when": "August 2026",
+    "where": "Folly Beach, South Carolina",
+    "why": "Warm water drives rising air that a shower's updraft stretches into a funnel"
+   },
+   "sources": [
+    "https://www.accuweather.com/en/weather-news/waterspout-tears-across-crowded-south-carolina-beach-for-second-time-in-a-week/1922280",
+    "https://www.southcarolinapublicradio.org/sc-news/2026-08-03/nws-confirms-tornado-on-folly-beach"
+   ],
+   "beats": [
+    "A waterspout crosses the surf onto a crowded beach",
+    "Warm water heats the air over the ocean",
+    "A shower's updraft stretches the spinning air",
+    "The funnel tightens and touches the water",
+    "It rolls ashore and umbrellas fly"
+   ]
+  },
+  {
+   "id": "glacier_volcanoes",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Melting glaciers could wake up the volcanoes hiding under them.",
+   "story": "Researchers studying six volcanoes in southern Chile found that when the ice sheet sat thick on top of them, eruptions were held down. When the ice melted at the end of the ice age, eruptions became two to six times more frequent and more explosive, because the weight came off the magma chambers. In July 2025 they warned the same thing can happen as glaciers melt now, with hundreds of volcanoes under ice, many in Antarctica.",
+   "seen": "A volcano blasting up through a cracking glacier.",
+   "question": "Why could melting glaciers make volcanoes erupt?",
+   "data": {
+    "finding": "As the Patagonian ice retreated, volcanic activity increased two to six times.",
+    "publisher": "AccuWeather, reporting a University of Wisconsin-Madison study at Goldschmidt 2025",
+    "url": "https://www.accuweather.com/en/climate/study-melting-glaciers-could-cause-more-volcanic-eruptions/1793005"
+   },
+   "w5": {
+    "who": "Pablo Moreno-Yaeger and UW-Madison researchers",
+    "what": "Ice loss unloads magma chambers and raises eruptions",
+    "when": "Presented July 2025",
+    "where": "Southern Chile, with risk in Antarctica",
+    "why": "Removing the ice's weight lets gas-rich magma rise"
+   },
+   "sources": [
+    "https://www.accuweather.com/en/climate/study-melting-glaciers-could-cause-more-volcanic-eruptions/1793005",
+    "https://www.livescience.com/planet-earth/volcanos/melting-glaciers-could-trigger-volcanic-eruptions-around-the-globe-study-finds"
+   ],
+   "beats": [
+    "Ice presses down on a glowing magma chamber like a lid",
+    "The glacier melts and retreats",
+    "The lid lifts and magma swells",
+    "The volcano bursts through the ice",
+    "Ash and steam over a white continent"
+   ]
+  },
+  {
+   "id": "joro_spiders",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Spiders the size of your hand are spreading up the East Coast.",
+   "story": "Joro spiders from East Asia arrived in Georgia around 2013, likely in a shipping container. Their bright yellow bodies and golden webs now cover porches across the South, with sightings from Florida to Ohio and, in 2025, Bucks County, Pennsylvania. Babies spread by ballooning on silk on the wind a few dozen miles, but the big jumps follow interstates: they hitch rides on cars and trucks. They survive cold better than their cousins, so they can keep moving north. Harmless to people, but they crowd out native spiders.",
+   "seen": "A porch wrapped in golden webs with huge yellow-striped spiders.",
+   "question": "Why are giant Joro spiders spreading so fast?",
+   "data": {
+    "finding": "Joro spiders were spotted numerous times in Bucks County, Pennsylvania in 2025.",
+    "publisher": "Scientific American / National Geographic",
+    "url": "https://www.nationalgeographic.com/animals/article/invasive-joro-spiders-spreading-boston-philadelphia"
+   },
+   "w5": {
+    "who": "Homeowners; UGA researcher Andy Davis",
+    "what": "An invasive giant spider spreading north",
+    "when": "2013 to 2025",
+    "where": "Eastern US, Georgia to Pennsylvania",
+    "why": "Ballooning on silk plus hitching rides on vehicles"
+   },
+   "sources": [
+    "https://www.nationalgeographic.com/animals/article/invasive-joro-spiders-spreading-boston-philadelphia",
+    "https://www.scientificamerican.com/article/millions-of-joro-spiders-are-moving-up-the-east-coast-heres-what-to-expect/"
+   ],
+   "beats": [
+    "Golden webs across a front door",
+    "A shipping container opens at a port",
+    "Baby spiders float away on silk threads",
+    "A spider rides a truck mirror up the interstate",
+    "Frost on a web and the spider still moving"
+   ]
+  },
+  {
+   "id": "sahara_lakes",
+   "stake": "extreme",
+   "when": 2024,
+   "hook": "It rained so hard in the Sahara that the desert grew a lake seven feet deep.",
+   "story": "In September 2024 a storm drenched the northwestern Sahara across Morocco and Algeria. Runoff filled dry lakebeds; NASA satellites showed Algeria's Sebkha el Melah spread over 70 square miles and over 7 feet deep, enough water to last a year. Of hundreds of storms since 2000, only six filled that lake at all. The why: the belt where wet tropical air meets dry desert air is shifting north as the planet warms, scientists say, though they have not proven it caused this storm.",
+   "seen": "Palm trees and sand dunes reflected in a huge blue lake in the middle of the Sahara.",
+   "question": "Why did the Sahara desert suddenly fill with lakes?",
+   "data": {
+    "finding": "Sebkha el Melah in Algeria spanned more than 70 square miles and reached more than 7 feet deep after the September 7-8, 2024 storm.",
+    "publisher": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/a-deluge-for-the-sahara-153320/"
+   },
+   "w5": {
+    "who": "Desert towns in Morocco and Algeria; NASA scientists",
+    "what": "A storm filled dry desert lakes",
+    "when": "September 7-8, 2024",
+    "where": "Northwestern Sahara, Morocco and Algeria",
+    "why": "Wet tropical air reached unusually far north"
+   },
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/a-deluge-for-the-sahara-153320/",
+    "https://earthobservatory.nasa.gov/images/153475/water-for-a-desert-lake-in-algeria"
+   ],
+   "beats": [
+    "Rain pours on red dunes",
+    "A flash flood rushes down a dry canyon",
+    "A lake spreads between the dunes",
+    "Wet air from the south climbs north over the map",
+    "Camels wade where sand was"
+   ]
+  },
+  {
+   "id": "ocean_darkening",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "A fifth of the ocean has gone darker in twenty years, and scientists are worried.",
+   "story": "Scientists at Plymouth used twenty years of satellite data and found that from 2003 to 2022, 21% of the global ocean got darker, its sunlit top layer getting shallower. That layer is where 90% of ocean life lives. Near coasts, heavy rain washes sediment and nutrients into the sea and plankton blooms block the light; in the open ocean, warming and shifting currents are suspected but not proven.",
+   "seen": "A diver's light fading as the blue water turns murky green-brown around them.",
+   "question": "Why is the ocean getting darker?",
+   "data": {
+    "finding": "Between 2003 and 2022, 21% of the global ocean became darker.",
+    "publisher": "Plymouth Marine Laboratory / University of Plymouth",
+    "url": "https://pml.ac.uk/news/new-study-reveals-global-ocean-darkening-threatens-marine-life/"
+   },
+   "w5": {
+    "who": "Thomas Davies and Tim Smyth, Plymouth",
+    "what": "The sunlit layer of the ocean shrank across 21% of the sea",
+    "when": "2003-2022, published May 2025",
+    "where": "The global ocean",
+    "why": "Runoff and plankton near coasts; warming and currents offshore"
+   },
+   "sources": [
+    "https://pml.ac.uk/news/new-study-reveals-global-ocean-darkening-threatens-marine-life/",
+    "https://www.plymouth.ac.uk/news/is-the-ocean-getting-darker"
+   ],
+   "beats": [
+    "Sunbeams shrink in deep water",
+    "Muddy river water pours into a bay",
+    "A plankton bloom turns the sea green",
+    "Fish rise toward a light that no longer reaches them",
+    "A satellite paints the dark patches"
+   ]
+  },
+  {
+   "id": "sargassum_record",
+   "stake": "extreme",
+   "when": 2026,
+   "hook": "A seaweed blob bigger than the US is rotting on beaches and gassing tourists.",
+   "story": "In June 2026 about 34 million tons of sargassum floated in the Atlantic belt, and the Gulf of Mexico had almost twice its previous June record. It piles meters high on beaches from Florida to Mexico; as it rots it gives off hydrogen sulfide, the rotten-egg gas. The Great Atlantic Sargassum Belt has grown since 2011, fed by warm water and nutrient-rich currents, and last year's record bloom left enough behind to seed this one.",
+   "seen": "A beach buried under a brown wall of seaweed, waves pushing more in.",
+   "question": "Why is a giant seaweed belt burying beaches every summer now?",
+   "data": {
+    "finding": "About 34 million metric tons of sargassum in June 2026; Gulf June levels almost twice the previous June record.",
+    "publisher": "Associated Press",
+    "url": "https://abcnews.com/International/wireStory/caribbean-gulf-mexico-beaches-swathed-record-levels-seaweed-135269046"
+   },
+   "w5": {
+    "who": "Beachgoers and towns from Florida to Mexico",
+    "what": "Record seaweed piles rotting on beaches",
+    "when": "Summer 2026",
+    "where": "Caribbean and Gulf of Mexico coasts",
+    "why": "Warm water and nutrient-rich currents feed a belt that has grown since 2011"
+   },
+   "sources": [
+    "https://abcnews.com/International/wireStory/caribbean-gulf-mexico-beaches-swathed-record-levels-seaweed-135269046",
+    "https://www.wlrn.org/2026-06-09/record-sargassum-bloom-makes-landfall-along-coastlines-from-florida-to-texas"
+   ],
+   "beats": [
+    "Waves dump a wall of seaweed on a resort beach",
+    "The floating belt stretches across the ocean from space",
+    "Warm river water full of fertilizer feeds it",
+    "Rotting piles bubble rotten-egg gas",
+    "Bulldozers push mountains of it off the sand"
+   ]
+  },
+  {
+   "id": "coral_ghost_white",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "84 percent of the world's coral reefs just turned ghost white.",
+   "story": "In April 2025 reef scientists announced the worst coral bleaching on record: from January 2023, heat stress reached about 84% of the world's reef area, beating the 2014-17 event's two thirds. Corals evict the algae that feed and colour them when the water stays too hot too long; the white skeleton shows through, and if the heat lasts the coral starves.",
+   "seen": "A bright, colourful reef fading to bone white while fish swim over it.",
+   "question": "Why are coral reefs turning ghost white?",
+   "data": {
+    "finding": "Bleaching-level heat reached about 84% of the world's reef area from 2023 to 2025, up from about two thirds in the 2014-17 event.",
+    "publisher": "NOAA Coral Reef Watch / International Coral Reef Initiative",
+    "url": "https://www.pbs.org/newshour/science/84-of-the-worlds-coral-reefs-hit-by-worst-bleaching-event-on-record"
+   },
+   "w5": {
+    "who": "Reef scientists with NOAA and the International Coral Reef Initiative",
+    "what": "The worst coral bleaching on record",
+    "when": "Announced April 2025",
+    "where": "Reefs in more than 80 countries, from Florida to the Great Barrier Reef",
+    "why": "Water too hot for too long makes corals expel the algae that feed and colour them"
+   },
+   "sources": [
+    "https://www.pbs.org/newshour/science/84-of-the-worlds-coral-reefs-hit-by-worst-bleaching-event-on-record",
+    "https://www.scientificamerican.com/article/worst-coral-mass-bleaching-on-record-caused-by-warming-oceans/"
+   ],
+   "beats": [
+    "A colourful reef fades to white",
+    "Hot water spreads over the reef",
+    "Coral spits out its algae",
+    "The bare skeleton shows through",
+    "Will it recover before the next heatwave?"
+   ]
+  },
+  {
+   "id": "tornado_alley_east",
+   "stake": "you",
+   "when": 2024,
+   "hook": "Tornado Alley is moving, and it is heading for more people.",
+   "story": "A 2024 study in the Journal of Applied Meteorology and Climatology found tornadoes rising most in southern Mississippi, middle Tennessee and southwestern Kentucky and falling most in northern Texas and southern Oklahoma, with the gain in the cold season. The new zone has more trees, more mobile homes and more storms after dark, when people are asleep.",
+   "seen": "A tornado tearing through a wooded Tennessee town at night, far from the open plains.",
+   "question": "Why is Tornado Alley moving east?",
+   "data": {
+    "finding": "Summer tornadoes fell by 37% while the most new tornadoes turned up east, in southern Mississippi, middle Tennessee and southwestern Kentucky.",
+    "publisher": "Journal of Applied Meteorology and Climatology (via PBS NewsHour)",
+    "url": "https://www.axios.com/2024/06/10/weather-tornado-alley-east"
+   },
+   "w5": {
+    "who": "Tornado researchers and the families in the new alley",
+    "what": "Tornado Alley shifting east",
+    "when": "Study published 2024",
+    "where": "From the Texas plains to Mississippi, Tennessee and Kentucky",
+    "why": "Warm moist air now meets storm winds farther east and in the cold season"
+   },
+   "sources": [
+    "https://www.pbs.org/newshour/nation/tornadoes-are-spinning-up-farther-east-in-u-s-study-finds",
+    "https://www.axios.com/2024/06/10/weather-tornado-alley-east"
+   ],
+   "beats": [
+    "A tornado hits a wooded town at night",
+    "The old alley on the plains goes quiet",
+    "Warm air meets storm winds farther east",
+    "Trees and darkness hide the funnel",
+    "Is your town in the new alley?"
+   ]
+  }
+ ]
+}

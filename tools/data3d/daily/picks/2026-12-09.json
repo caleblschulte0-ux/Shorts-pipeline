@@ -1,0 +1,325 @@
+{
+ "date": "2026-12-09",
+ "note": "Second 2026-12-09 batch (the 07:17 Central run; the first batch's only pass, hurricane_melissa, is being made). Scoreboard: every 3D short STALLED near 930 views; the two flops were a volcano wall (slow, no person) and a checkout topic. So each candidate here has a fast first picture and real people: valencia_cars is most like hailstone (STALLED 930, extreme weather with a measured cause); greenland_tsunami most like lightning (STALLED 1045, a planet-scale why); kipnuk_houses and tuvalu_leaving most like tumbleweeds (a town buried, STALLED 719) but with people losing their homes; tornado_east and pyrocb_iberia most like lightning; phoenix_pavement most like hailstone; amazon_low and a23a_iceberg most like the volcano FLOP (a slow natural event) and are pitched with a person and a fast break; turbulence_sq321 most like the tailhang skydive (too young).",
+ "candidates": [
+  {
+   "id": "valencia_cars",
+   "stake": "threat",
+   "when": 2024,
+   "hook": "A year of rain fell on Valencia in eight hours.",
+   "story": "On 29 October 2024 a stalled storm dumped more than 600 mm of rain on towns south of Valencia, more than a normal year, in a few hours. Ravines that are dry most of the year became rivers, and in Paiporta the water stacked cars into piles in the streets. Scientists found today's warmer sea made the downpour about 21% more intense.",
+   "seen": "a flash flood stacking cars on top of each other in a narrow Spanish street",
+   "question": "Why are rainstorms getting heavier?",
+   "data": {
+    "finding": "warming made the Valencia downpour about 21% more intense and spread the area of 180 mm-plus rain by 56%",
+    "publisher": "Nature Communications study via PreventionWeb",
+    "url": "https://www.preventionweb.net/news/study-concludes-climate-change-intensified-flooding-caused-dana-valencia-2024"
+   },
+   "w5": {
+    "who": "people of Paiporta and towns south of Valencia",
+    "what": "a stalled storm dumped a year of rain in hours and the floods stacked cars in the streets",
+    "when": "29 October 2024",
+    "where": "Valencia, Spain",
+    "why": "a warmer Mediterranean puts more water in the air, and a stalled storm wrings it out in one place"
+   },
+   "sources": [
+    "https://www.preventionweb.net/news/study-concludes-climate-change-intensified-flooding-caused-dana-valencia-2024",
+    "https://www.scientificamerican.com/article/how-climate-change-made-deadly-floods-in-spain-even-worse/"
+   ],
+   "beats": [
+    "a hot blue sea steaming water up into a towering cloud",
+    "the cloud stalls and pours over a town for hours",
+    "a dry ravine roars into a brown river",
+    "the river lifts cars and stacks them in a street",
+    "a rain gauge overflows past a whole year's mark"
+   ]
+  },
+  {
+   "id": "greenland_tsunami",
+   "stake": "extreme",
+   "when": 2024,
+   "hook": "A 200-metre wave shook the whole Earth for nine days.",
+   "story": "In September 2023 seismometers around the world picked up a strange hum that repeated every 90 seconds for nine days. In September 2024 scientists solved it: a mountainside in Greenland's Dickson Fjord, no longer held up by a thinning glacier, fell into the water and raised a wave 200 metres tall that sloshed back and forth for nine days.",
+   "seen": "a mountainside collapsing into an Arctic fjord and a wave taller than a skyscraper",
+   "question": "How did a melting glacier make the whole Earth hum for nine days?",
+   "data": {
+    "finding": "a 25 million cubic metre rock and ice slide made a 200 m tsunami and a seiche that shook the Earth for 9 days",
+    "publisher": "USGS / Science (Svennevig et al., 2024)",
+    "url": "https://www.usgs.gov/publications/a-rockslide-generated-tsunami-a-greenland-fjord-rang-earth-9-days"
+   },
+   "w5": {
+    "who": "seismologists around the world, and a team that traced the signal",
+    "what": "a mountainside fell into a fjord and its wave sloshed for nine days",
+    "when": "September 2023, solved in September 2024",
+    "where": "Dickson Fjord, East Greenland",
+    "why": "the glacier at the foot of the slope thinned and stopped propping the mountain up"
+   },
+   "sources": [
+    "https://www.usgs.gov/publications/a-rockslide-generated-tsunami-a-greenland-fjord-rang-earth-9-days",
+    "https://www.ucl.ac.uk/mathematical-physical-sciences/news/2024/sep/climate-change-triggered-landslide-caused-earth-vibrate-nine-days"
+   ],
+   "beats": [
+    "seismograph needles around the world twitch in the same rhythm",
+    "a glacier at the foot of a mountain shrinks away",
+    "the mountainside cracks and slides into the fjord",
+    "a wall of water climbs 200 metres up the far cliff",
+    "the water sloshes end to end in the fjord like a bathtub"
+   ]
+  },
+  {
+   "id": "kipnuk_houses",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "A storm floated an Alaska village's homes away.",
+   "story": "In October 2025 the remains of Typhoon Halong drove the sea into Kipnuk, a Yup'ik village in western Alaska. About 90% of its buildings were destroyed and homes lifted off their foundations and drifted for miles. The ground under these villages is thawing permafrost, and the warmer Bering Sea has less ice to shield the shore.",
+   "seen": "a whole house floating out across the tundra in a storm surge",
+   "question": "Why are Alaska's villages washing away?",
+   "data": {
+    "finding": "about 90% of structures in Kipnuk destroyed, some homes carried for miles",
+    "publisher": "NPR",
+    "url": "https://www.npr.org/2025/10/19/nx-s1-5578229/a-typhoon-is-forcing-native-alaskans-to-evacuate-and-lose-the-only-land-theyve-known"
+   },
+   "w5": {
+    "who": "the Yup'ik families of Kipnuk",
+    "what": "a typhoon's storm surge floated homes off their foundations",
+    "when": "October 2025",
+    "where": "Kipnuk, western Alaska",
+    "why": "thawing permafrost and less sea ice leave the shore unprotected"
+   },
+   "sources": [
+    "https://www.npr.org/2025/10/19/nx-s1-5578229/a-typhoon-is-forcing-native-alaskans-to-evacuate-and-lose-the-only-land-theyve-known",
+    "https://alaskapublic.org/2025-western-alaska-storm/2025-10-22/we-got-hope-the-few-who-remain-in-storm-ravaged-kipnuk-race-to-rebuild"
+   ],
+   "beats": [
+    "the sea ice that once guarded the shore breaks up and melts",
+    "a storm surge pours over the tundra",
+    "a house lifts off its posts and floats away",
+    "the frozen ground under a boardwalk turns to mush",
+    "a military plane lifts the villagers out"
+   ]
+  },
+  {
+   "id": "tornado_east",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Tornado Alley moved 500 miles east.",
+   "story": "March 2025 brought 299 tornadoes to the US, almost four times the March average of 80, and the killers struck Mississippi, Alabama, Tennessee and Kentucky, far east of the old Tornado Alley in Oklahoma and Texas. Studies show the hot spot has shifted 400 to 500 miles east since 1989 as the Plains dry out and Gulf moisture reaches further east.",
+   "seen": "a tornado roaring through a forest of tall pines in Mississippi",
+   "question": "Why is Tornado Alley moving east?",
+   "data": {
+    "finding": "299 tornadoes in March 2025 against an average of 80, with the hot spot shifted 400-500 miles east",
+    "publisher": "Scientific American",
+    "url": "https://scientificamerican.com/article/the-new-tornado-alley-has-been-hyperactive-this-year"
+   },
+   "w5": {
+    "who": "families in Mississippi, Alabama, Tennessee and Kentucky",
+    "what": "a record month of tornadoes struck east of the old alley",
+    "when": "March 2025",
+    "where": "the US South and Ohio Valley",
+    "why": "drier Plains air and more Gulf moisture moved the storms' fuel east"
+   },
+   "sources": [
+    "https://scientificamerican.com/article/the-new-tornado-alley-has-been-hyperactive-this-year",
+    "https://www.nationalgeographic.com/environment/article/tornado-alley-shift-east"
+   ],
+   "beats": [
+    "a dry dusty Plains town where the storms used to form",
+    "warm wet Gulf air rolls in over pine forests",
+    "a funnel drops out of a cloud hidden by trees",
+    "the tornado snaps a row of pines and lifts a roof",
+    "a map pin slides 500 miles east"
+   ]
+  },
+  {
+   "id": "pyrocb_iberia",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "Spain's wildfires made their own thunderstorms.",
+   "story": "In mid-August 2025, during a record heat wave, fires in Spain and Portugal threw up seven pyrocumulonimbus clouds in under a week: thunderstorms made by the fire itself, which fire lightning down and fling embers kilometres ahead. A Reuters analysis of 1,049 of them found a fire in a heat wave is more than two and a half times as likely to make one.",
+   "seen": "a fire's smoke column boiling up into a thundercloud that fires lightning back down",
+   "question": "How do wildfires now make their own thunderstorms?",
+   "data": {
+    "finding": "a fire in a heat wave is more than 2.5 times as likely to explode into a pyrocumulonimbus; 1,049 counted 2013-2025",
+    "publisher": "Reuters (via Insurance Journal)",
+    "url": "https://www.insurancejournal.com/news/international/2026/12/04/894604.htm"
+   },
+   "w5": {
+    "who": "firefighters and villagers in Spain and Portugal",
+    "what": "fires built seven of their own thunderstorms in a week",
+    "when": "August 2025",
+    "where": "northwest Spain and Portugal",
+    "why": "extreme heat makes the fire's hot air rise so fast it builds a storm cloud"
+   },
+   "sources": [
+    "https://www.insurancejournal.com/news/international/2026/12/04/894604.htm",
+    "https://www.latintimes.com/heat-waves-wildfires-pyrocbs-reuters-analysis-602264"
+   ],
+   "beats": [
+    "a heat haze over a dry hillside",
+    "a smoke column punches up into a giant cloud",
+    "lightning from the smoke cloud strikes new fires ahead",
+    "the cloud's downdraft blasts embers across a valley",
+    "a firefighter's thermometer pegs past its red line"
+   ]
+  },
+  {
+   "id": "phoenix_pavement",
+   "stake": "threat",
+   "when": 2024,
+   "hook": "The ground in Phoenix gives people third-degree burns.",
+   "story": "NASA mapped Phoenix's streets in June 2024 and found roads and sidewalks reaching about 160 F, hot enough to burn skin in seconds. The city's burn center treated 136 people with severe contact burns in 2023, up from 85 the year before, many of them people who fell and could not get up. Dark asphalt soaks up up to 95% of the sun.",
+   "seen": "a thermal camera showing a sidewalk glowing white hot beside a person",
+   "question": "Why are Phoenix sidewalks burning people?",
+   "data": {
+    "finding": "streets and sidewalks reaching about 160 F; asphalt absorbs up to 95% of sunlight",
+    "publisher": "Axios Phoenix (NASA JPL data)",
+    "url": "https://www.axios.com/local/phoenix/2024/07/10/heat-sidewalks-roads-burns-nasa"
+   },
+   "w5": {
+    "who": "Phoenix residents and the Valleywise burn center",
+    "what": "pavement hot enough to give third-degree burns",
+    "when": "summer 2024",
+    "where": "Phoenix, Arizona",
+    "why": "dark asphalt absorbs nearly all sunlight and the nights no longer cool it"
+   },
+   "sources": [
+    "https://www.axios.com/local/phoenix/2024/07/10/heat-sidewalks-roads-burns-nasa",
+    "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/"
+   ],
+   "beats": [
+    "the desert sun beats on a black road",
+    "an egg fries on the sidewalk",
+    "a thermal map turns the city white hot",
+    "a light painted road stays cool beside a black one",
+    "the night thermometer never drops below 90"
+   ]
+  },
+  {
+   "id": "amazon_low",
+   "stake": "extreme",
+   "when": 2024,
+   "hook": "The Amazon's biggest river ran out of water.",
+   "story": "On 4 October 2024 the Rio Negro at Manaus fell to 12.66 metres, its lowest in more than 120 years of records, beating the record set only the year before. Boats sat stranded on sandbanks far from the docks and riverside villages were cut off. Back to back droughts, worsened by El Nino and a warming Atlantic, are drying the Amazon.",
+   "seen": "a riverboat lying on a dry sandbank in the middle of the Amazon",
+   "question": "Why are the Amazon's rivers drying up?",
+   "data": {
+    "finding": "the Rio Negro at Manaus hit 12.66 m, its lowest in 122 years, beating 2023's record of 13.5 m",
+    "publisher": "NPR",
+    "url": "https://www.npr.org/2024/10/30/nx-s1-5153428/amazon-drought-brazil-river-climate-change"
+   },
+   "w5": {
+    "who": "river families and boatmen of Manaus",
+    "what": "the river fell to its lowest level in 122 years",
+    "when": "October 2024",
+    "where": "Manaus, Brazil",
+    "why": "back to back droughts from El Nino and a warmer Atlantic"
+   },
+   "sources": [
+    "https://www.npr.org/2024/10/30/nx-s1-5153428/amazon-drought-brazil-river-climate-change",
+    "https://aljazeera.com/gallery/2024/10/5/water-levels-in-major-amazon-tributary-tumble-to-record-lows-amid-drought"
+   ],
+   "beats": [
+    "a river gauge post with the water far below its marks",
+    "a riverboat settles onto a sandbank",
+    "a floating house tilts on cracked mud",
+    "villagers carry supplies across a dry riverbed",
+    "hot ocean water steals the rain clouds away"
+   ]
+  },
+  {
+   "id": "tuvalu_leaving",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Half a country entered a lottery to leave it.",
+   "story": "In 2025 Australia opened a visa ballot for the people of Tuvalu, nine low atolls in the Pacific, about two metres above the sea. 5,157 people entered, about half of the nation, for 280 places a year. The sea around Tuvalu is now about 15 cm higher than 30 years ago, and king tides already wash over the main island.",
+   "seen": "a king tide washing through a house on a strip of island barely above the waves",
+   "question": "Why is a whole country trying to leave its islands?",
+   "data": {
+    "finding": "the sea around Tuvalu is about 15 cm higher than 30 years ago; 5,157 people, about half the nation, entered the ballot for 280 places a year",
+    "publisher": "NBC News",
+    "url": "https://www.nbcnews.com/world/australia/third-people-sinking-tuvalu-seek-australias-climate-visas-rcna215787"
+   },
+   "w5": {
+    "who": "the families of Tuvalu",
+    "what": "half the nation entered a lottery to move to Australia",
+    "when": "June-July 2025",
+    "where": "Tuvalu, in the Pacific",
+    "why": "the sea is rising faster there than the world average, and the islands are only about 2 m high"
+   },
+   "sources": [
+    "https://www.nbcnews.com/world/australia/third-people-sinking-tuvalu-seek-australias-climate-visas-rcna215787",
+    "https://www.smithsonianmag.com/smart-news/more-than-one-third-of-tuvalus-population-has-applied-for-a-climate-visa-to-relocate-to-australia-180986902/"
+   ],
+   "beats": [
+    "a thin island strip with the ocean on both sides of one road",
+    "a king tide bubbles up through the ground into a garden",
+    "waves wash over the runway",
+    "a lottery drum spins with thousands of names",
+    "a family's taro pit turns salty and dies"
+   ]
+  },
+  {
+   "id": "a23a_iceberg",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "The world's biggest iceberg just died.",
+   "story": "A23a broke off Antarctica in 1986, a slab of ice of about 3,600 square kilometres, bigger than Rhode Island, weighing about a trillion tonnes. After decades stuck on the seabed it drifted north, grounded off South Georgia in March 2025, and in September 2025 British Antarctic Survey scientists said it was rapidly breaking apart in warmer water.",
+   "seen": "a cliff of ice the size of a state cracking into pieces in a stormy ocean",
+   "question": "How does the world's biggest iceberg die?",
+   "data": {
+    "finding": "about 3,672 square km and about 1.1 trillion tons at the start of 2025, rapidly breaking up by September",
+    "publisher": "NPR",
+    "url": "https://www.npr.org/2025/09/05/nx-s1-5527058/largest-iceberg-a23a-breaking-up"
+   },
+   "w5": {
+    "who": "British Antarctic Survey scientists tracking it",
+    "what": "the world's biggest iceberg broke apart",
+    "when": "September 2025",
+    "where": "the South Atlantic near South Georgia",
+    "why": "warmer water and waves eat it from below once it drifts north"
+   },
+   "sources": [
+    "https://www.npr.org/2025/09/05/nx-s1-5527058/largest-iceberg-a23a-breaking-up",
+    "https://www.earthobservatory.nasa.gov/images/154827/a-giant-icebergs-final-drift"
+   ],
+   "beats": [
+    "an ice slab the size of a state breaks off a shelf",
+    "it sits grounded on the seabed for decades",
+    "it drifts north into blue water past penguins",
+    "warm water melts a cave under its edge",
+    "the berg cracks into giant chunks"
+   ]
+  },
+  {
+   "id": "turbulence_sq321",
+   "stake": "threat",
+   "when": 2024,
+   "hook": "A jet dropped so fast passengers hit the ceiling.",
+   "story": "On 21 May 2024 Singapore Airlines flight SQ321 hit violent clear air turbulence over Myanmar; it fell 54 metres in under five seconds, passengers without belts slammed into the ceiling and one man died. A University of Reading study found severe clear air turbulence over the North Atlantic rose 55% from 1979 to 2020 as warming strengthens wind shear in the jet stream.",
+   "seen": "passengers floating up out of their seats inside a jet in a clear blue sky",
+   "question": "Why is turbulence on planes getting worse?",
+   "data": {
+    "finding": "severe clear air turbulence over the North Atlantic rose 55% between 1979 and 2020",
+    "publisher": "University of Reading",
+    "url": "https://www.reading.ac.uk/news/2023/Research-News/Severe-turbulence-on-planes-has-increased-by-55-percent-since-1979"
+   },
+   "w5": {
+    "who": "passengers and crew of Singapore Airlines flight SQ321",
+    "what": "a jet dropped 54 metres in seconds in a clear sky",
+    "when": "21 May 2024",
+    "where": "over Myanmar, on the way from London to Singapore",
+    "why": "warming strengthens wind shear in the jet stream, and radar cannot see it"
+   },
+   "sources": [
+    "https://www.reading.ac.uk/news/2023/Research-News/Severe-turbulence-on-planes-has-increased-by-55-percent-since-1979"
+   ],
+   "beats": [
+    "a calm cabin with a coffee cart in a clear sky",
+    "the plane drops and loose bags float to the ceiling",
+    "two rivers of wind slide past each other at different speeds",
+    "the overhead panels are cracked open",
+    "everyone buckles in"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+  "slug": "vibrio",
+  "pipeline": "daily",
+  "title": "Why a Flesh-Eating Bacteria Is Creeping Up the Coast",
+  "hook_text": "FLESH-EATING BACTERIA IN THE WATER",
+  "cold_open_shot": 5,
+  "voice": "am_fenrir",
+  "note": "Daily-pipeline 3D short, 2026-12-08 (the 23:17 Central run of 12-07). The stranger's ranking of the 2026-12-08 batch put vibrio_north first (stop 8, why 9). The microbe is staged the channel's way, scaled up: glowing yellow-green comma-shaped rods with a tail, the shape of Vibrio under a microscope, swarming in brown coastal water.",
+  "pick": {
+    "date": "2026-12-08",
+    "id": "vibrio_north",
+    "why": "A deadly threat creeping toward any beach you'd swim at, with a clear warming-water why and a death rate you'll repeat.",
+    "why_not_first": ""
+  },
+  "lines": [
+    "A flesh-eating bacteria that killed five people in Louisiana in 2025 is creeping north.",
+    "It's called Vibrio. It lives in warm coastal water and slips in through a cut, eating the flesh around it.",
+    "It loves heat, and the ocean keeps warming, so it now blooms in water that used to be too cold for it.",
+    "In August 2025, an older swimmer with an open cut caught it at a beach on Cape Cod, Massachusetts.",
+    "Your beach could be next, and it kills about one in five people it infects. Still swimming with a cut?"
+  ],
+  "links": [
+    "so",
+    "but",
+    "so",
+    "so"
+  ],
+  "context": {
+    "who": "five people",
+    "what": "A flesh-eating bacteria that killed five people in Louisiana in 2025 is creeping north",
+    "when": "in 2025",
+    "where": "Louisiana",
+    "why": "It loves heat, and the ocean keeps warming"
+  },
+  "data": {
+    "finding": "Louisiana averaged seven Vibrio vulnificus infections a year over the past decade; in 2025 it documented 26 cases and five deaths (Louisiana health officials, via CBS News)",
+    "source": "https://www.cbsnews.com/news/flesh-eating-bacteria-kills-fifth-person-this-year-in-louisiana"
+  },
+  "sources": [
+    {
+      "claim": "in 2025 the bacteria killed five people in Louisiana",
+      "says": "Flesh-eating bacteria kills 5th person this year in Louisiana ... In 2025, officials documented 26 cases of the bacteria",
+      "url": "https://www.cbsnews.com/news/flesh-eating-bacteria-kills-fifth-person-this-year-in-louisiana",
+      "publisher": "CBS News",
+      "year": 2025
+    },
+    {
+      "claim": "usually about seven cases; in 2025 nearly four times that (twenty-six)",
+      "says": "during the past decade, Louisiana has seen an average of seven infections and one death per year. In 2025, officials documented 26 cases of the bacteria",
+      "url": "https://www.cbsnews.com/news/flesh-eating-bacteria-kills-fifth-person-this-year-in-louisiana",
+      "publisher": "CBS News",
+      "year": 2025
+    },
+    {
+      "claim": "Vibrio lives in warm coastal and brackish water",
+      "says": "Vibrio naturally live in coastal waters, including salt water and brackish water ... during periods with warmer coastal sea surface temperatures",
+      "url": "https://cdc.gov/han/2023/han00497.html",
+      "publisher": "CDC",
+      "year": 2023
+    },
+    {
+      "claim": "as it warms, more of it survives the winter",
+      "says": "As the climate warms, more bacteria stays alive through the winter, which worsens outbreaks in the summer",
+      "url": "https://abc7.com/post/flesh-eating-bacteria-vibrio-vulnificus-cases-cause-necrotizing-fasciitis-rising-due-climate-change-scientists-say/17688785/",
+      "publisher": "ABC News / CNN",
+      "year": 2025
+    },
+    {
+      "claim": "about one in five people infected die; it gets in through a cut",
+      "says": "about one in five people with this infection die—sometimes within 1–2 days of becoming ill ... Open wounds include those from a recent surgery, piercing, tattoo, and other cuts or scrapes",
+      "url": "https://cdc.gov/han/2023/han00497.html",
+      "publisher": "CDC",
+      "year": 2023
+    },
+    {
+      "claim": "warming is moving it up the coast",
+      "says": "Global warming is moving infections with Vibrio vulnificus up the East Coast.",
+      "url": "https://www.cbsnews.com/news/flesh-eating-bacteria-kills-fifth-person-this-year-in-louisiana",
+      "publisher": "CBS News",
+      "year": 2025
+    },
+    {
+      "claim": "in August 2025 an older swimmer with an open wound caught it at Old Silver Beach, Cape Cod, Massachusetts",
+      "says": "On Friday, August 8, 2025, local and state health officials confirmed a rare case of Vibrio vulnificus infection in an older individual who was swimming with an exposed wound at Old Silver Beach.",
+      "url": "https://www.capecod.gov/2025/08/12/for-immediate-release-falmouth-health-officials-advise-public-awareness-following-confirmed-case-of-vibrio-vulnificus-from-swimming/",
+      "publisher": "Barnstable County / Falmouth Health Department",
+      "year": 2025
+    },
+    {
+      "claim": "it is creeping north up the coast",
+      "says": "the northern geographic range of infections has increased 48 km per year",
+      "url": "https://cdc.gov/han/2023/han00497.html",
+      "publisher": "CDC",
+      "year": 2023
+    },
+    {
+      "claim": "it lives in warm coastal water and gets in through a cut, destroying the flesh around it",
+      "says": "These potentially deadly bacteria are naturally found and thrive in coastal waters during the warmer months, especially in brackish waters ... necrotizing fasciitis, which \"affects the tissue under your skin\"",
+      "url": "https://abc7.com/post/flesh-eating-bacteria-vibrio-vulnificus-cases-cause-necrotizing-fasciitis-rising-due-climate-change-scientists-say/17688785/",
+      "publisher": "ABC News / CNN",
+      "year": 2025
+    },
+    {
+      "claim": "it loves heat and now blooms in water that used to be too cold, further north",
+      "says": "during periods with warmer coastal sea surface temperatures ... the northern geographic range of infections has increased 48 km per year",
+      "url": "https://cdc.gov/han/2023/han00497.html",
+      "publisher": "CDC",
+      "year": 2023
+    }
+  ],
+  "sets": [
+    "sunset_bayou_crab_dock",
+    "shrimp_boat_deck_noon",
+    "winter_beach_tank_table",
+    "foggy_cape_cod_shore_cottage",
+    "sunny_beach_lifeguard_flag"
+  ],
+  "sets_why": "a Louisiana bayou dock at sunset over brown water, a shrimp boat's deck at noon on the open Gulf, a grey winter beach with a picnic table, a foggy Cape Cod shore with a grey-shingled cottage and dune grass, and a bright summer beach with a lifeguard stand: five different floors, waters, skies and lights",
+  "world": {
+    "logline": "At a Louisiana bayou dock at sunset a big coast map stands in the water with five gravestones at Louisiana, and a glowing green stain of the bacteria creeps up it to Cape Cod while he backs away; on a shrimp boat at noon he swings a bailer of bay water and it pours over a fisherman's cut shin, the fanged bacteria crawl into the cut and the wound spreads dark; on a grey winter beach he presses the heater under the NOW tank and its thermometer climbs while the bacteria double and double, and the THEN tank of icy water beside it stays empty; on a foggy Cape Cod shore an older swimmer wades in out of the surf, the bacteria climb into the cut on his shin, the leg goes red and dark and he collapses, while Data hurries over with a first-aid kit; on a summer beach under a lifeguard tower reading 1 IN 5 a glowing tide drags one of five swimmers away, a red X stands where he was, and Data drives a NO SWIMMING WITH CUTS sign into the sand.",
+    "hero": "Data as the beach warden: backs away from the creeping map, pours the bay water, switches on the heat, runs in with the first-aid kit, and plants the warning sign."
+  },
+  "draft_windows": [
+    [
+      0,
+      6.0
+    ],
+    [
+      6.0,
+      12.5
+    ],
+    [
+      12.5,
+      19.5
+    ],
+    [
+      19.5,
+      26.5
+    ],
+    [
+      26.5,
+      33.5
+    ]
+  ]
+}

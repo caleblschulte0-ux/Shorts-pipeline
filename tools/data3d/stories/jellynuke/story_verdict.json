@@ -1,0 +1,82 @@
+{
+ "retell": "This August, a huge swarm of jellyfish that grew in an unusually warm sea was sucked into the cooling intakes at Gravelines, France's biggest nuclear plant, and packed its filters so tightly that half its reactors had to shut themselves off.",
+ "twist": "Something as soft and harmless-looking as jellyfish beat a nuclear plant: there were so many that they packed the giant steel filter drums solid and cut off the cooling water.",
+ "payoff": "Mostly. The title and line 1 promise the jellyfish 'shut down France's biggest nuclear plant', and line 5 delivers a shutdown with a clear cause: three reactors switch off with no cooling water. But three of six is half the plant, not the whole plant, so the title claims slightly more than the ending shows.",
+ "chain": "The chain is strong. Line 2 sets up the plant's need for seawater. Line 3 brings in the jellyfish because the sea was warm. Line 4 turns against the safeguard: the filters exist but the jellyfish beat them. Line 5 follows because there is no cooling water. No line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A huge squat nuclear plant on a grey shoreline, with a swollen pink-white mass of jellyfish pressed against its sea intake and steam dying from its towers.",
+  "The same plant from the sea side: six reactor domes in a row, with giant intake pipes sucking a churning current of seawater in towards them.",
+  "Underwater off that coast, a wall of hundreds of jellyfish riding the inward current straight into the intake mouth, with sunlit warm-looking shallow water above.",
+  "A cutaway of a giant rotating drum screen, its mesh caked solid with jellyfish, the drum straining and stalling while the water behind it goes still.",
+  "The six domes at night: steam stops rising above three of them one after another, and their lights go dark while the other three keep glowing."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "Gravelines, France's biggest nuclear plant (six reactors)",
+  "what": "A jellyfish swarm clogged the cooling-water filters, and three of the six reactors shut themselves off",
+  "when": "This August (the year is not said), before midnight",
+  "where": "Gravelines, on the French coast",
+  "why": "An unusually warm sea grew a huge jellyfish swarm that was drawn in with the cooling water. It matters because a reactor cannot run without cooling water."
+ },
+ "learned": "A nuclear plant cooled by seawater can lose half its reactors (three of six) to a jellyfish swarm, because warm seas grow jellyfish and enough of them can clog the giant intake filters solid.",
+ "loop": "How could jellyfish possibly shut down a nuclear plant?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "The title and line 1 say the jellyfish shut down 'France's biggest nuclear plant', but line 5 shows only three of the six reactors stopping. That is half the plant, so the title overclaims. Say 'shut down half of France's biggest nuclear plant', or confirm that the whole plant went offline. Public reports of the August 2025 event say four reactors eventually stopped, so check the count against the source.",
+  "'This August' gives no year, and the clip will age badly once that August is past.",
+  "'That coast' never names the sea (the North Sea, near Dunkirk), so 'where' is thin beyond the plant's name.",
+  "Line 3 joins three clauses ('was unusually warm, and warm water grows jellyfish, so a huge swarm...'). It still sounds like speech, but it is the closest line to a list.",
+  "Line 5's question is specific to this story, but 'shut the plant every summer' is a false either/or. Neither option is what the plant actually does, so it may draw 'neither' replies rather than people taking a side."
+ ],
+ "scores": [
+  80,
+  80,
+  82
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How can jellyfish shut down a nuclear plant?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How could jellyfish possibly shut down a nuclear plant?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 82,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How could jellyfish shut down a nuclear plant?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "47af6a6d1d079dbd"
+}

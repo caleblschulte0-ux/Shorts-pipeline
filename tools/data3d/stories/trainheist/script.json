@@ -1,0 +1,124 @@
+{
+ "slug": "trainheist",
+ "pipeline": "daily",
+ "title": "A 21-Year-Old's Crew Robbed Freight Trains of $22 Million",
+ "hook_text": "$22 MILLION STOLEN OFF TRAINS",
+ "cold_open_shot": 2,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-04 (the 21:17 UTC start). Southern California freight-train theft ring, charged in November 2026 (NBC Los Angeles; AP via Insurance Journal). Topic from the stranger's ranking of 2026-12-04, second in order. Scoreboard: most like the $25M fake call (money and a villain crew, held at the channel's ~1k median), not like the flops (a place or a vehicle with no one at stake). Built places only. Data is the one the boxes rain on, the one who cuts the hose, the one who revs the stolen drill, the one who poses for the group chat, and the agent who breaks the stash-house door.",
+ "pick": {
+  "date": "2026-12-04",
+  "id": "freight_train_heist",
+  "why": "The best visual is concrete: a man on top of a train breaking it open while boxes of sneakers fall out, with a crazy money number and a young ringleader.",
+  "why_not_first": "porta_potty_mountain_dew is the same picture as today's drainpipe short (a man stuck head first in a hole, legs out, firefighters cutting him free), and its only source is a listicle with no reporting behind it"
+ },
+ "lines": [
+  "A crew robbed freight trains of twenty-two million dollars in sneakers and tools.",
+  "They cut the air hoses between the cars, so the trains hissed to a stop.",
+  "So they climbed aboard and grabbed Nike shoes, Crocs and power tools by the thousands.",
+  "But they filmed everything, posing with cash and stolen boxes in their group chats.",
+  "Now their twenty-one-year-old leader faces federal prison. Would you have posted the videos?"
+ ],
+ "links": [
+  "and",
+  "so",
+  "but",
+  "so"
+ ],
+ "sources": [
+  {
+   "claim": "$22 million of merchandise stolen from freight trains, including Nike shoes and tools",
+   "says": "stealing $22 million worth of merchandise, including Nike shoes and Milwaukee tools",
+   "url": "https://www.nbclosangeles.com/news/local/train-heist-los-angeles/3972985/",
+   "publisher": "NBC Los Angeles",
+   "year": 2026
+  },
+  {
+   "claim": "they stopped the trains by cutting the air hoses",
+   "says": "Angel and his co-conspirators allegedly disabled the trains by cutting their air hoses, forcing the freight trains to stop.",
+   "url": "https://www.nbclosangeles.com/news/local/train-heist-los-angeles/3972985/",
+   "publisher": "NBC Los Angeles",
+   "year": 2026
+  },
+  {
+   "claim": "some of them boarded the trains",
+   "says": "some members of the group allegedly boarded the trains while others acted as lookouts",
+   "url": "https://www.nbclosangeles.com/news/local/train-heist-los-angeles/3972985/",
+   "publisher": "NBC Los Angeles",
+   "year": 2026
+  },
+  {
+   "claim": "the trains carried Nike sneakers, Crocs and power tools",
+   "says": "targeted more than three dozen trains carrying Nike sneakers, Crocs footwear, power tools",
+   "url": "https://www.insurancejournal.com/news/national/2026/11/25/893635.htm",
+   "publisher": "AP via Insurance Journal",
+   "year": 2026
+  },
+  {
+   "claim": "thousands of pairs of stolen sneakers were sold",
+   "says": "allegedly sold thousands of pairs of stolen Nike sneakers and other goods to an unnamed company",
+   "url": "https://www.nbclosangeles.com/news/local/train-heist-los-angeles/3972985/",
+   "publisher": "NBC Los Angeles",
+   "year": 2026
+  },
+  {
+   "claim": "they shared photos and videos in group chats, posing with cash and stolen goods",
+   "says": "In group chats, the men shared numerous photos and videos of themselves busting into the hulking train cars, and posing with wads of cash and stolen merchandise.",
+   "url": "https://www.insurancejournal.com/news/national/2026/11/25/893635.htm",
+   "publisher": "AP via Insurance Journal",
+   "year": 2026
+  },
+  {
+   "claim": "the leader is 21",
+   "says": "Federal authorities allege the crime ring was led by 21-year-old Nathan Angel, an East Los Angeles man",
+   "url": "https://www.nbclosangeles.com/news/local/train-heist-los-angeles/3972985/",
+   "publisher": "NBC Los Angeles",
+   "year": 2026
+  },
+  {
+   "claim": "they face federal prison",
+   "says": "If convicted, the men could face anywhere from five to 20 years in federal prison.",
+   "url": "https://www.insurancejournal.com/news/national/2026/11/25/893635.htm",
+   "publisher": "AP via Insurance Journal",
+   "year": 2026
+  }
+ ],
+ "sets": [
+  "sodium_lit_container_embankment",
+  "red_signal_coupling_dusk",
+  "inside_boxcar_torchlight",
+  "stash_garage_ring_light",
+  "morning_raid_driveway"
+ ],
+ "sets_why": "the boxes raining off a container car under sodium lamps, the gap between two cars at a red signal at dusk, the dark inside of a boxcar in torchlight, a garage stash house under a ring light, a suburban driveway at morning with the agents: five times of day, five grounds",
+ "world": {
+  "logline": "A young crew stops freight trains by cutting their air hoses, empties them of sneakers and tools, films it all for their group chat, and the videos bring the agents to their door.",
+  "hero": "Data is caught under the falling boxes, cuts the hose, revs a stolen drill, poses for the group chat photo, and smashes in the stash-house door with the agents.",
+  "place": "the freight lines through the ports of Los Angeles and Long Beach, and East Los Angeles",
+  "continuity": {
+   "the orange sneaker boxes": "the same orange boxes rain down first, fill the boxcar, stack in the garage and spill at the raid"
+  }
+ },
+ "draft_windows": [
+  [
+   0,
+   5.0
+  ],
+  [
+   5.0,
+   10.5
+  ],
+  [
+   10.5,
+   16.0
+  ],
+  [
+   16.0,
+   21.5
+  ],
+  [
+   21.5,
+   28.0
+  ]
+ ]
+}

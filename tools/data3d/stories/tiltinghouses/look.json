@@ -1,0 +1,271 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "A small teal cartoon character stands beside a wooden cabin that tips over and drops front-left corner first into dark, spreading mud.",
+   "props": [
+    {
+     "name": "Wilson's house",
+     "visible": true,
+     "reads_as": "weathered wooden cabin with porch, door, window and stone chimney",
+     "size_reads": true
+    },
+    {
+     "name": "ground swallowing the house",
+     "visible": true,
+     "reads_as": "dark wet mud, close to crumpled black plastic or lava in the later stills",
+     "size_reads": null
+    },
+    {
+     "name": "one side lower than the other",
+     "visible": true,
+     "reads_as": "a cabin tilting left, with the porch rail and step gone under by the last still",
+     "size_reads": true
+    }
+   ],
+   "he_does": "Turns to face us and holds his hands against the low corner of the porch, as if trying to hold it up, without visible strain or effect.",
+   "problems": [
+    "The house and Data fill only the middle of the frame; the top half is hillside and sky and the bottom is empty mud, so the event is small on a phone.",
+    "The first still is nearly static: the cabin is only slightly tilted and Data is a small figure seen side-on, so it is weak as a one-second thumb-stopper.",
+    "Data's hands rest on the porch without visible effort, so he reads as touching the house rather than fighting to hold it up.",
+    "Brown house on brown-black mud in dull light gives low contrast at the sinking edge, which is the thing we need to see.",
+    "Nothing in the picture says Alaska; it reads as any wooded hillside."
+   ],
+   "fix": "Move the camera in until the house fills about 80% of the width below the 28% line, start with it already tilted 15 degrees and the low corner in the mud, and have Data jammed under the low eave, pushing up with both arms while his feet slide and the porch rail goes under with a splash; add snow patches or a snowy ridge behind for Alaska.",
+   "line": "In Alaska, Wilson Twitchell's house is sinking into the ground, one side first."
+  },
+  {
+   "shot": 2,
+   "sees": "The teal character walks in front of a cabin buried almost to its porch roof, then turns to the camera looking worried.",
+   "props": [
+    {
+     "name": "kitchen window",
+     "visible": false,
+     "reads_as": "dark holes in a cabin front; the clearest window is a small attic-like square that Data soon covers, and nothing says kitchen",
+     "size_reads": false
+    },
+    {
+     "name": "pair of knees passing the window",
+     "visible": false,
+     "reads_as": "not there; we see a whole character from head to feet outside",
+     "size_reads": false
+    },
+    {
+     "name": "low side of the house",
+     "visible": true,
+     "reads_as": "cabin sunk to its porch roof",
+     "size_reads": true
+    }
+   ],
+   "he_does": "Walks past the front of the house, stops, turns and reacts with an open mouth.",
+   "problems": [
+    "The joke of the line, only knees visible through the window, is never shown; we see all of Data from outside.",
+    "No window reads as a kitchen window, and Data's body covers the small square window on the right from the second still on.",
+    "The line says two years ago, but the house is buried deeper here than at the start of shot 1, so the timeline looks backwards and nothing marks the past.",
+    "A grey crumpled mound grows in front of the porch and reads as foil or a rock, with no link to the line.",
+    "In the last two stills Data only stands and reacts.",
+    "It looks like shot 1 again: same cabin, same mud, same hillside, same character beside it.",
+    "kitchen window: not visible",
+    "kitchen window: its size does not read",
+    "pair of knees passing the window: not visible",
+    "pair of knees passing the window: its size does not read"
+   ],
+   "fix": "Put the camera inside the kitchen: a window with curtains, a sink and a mug fills the middle of the frame, with the outside ground level at the sill. Data's teal legs and coat hem walk across the glass, cut off at the knees, then he bends down and his huge upside-down face fills the window.",
+   "line": "Two years ago that side was already so low that anyone walking past his kitchen window was just a pair of knees."
+  },
+  {
+   "shot": 3,
+   "sees": "The teal character swings a pickaxe in front of a brown wall studded with pale blue and white chunks, and two small puffs of dust appear.",
+   "props": [
+    {
+     "name": "frozen ground",
+     "visible": true,
+     "reads_as": "brown dirt or bark wall with blue-white crystals or torn foam stuck on it",
+     "size_reads": null
+    },
+    {
+     "name": "hard as rock (pick bouncing off)",
+     "visible": false,
+     "reads_as": "two faint grey puffs with no pick near them",
+     "size_reads": null
+    },
+    {
+     "name": "pickaxe",
+     "visible": true,
+     "reads_as": "pickaxe with wooden handle and metal head",
+     "size_reads": null
+    },
+    {
+     "name": "village of Kasigluk",
+     "visible": false,
+     "reads_as": "not in frame",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Raises and swings a pickaxe near the wall, then holds it upright with his mouth open.",
+   "problems": [
+    "The pick is never seen touching the wall; when the dust puffs appear, its head is out of frame on the left, behind him.",
+    "Data faces the camera and the wall is behind him, so he does not appear to be hitting it at all.",
+    "The ice reads as separate crystals or foam scraps glued to a wall, not as ground frozen solid.",
+    "The village the line names is missing, and nothing shows that this wall is the ground under houses.",
+    "The pick handle crosses his face and glasses in the second still.",
+    "Nothing shows hardness: no bounce, spark, chip or bent pick.",
+    "hard as rock (pick bouncing off): not visible",
+    "village of Kasigluk: not visible"
+   ],
+   "fix": "Use a side view of a cutaway with a row of cabins along the top edge and frosty ground, veined with continuous ice, below. Data stands on the left in profile and swings the pick right into the wall at frame centre; hold a still with the tip on the ice and sparks flying, then the pick rebounds with a bent tip and he shakes all over.",
+   "line": "His village, Kasigluk, was built on ground that stayed frozen hard as rock all year round."
+  },
+  {
+   "shot": 4,
+   "sees": "The teal character stands in front of a dirt wall as blue-white chunks shrink and vanish, the floor turns to dark mud and a cabin above drops out of sight.",
+   "props": [
+    {
+     "name": "ice in the ground",
+     "visible": true,
+     "reads_as": "blue-white crystals or foam scraps stuck on a wall",
+     "size_reads": true
+    },
+    {
+     "name": "meltwater draining off",
+     "visible": false,
+     "reads_as": "no drips or streams; the chunks simply shrink",
+     "size_reads": null
+    },
+    {
+     "name": "mush",
+     "visible": true,
+     "reads_as": "dark rippled mud, or crumpled black plastic, on the floor",
+     "size_reads": null
+    },
+    {
+     "name": "warming",
+     "visible": false,
+     "reads_as": "nothing; the light and sky do not change",
+     "size_reads": false
+    },
+    {
+     "name": "houses on top",
+     "visible": true,
+     "reads_as": "wooden cabins on a ledge; the right one sinks out of view",
+     "size_reads": true
+    }
+   ],
+   "he_does": "Stands and reacts while his feet sink into the mud.",
+   "problems": [
+    "The ice shrinks into nothing without dripping or running, so it looks like it is fading away rather than melting and draining.",
+    "The wall stays a crisp, solid vertical face after the ice is gone, which contradicts the line that it turns to mush.",
+    "Nothing shows warming: no sun, heat, thermometer or change in light.",
+    "Data only stands beside the event.",
+    "The cabin's drop, the best event in the shot, happens small at the right edge and has nearly left the frame by the last still.",
+    "A black shape cuts into the bottom edge of the last still and reads as a glitch.",
+    "The final still is mostly bare brown wall and dark mud.",
+    "meltwater draining off: not visible",
+    "warming: not visible",
+    "warming: its size does not read"
+   ],
+   "fix": "Put one cabin at top centre on the cutaway with thick ice veins under it. As the sun brightens, water streams from the veins and runs out at the bottom, the emptied wall slumps into a brown slurry, and the cabin drops into the gap while Data, holding a bucket under the drips, is overrun by the mud to his waist.",
+   "line": "Alaska is warming, and that ground is thawing. The ice in it melts and drains off, and what it leaves is mush."
+  },
+  {
+   "shot": 5,
+   "sees": "The teal character works a red bottle jack beside a tilted cabin, and the jack goes down into the mud while the house sinks further.",
+   "props": [
+    {
+     "name": "jack",
+     "visible": true,
+     "reads_as": "red bottle jack in the first three stills; in the last still, a red ribbed screw or spring with a silver end",
+     "size_reads": null
+    },
+    {
+     "name": "house being jacked up",
+     "visible": true,
+     "reads_as": "tilted wooden cabin, cropped by the right edge",
+     "size_reads": false
+    },
+    {
+     "name": "jack sinking",
+     "visible": true,
+     "reads_as": "red cylinder lower in the mud, its base gone by the last still",
+     "size_reads": true
+    },
+    {
+     "name": "mush with nothing solid in it",
+     "visible": true,
+     "reads_as": "dark churned mud",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Rests one hand on top of the jack and board and looks at us while it sinks; he is not seen pumping the handle.",
+   "problems": [
+    "The jack is not clearly under the house: it stands beside the porch with a thin board on top, so it does not seem to be lifting anything.",
+    "Data's hand sits on the top of the jack, not on the pump handle, so the act of jacking is never seen.",
+    "The house is never seen going up first, so the reversal in the line is lost.",
+    "In the last still the jack changes into a red ribbed rod with a silver tip that seems to float above the mud, and a stranger would not know it as the same jack.",
+    "Data stands on top of the same mud that swallows the jack and does not sink.",
+    "The closing question, jack it up again or leave, has no picture: no second jack, packed bag or road out.",
+    "The label on the jack is too small to read.",
+    "house being jacked up: its size does not read"
+   ],
+   "fix": "Centre the jack at about a third of the frame height, directly under a thick beam at the house's low corner. Data pumps the long handle with both hands and the corner rises a little, then the jack plunges straight down with the same red body visible until only its top shows, and the house slams lower. End with Data knee-deep, a new jack in one hand and a suitcase in the other, looking from one to the other.",
+   "line": "So when Wilson jacks his house up, the jack sinks too. There is nothing solid left to push on. Would you jack yours up again, or leave?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 2,
+ "repeats": [
+  {
+   "what": "The wooden cabin sinking or already sunk in dark mud with Data beside it",
+   "shots": [
+    1,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "what": "Data turns to the camera with a worried or open-mouthed face while the event happens behind or beside him",
+   "shots": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "what": "Hard to tell apart at a glance: same cabin front, same mud, same wooded hillside, same character next to it",
+   "shots": [
+    1,
+    2
+   ]
+  },
+  {
+   "what": "Hard to tell apart at a glance: Data on the left in front of the same brown wall with blue-white chunks",
+   "shots": [
+    3,
+    4
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 2,
+   "why": "The house barely moves and Data just walks past and looks worried; the funny knees-in-the-window image is missing."
+  },
+  {
+   "shot": 3,
+   "why": "The pick never visibly hits anything, so there is no impact, bounce or surprise, only a character holding a tool by a wall."
+  },
+  {
+   "shot": 4,
+   "why": "Data stands still while small chunks quietly shrink, and the falling cabin is tucked away at the frame edge."
+  }
+ ],
+ "repeat_fix": "Keep the outdoor sinking cabin for shot 1 and the failed jack for shot 5. Shot 2: go inside the kitchen and show only knees passing the window, then Data's face bending down into it. Shot 3: show a wide row of village cabins on a frosty cutaway with the pick striking, sparking and bouncing off. Shot 4: make it about water, with streams pouring out of the ice veins and the wall collapsing into slurry over Data, and keep the cabin's drop as a brief result rather than another slow sink. Give Data a different job in each shot instead of the same worried look to camera.",
+ "one_line": "The sinking cabin is clear and well made, but the video shows it four times, misses its best joke (the knees in the window), never lands the pickaxe, and ends on a jack that is not seen lifting the house.",
+ "shots_hash": "2befcd726f6f27fc",
+ "round": 3,
+ "rev": "3",
+ "sha": "0978c9ee7861a227ec8e1393d090139b954f65a9"
+}

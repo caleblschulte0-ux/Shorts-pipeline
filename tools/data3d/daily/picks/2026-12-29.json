@@ -1,0 +1,371 @@
+{
+ "date": "2026-12-29",
+ "note": "Batch for the reel format (the subject is the star at sea, sky or orbit scale); every candidate checked on the web 2026-12-29.",
+ "candidates": [
+  {
+   "id": "bridge_strikes",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "A ship the size of a skyscraper lost power, and a whole bridge came down in seconds.",
+   "story": "Cargo ships have grown several times bigger since most big bridges were built, and the bridges were never checked against them. After the Baltimore collapse, investigators found that bridge was almost thirty times over the accepted risk, and told the owners of sixty-eight more American bridges to check theirs.",
+   "seen": "A container ship as long as a skyscraper drifts dark into one bridge leg and the whole span folds into the water.",
+   "question": "Why can one ship knock down a whole bridge?",
+   "data": {
+    "finding": "The NTSB found the Francis Scott Key Bridge was almost 30 times above the acceptable risk threshold for a vessel strike and in March 2025 recommended 68 bridges in 19 states be assessed for collapse risk.",
+    "publisher": "NTSB",
+    "url": "https://www.ntsb.gov/news/press-releases/Pages/NR20250320.aspx"
+   },
+   "w5": {
+    "who": "The owners of 68 big American bridges, and the ships that pass under them",
+    "what": "Ships have outgrown the bridges they sail under, and one strike can drop a span",
+    "when": "Baltimore collapse March 2024; the NTSB warning March 2025",
+    "where": "Baltimore, and 68 bridges in 19 states including the Golden Gate and Brooklyn bridges",
+    "why": "The bridges were designed for much smaller ships and their legs were never protected or re-checked"
+   },
+   "sources": [
+    "https://www.ntsb.gov/news/press-releases/Pages/NR20250320.aspx",
+    "https://www.marinelink.com/news/sixtyeight-us-bridges-risk-vessel-strike-523756",
+    "https://www.accuweather.com/en/weather-news/ntsb-finds-68-us-bridges-need-to-be-assessed-for-risk-of-collapse-if-hit-by-ship/1757833"
+   ],
+   "beats": [
+    "A giant container ship goes dark and drifts toward a bridge leg at night",
+    "The bow touches the leg and the span folds into the river like a chain",
+    "A small old freighter and today's ship side by side under the same bridge",
+    "A top-down map with a dashed drift path from the channel to the leg",
+    "Concrete islands rise around a bridge leg and a ship noses into them and stops"
+   ]
+  },
+  {
+   "id": "cable_anchors",
+   "stake": "villain",
+   "when": 2025,
+   "hook": "One ship dragged its anchor for a hundred miles and cut the internet between two countries.",
+   "story": "Almost all the world's internet runs through cables no thicker than a garden hose lying loose on the sea floor. A ship that drops anchor and keeps sailing rakes the bottom and snaps them, and since late 2024 it has happened again and again in the Baltic and off Taiwan, some of it suspected to be on purpose.",
+   "seen": "A huge anchor drags a furrow along the sea floor behind a tanker and snaps a thin cable like a thread.",
+   "question": "How can one ship's anchor cut the internet?",
+   "data": {
+    "finding": "Finland seized the tanker Eagle S in December 2024 on suspicion of dragging its anchor across the Estlink 2 power cable and 4 data cables; Taiwan tracked the freighter Shunxin-39 dragging anchor over a cable in January 2025.",
+    "publisher": "gCaptain",
+    "url": "https://gcaptain.com/timeline-of-suspected-underwater-sabotage-in-baltic-sea/"
+   },
+   "w5": {
+    "who": "Tankers and freighters, some suspected of doing it on purpose, and the countries whose cables they cross",
+    "what": "Ships drag their anchors along the sea floor and cut power and internet cables",
+    "when": "November 2024 through 2025",
+    "where": "The Baltic Sea and the waters off Taiwan",
+    "why": "The cables lie unprotected on the sea bed and a dragged anchor rakes a path miles long"
+   },
+   "sources": [
+    "https://gcaptain.com/timeline-of-suspected-underwater-sabotage-in-baltic-sea/",
+    "https://www.marineinsight.com/shipping-news/taiwan-accuses-chinese-ship-of-cutting-undersea-cable-in-suspected-sabotage/",
+    "https://www.taipeitimes.com/News/feat/archives/2025/07/19/2003840537"
+   ],
+   "beats": [
+    "A tanker sails on at night with its anchor chain run out taut behind it",
+    "Under water the anchor ploughs a furrow in the mud toward a thin cable",
+    "The cable snaps and a see-through view shows the glass fibres inside go dark",
+    "A top-down map with the ship's dashed zigzag track over the cable lines",
+    "A coast guard boat pulls alongside and the anchor comes up with one fluke missing"
+   ]
+  },
+  {
+   "id": "megaflash",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "One lightning bolt just set a record: it was five hundred miles long.",
+   "story": "A normal bolt goes a few miles from cloud to ground. A megaflash runs sideways through the flat top layer of a storm system the size of several states, branching for hundreds of miles before it finds the ground. Scientists only found the record one from space, and say more are waiting in old satellite data.",
+   "seen": "A single branch of lightning crawls sideways across the underside of a cloud sheet from Texas to Kansas City, seen from orbit.",
+   "question": "How can one lightning bolt be 515 miles long?",
+   "data": {
+    "finding": "The WMO certified a single lightning flash 829 km (515 miles) long, from eastern Texas to near Kansas City, breaking the old record of 768 km.",
+    "publisher": "World Meteorological Organization",
+    "url": "https://wmo.int/media/news/wmo-certifies-megaflash-lightning-record-usa"
+   },
+   "w5": {
+    "who": "WMO scientists reading the GOES-16 weather satellite",
+    "what": "One lightning flash 515 miles long, the longest ever measured",
+    "when": "Certified July 2025 from a storm of October 2017",
+    "where": "From eastern Texas to near Kansas City",
+    "why": "Huge storm systems carry one flat charged layer hundreds of miles wide, and a flash can run all the way along it"
+   },
+   "sources": [
+    "https://wmo.int/media/news/wmo-certifies-megaflash-lightning-record-usa",
+    "https://www.foxweather.com/extreme-weather/515-mile-megaflash-lightning-texas-missouri-world-record",
+    "https://earthsky.org/earth/megaflash-lightning-record-us-texas-kansas-city/"
+   ],
+   "beats": [
+    "A normal bolt drops a few miles from one cloud tower to a field",
+    "Seen from orbit a single flash crawls across a cloud sheet covering three states",
+    "A see-through slice of the storm shows one flat glowing layer the bolt runs along",
+    "A top-down map with the flash's branching path from Texas to Kansas City and its length",
+    "A bolt drops out of a clear-looking sky far from the storm that made it"
+   ]
+  },
+  {
+   "id": "car_carrier_fires",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "A ship carrying three thousand new cars caught fire, was abandoned, and sank.",
+   "story": "Car carriers are floating parking garages with thousands of cars packed inches apart on a dozen sealed decks. When one battery goes into runaway it makes its own oxygen, the ship's gas system cannot smother it, and water makes things worse, so the crew can only leave. The Morning Midas burned for three weeks off Alaska in 2025 and went down.",
+   "seen": "A boxy windowless car carrier pours smoke from its upper decks alone on a grey ocean while a lifeboat pulls away.",
+   "question": "Why can't anyone put out a fire on a ship full of cars?",
+   "data": {
+    "finding": "The Morning Midas caught fire on June 3, 2025 carrying about 3,000 vehicles including 70 electric and 681 hybrid; all 22 crew abandoned ship and it sank on June 23 off the Aleutians. Allianz says ship fires hit a 10-year high in 2024.",
+    "publisher": "Insurance Journal",
+    "url": "https://www.insurancejournal.com/news/national/2025/06/04/826290.htm"
+   },
+   "w5": {
+    "who": "The 22 crew of the Morning Midas, and the people waiting on 3,000 new cars",
+    "what": "A car carrier burned for three weeks and sank",
+    "when": "June 2025",
+    "where": "The North Pacific, off Alaska's Aleutian Islands",
+    "why": "A battery fire feeds itself, cars are packed too tight to reach, and the ship's gas system cannot smother it"
+   },
+   "sources": [
+    "https://www.insurancejournal.com/news/national/2025/06/04/826290.htm",
+    "https://www.marinelink.com/news/burning-car-carrier-abandoned-off-alaska-526499",
+    "https://www.gulf-times.com/article/706738/opinion/morning-midas-fire-renews-alarm-over-ev-ship-safety"
+   ],
+   "beats": [
+    "A windowless car carrier trails smoke from one deck on an empty ocean",
+    "A see-through view of the hull shows twelve decks of cars packed bumper to bumper",
+    "One car's battery pack glows and jets flame at the cars beside it",
+    "The crew's orange lifeboat drops away as the whole top of the ship burns",
+    "The blackened ship tips over by the stern and slides under"
+   ]
+  },
+  {
+   "id": "starship_debris",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "A rocket blew up in space, and airliners full of people had to dodge the pieces.",
+   "story": "When the biggest rocket ever built broke apart over the Caribbean, its wreckage took minutes to fall through the lanes where passenger jets fly. Controllers had to open an emergency debris zone, and planes circled, turned back or diverted with fuel running down. It happened twice in seven weeks.",
+   "seen": "A trail of glowing rocket pieces streaks across the evening sky above an airliner's wing.",
+   "question": "Why did an exploding rocket send airliners running?",
+   "data": {
+    "finding": "After Starship broke up on January 16, 2025 the FAA activated a debris response area and slowed, held or diverted dozens of flights; the March 6 flight failed in the same area and diverted more.",
+    "publisher": "FLYING Magazine",
+    "url": "https://www.flyingmag.com/exploding-spacex-starship-disrupts-air-travel-for-second-time/"
+   },
+   "w5": {
+    "who": "Pilots and passengers of JetBlue, American, Delta and United flights, and FAA controllers",
+    "what": "Rocket debris fell through busy airline routes and planes had to hold or divert",
+    "when": "January 16 and March 6, 2025",
+    "where": "Over the Turks and Caicos, the Bahamas and the Caribbean routes out of Florida",
+    "why": "A rocket that fails near space scatters wreckage along a path hundreds of miles long that takes minutes to fall through the air lanes"
+   },
+   "sources": [
+    "https://www.flyingmag.com/exploding-spacex-starship-disrupts-air-travel-for-second-time/",
+    "https://www.bloomberg.com/news/articles/2025-01-17/flights-diverted-after-spacex-debris-falls-into-path-of-planes",
+    "https://www.flyingmag.com/modern/spacex-starship-explosion-causes-flight-diversions/"
+   ],
+   "beats": [
+    "A giant steel rocket climbs over the sea and bursts into a shower of sparks",
+    "From an airliner window a fan of glowing streaks crosses the dusk sky",
+    "A top-down map with the debris path as a dashed corridor and planes turning away from it",
+    "An airliner circles over the sea in a holding loop as pieces fall far ahead",
+    "A scorched tile lies on a white beach with the tide coming in"
+   ]
+  },
+  {
+   "id": "bayesian_mast",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "A superyacht called unsinkable went under in sixteen minutes, and its own mast did it.",
+   "story": "The Bayesian carried one of the tallest masts ever built, as tall as a twenty-storey tower. Investigators found that with no sails up at all, a gust over sixty-three knots on its side pushed on that bare mast hard enough to lay the boat flat, and past seventy degrees it could not come back. Nobody aboard had been told.",
+   "seen": "A long white yacht with one enormous mast is knocked flat on its side by a wall of wind and rain at night.",
+   "question": "How did the wind sink a superyacht with no sails up?",
+   "data": {
+    "finding": "The UK MAIB interim report (May 2025) found wind over 63.4 knots on the beam was enough to knock Bayesian over with sails down, and beyond 70.6 degrees of heel it could not recover; its mast stood 72 metres.",
+    "publisher": "The Maritime Executive",
+    "url": "https://maritime-executive.com/article/report-lost-superyacht-was-vulnerable-to-capsizing-in-winds-over-60-knots"
+   },
+   "w5": {
+    "who": "The 22 people aboard the superyacht Bayesian, seven of whom died",
+    "what": "The yacht was knocked flat by a gust and sank within minutes",
+    "when": "August 2024; investigators' findings May 2025 and 2026",
+    "where": "At anchor off Porticello, Sicily",
+    "why": "The wind's push on its 72 metre bare mast was enough to heel it past the angle it could recover from"
+   },
+   "sources": [
+    "https://maritime-executive.com/article/report-lost-superyacht-was-vulnerable-to-capsizing-in-winds-over-60-knots",
+    "https://fortune.com/europe/2025/05/15/fatal-design-flaws-mike-lynch-superyacht-vulnerable-high-winds-uk-investigators-tech-tycoon",
+    "https://www.1news.co.nz/2025/05/15/kiwi-captained-superyacht-bayesian-sank-in-extreme-gusts-report"
+   ],
+   "beats": [
+    "A white superyacht sits at anchor at night under one mast taller than a tower block",
+    "A wall of rain and wind comes across the bay and hits it side on",
+    "The yacht lies flat on its side with the mast in the water",
+    "A lineup: the mast beside a twenty-storey building and a normal yacht",
+    "A see-through hull tips past a marked angle and the sea pours in over the rail"
+   ]
+  },
+  {
+   "id": "hayli_gubbi",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "A volcano nobody had ever seen erupt blew up, and its ash grounded flights two thousand miles away.",
+   "story": "Hayli Gubbi in the Ethiopian desert had no eruption on record in twelve thousand years. In November 2025 it threw ash nine miles up, into the fast winds where jets cruise, and the cloud rode them across the Red Sea and Arabia to India in two days. Ash melts inside a jet engine, so airlines there cancelled flights.",
+   "seen": "A grey ash column punches up out of a brown desert and bends into a long streak across the sea, seen from high above.",
+   "question": "How did a volcano in Africa ground flights in India?",
+   "data": {
+    "finding": "Hayli Gubbi erupted on November 23, 2025 with no known eruption in about 12,000 years, sending ash 14 km high; the cloud crossed the Red Sea, Yemen and Oman to India, where 7 international flights were cancelled and 12 delayed in one day.",
+    "publisher": "Africanews",
+    "url": "https://www.africanews.com/amp/2025/11/25/flights-cancelled-as-ethiopia-volcanic-ash-plumes-drift-towards-india"
+   },
+   "w5": {
+    "who": "Villagers in Ethiopia's Afar region, and airlines and passengers in India and the Gulf",
+    "what": "A long-quiet volcano erupted and its ash cloud crossed to India",
+    "when": "November 23 to 25, 2025",
+    "where": "Ethiopia's Afar desert, then across the Red Sea and Arabian Sea to northern India",
+    "why": "The ash reached the height of the jet stream, which carried it thousands of miles, and ash destroys jet engines"
+   },
+   "sources": [
+    "https://www.africanews.com/amp/2025/11/25/flights-cancelled-as-ethiopia-volcanic-ash-plumes-drift-towards-india",
+    "https://www.outlookindia.com/international/hayli-gubbi-volcano-eruption-sends-ash-cloud-across-red-sea-disrupts-india-middle-east-flights",
+    "https://www.businesstoday.in/latest/trends/story/a-volcano-blew-in-ethiopia-what-that-means-for-north-indias-air-flights-and-health-503516-2025-11-25"
+   ],
+   "beats": [
+    "A low desert volcano bursts and a grey column climbs nine miles",
+    "From orbit the column bends over and streams across the Red Sea",
+    "A top-down map with the ash's dashed path from Ethiopia to India and its distance",
+    "A see-through jet engine swallows ash and it melts to glass on the blades",
+    "An airliner banks away from a grey wall of haze above the clouds"
+   ]
+  },
+  {
+   "id": "orca_yachts",
+   "stake": "villain",
+   "when": 2025,
+   "hook": "A gang of killer whales has rammed hundreds of boats, and scientists think they know why.",
+   "story": "Since 2020 a small group of orcas off Spain and Portugal has gone after sailing boats, more than six hundred of them. They go for the same part every time, the rudder, and snap it off; several yachts have sunk. It is not revenge. Scientists who studied it say it began with a few bored young orcas and spread through the pod like a fad, and a 2025 study argues the rudder is a toy for practising the hunt: they catch bluefin tuna by ramming, and the tuna came back.",
+   "seen": "A black and white orca comes up under a white sailing yacht and snaps its rudder off, and the boat spins helpless.",
+   "question": "Why do killer whales keep ramming yachts?",
+   "data": {
+    "finding": "Orcas off the Iberian Peninsula have interacted with at least 673 boats since 2020 and sunk several; a 2025 study in Ocean and Coastal Management proposes the rudders serve as practice targets for hunting bluefin tuna, a behaviour started by juveniles and spread by social learning.",
+    "publisher": "Live Science",
+    "url": "https://www.livescience.com/animals/orcas/orcas-may-be-ramming-boats-as-target-practice-toys-scientists-suggest"
+   },
+   "w5": {
+    "who": "About fifteen orcas of a small Iberian population, and the sailors they meet",
+    "what": "They ram sailing boats and break off the rudders",
+    "when": "Since 2020, with a new explanation in June 2025",
+    "where": "The Strait of Gibraltar and the coasts of Spain and Portugal",
+    "why": "Young orcas began playing with rudders and the habit spread; ramming a rudder is practice for hunting tuna"
+   },
+   "sources": [
+    "https://www.livescience.com/animals/orcas/orcas-may-be-ramming-boats-as-target-practice-toys-scientists-suggest",
+    "https://www.npr.org/2023/06/13/1181693759/orcas-killer-whales-boat-attacks",
+    "https://www.livescience.com/animals/orcas/orcas-have-sunk-3-boats-in-europe-and-appear-to-be-teaching-others-to-do-the-same-but-why"
+   ],
+   "beats": [
+    "A man at the wheel of a small yacht is spun round as an orca's back rises beside the stern",
+    "He hauls the wheel hard over with both hands and it goes slack: the rudder floats away behind",
+    "He lowers a tuna on a rope over the side and the orca rams it exactly as it rammed the rudder",
+    "A small orca copies the big one on a second boat while he watches over the rail",
+    "He bails with a bucket as the yacht settles, and the pod plays with the rudder like a ball"
+   ]
+  },
+  {
+   "id": "kilauea_fountains",
+   "stake": "extreme",
+   "when": 2026,
+   "hook": "Hawaii's volcano has shot lava three Statues of Liberty high, 58 times in a row.",
+   "story": "Since December 2024 Kilauea has erupted in bursts: the crater goes quiet for days, then a fountain of lava roars up for a few hours and dies within minutes. In July 2026 episode 51 reached about 950 feet, and on December 14, 2026 episode 58 threw lava 500 feet up. The why: as magma rises, the gas dissolved in it comes out as bubbles, exactly like opening a shaken bottle of soda, and the foam blasts out of a narrow vent; then the chamber has to refill before it can do it again.",
+   "seen": "A roaring orange fountain of lava three times taller than the Statue of Liberty standing out of a black crater at night, glowing rock raining down around it.",
+   "question": "Why does Kilauea keep shooting lava a thousand feet into the air and then stopping?",
+   "data": {
+    "finding": "USGS measured Kilauea's episode 51 fountain at about 950 feet (290 m) in July 2026; episode 58 on December 14, 2026 reached about 500 feet. USGS says gas coming out of the rising magma as bubbles, like opening a bottle of soda, is a major driving force of the fountains.",
+    "publisher": "USGS Hawaiian Volcano Observatory",
+    "url": "https://www.usgs.gov/observatories/hvo/news/volcano-watch-when-have-lava-fountains-formed-kilauea-and-what-are-their"
+   },
+   "w5": {
+    "who": "Scientists at the USGS Hawaiian Volcano Observatory and visitors on the crater rim",
+    "what": "58 separate lava fountain episodes from one crater, up to about 950 feet high",
+    "when": "December 2024 to December 2026, the latest on December 14, 2026",
+    "where": "Halemaumau crater, Kilauea, Hawaii",
+    "why": "Gas bubbles out of rising magma like a shaken soda and blasts foam through a narrow vent, then the chamber refills"
+   },
+   "sources": [
+    "https://www.usgs.gov/observatories/hvo/news/volcano-watch-when-have-lava-fountains-formed-kilauea-and-what-are-their",
+    "https://volcanoes.usgs.gov/hans-public/notice/DOI-USGS-HVO-2026-07-16T03:55:25+00:00",
+    "https://mauinow.com/2026/12/14/episode-58-of-kilauea-summit-eruption-brings-500-foot-lava-fountains-ends-after-6-hours/",
+    "https://www.usgs.gov/observatories/hvo/news/new-usgs-data-release-kilauea-lava-fountain-heights"
+   ],
+   "beats": [
+    "A lava fountain taller than three Statues of Liberty roars out of a black crater",
+    "A giant shaken soda bottle is opened and foam blasts out of its narrow neck",
+    "Underground: bubbles swell in rising magma and squeeze up a thin pipe",
+    "The fountain dies in minutes and glowing lava drains back down the vent like a bathtub",
+    "Golden glass hair and light black pebbles rain on a car park as the counter clicks to 58"
+   ]
+  },
+  {
+   "id": "starlink_falling",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "One or two satellites now fall out of the sky every single day.",
+   "story": "Astronomer Jonathan McDowell counted in October 2025: one to two Starlink satellites burn up over Earth every day, and people keep filming the fireballs. The why: each satellite is built to last about five years and is then steered down on purpose, and with thousands launched the retirements now come daily; he expects about five a day once the big constellations are complete.",
+   "seen": "A string of bright fireballs breaking apart across the night sky over a quiet street while a man films on his phone.",
+   "question": "Why are satellites falling out of the sky every day now?",
+   "data": {
+    "finding": "Smithsonian astrophysicist Jonathan McDowell said one to two Starlink satellites are reentering every day, and about five a day could reenter once planned constellations reach about 30,000 satellites.",
+    "publisher": "EarthSky",
+    "url": "https://earthsky.org/human-world/1-to-2-starlink-satellites-falling-back-to-earth-each-day/"
+   },
+   "w5": {
+    "who": "Astronomer Jonathan McDowell and people filming fireballs",
+    "what": "Satellites burning up in the atmosphere daily",
+    "when": "Counted in October 2025, rising since May 2024",
+    "where": "Low Earth orbit, seen worldwide",
+    "why": "Satellites last about five years and are deorbited on purpose, and there are now thousands"
+   },
+   "sources": [
+    "https://earthsky.org/human-world/1-to-2-starlink-satellites-falling-back-to-earth-each-day/",
+    "https://www.theregister.com/2025/10/06/starlink_vaporizes_satellites_daily/"
+   ],
+   "beats": [
+    "A fireball breaks into a string of sparks over a suburb",
+    "A rocket fairing opens and a stack of flat satellites fans out",
+    "A satellite's clock hits five years and its thruster turns it down",
+    "It glows, melts and trails metal smoke",
+    "A tally board flips to two today"
+   ]
+  },
+  {
+   "id": "sargassum_wall",
+   "stake": "you",
+   "when": 2026,
+   "hook": "A belt of rotting seaweed wider than the Atlantic is burying beaches.",
+   "story": "Before 2011 this seaweed belt did not exist. Now it stretches from Africa to Mexico, and scientists say it has more than doubled every five years. In June 2026 the Gulf alone held five million tons, nearly double its old record. It lands on beaches in brown walls, and as it rots it gives off the gas that smells like rotten eggs. Mexico can only haul away about twelve hundred tons a day. The why: rivers carry farm fertilizer into the ocean, and the seaweed feeds on it.",
+   "seen": "A white Caribbean resort beach buried under a waist-high brown wall of seaweed, with a tractor trying to push it back.",
+   "question": "Why is a giant belt of seaweed burying beaches?",
+   "data": {
+    "finding": "The Great Atlantic Sargassum Belt peaked at a record 37.5 million tons in 2025 and 2026 was the second-largest year on record; a NASA scientist estimates Atlantic sargassum has more than doubled every five years since 2011.",
+    "publisher": "NASA Earth Observatory / University of South Florida",
+    "url": "https://science.nasa.gov/earth/earth-observatory/sizing-up-the-sargassum-belt/"
+   },
+   "w5": {
+    "who": "Beach towns from the Caribbean to Florida and Mexico",
+    "what": "Record amounts of sargassum seaweed piling onto beaches and rotting",
+    "when": "Summer 2026; the belt first appeared in 2011",
+    "where": "The Atlantic, the Caribbean and the Gulf",
+    "why": "Fertilizer washed down rivers feeds the seaweed, and warm water lets it grow into a belt that currents push onto the shore"
+   },
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/sizing-up-the-sargassum-belt/",
+    "https://www.pbs.org/newshour/science/huge-blankets-of-seaweed-are-smothering-coastlines-from-the-caribbean-to-mexico",
+    "https://gizmodo.com/nasa-map-reveals-record-blob-of-vacation-wrecking-seaweed-2000792400",
+    "https://e360.yale.edu/features/sargassum-belt",
+    "https://watchers.news/epicenter/great-atlantic-sargassum-belt-records-second-largest-year-in-2026/"
+   ],
+   "beats": [
+    "A brown wave rolls onto a white resort beach and leaves a waist-high wall of seaweed",
+    "From space: a brown belt stretching from Africa to Mexico",
+    "A river mouth pours green farm water into the sea and the seaweed swells",
+    "The pile rots, yellow gas rises and beach chairs empty",
+    "A tractor pushes the wall back while the next brown wave arrives behind it"
+   ]
+  }
+ ]
+}

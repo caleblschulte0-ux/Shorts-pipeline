@@ -1,0 +1,67 @@
+{
+ "retell": "Last October, Hurricane Melissa went from a weak storm to a monster in a single day, threw a hurricane hunter plane around and tore the roofs off almost every house in Black River, Jamaica, because the sea under it was hot far below the surface, and warming seas now make storms blow up like that nearly three times as often as in the 1970s.",
+ "twist": "The monster that wrecked Black River had been a weak storm only days earlier, and it grew in a single day. Then it turns out it wasn't a fluke.",
+ "payoff": "Yes. The title asks why hurricanes now blow up overnight. Line 4 gives the why: hot water deep below the surface kept feeding the storm. Line 5 gives the 'now': as seas warm, this happens nearly three times as often as in the 1970s. The plane in line 1 and the roofs in line 2 are the cost, and line 5 makes them a trend instead of a one-off story.",
+ "chain": "Every line follows from the one before. Line 1 shows the storm's power, and line 2 follows hours later as the landfall. Line 3 turns against the first two: it was weak only days before. Line 4 explains BECAUSE: the hot deep water fed it. Line 5 turns against 'one freak storm' and makes it a trend. None of them is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "Inside a storm's eyewall, a four-engine hurricane hunter plane tilts hard to one side, with grey rain streaming past the windows and the dark wall of the storm around it.",
+  "A small Jamaican coastal town just after the storm: row after row of houses with their roofs gone, sheets of tin scattered through the streets, palms bent flat, and one house still roofed for comparison.",
+  "The same spot on the same sea shown twice: on the left a small, loose storm cloud; on the right, the same storm a day later as a huge tight spiral with a clear eye, many times wider.",
+  "A cutaway through the ocean under the storm: a deep red-orange layer of hot water reaching far down, with water swirling up from it into the base of the spinning storm as it swells.",
+  "Two views of the same coastline side by side: in the 1970s view, one storm swelling into a monster; in today's view, three storms swelling into monsters."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "Hurricane Melissa, a hurricane hunter plane's crew, and the people of Black River, Jamaica",
+  "what": "A weak storm grew into a monster in a single day, tossed a hurricane hunter plane and blew the roof off almost every house in Black River",
+  "when": "October 2025",
+  "where": "Jamaica, in the town of Black River",
+  "why": "The sea was hot far below the surface, so the storm kept drawing up warm water and feeding itself. As seas warm, storms blow up this fast nearly three times as often as in the 1970s."
+ },
+ "learned": "Hot water deep below the sea surface lets a hurricane grow from weak to monster in a day, and as seas warm, storms blow up that fast nearly three times as often as in the 1970s.",
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "Line 5's 'nearly three times as often as in the 1970s' doesn't say who measured it, so a viewer is left asking 'who says?'. Name who found it, said the way a person would (for example, 'Storm scientists have counted...').",
+  "Line 5's number is a rate. It only works if the picture is the same coastline shown twice (one storm blowing up then, three now), never a chart or a counter.",
+  "Line 3's 'Days before' jumps back in time after the landfall. It works as a reveal, but the voice has to make the flashback clear, or the timeline blurs on the first listen.",
+  "Line 4 is long for six seconds on screen. Keep the cutaway simple: hot deep water rising into the storm."
+ ],
+ "scores": [
+  79,
+  80,
+  81
+ ],
+ "panel": [
+  {
+   "score": 79,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [
+    5
+   ],
+   "stiff": []
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  },
+  {
+   "score": 81,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  }
+ ],
+ "key": "d33cf8e42df9bd28"
+}
