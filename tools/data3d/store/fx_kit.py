@@ -1830,7 +1830,7 @@ def embers(origin=(0, 0, 0), n=40, speed=4.0, cone=0.6, size=(0.008, 0.022), t0=
     return dict(objects=clots + sp, lights=[L_] + sl, clots=clots, splats=sp, light=L_, reach=reach)
 
 
-def _spray(name, base, h, w, length, yaw, seed, keys, t_end, spread=0.2, bright=1.0):
+def _spray(name, base, h, w, length, yaw, seed, keys, t_end, spread=0.2, bright=1.0, core=(0.26, 0.42)):
     """THE MOLTEN SPRAY of a lava fountain as one procedural volume. Not a flame: thousands of thin STRANDS of
     incandescent rock that leave the vent as a solid white-yellow mass, fan outward as they climb and break into
     separate strands, each finger of the fountain reaching its own height (and changing with time), cooling to orange
@@ -1874,7 +1874,7 @@ def _spray(name, base, h, w, length, yaw, seed, keys, t_end, spread=0.2, bright=
     strands = noise(vec(hx, hy, zz), fx, 3.0, 0.6, X.add(X.mul(t, 0.35), seed + 7.3))
     thr = X.add(X.add(0.36, X.mul(X.mul(uc, uc), 0.24)), X.mul(X.sub(1.0, ec), 0.16))
     st = X.clamp01(X.sub(strands, thr), 0.0, 0.02)                                 # hard: a strand is there or it is not
-    band = X.sub(1.0, X.clamp01(z, 0.26 * h, 0.42 * h))                            # the base band: one dense white-yellow mass
+    band = X.sub(1.0, X.clamp01(z, core[0] * h, core[1] * h))                            # the base band: one dense white-yellow mass
     st = X.mx(st, band)
     foot = X.clamp01(z, 0.0, 0.08 * w + 0.02)
     body = X.mul(X.mul(X.mul(st, X.clamp01(e, 0.0, 0.2)), X.clamp01(X.sub(1.1, uu), 0.0, 0.12)), foot)
@@ -1960,18 +1960,20 @@ def _rampart(name, base, w, length, yaw, seed, m_rock, m_hot):
                  "where the big ones land, a black spatter rampart with glowing cracks round the vent, a broad gas "
                  "plume above lit orange from below, and strong orange lamps on the ground, the walls and the smoke", emits=True)
 def lava_fountain(base=(0, 0, 0), h=12.0, w=1.6, length=0.0, yaw=0.0, clots=900, plume=None, lean=(-0.25, 0.1), seed=0, power=None,
-                  t0=0.0, keys=None, splats=8, t_end=None, name="fountain", clot_size=1.0, until=None):
+                  t0=0.0, keys=None, splats=8, t_end=None, name="fountain", clot_size=1.0, until=None, core=(0.26, 0.42)):
     """h: how high the spray stands (default 12 m: about four houses; a fountain a house high reads as a bonfire).
     w: the vent's width. length: 0 is one jet; more is a fissure that long (along x, turned by yaw) and the spray a
     curtain. plume: metres of gas above it (default 1.4 h). keys [(t, 0..1)]: it surges and dies; without them the
     fingers of the spray still pulse, so stills a second apart differ. power: watts of all its lamps together
     (default 1,500 a metre of height). clot_size: the thrown clots' size, times this (1 for a fountain 10-25 m
     off; 2.5-3 for one seen from 30-60 m, where a real-size clot is under a pixel). until (seconds): the fountain
-    cuts out then: no clot is thrown after it, the ones in the air land. Returns dict(jet, clots, splats, rampart, pool, plume, light)."""
+    cuts out then: no clot is thrown after it, the ones in the air land. core: the shares of h between which the
+    solid white mass at the vent breaks up into strands (seen from far off against a statue or a house for scale the
+    default reads as a glowing white cup with a hard edge: the look, 2026-12-29; give (0.06, 0.2)). Returns dict(jet, clots, splats, rampart, pool, plume, light)."""
     B_ = Vector(base); objs = []; plume = plume if plume is not None else 1.4 * h
     cy_, sy_ = math.cos(yaw), math.sin(yaw)
     along = lambda u, v=0.0, z=0.0: Vector((B_.x + u * cy_ - v * sy_, B_.y + u * sy_ + v * cy_, B_.z + z))
-    jet = _spray(name + " jet", tuple(B_), h, w, length, yaw, seed, keys, t_end)
+    jet = _spray(name + " jet", tuple(B_), h, w, length, yaw, seed, keys, t_end, core=core)
     # the gas above: broad, dark, torn, and lit orange on its underside by the fountain
     npl = 1 if length <= 0 else max(2, min(4, int(round(length / max(0.45 * h, 2.0))) + 1)); plumes = []      # a fissure's gas rises all along it
     for i in range(npl):

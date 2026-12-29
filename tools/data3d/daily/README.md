@@ -521,3 +521,21 @@ that runs into the first. `stories/kilauea` is the first story made that way. Th
   top; none on line 1, where the hook title is. `keys`: one list a line of the words to turn yellow in the captions.
 - Data still walks into every shot (BODY), and he never stands inside a fountain's or a plume's volume (CLIPPING
   measures the gas box: keep a vent `w + 0.54 h` clear of him).
+
+### What the first outside look of a reel-format story taught (kilauea, 2026-12-29)
+
+- **The kit's keys are in SECONDS, the director's are shares.** `FX.lava_fountain(keys=)`, `FX.steam(keys=)` take
+  seconds; `s.glow`, `s.cuts`, `s.act` take shares of the shot. A story that writes shares into the kit gets a
+  fountain that dies half a second in (kilauea's `KS(s, keys)` converts).
+- **A fountain's keys only THIN it.** To make it stand taller or drop like a tap, key its jet's z scale and its
+  location together (kilauea's `fountain(surge=)`); `lava_fountain(core=(0.05, 0.2))` breaks the white mass at the
+  vent into strands when it is seen from far off beside something for scale (the default read as "a glowing cup").
+- **Steam and smoke count as a smooth, bare region.** Filling an empty sky with more plumes makes EMPTY worse; turn
+  the lens onto textured ground or rock instead.
+- **Data in front, the event behind him, across the picture**: he is 0.56 m tall and the subject is tens of metres;
+  the only set-up that shows both is the lens a couple of metres from him with the thing far behind. Work out the
+  angle to him and to the thing from the lens (a 28 mm lens sees about 20 degrees each side in 9:16).
+- **A thing he carries while he walks in fails ANATOMY** (the hand point is taken from a body mid-turn). Six tries
+  at a hand-held bottle failed; `s.lean` on a thing that stands (a bottle taller than he is) passed first time.
+- The look wants the line's own picture ("like a tap", "shaken bottle", "drains", "fills back up") SEEN, and Data
+  doing something in it; a lake that scales down is "a plate shrinking", a funnel pit it sinks and turns in drains.
