@@ -1,9 +1,13 @@
 {
  "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r48",
  "slug": "school-is-not-as-evenly-spread-as-you-think",
- "settled": "2026-12-29T12:14:51Z",
+ "settled": "2026-12-29T12:17:55Z",
  "decision": "rejected",
  "problems": [
-  "still held by the gate: premise: brain: The pitch is vague and lacks a concrete, picture‑able surprise or contrast that viewers can immediately grasp."
+  "still held by the gate: thesis: seg0 ('primary school pupils') does not continue the story of the headline ('School enrollment quadrupled at both ends, but seats aren’t the same as literacy') — brain: Primary school data doesn't directly support the headline about enrollment quadrupling at preschool and college ends.",
+  "still held by the gate: thesis: seg1 ('secondary school pupils') does not continue the story of the headline ('School enrollment quadrupled at both ends, but seats aren’t the same as literacy') — brain: Secondary school figures are unrelated to the headline's focus and don't follow from the primary school beat.",
+  "still held by the gate: thesis: seg2 ('tertiary school enrollment') does not continue the story of the headline ('School enrollment quadrupled at both ends, but seats aren’t the same as literacy') — brain: Tertiary enrollment introduces college data but doesn't logically continue from secondary school beat.",
+  "still held by the gate: thesis: seg3 ('youth literacy') does not continue the story of the headline ('School enrollment quadrupled at both ends, but seats aren’t the same as literacy') — brain: Literacy rates address seats vs literacy but aren't a direct consequence of the previous tertiary enrollment beat.",
+  "still held by the gate: thesis: seg4 ('preprimary school enrollment') does not continue the story of the headline ('School enrollment quadrupled at both ends, but seats aren’t the same as literacy') — brain: Preprimary enrollment adds preschool data but doesn't flow naturally from the literacy beat."
  ]
 }
