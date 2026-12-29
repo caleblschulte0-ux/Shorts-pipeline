@@ -7,6 +7,12 @@
     "ok": false,
     "alarms": [
       {
+        "code": "chatgpt_task_failed_doctor",
+        "severity": "critical",
+        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261228 (the doctor is a daily read).",
+        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261228.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
+      },
+      {
         "code": "no_posts_trending",
         "severity": "critical",
         "detail": "trending: ZERO videos posted for 20261228 (registry wants 3).",
@@ -4394,8 +4400,8 @@
     }
   },
   "recent_commits": [
-    "cb97546 2026-12-29 claim: mailbox verdicts 2026-12-29T04:48Z [skip ci]",
-    "ec081ce 2026-12-29 claim: mailbox verdicts 2026-12-29T03:52Z [skip ci]"
+    "6362645 2026-12-29 claim: mailbox verdicts 2026-12-29T12:56Z [skip ci]",
+    "8dd957d 2026-12-29 claim: mailbox verdicts 2026-12-29T12:48Z [skip ci]"
   ],
   "channel_performance": {
     "trending": {
@@ -4490,31 +4496,31 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 172,
+      "videos": 170,
       "top_by_vph": [
         {
           "title": "IShowSpeed Plays The GTA 6 Ending As The Cops Close In",
-          "vph": 1.7,
-          "views": 59
+          "vph": 1.46,
+          "views": 62
         },
         {
           "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-          "vph": 1.42,
-          "views": 243
+          "vph": 1.36,
+          "views": 244
         },
         {
           "title": "Vedal's Neuro And Evil Play Their First Live Concert At The Vermont Ho",
-          "vph": 1.26,
+          "vph": 1.16,
           "views": 121
         },
         {
-          "title": "QTCinderella Stream Hits $52K And Now Someone Has To Sing \ud83d\ude2d",
-          "vph": 0.31,
-          "views": 21
+          "title": "ExtraEmily Got Banned For SpongeBob Autoplaying While She Slept",
+          "vph": 0.94,
+          "views": 9
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.29,
+          "vph": 0.28,
           "views": 175
         }
       ],
