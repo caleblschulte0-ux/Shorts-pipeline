@@ -3,328 +3,6 @@
     {
       "date": "20261224",
       "dry_run": false,
-      "ts": "2026-12-24T20:34:20+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 13,
-        "opening_steer": true,
-        "retention_scope": true,
-        "videos": 171,
-        "with_retention": 103,
-        "with_curve": 8,
-        "fetched_at": "2026-12-24T17:41:17.404937+00:00"
-      },
-      "brain": {
-        "ok": 25,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "kick:adinross": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261224-1",
-          "ok": false,
-          "render_level": "full",
-          "self_healed": true,
-          "error": "RuntimeError: qa_rejected: vision: Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not about three q; vision: The game character and facecam are tiny and hard to read on a ",
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "win claim, stakes unclear",
-              "blind": false
-            },
-            "content": {
-              "score": 0.4,
-              "why": "routine GTA 6 wandering, unclear payoff",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Chloe__IRL's Red Light Safety Commercial Fails On The First Try"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.7,
-              "problems": [
-                "Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not about three q",
-                "The game character and facecam are tiny and hard to read on a phone, especially in the dark night shots from about 15s t",
-                "A game weapon-wheel menu takes over the picture around 12.9s and hides the action",
-                "Stream chat and pop-up notification text add unreadable clutter inside the small strip"
-              ]
-            },
-            "first_render": {
-              "reframe": "cameras",
-              "layout": "cameras",
-              "problems": [
-                "vision: Picture is a thin full-width 16:9 strip filling only about a third of the canvas, not about three quarters; no crop towa",
-                "vision: Game character and streamer facecam are tiny and hard to read on a phone, so it looks like a repost",
-                "vision: Very dark night footage, with the subject nearly lost in several frames (about 7s and 27-33s)",
-                "vision: Small chat text, minimap and game notifications clutter the already small picture",
-                "vision: Weapon-wheel menu takes over the frame around 13s"
-              ]
-            }
-          },
-          "took_s": 262.3
-        },
-        {
-          "slug": "clip-20261224-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261224-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261224-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261224-5",
-          "ok": false,
-          "render_level": "full",
-          "layout": "wide",
-          "self_healed": false,
-          "error": "RuntimeError: qa_rejected: render_qa: freeze: 2.6s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: Sharp picture is a thin 16:9 strip filling only about a third of the canvas, not the intended three quarters, ",
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 156,
-                "refused_shown": 13,
-                "scouted": [
-                  {
-                    "premise": "CaseOh's GTA 6 driving keeps falling apart: a wrecked car and a desperate shortcut, then a cement mixer he drives to fin",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "GTA 6's alligators get two streamers: SypherPK loses his car in the water after seeing Bigfoot and gets eaten, and IShow",
-                    "shape": "multi_streamer",
-                    "n": 2
-                  },
-                  {
-                    "premise": "Kai Cenat's GTA 6 crime spree: a witness gets flying-kicked for calling the cops, his store robbery finds someone alread",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Sodapoppin's poker nights go from ego betting, to Tyler1's 'lock in' tell, to Soda yelling that it's rigged.",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Streamers go poking at GTA 6's secrets: a UFO that can't lift the character, an egg in a tower nest, and a Bigfoot sight",
-                    "shape": "multi_streamer",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Streamer Awards night: Jynxzi wins Gamer of the Year and loses it on stage, then QTCinderella cries as Speed takes Strea",
-                    "shape": "multi_streamer",
-                    "n": 2
-                  }
-                ],
-                "vod_arcs": 304,
-                "moments": 40,
-                "candidates": 501,
-                "pool": 2847,
-                "pool_with_vod": 1984,
-                "arc_sizes": [
-                  4,
-                  3,
-                  3,
-                  2,
-                  2,
-                  3,
-                  2,
-                  2,
-                  5,
-                  2
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "scout:ohnepixel",
-                  "outcome": "already_refused",
-                  "why": "2026-12-22: the approved edit, rendered: rendered 21s, outside the 25-90s story band"
-                },
-                {
-                  "cluster": "scout:caseoh/caseoh-caseoh-driv-2026w49",
-                  "outcome": "render_failed",
-                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 freeze: 3.1s of frozen frames (>= 2s) \u2014 stalled render or dead source"
-                },
-                {
-                  "cluster": "@momentattractiveprettycrocodilethisissparta-djokfi5csz-66gn",
-                  "outcome": "already_refused",
-                  "why": "2026-12-23: director judged: not a story \u2014 Neither the stream before nor the stream after gives the clip a cause or a consequence. The clip shows an orange helicopter near "
-                },
-                {
-                  "cluster": "sypherpk@vod2940627025/sypherpk-charact-foot-2026w48",
-                  "outcome": "narrative_failed",
-                  "why": "scores [56, 48, 54] after 2 revision(s) \u2014 @26s confusing: The cut stops mid-sentence on \"It's\" after jumping to an unrelated driving shot. End the last beat on the stats screen right after \"What does that mean?\" (about 23.5s).; @11s weak_payoff: The cocaine line sets up a police conversation that ne"
-                }
-              ]
-            },
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.48 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.4,
-              "why": "vague ending title, unclear event",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "GTA 6 100% finish, screaming",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Michou 100%s GTA 6 After 129 Hours And 50 Minutes Live"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": [
-                "render_qa: freeze: 2.6s of frozen frames (>= 2s) \u2014 stalled render or dead source"
-              ]
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.85,
-              "problems": [
-                "Sharp picture is a thin 16:9 strip filling only about a third of the canvas, not the intended three quarters, so it look",
-                "Michou's facecam is a tiny box at the left edge, and their face and reaction can't be read on a phone",
-                "Menu, save list and trophy text are far too small to read, so the 100% payoff barely registers",
-                "Most of the clip (about 21s to 37s) is a near-static, dark trophy list with very little visible action",
-                "Opening frame at 1.6s looks washed out under a flat purple veil"
-              ]
-            },
-            "self_heal": {
-              "verdict": "skipped",
-              "why": "the first render was already the blur fill; the simple render is the same picture"
-            }
-          },
-          "took_s": 133.9
-        },
-        {
-          "slug": "clip-20261224-6",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.48 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.48,
-              "why": "vague, possible chaos, unknown",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "GTA 6 standoff, then fleeing",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Samwitch Says Everyone Has Guns Out In The Country"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.85,
-              "problems": [
-                "minor: captions and hook line sit over the gameplay, briefly near the character at 13.7s",
-                "minor: small HUD slivers show at the left edge of the gameplay panel"
-              ]
-            }
-          },
-          "took_s": 189.1
-        }
-      ]
-    },
-    {
-      "date": "20261224",
-      "dry_run": false,
       "ts": "2026-12-24T21:33:37+00:00",
       "feedback": {
         "snapshot": true,
@@ -6043,6 +5721,266 @@
             }
           },
           "took_s": 247.4
+        },
+        {
+          "slug": "clip-20261229-6",
+          "ok": true,
+          "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261229",
+      "dry_run": false,
+      "ts": "2026-12-29T22:24:44+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 11,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 169,
+        "with_retention": 110,
+        "with_curve": 10,
+        "fetched_at": "2026-12-29T20:31:49.817607+00:00"
+      },
+      "brain": {
+        "ok": 4,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:tpain": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:atrioc": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:alinity": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261229-1",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 139,
+                "refused_shown": 13,
+                "scouted": [],
+                "vod_arcs": 315,
+                "moments": 40,
+                "candidates": 40,
+                "pool": 2801,
+                "pool_with_vod": 1946,
+                "arc_sizes": [
+                  2,
+                  6,
+                  3,
+                  2,
+                  2,
+                  2,
+                  2,
+                  4,
+                  6,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "tastyteacups@momentchillywonderfulshallotwutface-7xx-umiug6f",
+                  "outcome": "already_refused",
+                  "why": "2026-12-24: director judged: not a story \u2014 There is only one gag here, the 'mustache you a question' (must ask you) pun, and the 10.5s clip already holds all of it. The str"
+                },
+                {
+                  "cluster": "@momenttemperedfamousswanunclenox-722lr0__x6qe9p0m",
+                  "outcome": "already_refused",
+                  "why": "2026-12-26: director judged: not a story \u2014 The only change is a costume swap: the streamer shows a Christmas tree outfit after viewers asked for cosplay, then switches to a"
+                },
+                {
+                  "cluster": "lota@momentcrepuscularmilddonutmvgame-binehrtbbwxfkwjr",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 Neither the stream before nor the stream after holds a setup or payoff for the clip. The clip shows a woman stepping out of a doo"
+                },
+                {
+                  "cluster": "kindalegoat@momenthonesthilariousdelicatakappapride-jyyffajc",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 The clip's core is footage of an unidentified person on all fours in a collar and leash beside a wire cage and a metal bowl. It r"
+                },
+                {
+                  "cluster": "xqc@momentagiletallmacaroniallenhuhu-227f0guhb825vpe6/xqc-co",
+                  "outcome": "render_failed",
+                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 freeze: 3.6s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+                },
+                {
+                  "cluster": "crvanilla@momentpricklyfamousbeartrihard-awoolkenollyamab",
+                  "outcome": "already_refused",
+                  "why": "2026-12-25: its VOD is unavailable: vod_before:unavailable; vod_after:unavailable"
+                },
+                {
+                  "cluster": "kaicenat@momentrefinedobliquepresidentampenergy-ezfgfdooirpp",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 There's no change or payoff a stranger could follow. The clip is mostly a Fortnite event cutscene with scattered, unattributed li"
+                },
+                {
+                  "cluster": "buster@momentsarcastictoughpepperonikippa-xlgrghnjvbhrmdjl",
+                  "outcome": "already_refused",
+                  "why": "2026-12-26: director judged: not a story \u2014 This should not be cut into an entertainment clip. Buster appears to be in real distress on camera: the transcript mentions ongoi"
+                },
+                {
+                  "cluster": "buster@momentendearingrounddragonpoooound-_rajj2selv3dmpug",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 The clip shows the woman moving in close with her arms around the man, then him holding his mouth and nose while someone says \"yo"
+                },
+                {
+                  "cluster": "buster@momentsilkyspeedyarmadillonerfredblaster-ve4ugr6agjxr",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 There is no setup, turn and payoff that can be stated from these sources. The core clip is only fragments about a Sony camera, on"
+                },
+                {
+                  "cluster": "sasatikk@momentdullcorrectthymecoolstorybro-k4u5sfp5fjrn9c06",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 Neither the stream before nor after the clip gives the crash a cause or a consequence that a stranger could follow. Before it, th"
+                },
+                {
+                  "cluster": "@momentheartlessfurtivejackalsquadgoals-6ltcxhva7l62wjhb/cha",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The sources show a GTA character swimming alongside dock walls and then walking through an industrial yard, with fragmented and unreliable speech. The before segment does not show why they are in the "
+                },
+                {
+                  "cluster": "fpsshaka@momentspoopyhonestbaboonthisissparta-mj6tzsts6hwgnq",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 Neither the before nor the after gives the clip a clear cause or consequence, and nothing in them would make a stranger laugh, gasp or cringe. The clip is a quiet five-card pack reveal with about thre"
+                },
+                {
+                  "cluster": "pokimane@momentdrabfairpuppystrawbeary-dwpyegfkwkdxwd4p/poki",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 Nothing here is entertaining enough to cut. The popular clip is Pokimane holding a cable, saying \"chicken\" and walking out of frame. It has no visible joke, reaction or payoff, and the reports don't s"
+                },
+                {
+                  "cluster": "robcdee@momentabstemiousdaintyvulturebuddhabar-jaklafvzbaymy",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The setup is there: robcdee spots the 'New World' sign, likes the lights and heads for it. The clip then has repeated 'wait, I'm not going here' and 'be careful', but no source shows who it is said to"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.52,
+              "why": "vague, but searched streamer",
+              "blind": false
+            },
+            "content": {
+              "score": 0.71,
+              "why": "gingerbread mishap, laughing blame argum",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Lacy Stream Blame Game: \"I Didn't Touch It\" After It Cracks \ud83d\ude2d"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.85,
+              "problems": [
+                "minor: stream chat overlay is cut off at the top right edge",
+                "minor: gingerbread house, the thing that cracked, is partly cut off at the left edge"
+              ]
+            }
+          },
+          "took_s": 253.4
+        },
+        {
+          "slug": "clip-20261229-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261229-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261229-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261229-5",
+          "ok": true,
+          "skipped": "already posted"
         },
         {
           "slug": "clip-20261229-6",

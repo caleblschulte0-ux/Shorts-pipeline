@@ -31484,14 +31484,32 @@
       "ts": "2026-12-29T22:20:31.259528+00:00"
     },
     "clip-20261229-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/lacy/clip/AmazonianOptimisticSnakeGingerPower-s1nhelwwhD1oN2fV",
-      "story_key": null,
-      "streamer": "lacy",
+      "url": "https://youtube.com/shorts/BgbGW0Y1yPo",
       "title": "Lacy Stream Blame Game: \"I Didn't Touch It\" After It Cracks \ud83d\ude2d",
       "kind": "twitch_clip",
-      "ts": "2026-12-29T22:24:20.986177+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-29T22:24:44.677969+00:00",
+      "uploaded_at": "2026-12-29T22:24:44.677981+00:00",
+      "publish_at": "2026-12-30T06:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261229-lacy-stream-blame-game-i-didn-t-touch-it-after-i-e2c80732",
+        "tiktok": "queued for 2026-12-30T06:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/lacy/clip/AmazonianOptimisticSnakeGingerPower-s1nhelwwhD1oN2fV",
+      "streamer": "lacy",
+      "series": "argument",
+      "hook": "Nobody's taking the blame for this \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3573,
+      "banger": 0.52,
+      "cut": {
+        "start": 4.0,
+        "end": 25.09
+      },
+      "director_cut": true
     }
   }
 }
