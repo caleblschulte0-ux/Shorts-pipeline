@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r49",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-29T12:16:07Z",
+  "title": "School enrollment grew before first grade and after high school, while youth literacy climbed",
+  "hook": "Preschool and college enrollment both roughly quadrupled from their starting levels.",
+  "closing": "Counting seats shows who gets in. Literacy shows what young people take with them.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "primary school pupils",
+      "say": "Primary school reached about 781 million pupils. This was already the broad base of the school system."
+    },
+    {
+      "topic": "secondary school pupils",
+      "say": "India counted about 133 million secondary pupils. Moving up a school level still means finding seats for millions."
+    },
+    {
+      "topic": "tertiary school enrollment",
+      "say": "Gross tertiary enrollment reached 43.6 percent. The growth in seats extended beyond secondary school."
+    },
+    {
+      "topic": "youth literacy",
+      "say": "Youth literacy reached 93.1 percent. Enrollment counts seats; literacy measures a skill students carry out of the classroom."
+    },
+    {
+      "topic": "preprimary school enrollment",
+      "say": "Gross preprimary enrollment reached 60.9 percent. Rewind to before children can read: the widening school system now starts earlier too."
+    }
+  ]
+}
