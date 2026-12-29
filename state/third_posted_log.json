@@ -31310,14 +31310,32 @@
       "ts": "2026-12-29T03:37:23.229278+00:00"
     },
     "clip-20261229-4": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/squeex/clip/SuccessfulPlausibleCurlewPeteZaroll-7-rLlc3Q7ojmu5el",
-      "story_key": null,
-      "streamer": "squeex",
+      "url": "https://youtube.com/shorts/2QXaQ31MFao",
       "title": "Squeex Begs Them To Lower Their Guns: \"Everything Will Be Alright\"",
       "kind": "twitch_clip",
-      "ts": "2026-12-29T03:40:20.746051+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-29T03:40:42.314442+00:00",
+      "uploaded_at": "2026-12-29T03:40:42.314452+00:00",
+      "publish_at": "2026-12-29T21:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261229-squeex-begs-them-to-lower-their-guns-everything--e50c007a",
+        "tiktok": "queued for 2026-12-29T21:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/squeex/clip/SuccessfulPlausibleCurlewPeteZaroll-7-rLlc3Q7ojmu5el",
+      "streamer": "squeex",
+      "series": "chaos",
+      "hook": "Squeex really wants those guns lowered",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3467,
+      "banger": 0.5,
+      "cut": {
+        "start": 12.0,
+        "end": 31.47
+      },
+      "director_cut": true
     }
   }
 }
