@@ -2,13 +2,13 @@
 
 | series | n | median VPH |
 |---|---|---|
-| chaos | 71 | 0.01 |
+| chaos | 70 | 0.01 |
 | fail | 29 | 0.01 |
 | extended | 12 | 0.0 |
 | rage | 9 | 0.02 |
 | wholesome | 9 | 0.0 |
 | drama | 5 | 0.0 |
-| argument | 5 | 0.04 |
+| argument | 4 | 0.04 |
 | jumpscare | 4 | 0.0 |
 | win | 3 | 0.03 |
 | clutch | 2 | 0.1 |
