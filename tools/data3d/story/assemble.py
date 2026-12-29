@@ -90,6 +90,8 @@ ass = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920"
        f"Style: Cap,DejaVu Sans,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,2,{SAFE_L},{SAFE_R},{CAP_BOTTOM},1",
        f"Style: CapHi,DejaVu Sans,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,8,{SAFE_L},{SAFE_R},{CAP_HIGH_TOP},1",
        f"Style: CapMid,DejaVu Sans,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,8,{SAFE_L},{SAFE_R},{CAP_MID_TOP},1",
+       f"Style: CapHiL,DejaVu Sans,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,8,{SAFE_L},{SAFE_R},{CAP_HIGH_TOP + 120},1",
+       f"Style: Label,DejaVu Sans,62,&H0000D7FF,&H0000D7FF,&H00000000,&H64000000,-1,0,0,0,100,100,2,0,1,6,2,8,{SAFE_L},{SAFE_R},{HOOK_TOP},1",
        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 # THE OPENING (operator 2026-12-02, "everyone swipes away"; daily/opening.py). A story with `hook_text` puts THOSE
 # words on screen from frame one, big, for the hook line's whole window, and the first line is captioned below like
@@ -144,18 +146,31 @@ def cap_style(a0, a1):
     return "CapHi" if "caps=high" in note else "Cap"
 # every other line: chunks of up to three words, timed by their length
 _k = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
+LABELS = SCRIPT.get("labels") or []; KEYS = SCRIPT.get("keys") or []
 _HOOKW = {_k(w) for w in (HOOK_TEXT or "").split()}
 for (a0, a1), line in list(zip(win, lines))[0 if HOOK_TEXT else 1:]:
     ws = line.split(); chunks = [ws[i:i + 3] for i in range(0, len(ws), 3)]
     s0, s1 = spoken(a0, a1); speak = s1 - s0; tot = sum(syl(w) for c in chunks for w in c); acc = 0
     _style = cap_style(a0, a1); print(f"CAPTIONS line at {a0:.1f}s: {_style}", flush=True)
+    _n = lines.index(line); _first = bool(HOOK_TEXT) and (a0, a1) == tuple(win[0])
+    # THE LABEL (reference reel, caaleb 2026-12-28 "Why can't our stuff look like this"): a short yellow line at the
+    # top that names what is on screen ("NORMAL BOLT", "NO SAILS UP"), from the script's `labels`: one list a line of
+    # [from, to, text], from and to as shares of that line's window (the same shares a shot's `s.cuts` uses). The
+    # first line under a hook title carries none: the title is in that band.
+    _labels = [] if _first else [l for l in (LABELS[_n] if _n < len(LABELS) else []) if str(l[2]).strip()]
+    for f0, f1, text in _labels:
+        ass.append(f"Dialogue: 1,{ts(a0 + (a1 - a0) * float(f0))},{ts(a0 + (a1 - a0) * float(f1))},Label,,0,0,0,,{str(text).upper()}")
+    if _labels and _style == "CapHi": _style = "CapHiL"       # a high caption sits under the label, never on it
+    _keys = {_k(w) for w in (KEYS[_n] if _n < len(KEYS) else [])}
     for c in chunks:
         a = s0 + speak * acc / tot; acc += sum(syl(w) for w in c); b = s0 + speak * acc / tot
         # the hook title is on screen through the first line: a caption chunk that only repeats its words is the same
         # words stacked twice over him (judge 2026-12-11, jellyfish: "the title ... and the caption 'JELLYFISH SHUT
         # DOWN' are stacked over Data, the same words twice")
         if HOOK_TEXT and (a0, a1) == tuple(win[0]) and all(_k(w) in _HOOKW for w in c): continue
-        ass.append(f"Dialogue: 0,{ts(a)},{ts(b)},{_style},,0,0,0,,{' '.join(c).upper()}")
+        # THE KEY WORD is yellow (same reel): the script's `keys` names, a line, the one or two words the line is about
+        txt = " ".join(("{\\c&H00D7FF&}" + w.upper() + "{\\c&HFFFFFF&}") if _k(w) in _keys else w.upper() for w in c)
+        ass.append(f"Dialogue: 0,{ts(a)},{ts(b)},{_style},,0,0,0,,{txt}")
 (work / "caps.ass").write_text("\n".join(ass) + "\n")
 # atadenoise: a temporal average that follows motion, the last guard against frame-to-frame grain ("the Dr. Katz
 # effect", caaleb 2026-11-11); the shots carry their own camera moves, so there is no global zoom over the cuts
