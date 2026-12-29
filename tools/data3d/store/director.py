@@ -296,6 +296,51 @@ class Shot:
         balancing, no foreground stones, no moves."""
         self._through = (Vector(at), Vector(look), float(lens), float(fstop))
 
+    def cuts(self, setups):
+        """A CUT EVERY TWO SECONDS (the reference reel caaleb sent 2026-12-28, "Why can't our stuff look like this":
+        about forty set-ups in 89 s, one per phrase, the thing the story is about large and moving in each, the lens
+        flying with it; ours held one set-up for five). One shot is still one spoken line and one world, but the
+        lens takes several set-ups inside it:
+            s.cuts([(0.0, at, look), (0.4, at, look, dict(lens=85, to=at1, look_to=look1)), ...])
+        share of the shot it starts on, where the lens stands, what it looks at. at / look: a world point, or an
+        object (its place at each frame, so the lens follows it), or (object, (dx, dy, dz)) for a lens riding beside
+        it. `to` / `look_to`: where the set-up has drifted to by its end, so no set-up is a locked-off frame. The
+        first set-up replaces hero()'s framing as s.through does; the director leaves the lens alone otherwise."""
+        self._cuts = [(float(c[0]), c[1], c[2], dict(c[3]) if len(c) > 3 else {}) for c in sorted(setups, key=lambda c: c[0])]
+        if self._cuts and self._cuts[0][0] > 0.0: self._cuts[0] = (0.0,) + self._cuts[0][1:]
+        self._through = (Vector((0, -3, 1)), Vector((0, 0, 0.5)), float(self._cuts[0][3].get("lens", 35.0)), float(self._cuts[0][3].get("fstop", 8.0)))
+
+    def _key_cuts(self):
+        cam = self.cam; sc = self.sc
+        def pt(w):
+            if hasattr(w, "matrix_world"): return w.matrix_world.translation.copy()
+            if isinstance(w, (tuple, list)) and len(w) == 2 and hasattr(w[0], "matrix_world"): return w[0].matrix_world.translation + Vector(w[1])
+            return Vector(w)
+        starts = [max(1, _F(self.T(c[0]))) for c in self._cuts]; ends = starts[1:] + [self.NF + 1]
+        if cam.animation_data: cam.animation_data_clear()
+        if cam.data.animation_data: cam.data.animation_data_clear()
+        def put(f, C, L, lens, fstop, at):
+            cam.location = tuple(C); cam.rotation_euler = (L - C).to_track_quat('-Z', 'Y').to_euler()
+            cam.data.lens = lens; cam.data.dof.aperture_fstop = fstop; cam.data.dof.focus_distance = max(0.3, (L - C).length)
+            cam.keyframe_insert("location", frame=at); cam.keyframe_insert("rotation_euler", frame=at)
+            cam.data.keyframe_insert("lens", frame=at); cam.data.dof.keyframe_insert("focus_distance", frame=at)
+        prev = None
+        for (t_, at, look, o), f0, f1 in zip(self._cuts, starts, ends):
+            if f1 <= f0: continue
+            lens = float(o.get("lens", 35.0)); fstop = float(o.get("fstop", 8.0)); n = max(1, f1 - 1 - f0)
+            for f in range(f0, f1):
+                sc.frame_set(f); u = (f - f0) / n
+                C = pt(at) if o.get("to") is None else pt(at).lerp(pt(o["to"]), u)
+                L = pt(look) if o.get("look_to") is None else pt(look).lerp(pt(o["look_to"]), u)
+                if f == f0 and prev is not None:
+                    # the jump sits between two sub-frame keys that no frame's shutter reaches (a frame's blur reads
+                    # a quarter frame either side of it), so the cut is a cut and never a one-frame smear
+                    put(f - 0.7, *prev, f - 0.7); put(f - 0.3, C, L, lens, fstop, f - 0.3)
+                put(f, C, L, lens, fstop, f); prev = (C.copy(), L.copy(), lens, fstop)
+        sc.frame_set(1); self._basis()
+        self.lens = float(cam.data.lens); self.tanv = 18.0 / self.lens; self.tanh = self.tanv * 9.0 / 16.0
+        print(f"CUTS {self.name}: {len(self._cuts)} set-ups, the longest {max(b - a for a, b in zip(starts, ends)) / FPS:.1f} s", flush=True)
+
     def _set_through(self):
         C, L, lens, fstop = self._through
         cam = self.cam
@@ -1275,6 +1320,7 @@ class Shot:
                                           clear=getattr(self, "far_clear", ())))        # s.far_clear = [(x, y, r)]: where the story's own far thing stands
                 print(f"FAR LAND {self.name}: {n} trees on the hills", flush=True)
             except Exception as _e: print(f"FAR LAND {self.name}: no trees ({_e})", flush=True)
+        if getattr(self, "_cuts", None): self._key_cuts()
         if not thr:
             self._foreground()
             self._cam_path()                                    # the director's moves (reveal, push, crane, orbit, dolly zoom, rack) and the shudders

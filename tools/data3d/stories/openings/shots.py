@@ -464,7 +464,10 @@ def shot2():
     wil.look_at(C0, 0.0); wil.perform("worried", s.T(0.04), hold=1.3)
     wil.look_at(piv + Vector((0, 0, 0.6)), s.T(0.5)); wil.perform("sad", s.T(0.62), hold=1.5)
     s.subject(wil.arm, 3.0)
-    s.through((cl.x, cl.y, 0.5), (mq.x - rt.x * 0.1, mq.y - rt.y * 0.1, 0.5), lens=50)
+    hp = Vector(house.matrix_world.translation)
+    s.cuts([(0.0, (cl.x, cl.y, 0.5), (mq.x - rt.x * 0.1, mq.y - rt.y * 0.1, 0.5), dict(lens=50, to=(cl.x + fw.x * 0.25, cl.y + fw.y * 0.25, 0.5))),
+            (0.42, tuple(piv + rt * 4.5 - fh * 3.0 + Vector((0, 0, 2.6))), tuple(piv + Vector((0, 0, 0.9))), dict(lens=35, to=tuple(piv + rt * 3.8 - fh * 3.4 + Vector((0, 0, 2.2))))),
+            (0.72, tuple(piv - rt * 1.6 - fh * 1.4 + Vector((0, 0, 0.18))), tuple(piv + Vector((0, 0, 0.35))), dict(lens=28, to=tuple(piv - rt * 1.3 - fh * 1.2 + Vector((0, 0, 0.16)))))])
     s.act([(0.0, "face", "determined"), (0.55, "face", "alarmed", 1.5)])
     nm = ["tundra ground", "twitchell house", "house tip", "meltwater pool", "drunken spruce", "ground", "Data"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
