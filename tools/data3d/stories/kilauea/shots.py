@@ -115,7 +115,7 @@ def shot2():
     s = D.Shot(globals(), "crater_fountain_shuts_off_black")
     s.sky("evening", sun_az=-150, strength=0.34)
     s.hero(u=0.68, height=0.3, yaw=-25)
-    s.enter((-0.4, 0.0), t1=0.3)
+    s.enter((0.4, 0.0), t1=0.3)
     rt, fh, yc = basis(s)
     vent = crater(s, fh, rt, seed=5)
     fountain(s, vent, keys=[(0.0, 1.0), (0.36, 1.0), (0.47, 0.05), (0.55, 0.0), (1.0, 0.0)], seed=3, off=0.33)
@@ -285,7 +285,7 @@ def shot6():
     g = section(s, seed=6, fill=[(0.0, 0.0), (0.6, 1.0), (1.0, 1.0)], pipe=[(0.0, 0.0), (0.45, 0.0), (0.85, 1.0), (1.0, 1.0)], bubbles=6, bottle=False)
     cz = g["cz"]
     s.subject(g["chamber"], 3.0)
-    caused(s, FX.steam(base=(VX, Y0 + 1.2, 0.0), w=3.0, h=26.0, keys=[(0.0, 0.5), (1.0, 1.0)], lean=(-0.2, 0.05), dens=3.0, seed=6.0, name="vent gas quiet"))
+    caused(s, FX.steam(base=(VX + 3.0, Y0 + 1.2, 0.0), w=2.2, h=26.0, keys=[(0.0, 0.5), (1.0, 1.0)], lean=(0.3, 0.05), dens=3.0, seed=6.0, name="vent gas quiet"))
     s.glow(Vector((VX, Y0 + 1.2, 0.4)), power=600.0, col=(1.0, 0.45, 0.12), r=0.6, keys=[(0.0, 0.0), (0.7, 0.0), (1.0, 1.0)], name="vent glow returns")
     C0 = s.C.copy()
     s.cuts([(0.0, (VX + 0.5, Y0 - 10.0, cz + 0.6), (VX, Y0, cz), dict(lens=35, to=(VX, Y0 - 8.5, cz + 0.4))),
