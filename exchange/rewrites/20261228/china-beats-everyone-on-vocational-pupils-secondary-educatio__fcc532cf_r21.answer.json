@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r21",
+  "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
+  "by": "chatgpt",
+  "written_at": "2026-12-29T12:12:44Z",
+  "title": "School enrollment, arms imports and tuberculosis detection flip what a bigger number means",
+  "hook": "Two school charts count millions of pupils. One counts the children missing class.",
+  "closing": "Check who or what was counted before reading a bigger number as better.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "primary school access",
+      "say": "Nigeria counted 9.1 million primary-age children out of school. On this chart, a bigger number means more children missing class."
+    },
+    {
+      "topic": "vocational school enrollment",
+      "say": "China counted 15.9 million vocational pupils. Here the meaning flips: a higher number means more students enrolled."
+    },
+    {
+      "topic": "arms imports",
+      "say": "Arms imports reached 33.327 billion in trend indicator values. That measures the volume of transfers, not the number of people."
+    },
+    {
+      "topic": "tuberculosis detection",
+      "say": "Tuberculosis detection reached 78 percent. That measures a share of cases found, not a headcount or a volume of transfers."
+    }
+  ]
+}
