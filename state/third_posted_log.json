@@ -31473,6 +31473,25 @@
         "end": 28.0
       },
       "director_cut": true
+    },
+    "rejected-grotesquebombasticalfalfapogchamp-zz80ls-wolaef-_q": {
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/GrotesqueBombasticAlfalfaPogChamp-ZZ80Ls-wOlaEf-_Q",
+      "streamer": "stableronaldo",
+      "title": "18 minutes in",
+      "qa_rejected": true,
+      "rejected_by": "preflight",
+      "rejected_why": "source only 5.5s \u2014 too short to edit",
+      "ts": "2026-12-29T22:20:31.259528+00:00"
+    },
+    "clip-20261229-1": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/lacy/clip/AmazonianOptimisticSnakeGingerPower-s1nhelwwhD1oN2fV",
+      "story_key": null,
+      "streamer": "lacy",
+      "title": "Lacy Stream Blame Game: \"I Didn't Touch It\" After It Cracks \ud83d\ude2d",
+      "kind": "twitch_clip",
+      "ts": "2026-12-29T22:24:20.986177+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }

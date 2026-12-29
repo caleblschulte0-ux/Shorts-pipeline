@@ -8479,6 +8479,94 @@
       ],
       "published_versions": [],
       "last_updated": "2026-12-29"
+    },
+    "charact-dock-2026w52": {
+      "event_id": "charact-dock-2026w52",
+      "people": [
+        ""
+      ],
+      "actions": [
+        "charact",
+        "dock",
+        "swim",
+        "wall"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-29",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2969201819/4650-4890",
+        "https://www.twitch.tv/suzukinoriaki/clip/HeartlessFurtiveJackalSquadGoals-6ltcxHvA7L62WjHB",
+        "vodmine://2969201819/4950-5190"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-29"
+    },
+    "fpsshaka-card-inventory-2026w52": {
+      "event_id": "fpsshaka-card-inventory-2026w52",
+      "people": [
+        "fpsshaka"
+      ],
+      "actions": [
+        "card",
+        "inventory",
+        "open",
+        "pack"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-29",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2968320989/5087-5327",
+        "https://www.twitch.tv/fps_shaka/clip/SpoopyHonestBaboonThisIsSparta-Mj6TzsTS6HWgnQNF",
+        "vodmine://2968320989/5354-5594"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-29"
+    },
+    "pokimane-about-chair-2026w41": {
+      "event_id": "pokimane-about-chair-2026w41",
+      "people": [
+        "pokimane"
+      ],
+      "actions": [
+        "about",
+        "chair",
+        "feel",
+        "iphon"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-29",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2878624939/4714-4954",
+        "https://www.twitch.tv/pokimane/clip/DrabFairPuppyStrawBeary-dwpYegFKwKdXWD4P",
+        "vodmine://2878624939/4963-5203"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-29"
+    },
+    "robcdee-immediately-into-2026w52": {
+      "event_id": "robcdee-immediately-into-2026w52",
+      "people": [
+        "robcdee"
+      ],
+      "actions": [
+        "immediately",
+        "into",
+        "regret",
+        "walk"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-29",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2967267441/30724-30964",
+        "https://www.twitch.tv/robcdee/clip/AbstemiousDaintyVultureBuddhaBar-jAKlaFvZBAYmYMbn",
+        "vodmine://2967267441/31004-31244"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-29"
     }
   }
 }
