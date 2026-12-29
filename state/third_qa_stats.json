@@ -3,268 +3,6 @@
     {
       "date": "20261224",
       "dry_run": false,
-      "ts": "2026-12-24T12:11:44+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 13,
-        "opening_steer": true,
-        "retention_scope": true,
-        "videos": 172,
-        "with_retention": 103,
-        "with_curve": 8,
-        "fetched_at": "2026-12-24T08:46:23.549121+00:00"
-      },
-      "brain": {
-        "ok": 21,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "kick:adinross": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261224-1",
-          "ok": false,
-          "error": "RuntimeError: preflight: source too dark (avg luma 27/255) \u2014 unwatchable IRL/night footage",
-          "judges": {
-            "banger": {
-              "score": 0.55,
-              "why": "GTA 6 searched, moment unclear",
-              "blind": false
-            }
-          },
-          "took_s": 9.8
-        },
-        {
-          "slug": "clip-20261224-2",
-          "ok": true,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 155,
-                "refused_shown": 13,
-                "scouted": [],
-                "vod_arcs": 298,
-                "moments": 40,
-                "candidates": 40,
-                "pool": 2857,
-                "pool_with_vod": 1985,
-                "arc_sizes": [
-                  4,
-                  3,
-                  3,
-                  2,
-                  2,
-                  3,
-                  6,
-                  2,
-                  2,
-                  2
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "@momentattractiveprettycrocodilethisissparta-djokfi5csz-66gn",
-                  "outcome": "already_refused",
-                  "why": "2026-12-23: director judged: not a story \u2014 Neither the stream before nor the stream after gives the clip a cause or a consequence. The clip shows an orange helicopter near "
-                },
-                {
-                  "cluster": "2xrakai@momenthomelyartistictirepjsugar-fhoxfgn1kf13nav5/2xr",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 Neither the stream before nor after the clip shows what caused its moment or what came of it. The clip is a run of shouted \"no\" and \"stop\" in a parked-or-moving car at night that ends on the ceiling. "
-                },
-                {
-                  "cluster": "@momentsuccessfulsparklyeeltbcheesepull-ydssgjnrbnmfqub3",
-                  "outcome": "already_refused",
-                  "why": "2026-12-23: director judged: not a story \u2014 The sources show no setup, change or payoff that can be stated plainly. The clip is a boat ride at night with a fragmented, repea"
-                },
-                {
-                  "cluster": "crvanilla@momentspineyheartlesseggnogdududu-rh6bgqzx-ljwyhs9",
-                  "outcome": "already_refused",
-                  "why": "2026-12-23: its VOD is unavailable: vod_before:unavailable; vod_after:unavailable"
-                },
-                {
-                  "cluster": "jynxzi@momentlittlebombasticpangolindoublerainbow-85e1yrxtrc",
-                  "outcome": "already_refused",
-                  "why": "2026-12-23: rendered 19s, outside the 25-90s story band"
-                },
-                {
-                  "cluster": "hachubby@momentbigcallousguanacofreakinstinkin-ywjmb-wtrefcn",
-                  "outcome": "structure_ok",
-                  "why": "kept"
-                }
-              ]
-            }
-          },
-          "took_s": 1168.9
-        },
-        {
-          "slug": "clip-20261224-3",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.45,
-              "why": "vague ending title, unknown moment",
-              "blind": false
-            },
-            "content": {
-              "score": 0.55,
-              "why": "GTA 6 trophies, mostly driving",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Michou Goes For The GTA Platinum Trophy In A 24 Hour Stream"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.68,
-              "problems": [
-                "Caption at 2.3s reads 'WE'LL TO PORTS.', which looks like a garbled transcription or translation",
-                "Stream timer box is cut off at the right edge ('129...') in every frame",
-                "Hook line sits over the player's car for the whole clip",
-                "Game half is heavily blurred at 49.0s and 53.7s (looks like an in-game menu or transition), so the ending is visually we",
-                "Right-hand trophy popup is slightly clipped at 35.0s"
-              ]
-            }
-          },
-          "took_s": 321.2
-        },
-        {
-          "slug": "clip-20261224-4",
-          "ok": true,
-          "render_level": "full",
-          "self_healed": true,
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "Vague title; known names, unclear",
-              "blind": false
-            },
-            "content": {
-              "score": 0.6,
-              "why": "Surprise visitor greets costumed streame",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Lacy x Clix: \"I Bought Ten, Wouldn't Let Me Buy More\" \ud83d\ude02"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.62,
-              "problems": [
-                "Sharp picture fills only about a third of the canvas, well short of three quarters; a tighter crop on the three people b",
-                "Opening frames (about 1-3s) show a crowd, staff and a blurred passer-by, with no clear subject, so the hook is weak",
-                "Word captions change size and style (large at some points, tiny at about 7s, 11s, 15s and 21s) and are hard to read when",
-                "Small stream chat and viewer-count overlays remain in the picture"
-              ]
-            },
-            "first_render": {
-              "reframe": "cameras",
-              "layout": "cameras",
-              "problems": [
-                "vision: The source's burned-in captions are cropped off the left edge from about 7s to 19s, leaving fragments like 'my', 'lled m",
-                "vision: Source chat overlay is sliced at the frame edges at about 11s to 19s, which looks cluttered and reposted",
-                "vision: The 3.0s frame is a blurry close pass by someone's body with no clear subject (minor, likely motion)"
-              ]
-            }
-          },
-          "took_s": 316.5
-        },
-        {
-          "slug": "clip-20261224-5",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261224-6",
-          "ok": false,
-          "skipped": "next wave"
-        }
-      ]
-    },
-    {
-      "date": "20261224",
-      "dry_run": false,
       "ts": "2026-12-24T12:14:44+00:00",
       "feedback": {
         "snapshot": true,
@@ -5682,6 +5420,58 @@
         "with_retention": 109,
         "with_curve": 9,
         "fetched_at": "2026-12-29T08:46:24.549463+00:00"
+      },
+      "brain": {
+        "ok": 0,
+        "fail": 0
+      },
+      "dead_sources": {},
+      "clips": [
+        {
+          "slug": "clip-20261229-1",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261229-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261229-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261229-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261229-5",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261229-6",
+          "ok": false,
+          "skipped": "next wave"
+        }
+      ]
+    },
+    {
+      "date": "20261229",
+      "dry_run": false,
+      "ts": "2026-12-29T18:46:03+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 11,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 170,
+        "with_retention": 109,
+        "with_curve": 9,
+        "fetched_at": "2026-12-29T16:43:03.180355+00:00"
       },
       "brain": {
         "ok": 0,
