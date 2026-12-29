@@ -140,14 +140,14 @@ def shot2():
     hp = s.hand_point("R", (0.5, 0.55, -0.1), 0.2)
     hr, hf = Vector((hp.x, hp.y, 0)).dot(rt), Vector((hp.x, hp.y, 0)).dot(fh)
     vent = crater(s, fh, rt, seed=5, heat=0.3, rivers=False)
-    wheel = s.real("valve_wheel", at=(hp.x + fh.x * 0.03, hp.y + fh.y * 0.03, hp.z - 0.12), yaw=math.degrees(yc), height=0.24, name="tap wheel")
+    wheel = s.real("valve_wheel", at=(hp.x + fh.x * 0.03, hp.y + fh.y * 0.03, hp.z - 0.09), yaw=math.degrees(yc), height=0.18, name="tap wheel")
     st = _mat("tap red pipe", "#B3261E", rough=0.45, metal=0.2)
     ps = W(rt, fh, hr, hf + 0.15)
     K.cyl("tap pipe stand", (ps.x, ps.y, (hp.z + 0.05) / 2 - 0.03), 0.07, hp.z + 0.11, st, v=20)
     run = (W(rt, fh, hr + 0.3, hf + 14.0) - ps); run.z = 0
     K.cyl("tap pipe run", (ps.x + run.x / 2, ps.y + run.y / 2, 0.07), 0.07, run.length, st, rot=(0, RAD(90), math.atan2(run.y, run.x)), v=20)
-    s.crank(wheel, 0.34, 0.58, turns=1.0, r=0.06)
-    CUT = 0.56
+    s.crank(wheel, 0.3, 0.75, turns=1.0, r=0.045)
+    CUT = 0.7
     fountain(s, vent, keys=[(0.0, 1.0), (CUT, 1.0), (CUT + 0.05, 0.0), (1.0, 0.0)], seed=3, off=CUT - 0.03,
              surge=[(0.0, 1.0), (CUT - 0.02, 1.0), (CUT + 0.05, 0.03), (1.0, 0.03)])
     caused(s, FX.steam(base=(vent.x, vent.y, 0.5), w=6.0, h=40.0, keys=KS(s, [(0.0, 0.0), (CUT, 0.0), (CUT + 0.14, 1.0), (1.0, 1.0)]), lean=(-0.3, 0.1), dens=3.0, seed=9.0, name="vent gas after"))
@@ -159,10 +159,10 @@ def shot2():
     s.subject(Vector(P(vent, H * 0.4)), 3.0)
     C0 = s.C.copy()
     s.cuts([(0.0, P(vent - fh * 19 - rt * 6, 2.0), P(vent, H * 0.42), dict(lens=28, to=P(vent - fh * 16 - rt * 4, 1.6))),
-            (0.28, (C0.x * 0.8, C0.y * 0.8, 0.4), (0.22, 0.0, 0.36), dict(lens=50, fstop=22, to=(C0.x * 0.8 + rt.x * 0.15, C0.y * 0.8 + rt.y * 0.15, 0.4))),
-            (0.70, P(vent - fh * 19 + rt * 9, 6.0), P(vent, 3.5), dict(lens=32, to=P(vent - fh * 16 + rt * 10, 5.0), look_to=P(vent, 3.0)))])
+            (0.24, (C0.x * 0.8, C0.y * 0.8, 0.4), (0.22, 0.0, 0.36), dict(lens=50, fstop=22, to=(C0.x * 0.8 + rt.x * 0.15, C0.y * 0.8 + rt.y * 0.15, 0.4))),
+            (0.78, P(vent - fh * 19 + rt * 9, 6.0), P(vent, 3.5), dict(lens=32, to=P(vent - fh * 16 + rt * 10, 5.0), look_to=P(vent, 3.0)))])
     s.glow(Vector((C0.x * 0.4, C0.y * 0.4, 0.8)), power=30.0, col=(1.0, 0.95, 0.9), r=0.3, name="rim light on Data")
-    s.act([(0.0, "face", "determined"), (0.6, "look", Vector(P(vent, 2.0))), (0.64, "face", "surprised", 2.0)])
+    s.act([(0.0, "face", "determined"), (0.76, "face", "surprised", 2.0)])
     s.touch = TOUCH
     s.happens("the fountain of lava roars out of the black crater; Data winds a tap wheel shut on a pipe at the rim, and as the wheel stops the fountain behind him drops to nothing and the crater goes dark", [wheel], 0.3, 0.65)
     return s.done()
@@ -288,7 +288,7 @@ def shot4():
     s.sky("evening", sun_az=-150, strength=0.34)
     s.hero(u=0.3, height=0.24, yaw=8)
     s.enter((-0.4, 0.0), t1=0.3)
-    g = section(s, seed=4, bubbles=42, grow=True, pipe_r=0.46, fountain_keys=[(0.0, 0.0), (0.38, 0.0), (0.43, 1.0), (1.0, 1.0)])
+    g = section(s, seed=4, bubbles=42, grow=True, pipe_r=0.46, fountain_keys=[(0.0, 0.0), (0.4, 0.0), (0.46, 1.0), (1.0, 1.0)])
     cz = g["cz"]; bt = g["bottle"]
     s.subject(g["pipe"], 3.0)
     top = Vector((VX - 7.5, Y0 - 3.0, -0.4))
@@ -297,7 +297,7 @@ def shot4():
             (0.38, BESIDE["at"], BESIDE["look"], dict(lens=28, fstop=22, to=(BESIDE["at"][0] - 0.2, BESIDE["at"][1] - 0.15, 0.42), look_to=(3.2, 0.6, 2.4))),
             (0.70, (VX - 4.0, Y0 - 12.0, 4.0), (VX - 7.3, Y0 - 3.0, -2.6), dict(lens=32, to=(VX - 4.4, Y0 - 11.0, 3.4), look_to=(VX - 7.3, Y0 - 3.0, -1.8)))])
     s.glow(Vector((-0.9, Y0 - 0.6, 0.8)), power=14.0, col=(0.85, 0.88, 1.0), r=0.3, name="rim light on Data")
-    s.act([(0.0, "face", "determined"), (0.28, "look", Vector((VX, Y0 + 1.2, 1.0))), (0.46, "recoil", (-0.35, 0.0)), (0.52, "face", "alarmed", 2.0)])
+    s.act([(0.0, "face", "determined"), (0.5, "recoil", (-0.35, 0.0)), (0.56, "face", "alarmed", 2.0)])
     s.touch = TOUCH
     s.happens("single bubbles of gas swell as they climb the narrow glowing pipe through the rock, and at the top the vent blasts a fountain of lava into the air behind Data and drives him back; the giant soda bottle beside the slice jets white foam out of its neck", [g["pipe"]], 0.0, 0.8)
     return s.done()
