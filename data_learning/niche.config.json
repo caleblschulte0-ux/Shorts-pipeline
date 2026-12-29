@@ -38641,9 +38641,9 @@
   },
   {
    "slug": "frog-fungus-mass-extinction",
-   "title": "A Fungus Is Still Erasing Amphibian Species",
-   "hook": "Hundreds of amphibians were hit, and many survivors are still declining.",
-   "closing": "Stopping chytrid matters because surviving amphibians are still losing ground.",
+   "title": "Chytrid fungus erased amphibian species, but still seeing frogs doesn’t mean they recovered",
+   "hook": "Chytrid wiped out entire amphibian species, not just frogs in isolated ponds.",
+   "closing": "Survival isn’t the finish line; check whether affected species are still losing ground.",
    "question": "Which amphibians should recovery protect?",
    "caption": "One fungus has quietly pushed 90 amphibian species to extinction and put hundreds more at risk — including 40 species in Australia alone. Ever held a frog? What do you think?",
    "hashtags": [
@@ -38668,8 +38668,8 @@
      },
      "insight_type": "comparison",
      "role": "1 · THE TOLL",
-     "topic": "Chytrid Amphibian Species",
-     "say": "Chytrid fungus affected 501 amphibian species. The disease reached far beyond isolated frog populations.",
+     "topic": "chytrid amphibian toll",
+     "say": "Chytrid fungus affected 501 amphibian species. Some went extinct, so recovery was no longer an option for them.",
      "illustrated_scene": "# scene standard: 2026-10-28.1\ndef _frog(cr, x, y, s, rgb, a=1.0, flip=False, shadow=True, sick=0.0):\n    # a frog sitting side-on: haunch, body, belly, front leg, bulging eye, spots\n    d = -1 if flip else 1\n    if sick > 0:\n        rgb = tuple(int(c + (150 - c) * 0.75 * sick) for c in rgb)\n    dark = tuple(int(c * 0.6) for c in rgb)\n    belly = tuple(min(255, int(c * 0.6 + 110)) for c in rgb)\n    if shadow:\n        contact_shadow(cr, x, y + 2, 46 * s, a=0.3 * a)\n    cr.save()\n    cr.translate(x - d * 14 * s, y - 12 * s)\n    cr.scale(1.0, 0.8)\n    cr.arc(0, 0, 15 * s, 0, 2 * math.pi)\n    cr.restore()\n    solid(cr, dark, a=a)\n    cr.save()\n    cr.translate(x, y - 16 * s)\n    cr.scale(1.0, 0.62)\n    cr.arc(0, 0, 24 * s, 0, 2 * math.pi)\n    cr.restore()\n    solid(cr, rgb, a=a)\n    cr.save()\n    cr.translate(x + d * 4 * s, y - 8 * s)\n    cr.scale(1.0, 0.35)\n    cr.arc(0, 0, 16 * s, 0, math.pi)\n    cr.restore()\n    solid(cr, belly, a=a, rim=False)\n    cr.rectangle(x + d * 12 * s - 3 * s, y - 12 * s, 6 * s, 12 * s)\n    solid(cr, dark, a=a, rim=False)\n    cr.rectangle(x + d * 8 * s, y - 2 * s, 9 * s, 3 * s)\n    solid(cr, dark, a=a, rim=False, edge=False)\n    disc(cr, x + d * 18 * s, y - 28 * s, 7 * s, rgb, a=a)\n    disc(cr, x + d * 19 * s, y - 29 * s, 4 * s, (250, 246, 230), a=a)\n    disc(cr, x + d * 20 * s, y - 29 * s, 2.2 * s, (20, 18, 16), a=a)\n    for j in range(3):\n        disc(cr, x - d * (6 - j * 7) * s, y - (22 - (j % 2) * 4) * s, 2.4 * s, dark, a=a)\n    # chytrid: a fuzzy grey mould coat over the skin\n    if sick > 0:\n        for j in range(4):\n            _fuzz(cr, x + d * (-14 + j * 9) * s, y - (16 + (j * 5) % 10) * s,\n                  9 * s, (188, 186, 176), a * sick, j + int(x))\n\n\ndef _fuzz(cr, x, y, r, rgb, a, i):\n    # one ragged patch of grey mould: an irregular blot with hair-thin filaments\n    if a <= 0.01:\n        return\n    n = 9\n    for j in range(n):\n        ang = 2 * math.pi * j / n\n        rr = r * (0.55 + 0.45 * ((i * 0.37 + j * 0.61) % 1.0))\n        px, py = x + rr * math.cos(ang), y + 0.7 * rr * math.sin(ang)\n        if j == 0:\n            cr.move_to(px, py)\n        else:\n            cr.line_to(px, py)\n    cr.close_path()\n    solid(cr, rgb, a=a, rim=False, edge=False)\n    lit = tuple(min(255, c + 30) for c in rgb)\n    cr.set_source_rgba(*_c(lit, 0.8 * a))\n    cr.set_line_width(2)\n    for j in range(5):\n        ang = 2 * math.pi * ((i * 0.29 + j * 0.2) % 1.0)\n        cr.move_to(x + 0.4 * r * math.cos(ang), y + 0.3 * r * math.sin(ang))\n        cr.line_to(x + 1.3 * r * math.cos(ang), y + 0.9 * r * math.sin(ang))\n    cr.stroke()\n\n\ndef _log_path(cr, x0, y0, x1, y1):\n    r = (y1 - y0) / 2\n    cr.new_path()\n    cr.move_to(x0 + r, y0)\n    cr.line_to(x1, y0)\n    cr.line_to(x1, y1)\n    cr.line_to(x0 + r, y1)\n    cr.arc(x0 + r, y0 + r, r, math.pi / 2, 3 * math.pi / 2)\n    cr.close_path()\n\n\ndef scene(cr, t, u, pts, host):\n    \"\"\"HERO: a mossy log covered in frogs\n    SUBSTANCE: grey fungus on the frogs\n    CAUSE: Data pours a bucket of sick water along the log and grey fungus spreads over every frog it touches\n    The whole log is every species the fungus hit (still around plus\n    extinct). Data walks the log pouring the sick water ahead of him and a\n    fuzzy grey mould creeps over the green moss, the bark and every bright\n    frog, left to right, until the WHOLE log is grey: all of them hit. Then\n    the frogs on the far end, the extinct share, topple into the stream and\n    are gone, leaving that stretch bare. Done by 0.67 and held; the sick\n    survivors still hop, the stream keeps running, he keeps pouring.\"\"\"\n    rows = [(str(l), float(v)) for l, v in pts]\n    ext = next((v for l, v in rows if \"xtinct\" in l), min(v for _, v in rows))\n    total = sum(v for _, v in rows) or 1.0\n    share = ext / total\n    a0, p0, a1 = 0.06, 0.13, 0.48\n\n    LX0, LX1, LY0, LY1 = 90, 990, 1150, 1310\n    L = LX1 - LX0\n    stretch = L * share\n    cut = LX1 - stretch\n    cover = 0.0 if u < p0 else ease(seg(u, p0, a1))\n    front = LX0 + 40 + (LX1 + 40 - LX0 - 40) * cover\n\n    # the rainforest stream, overcast\n    landscape(cr, t, \"field\", horizon=1120, time=\"overcast\", seed=\"frog log\", skyline=False)\n    for i in range(14):\n        tree(cr, 30 + i * 80 + (i % 3) * 14, 1130 + (i % 2) * 18, 0.7 + 0.15 * (i % 3),\n             P[\"leaf_far\"], P[\"leaf_far_shade\"], P[\"trunk_far\"])\n    haze(cr, 700, 1140, (176, 190, 184), a=0.5)\n    for i in range(6):\n        tree(cr, 60 + i * 200, 1170, 1.15 + 0.2 * (i % 2), P[\"leaf\"], P[\"leaf_shade\"], P[\"trunk\"])\n    vgrad(cr, [(0, (66, 92, 60)), (1, (48, 70, 44))], 1150, H)\n\n    # the stream in front of the log\n    cr.rectangle(0, 1320, W, 150)\n    solid(cr, (64, 110, 132), finish=\"glass\", edge=False)\n    for i in range(10):\n        rx = ((i * 137 + t * 90) % (W + 200)) - 100\n        ry = 1345 + (i * 37) % 110\n        cr.set_source_rgba(*_c((214, 232, 240), 0.8))\n        cr.set_line_width(5)\n        cr.move_to(rx, ry)\n        cr.curve_to(rx + 30, ry - 6, rx + 60, ry + 6, rx + 90, ry)\n        cr.stroke()\n    cr.rectangle(0, 1466, W, 14)\n    solid(cr, (110, 92, 66), edge=False)\n    for i in range(12):\n        disc(cr, 40 + i * 88, 1474 + (i % 3) * 4, 9 + (i % 4) * 3, (128, 122, 110))\n\n    # the log, its cut end facing us\n    cast_shadow(cr, LX0, LX1, LY1, length=260, a=0.3)\n    contact_shadow(cr, (LX0 + LX1) / 2, LY1 + 6, L + 40, a=0.45)\n    _log_path(cr, LX0, LY0, LX1, LY1)\n    solid(cr, (118, 86, 56))\n    seams(cr, LX0 + 70, LY0 + 10, LX1 - 10, LY1 - 10, (118, 86, 56), n=14, axis=\"v\")\n    for i in range(18):                      # bark knots\n        kx = LX0 + 70 + (i * 53) % (L - 90)\n        ky = LY0 + 40 + (i * 37) % 100\n        cr.save()\n        cr.translate(kx, ky)\n        cr.scale(1.0, 0.45)\n        cr.arc(0, 0, 8 + (i % 3) * 3, 0, 2 * math.pi)\n        cr.restore()\n        solid(cr, (84, 60, 40), rim=False)\n    cr.save()\n    cr.translate(LX1, (LY0 + LY1) / 2)\n    cr.scale(0.45, 1.0)\n    cr.arc(0, 0, (LY1 - LY0) / 2, 0, 2 * math.pi)\n    cr.restore()\n    solid(cr, (196, 160, 112))\n    for r_ in (60, 42, 26, 12):\n        cr.save()\n        cr.translate(LX1, (LY0 + LY1) / 2)\n        cr.scale(0.45, 1.0)\n        cr.arc(0, 0, r_, 0, 2 * math.pi)\n        cr.restore()\n        edge(cr, (140, 104, 70), width=2.5)\n\n    # the moss along the top: bright green, killed grey where the mould has run\n    for i in range(11):\n        mx = LX0 + 50 + i * 84\n        g = clamp((front - mx) / 80.0)\n        mc = tuple(int(a + (b - a) * g) for a, b in zip((92, 138, 58), (140, 138, 128)))\n        cr.save()\n        cr.translate(mx, LY0 + 8)\n        cr.scale(1.0, 0.35)\n        cr.arc(0, 0, 34 + 8 * (i % 3), 0, 2 * math.pi)\n        cr.restore()\n        solid(cr, mc, rim=False)\n        for j in range(3):\n            cr.set_source_rgba(*_c(tuple(int(c * 0.78) for c in mc)))\n            cr.set_line_width(3)\n            cr.move_to(mx - 20 + j * 18, LY0 + 14)\n            cr.line_to(mx - 22 + j * 18, LY0 + 34 + 6 * (j % 2))\n            cr.stroke()\n\n    # the grey mould coat creeping along the bark behind the front\n    if cover > 0:\n        cr.save()\n        _log_path(cr, LX0, LY0 - 10, LX1 + 40, LY1)\n        cr.clip()\n        cr.rectangle(LX0, LY0 - 10, front - LX0, LY1 - LY0 + 10)\n        cr.set_source_rgba(*_c((112, 110, 104), 0.5))\n        cr.fill()\n        for i in range(46):\n            px = LX0 + 20 + ((i * 0.618) % 1.0) * (L + 10)\n            if px > front:\n                continue\n            py = LY0 + 14 + ((i * 0.414) % 1.0) * (LY1 - LY0 - 24)\n            _fuzz(cr, px, py, 20 + 9 * (i % 3), (176, 174, 164), clamp((front - px) / 60.0), i)\n        cr.restore()\n\n    # the frogs on the log: many species, every one different\n    COLS = [(70, 150, 66), (212, 140, 44), (58, 112, 176), (190, 62, 50), (140, 160, 58),\n            (104, 82, 140), (214, 190, 62), (52, 132, 112)]\n    nf = 13\n    ej = 0\n    for i in range(nf):\n        fx = LX0 + 70 + i * (L - 110) / (nf - 1) + 10 * math.sin(i * 2.3)\n        s = 1.25 + 0.45 * ((i * 0.37) % 1.0)\n        col = COLS[(i * 3) % len(COLS)]\n        fy = LY0 + 6 + 4 * (i % 2)\n        flip = i % 3 == 0\n        g = clamp((front - fx + 20) / 70.0)\n        if fx > cut:                         # the extinct share: they topple off\n            p = seg(u, 0.50 + 0.04 * ej, 0.60 + 0.04 * ej)\n            ej += 1\n            if p >= 1.0:\n                continue\n            fall = p * p\n            cr.save()\n            cr.translate(fx + 50 * fall, fy + 230 * fall)\n            cr.rotate(1.5 * fall)\n            _frog(cr, 0, 0, s, col, a=1.0 - 0.85 * fall, flip=flip, shadow=fall <= 0, sick=g)\n            cr.restore()\n            if 0.7 < p < 1.0:                # the splash where it went in\n                q = (p - 0.7) / 0.3\n                cr.set_source_rgba(*_c((220, 236, 242), 0.9 * (1 - q)))\n                cr.set_line_width(5)\n                cr.save()\n                cr.translate(fx + 50, 1392)\n                cr.scale(1.0, 0.35)\n                cr.arc(0, 0, 20 + 60 * q, 0, 2 * math.pi)\n                cr.restore()\n                cr.stroke()\n        else:\n            ph = (t * 0.45 + i * 0.37) % 1.0\n            if i % 4 == 1 and ph < 0.22:\n                fy -= 60 * math.sin(math.pi * ph / 0.22)\n            _frog(cr, fx, fy, s, col, flip=flip, sick=g)\n\n    # the extinct share of the log, marked in the accent once it is bare\n    ma = ease(seg(u, 0.62, 0.67))\n    if ma > 0:\n        cr.set_source_rgba(*_c(P[\"accent2\"], ma))\n        cr.set_line_width(8)\n        cr.move_to(cut, LY0 - 60)\n        cr.line_to(LX1, LY0 - 60)\n        cr.move_to(cut, LY0 - 76)\n        cr.line_to(cut, LY0 - 44)\n        cr.move_to(LX1, LY0 - 76)\n        cr.line_to(LX1, LY0 - 44)\n        cr.stroke()\n\n    # right by the camera: rocks, ferns and a healthy frog on the bank\n    for i in range(5):\n        rx = 80 + i * 230\n        contact_shadow(cr, rx, 1700 + (i % 2) * 60, 140, a=0.35)\n        cr.save()\n        cr.translate(rx, 1690 + (i % 2) * 60)\n        cr.scale(1.0, 0.55)\n        cr.arc(0, 0, 60 + 12 * (i % 3), math.pi, 2 * math.pi)\n        cr.restore()\n        solid(cr, (120, 118, 108))\n    for i in range(4):\n        bx = 180 + i * 250\n        for j in range(5):\n            ang = -2.4 + j * 0.45\n            cr.set_source_rgba(*_c((60, 120, 52)))\n            cr.set_line_width(10)\n            cr.move_to(bx, 1880)\n            cr.curve_to(bx + 60 * math.cos(ang), 1880 + 60 * math.sin(ang),\n                        bx + 140 * math.cos(ang), 1880 + 140 * math.sin(ang) + 30,\n                        bx + 170 * math.cos(ang), 1880 + 170 * math.sin(ang) + 60)\n            cr.stroke()\n    _frog(cr, 860, 1650, 2.4, (70, 150, 66))\n    foreground(cr, \"field\")\n    vignette(cr, a=0.28)\n\n    # Data: on the bank, climbs onto the log, walks it pouring ahead of himself\n    hh = 300\n    tx = clamp(front - 110, 170, cut - 70)\n    if u < a0:\n        hx, hy = 300, 1500\n        host(\"point\", hx, hy, hh)\n    elif u < p0:\n        c = ease(seg(u, a0, p0))\n        hx, hy = 300 + (tx - 300) * c, 1500 + (LY0 + 4 - 1500) * c\n        host(\"climb\", hx, hy, hh)\n    elif u < 0.86:\n        hx, hy = tx, LY0 + 4\n        bt = 4 if u > 0.66 else int(clamp(cover * 4, 0, 3.99))\n        host(\"pour\", hx, hy, hh, beat=bt)\n    else:\n        hx, hy = tx, LY0 + 4\n        host(\"shock\", hx, hy, hh)\n\n    # the murky sick water falling from his bucket onto the frogs ahead\n    if p0 <= u < 0.86:\n        sx, sy = hx + 60, hy - 170\n        ex, ey = min(front, LX1 - 20), LY0 - 4\n        for j in range(3):\n            off = (j - 1) * 6\n            cr.set_source_rgba(*_c((112, 124, 108), 0.85 - 0.2 * abs(j - 1)))\n            cr.set_line_width(14 - 4 * abs(j - 1))\n            cr.move_to(sx + off, sy)\n            cr.curve_to(sx + 40 + off, sy - 10, ex - 10 + off, ey - 90, ex + off, ey)\n            cr.stroke()\n        for j in range(4):\n            ph = (t * 1.6 + j * 0.25) % 1.0\n            dx = (j - 1.5) * 22 * ph\n            cr.set_source_rgba(*_c((150, 160, 146), 0.8 * (1 - ph)))\n            cr.set_line_width(4)\n            cr.arc(ex + dx, ey - 12 * math.sin(math.pi * ph), 4 + 6 * ph, 0, 2 * math.pi)\n            cr.stroke()\n\n    if u >= 0.62:\n        fit_readout(cr, f\"{int(round(ext))} extinct\", f\"of the {int(round(total))} species one fungus hit\",\n                    80, 520, a=ease(seg(u, 0.62, 0.67)), size=130)\n    else:\n        fit_readout(cr, f\"{int(round(total))} species\", \"frogs & salamanders hit by one fungus\",\n                    80, 520, a=ease(seg(u, 0.0, 0.05)), size=130)\n"
     },
     {
@@ -38680,8 +38680,8 @@
      },
      "insight_type": "comparison",
      "role": "2 · WHO'S RECOVERING",
-     "topic": "Chytrid Species Declining",
-     "say": "Thirty-nine percent of affected species are still declining. Surviving the first outbreak did not end the damage."
+     "topic": "chytrid species declines",
+     "say": "Among affected species, 39 percent were still declining. Being around after the outbreak didn’t mean their numbers had stabilized."
     },
     {
      "source": "offline",
@@ -38691,13 +38691,13 @@
      },
      "insight_type": "comparison",
      "role": "3 · ONE COUNTRY'S TOLL",
-     "topic": "Australian Frog Species",
-     "say": "Chytrid fungus hit 40 Australian frog species. The national toll shows the disease remains widespread."
+     "topic": "chytrid frog species",
+     "say": "Chytrid hit 40 Australian frog species. Recovery there needs to be tracked across species, not inferred from the frogs still easiest to spot."
     }
    ],
    "retold": "retell/v4",
    "words_by": "chatgpt-rewrite",
-   "rewritten_at": "2026-11-28T13:03:00Z",
+   "rewritten_at": "2026-12-29T12:20:17Z",
    "hook_was": "Extinction was rare—then one fungus erased 90 frog species.",
    "scorecard": {
     "scores": {
@@ -38718,23 +38718,25 @@
     "fp": "2775075506219cc9"
    },
    "editorial": {
-    "fp": "916f584a2ffe",
+    "fp": "4b09972b5c00",
     "judged": "editorial/v1",
-    "ok": false,
+    "ok": true,
     "reasons": [
-     "premise: brain: The pitch is vague and lacks a concrete, surprising hook that gives viewers a clear stake or unexpected twist.",
      "beats (noted): seg0: the line's headline number (501) is 1x away from anything this beat's picture can show — say a number the picture shows"
     ],
     "brain": {
      "premise": {
-      "ok": false,
-      "reasons": [
-       "brain: The pitch is vague and lacks a concrete, surprising hook that gives viewers a clear stake or unexpected twist."
-      ],
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
       "judge": "llm"
      }
     },
-    "at": "2026-11-29T09:27:18Z"
+    "at": "2026-12-29T12:20:17Z"
    }
   },
   {
@@ -39125,9 +39127,9 @@
   },
   {
    "slug": "feet-are-getting-bigger",
-   "title": "Why Standard Shoes Fit Fewer British Feet",
-   "hook": "Feet grew longer and wider while more bodies carried extra weight.",
-   "closing": "Shoe labels stayed simple while British feet changed in three different ways.",
+   "title": "Larger shoe sizes don’t solve wider feet, and adult weight doesn’t explain the change",
+   "hook": "An old size-eight shoe would fall short of today’s average UK men’s size.",
+   "closing": "If the sides pinch but the toes have room, try a wider fit before sizing up.",
    "question": "Has your shoe size changed?",
    "caption": "The average British foot has grown two full shoe sizes since the 1970s — and it's not just length, feet are getting wider too. Podiatrists point to one simple cause. What shoe size do you wear? 👇",
    "hashtags": [
@@ -39152,8 +39154,8 @@
      },
      "insight_type": "comparison",
      "role": "1 · THE GROWTH",
-     "topic": "British Foot Length",
-     "say": "Average British men's shoes reached size 10. Standard sizing now has to fit feet longer than the previous generation's.",
+     "topic": "men’s shoe sizes",
+     "say": "The average UK men’s shoe size reached 10. Shoes made for the earlier average would now be too short.",
      "illustrated_scene": "# scene standard: 2026-10-28.1\ndef _shoe(cr, hx, base, L, rgb, sole=(38, 30, 26)):\n    dk = tuple(int(c * 0.5) for c in rgb)\n    lw = max(1.5, 0.006 * L)\n    # sole and heel block, a little toe spring\n    cr.move_to(hx, base - 0.07 * L)\n    cr.line_to(hx + 0.9 * L, base - 0.07 * L)\n    cr.curve_to(hx + 1.0 * L, base - 0.07 * L, hx + 1.02 * L, base - 0.025 * L,\n                hx + 0.96 * L, base - 0.02 * L)\n    cr.line_to(hx + 0.26 * L, base - 0.02 * L)\n    cr.line_to(hx + 0.24 * L, base)\n    cr.line_to(hx + 0.01 * L, base)\n    cr.close_path()\n    solid(cr, sole)\n    # the leather upper: heel counter, collar, tongue, vamp, toe\n    cr.move_to(hx + 0.005 * L, base - 0.07 * L)\n    cr.curve_to(hx - 0.02 * L, base - 0.18 * L, hx, base - 0.3 * L, hx + 0.04 * L, base - 0.33 * L)\n    cr.curve_to(hx + 0.14 * L, base - 0.30 * L, hx + 0.26 * L, base - 0.29 * L, hx + 0.36 * L, base - 0.32 * L)\n    cr.line_to(hx + 0.42 * L, base - 0.37 * L)\n    cr.curve_to(hx + 0.5 * L, base - 0.33 * L, hx + 0.62 * L, base - 0.27 * L, hx + 0.76 * L, base - 0.22 * L)\n    cr.curve_to(hx + 0.9 * L, base - 0.17 * L, hx + 1.0 * L, base - 0.14 * L, hx + 0.99 * L, base - 0.07 * L)\n    cr.close_path()\n    solid(cr, rgb, finish=\"gloss\")\n    cr.set_source_rgba(*_c(dk, 0.85))\n    cr.set_line_width(lw)\n    # toe cap seam\n    cr.move_to(hx + 0.74 * L, base - 0.07 * L)\n    cr.curve_to(hx + 0.72 * L, base - 0.14 * L, hx + 0.76 * L, base - 0.2 * L, hx + 0.8 * L, base - 0.205 * L)\n    cr.stroke()\n    # heel counter seam\n    cr.move_to(hx + 0.06 * L, base - 0.07 * L)\n    cr.curve_to(hx + 0.16 * L, base - 0.15 * L, hx + 0.22 * L, base - 0.22 * L, hx + 0.27 * L, base - 0.295 * L)\n    cr.stroke()\n    # collar padding\n    cr.move_to(hx + 0.05 * L, base - 0.31 * L)\n    cr.curve_to(hx + 0.14 * L, base - 0.285 * L, hx + 0.26 * L, base - 0.275 * L, hx + 0.35 * L, base - 0.30 * L)\n    cr.stroke()\n    # eyelet facing and laces\n    cr.move_to(hx + 0.37 * L, base - 0.30 * L)\n    cr.line_to(hx + 0.6 * L, base - 0.25 * L)\n    cr.stroke()\n    cr.set_source_rgba(*_c((236, 226, 206), 0.95))\n    cr.set_line_width(lw * 1.2)\n    for i in range(4):\n        x = hx + (0.4 + 0.05 * i) * L\n        y = base - (0.315 - 0.012 * i) * L\n        cr.move_to(x - 0.02 * L, y - 0.015 * L)\n        cr.line_to(x + 0.02 * L, y + 0.012 * L)\n        cr.move_to(x + 0.02 * L, y - 0.015 * L)\n        cr.line_to(x - 0.02 * L, y + 0.012 * L)\n    cr.stroke()\n    # broguing along the toe cap\n    cr.set_source_rgba(*_c(dk, 0.9))\n    for i in range(10):\n        q = i / 9.0\n        x = hx + (0.715 + 0.07 * q) * L\n        y = base - (0.085 + 0.11 * q) * L\n        cr.arc(x, y, max(1.2, 0.005 * L), 0, 2 * math.pi)\n        cr.fill()\n    # welt stitching\n    cr.set_source_rgba(*_c((214, 196, 160), 0.8))\n    cr.set_line_width(max(1.0, lw * 0.7))\n    for i in range(16):\n        x = hx + (0.04 + 0.055 * i) * L\n        cr.move_to(x, base - 0.055 * L)\n        cr.line_to(x + 0.025 * L, base - 0.055 * L)\n    cr.stroke()\n\n\ndef _bus(cr, bx, base):\n    red = (190, 38, 34)\n    contact_shadow(cr, bx + 280, base, 560, a=0.35)\n    box(cr, bx, base - 14, 560, 250, red, depth=40)\n    for row, y in enumerate((base - 220, base - 110)):\n        for i in range(6):\n            cr.rectangle(bx + 18 + i * 90, y, 72, 62)\n            solid(cr, (60, 70, 86), finish=\"glass\", rim=False)\n            trim(cr, bx + 18 + i * 90, y, bx + 90 + i * 90, y + 62, (214, 200, 180), w=3)\n    cr.rectangle(bx, base - 132, 560, 8)\n    solid(cr, (240, 220, 150), rim=False, edge=False)\n    for wx in (bx + 90, bx + 450):\n        disc(cr, wx, base - 10, 30, (30, 30, 34), finish=\"metal\")\n        disc(cr, wx, base - 10, 12, (150, 150, 156), finish=\"metal\")\n\n\ndef scene(cr, t, u, pts, host):\n    \"\"\"HERO: a man's leather shoe on a foot gauge\n    SUBSTANCE: the shoe's leather length\n    CAUSE: Data grips the gauge's slider and drags it out two sizes, the shoe growing to fill it\n    A British shoe shop at dusk, a bus passing in the window. On the counter\n    the shop's foot-measuring gauge holds a man's brogue at the 1970s size;\n    Data takes the sliding toe-stop in both hands and hauls it out one size,\n    then the next, and the shoe grows to meet it. The gauge itself carries\n    the scale: a notch at each size the shoe has reached, the 1970s and\n    today named, so how far it grew reads at a glance. Done by 0.60, held.\n    No painted sign text over the shelves: the readout owns that corner.\"\"\"\n    rows = by_time([(str(l), float(v)) for l, v in pts])\n    if rows[0][0].strip().lower() in (\"today\", \"now\", \"current\") and len(rows) > 1:\n        rows = rows[::-1]\n    (l0, v0), (l1, v1) = rows[0], rows[-1]\n    n = max(1, int(round(abs(v1 - v0))))\n    a0, a1 = 0.12, 0.60\n    span = (a1 - a0) / n\n    k = int(clamp((u - a0) / span, 0, n - 0.001))\n    f = clamp((u - a0 - k * span) / span)\n    push = ease(seg(f, 0.1, 0.72))\n    cur = v0 if u < a0 else v0 + (v1 - v0) * (k + push) / n\n    done = u >= a0 and k == n - 1 and push >= 0.999\n\n    HX = 124.0\n    PER = 110.0\n    def toe_x(sz):\n        return HX + 420.0 + (sz - v0) * PER * (1 if v1 >= v0 else -1)\n    TOP, BASE = 1170, 1186\n    sx = toe_x(cur)\n    L = sx - HX\n\n    # the shop: a warm ceiling with pendant lamps\n    vgrad(cr, [(0, (52, 40, 34)), (0.6, (120, 92, 70)), (1, (176, 140, 104))], 0, 1180)\n    for lx in (180, 540, 900):\n        cr.set_source_rgba(*_c((30, 26, 24)))\n        cr.set_line_width(3)\n        cr.move_to(lx, 0)\n        cr.line_to(lx, 150)\n        cr.stroke()\n        glow(cr, lx, 200, 220, (255, 220, 160), 0.45)\n        cr.move_to(lx - 50, 200)\n        cr.line_to(lx - 20, 150)\n        cr.line_to(lx + 20, 150)\n        cr.line_to(lx + 50, 200)\n        cr.close_path()\n        solid(cr, (40, 70, 60))\n        disc(cr, lx, 204, 12, (255, 236, 190))\n\n    # the window onto the high street at dusk\n    WX0, WY0, WX1, WY1 = 580, 300, 1040, 1060\n    cr.save()\n    cr.rectangle(WX0, WY0, WX1 - WX0, WY1 - WY0)\n    cr.clip()\n    vgrad(cr, [(0, (60, 66, 110)), (0.6, (214, 130, 110)), (1, (240, 190, 140))], WY0, 860, WX0, WX1)\n    xs = WX0 - 40\n    for i, (w_, h_) in enumerate(((150, 300), (130, 250), (170, 330), (140, 280))):\n        rowhouse(cr, xs, w_, h_, 880, P[\"brick\"] if i % 2 == 0 else P[\"brick_cool\"],\n                 P[\"brick_shade\"] if i % 2 == 0 else P[\"brick_cool_shade\"], t=t)\n        xs += w_ - 4\n    vgrad(cr, [(0, (120, 116, 112)), (1, (70, 68, 70))], 880, WY1, WX0, WX1)\n    glow(cr, 700, 640, 90, (255, 210, 140), 0.6)\n    haze(cr, WY0, 900, (214, 150, 130), a=0.4)\n    for j in range(2):\n        bx = WX1 + 40 - ((t * 180 + j * 760) % 1520)\n        _bus(cr, bx, 1030)\n    cr.set_source_rgba(1, 1, 1, 0.07)\n    cr.move_to(WX0, WY0 + 300)\n    cr.line_to(WX0 + 220, WY0)\n    cr.line_to(WX0 + 320, WY0)\n    cr.line_to(WX0, WY0 + 440)\n    cr.close_path()\n    cr.fill()\n    cr.restore()\n    trim(cr, WX0, WY0, WX1, WY1, (226, 214, 190), w=16)\n    cr.rectangle(WX0 + (WX1 - WX0) / 2 - 6, WY0, 12, WY1 - WY0)\n    solid(cr, (226, 214, 190))\n\n    # the wall of shoes on the left\n    cols = [(120, 70, 40), (36, 32, 34), (150, 46, 40), (182, 140, 96), (70, 84, 120), (96, 60, 46)]\n    for r_, sy in enumerate((680, 860, 1040)):\n        box(cr, 0, sy + 18, 560, 18, (150, 108, 70), depth=26)\n        x = 20 + (r_ * 23) % 40\n        for c_ in range(3):\n            Ls = 120 + ((r_ * 3 + c_) * 17) % 40\n            contact_shadow(cr, x + Ls / 2, sy, Ls, a=0.3)\n            _shoe(cr, x, sy, Ls, cols[(r_ * 2 + c_) % len(cols)])\n            x += Ls + 40 + ((r_ + c_) * 11) % 30\n\n    # the counter\n    cr.move_to(0, TOP)\n    cr.line_to(W, TOP)\n    cr.line_to(W, 1215)\n    cr.line_to(0, 1215)\n    cr.close_path()\n    solid(cr, (164, 116, 74), edge=False)\n    cr.rectangle(0, 1215, W, 380)\n    solid(cr, (104, 70, 44))\n    seams(cr, 0, 1230, W, 1590, (104, 70, 44), n=6, axis=\"v\")\n    trim(cr, 0, 1213, W, 1232, (180, 136, 90), w=6)\n    # the floor by the camera\n    vgrad(cr, [(0, (120, 86, 58)), (1, (80, 56, 38))], 1590, H)\n    seams(cr, 0, 1600, W, H, (110, 80, 54), n=7, axis=\"h\")\n\n    # the gauge\n    contact_shadow(cr, 540, 1202, 960, a=0.4)\n    box(cr, 70, 1202, 940, 18, (58, 60, 66), depth=40, finish=\"metal\")\n    s_lo = v0 - 2\n    s_hi = v1 + 2\n    hs = s_lo\n    while hs <= s_hi + 1e-6:\n        tx = toe_x(hs)\n        if 80 < tx < 1000:\n            whole = abs(hs - round(hs)) < 1e-6\n            cr.set_source_rgba(*_c((236, 232, 222)))\n            cr.set_line_width(3 if whole else 2)\n            cr.move_to(tx, 1186)\n            cr.line_to(tx, 1196 if not whole else 1200)\n            cr.stroke()\n        hs += 0.5\n    box(cr, 70, 1190, 52, 74, (176, 178, 186), depth=24, finish=\"metal\")\n\n    # the shoe, grown to the slider\n    cast_shadow(cr, HX, sx, BASE, length=200, a=0.22)\n    contact_shadow(cr, (HX + sx) / 2, BASE + 2, L, a=0.4)\n    _shoe(cr, HX, BASE, L, (132, 76, 42))\n    # the slider Data hauls\n    box(cr, sx, BASE + 2, 44, 120, P[\"accent2\"], depth=22, finish=\"metal\")\n    for by in (BASE - 30, BASE - 90):\n        disc(cr, sx + 22, by, 5, (60, 60, 66), finish=\"metal\")\n\n    # THE SCALE on the gauge: a notch at each size the shoe reached\n    reached = [v0] + [v0 + (v1 - v0) * (i + 1) / n for i in range(n)\n                      if u >= a0 and (i < k or (i == k and push >= 0.999))]\n    for j, sz in enumerate(reached):\n        nx = toe_x(sz)\n        cr.set_source_rgba(*_c((244, 238, 226)))\n        cr.set_line_width(6)\n        cr.move_to(nx, 1206)\n        cr.line_to(nx, 1240)\n        cr.stroke()\n    text(cr, l0, toe_x(v0), 1280, 32, look.INK, face=\"bold\", anchor=\"center\")\n    if done:\n        text(cr, l1, toe_x(v1), 1280, 32, look.INK, face=\"bold\", anchor=\"center\")\n\n    # by the camera: an open shoebox and a fitting stool\n    contact_shadow(cr, 230, 1882, 400, a=0.4)\n    box(cr, 40, 1880, 360, 150, (214, 200, 176), depth=80)\n    cr.rectangle(60, 1736, 320, 20)\n    solid(cr, (238, 232, 222), rim=False)\n    seams(cr, 40, 1740, 400, 1880, (214, 200, 176), n=3, axis=\"v\")\n    contact_shadow(cr, 850, 1902, 300, a=0.4)\n    cylinder(cr, 720, 1900, 260, 130, (128, 40, 40))\n    seams(cr, 720, 1790, 980, 1900, (128, 40, 40), n=5, axis=\"v\")\n    vignette(cr, a=0.28)\n\n    # Data: points at the old shoe, crosses to the slider, hauls it out\n    FY, DH = 1205, 300\n    def grip_pose(x_s):\n        hands = [(x_s + 52, BASE - 108), (x_s + 56, BASE - 52)]\n        gx = stand_at(hands, FY, DH, x_s + 130)\n        return hands, gx\n    hands, gx = grip_pose(sx)\n    if u < 0.05:\n        host(\"point\", 950, FY, DH)\n    elif u < a0:\n        _, g0 = grip_pose(toe_x(v0))\n        tx = g0 if g0 is not None else toe_x(v0) + 110\n        host(\"point\", 950 + (tx - 950) * ease(seg(u, 0.05, a0)), FY, DH)\n    elif gx is not None:\n        host(\"grip\", gx, FY, DH, hands=hands, lower=\"follow\",\n             expr=\"happy\" if u > 0.8 else \"strain\")\n    else:\n        host(\"shove\", sx + 100, FY, DH, beat=k)\n\n    if done:\n        fit_readout(cr, f\"Size {int(round(v1))}\", f\"average British man's shoe · {l1}\",\n                    80, 520, size=130)\n        text(cr, f\"+{int(round(v1 - v0))} sizes\", W - 80, 690, 90, look.INK,\n             face=\"display\", anchor=\"right\", alpha=ease(seg(u, a1, a1 + 0.05)))\n    else:\n        fit_readout(cr, f\"Size {int(round(v0))}\", f\"average British man's shoe · {l0}\",\n                    80, 520, a=ease(seg(u, 0.0, 0.05)), size=130)\n"
     },
     {
@@ -39164,8 +39166,8 @@
      },
      "insight_type": "comparison",
      "role": "2 · NOT JUST LENGTH",
-     "topic": "British Foot Width",
-     "say": "Sixty-seven percent of women report wider adult feet. Length alone no longer explains why familiar shoes feel wrong."
+     "topic": "wider feet",
+     "say": "Among women surveyed, 67 percent said their feet widened in adulthood. A longer shoe alone won’t solve a width problem."
     },
     {
      "source": "offline",
@@ -39175,13 +39177,13 @@
      },
      "insight_type": "share",
      "role": "3 · THE WHY",
-     "topic": "British Foot Weight",
-     "say": "Sixty-six percent of adults in England are overweight or obese. More body weight adds another fit pressure without proving one cause."
+     "topic": "adult weight",
+     "say": "In England, 66 percent of adults were overweight or obese. That figure doesn’t tell us what caused anyone’s feet to widen."
     }
    ],
    "retold": "retell/v4",
    "words_by": "chatgpt-rewrite",
-   "rewritten_at": "2026-11-28T12:29:59Z",
+   "rewritten_at": "2026-12-29T12:20:15Z",
    "hook_was": "Your feet are bigger than your grandparents'.",
    "scorecard": {
     "scores": {
@@ -39203,22 +39205,23 @@
     "fp": "56835bb279a0341c"
    },
    "editorial": {
-    "fp": "856de18129b6",
+    "fp": "1c2f5afb8213",
     "judged": "editorial/v1",
-    "ok": false,
-    "reasons": [
-     "premise: brain: The pitch is vague and lacks a concrete, surprising hook or clear stakes for the viewer beyond generic trends."
-    ],
+    "ok": true,
+    "reasons": [],
     "brain": {
      "premise": {
-      "ok": false,
-      "reasons": [
-       "brain: The pitch is vague and lacks a concrete, surprising hook or clear stakes for the viewer beyond generic trends."
-      ],
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
       "judge": "llm"
      }
     },
-    "at": "2026-11-29T09:27:50Z"
+    "at": "2026-12-29T12:20:15Z"
    }
   },
   {

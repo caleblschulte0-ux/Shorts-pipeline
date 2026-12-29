@@ -1,9 +1,11 @@
 {
  "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r44",
  "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
- "settled": "2026-12-29T12:17:47Z",
+ "settled": "2026-12-29T12:20:18Z",
  "decision": "rejected",
  "problems": [
-  "still held by the gate: premise: brain: The pitch is vague and lacks a concrete, surprising hook that viewers can picture; it merely states general trends without a specific, picture‑able contradiction or scale."
+  "still held by the gate: thesis: seg1 ('rail passengers') does not continue the story of the headline ('Air passengers multiplied, but rail passengers, port traffic and tourism receipts tell a wider story') — brain: Introduces rail data but doesn't directly prove or explain the headline claim about air passengers and doesn't follow lo",
+  "still held by the gate: thesis: seg2 ('port traffic') does not continue the story of the headline ('Air passengers multiplied, but rail passengers, port traffic and tourism receipts tell a wider story') — brain: Adds port traffic info as a separate fact; it neither supports the same headline claim nor follows causally from the rai",
+  "still held by the gate: thesis: seg3 ('tourism receipts') does not continue the story of the headline ('Air passengers multiplied, but rail passengers, port traffic and tourism receipts tell a wider story') — brain: Mentions tourism receipts without a logical link to the prior port traffic beat and does not directly prove the headline"
  ]
 }

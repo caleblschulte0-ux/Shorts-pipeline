@@ -1,0 +1,11 @@
+{
+ "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r49",
+ "slug": "school-is-not-as-evenly-spread-as-you-think",
+ "settled": "2026-12-29T12:20:45Z",
+ "decision": "rejected",
+ "problems": [
+  "still held by the gate: thesis: seg0 ('primary school pupils') does not continue the story of the headline ('School enrollment grew before first grade and after high school, while youth literacy climbed') — brain: Primary school data doesn't directly support the claim about enrollment before first grade or after high school.",
+  "still held by the gate: thesis: seg1 ('secondary school pupils') does not continue the story of the headline ('School enrollment grew before first grade and after high school, while youth literacy climbed') — brain: Secondary school figures are not needed for the headline and don't follow logically from primary data.",
+  "still held by the gate: thesis: seg4 ('preprimary school enrollment') does not continue the story of the headline ('School enrollment grew before first grade and after high school, while youth literacy climbed') — brain: Pre‑primary enrollment is a jump back in time rather than a logical continuation from youth literacy."
+ ]
+}
