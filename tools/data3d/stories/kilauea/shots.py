@@ -46,7 +46,7 @@ def crater(s, fh, rt, seed=0, pool=7.0, heat=1.0, rivers=True):
     lava round the vent and glowing rivers running out of it across the floor"""
     vent = fh * FAR
     s.ground(kind="lava_field", area=(-110, 110, -80, 150), relief=0.3, seed=seed, tint="#2A2826")
-    FX.far_land(centre=(vent.x, vent.y), r0=62.0, r1=170.0, h=(9.0, 22.0), seed=seed, kind="lava_field", tint="#2E2B28", name="far land crater wall")
+    FX.far_land(centre=(vent.x, vent.y), r0=56.0, r1=170.0, h=(22.0, 46.0), seed=seed, kind="lava_field", tint="#2E2B28", name="far land crater wall")
     pl = FX.lava_pool(centre=(vent.x, vent.y), r=pool, z=0.03, seed=seed, heat=heat, name="vent pond")
     caused(s, pl)
     if rivers:
@@ -57,27 +57,40 @@ def crater(s, fh, rt, seed=0, pool=7.0, heat=1.0, rivers=True):
     return vent
 
 
-def fountain(s, vent, keys=None, h=H, seed=1):
-    f = FX.lava_fountain(base=(vent.x, vent.y, -1.3), h=h + 1.3, w=1.0, clots=700, seed=seed, keys=keys, clot_size=2.8, lean=(-0.2, 0.08), name="kilauea fountain")
+def fountain(s, vent, keys=None, h=H, seed=1, off=None, on=0.0):
+    """off / on: the share of the shot at which it cuts out / starts: no clot is thrown outside them"""
+    f = FX.lava_fountain(base=(vent.x, vent.y, -1.3), h=h + 1.3, w=1.0, clots=700, seed=seed, keys=keys, clot_size=2.8, lean=(-0.2, 0.08), name="kilauea fountain",
+                         until=None if off is None else s.T(off), t0=s.T(on))
     caused(s, f)
     return f
+
+
+def fumes(s, vent, fh, rt, seed=0):
+    """the crater breathes: pale gas rising off the floor and the far wall, so the sky behind the fountain is never one
+    flat sheet"""
+    for k, (a, b, w, h) in enumerate(((30, -26, 5.0, 16.0), (44, 20, 6.0, 20.0), (18, 34, 4.0, 13.0), (52, -8, 7.0, 24.0), (26, -44, 5.0, 15.0))):
+        q = vent + fh * a + rt * b
+        caused(s, FX.steam(base=(q.x, q.y, 0.0), w=w, h=h, lean=(-0.35, 0.1), dens=1.2, seed=seed + k * 1.7, name=f"crater fume {k}"))
 
 
 def shot1():
     """FEELING: awe. The fountain from the air at night; then three Statues of Liberty stacked beside it and the lava
     still taller; then Data small on the rim, lit orange."""
     s = D.Shot(globals(), "crater_night_fountain_over_the_rim")
-    s.sky("blue_hour", sun_az=-150)
+    s.sky("evening", sun_az=-150, strength=0.34)
     s.hero(u=0.3, height=0.3, yaw=20)
     rt, fh, yc = basis(s)
     vent = crater(s, fh, rt, seed=2)
     fountain(s, vent)
+    fumes(s, vent, fh, rt, seed=2)
     sh = H / 3.25
     st = []
     for i in range(3):
         o = s.real("statue_of_liberty", at=P(vent + rt * 7.5, i * sh), yaw=math.degrees(yc) + 180, height=sh / D.U, name=f"liberty {i + 1}")
         st.append(o)
     caused(s, st)
+    for i in range(3):                                   # the torches glow: each casts its light
+        tq = vent + rt * 7.5; FX.glow_light((tq.x, tq.y, (i + 0.97) * sh), power=40.0, r=0.15, name=f"liberty torch {i + 1}")
     s.subject(Vector(P(vent, H * 0.6)), 3.0)
     C0 = s.C.copy()
     air = vent - fh * 34 + rt * 14
@@ -90,4 +103,187 @@ def shot1():
     return s.done()
 
 
-SHOTS = {1: shot1, 2: shot1, 3: shot1, 4: shot1, 5: shot1, 6: shot1}
+def shot2():
+    """FEELING: surprise. Close under the fountain, roaring; then from the side as it cuts out in a second and the
+    crater goes dark with only the pond glowing; then Data small on the rim in the sudden dark."""
+    s = D.Shot(globals(), "crater_fountain_shuts_off_black")
+    s.sky("evening", sun_az=-150, strength=0.34)
+    s.hero(u=0.68, height=0.3, yaw=-25)
+    rt, fh, yc = basis(s)
+    vent = crater(s, fh, rt, seed=5)
+    fountain(s, vent, keys=[(0.0, 1.0), (0.36, 1.0), (0.47, 0.05), (0.55, 0.0), (1.0, 0.0)], seed=3, off=0.33)
+    caused(s, FX.steam(base=(vent.x, vent.y, 0.5), w=6.0, h=40.0, keys=[(0.0, 0.0), (0.4, 0.2), (0.6, 1.0), (1.0, 1.0)], lean=(-0.3, 0.1), dens=3.0, seed=9.0, name="vent gas after"))
+    fumes(s, vent, fh, rt, seed=5)
+    s.subject(Vector(P(vent, H * 0.4)), 3.0)
+    C0 = s.C.copy()
+    s.cuts([(0.0, P(vent - fh * 19 - rt * 6, 2.0), P(vent, H * 0.42), dict(lens=28, to=P(vent - fh * 16 - rt * 4, 1.6))),
+            (0.33, P(vent - fh * 17 + rt * 9, 7.0), P(vent, 0.5), dict(lens=35, to=P(vent - fh * 14 + rt * 10, 5.5), look_to=P(vent, 0.0))),
+            (0.70, (C0.x * 0.55, C0.y * 0.55, 0.38), (0.0, 0.0, 0.52), dict(lens=50, fstop=22, to=(C0.x * 0.5, C0.y * 0.5, 0.38)))])
+    s.act([(0.0, "face", "alarmed", 1.0), (0.6, "face", "determined")])
+    s.touch = ("*:*",)
+    s.happens("the fountain of lava roars out of the black crater, then cuts out within a second and the crater goes dark, only the pond round the vent still glowing", [], 0.3, 0.6)
+    return s.done()
+
+
+Y0 = -0.9           # the slice: the world is cut open here, and the near face shows what is under the crater
+DEEP = 12.0         # how far down the slice goes
+VX = 5.0            # where the pipe comes up, across the picture from Data
+
+
+def _mat(name, hexc, rough=0.5, metal=0.0, emit=0.0):
+    return bpy.data.materials.get(name) or K.mat(name, hexc, rough=rough, metal=metal, emit=emit)
+
+
+def _keyscale(s, o, keys):
+    for t, v in keys:
+        o.scale = v; o.keyframe_insert("scale", frame=D._F(s.T(t)))
+
+
+def magma():
+    return FX.lava_mat("magma", heat=2.0, fresh=1.0)
+
+
+def section(s, seed=0, fill=None, pipe=None, bubbles=0, grow=False, bottle=True, fountain_keys=None):
+    """THE GROUND SEEN THROUGH: the crater floor cut straight down in front of the lens. Dark rock DEEP metres down, a
+    chamber of molten rock at the bottom, one narrow pipe up to the vent; a soda bottle as tall as the whole slice
+    stands in front of the face beside them (its body the chamber, its neck the pipe). fill / pipe: keys [(t, 0..1)] of
+    how full the chamber and the pipe are. bubbles: how many climb the pipe (grow: they swell as they climb).
+    Assumes the lens looks along +Y (hero yaw small), as the slice is built on the world's own axes."""
+    rnd = random.Random(seed)
+    s.ground(kind="lava_field", area=(-110, 110, Y0, 150), relief=0.2, seed=seed, tint="#2A2826")
+    FX.far_land(centre=(0.0, 40.0), r0=56.0, r1=170.0, h=(22.0, 46.0), seed=seed, kind="lava_field", tint="#2E2B28", name="far land crater wall")
+    rk = FX.ph_mat("gray_rocks", scale=3.0, tint="#3A3431", name="slice rock", bump=2.2)
+    K.box("slice rock wall", (0.0, Y0 + 30.0, -DEEP / 2 - 0.02), (220.0, 60.0, DEEP), rk, bev=0.0)
+    K.box("slice floor", (0.0, Y0 - 30.0, -DEEP - 0.05), (220.0, 60.0, 0.1), FX.ph_mat("gray_rocks", scale=3.0, tint="#1F1C1A", name="slice floor rock", bump=1.5), bev=0.0)
+    cz = -DEEP + 2.6
+    ch = K.sph("magma chamber", (VX, Y0 + 0.35, cz), 2.0, magma(), scale=(2.3, 0.5, 1.0), seg=48, ring=24)
+    pp = K.cyl("magma pipe", (VX, Y0 + 0.06, (cz + 1.6) / 2), 0.3, -(cz + 1.6) + 0.1, magma(), v=20)
+    caused(s, ch, pp)
+    if fill: _keyscale(s, ch, [(t, (2.3 * (0.55 + 0.45 * v), 0.5, 0.35 + 0.65 * v)) for t, v in fill])
+    if pipe: _keyscale(s, pp, [(t, (max(0.05, v), max(0.05, v), 1.0)) for t, v in pipe])
+    s.glow(Vector((VX, Y0 - 2.5, cz)), power=2500.0, col=(1.0, 0.45, 0.12), r=2.0, keys=[(t, 0.25 + 0.75 * v) for t, v in fill] if fill else None, name="chamber glow")
+    s.glow(Vector((VX, Y0 - 1.6, cz)), power=300.0, col=(1.0, 0.6, 0.25), r=1.0, name="chamber gas light")
+    s.glow(Vector((VX - 3.0, Y0 - 14.0, -DEEP * 0.45)), power=30000.0, col=(0.75, 0.8, 1.0), r=6.0, name="slice fill light")
+    bb = _mat("magma bubble", "#FFD27A", rough=0.3, emit=12.0); bs = []
+    for k in range(bubbles):
+        t0 = rnd.uniform(0.0, 0.75); r = rnd.uniform(0.13, 0.2); x = VX + rnd.uniform(-0.12, 0.12)
+        o = K.sph(f"magma bubble {k}", (x, Y0 - 0.36, cz + 1.2), r, bb, seg=12, ring=8)
+        s.move(o, [(0.0, (x, Y0 - 0.36, cz + 1.2), None), (t0, (x, Y0 - 0.36, cz + 1.2), None), (min(1.0, t0 + 0.3), (x, Y0 - 0.36, -0.2), None), (1.0, (x, Y0 - 0.36, -0.2), None)], ease=False, by="water")
+        if grow: _keyscale(s, o, [(t0, (1, 1, 1)), (min(1.0, t0 + 0.3), (3.2, 3.2, 3.2))])
+        s.appear(o, t0); s.appear(o, min(1.0, t0 + 0.3), show=False); bs.append(o)
+    for k in range(26 if bubbles and not fill else 0):                 # the gas still dissolved in the chamber: specks that shimmer
+        a = rnd.uniform(0, 6.28); u = rnd.random() ** 0.5
+        K.sph(f"chamber gas {k}", (VX + math.cos(a) * 4.0 * u, Y0 - 0.72, cz + math.sin(a) * 1.5 * u), rnd.uniform(0.05, 0.11), bb, seg=10, ring=6)
+    caused(s, bs)
+    bt = None
+    if bottle:
+        bt = s.real("soda_bottle", at=(VX - 7.5, Y0 - 3.0, -DEEP), yaw=0, height=(DEEP - 0.5) / D.U, name="giant soda bottle")
+        caused(s, bt)
+    f = None
+    if fountain_keys:
+        f = FX.lava_fountain(base=(VX, Y0 + 1.2, -0.8), h=11.0, w=0.8, clots=500, seed=seed + 1, keys=fountain_keys, clot_size=1.6, lean=(-0.2, 0.08), name="kilauea fountain", t0=s.T(min(t for t, v in fountain_keys if v > 0.5)))
+        caused(s, f)
+    return dict(chamber=ch, pipe=pp, bubbles=bs, bottle=bt, fountain=f, cz=cz)
+
+
+def shot3():
+    """FEELING: curiosity. The crater floor cut open: down the dark rock to the glowing chamber; close on the chamber,
+    gas specks shimmering in it; then the giant shaken soda bottle beside it."""
+    s = D.Shot(globals(), "magma_chamber_and_shaken_soda_bottle")
+    s.sky("evening", sun_az=-150, strength=0.34)
+    s.hero(u=0.3, height=0.3, yaw=8)
+    g = section(s, seed=3, bubbles=5)
+    cz = g["cz"]
+    s.subject(g["chamber"], 3.0)
+    bt = g["bottle"]
+    _keyrot = [(0.5, 0.0), (0.62, 4.0), (0.7, -4.0), (0.78, 3.0), (0.86, -3.0), (0.94, 0.0)]
+    bt.rotation_mode = 'XYZ'
+    for t, a in _keyrot:
+        bt.rotation_euler[1] = RAD(a); bt.keyframe_insert("rotation_euler", index=1, frame=D._F(s.T(t)))
+    s.cuts([(0.0, (VX - 2.0, Y0 - 24.0, -2.0), (VX - 2.0, Y0, -3.0), dict(lens=32, to=(VX - 2.0, Y0 - 24.0, -6.5), look_to=(VX - 2.0, Y0, -7.0))),
+            (0.40, (VX + 1.0, Y0 - 9.0, cz + 0.4), (VX, Y0, cz), dict(lens=35, to=(VX - 0.6, Y0 - 7.5, cz + 0.2))),
+            (0.68, (VX - 6.5, Y0 - 17.0, -DEEP * 0.5), (VX - 5.0, Y0 - 2.0, -DEEP * 0.5), dict(lens=35, to=(VX - 7.5, Y0 - 15.0, -DEEP * 0.45)))])
+    s.act([(0.0, "face", "determined")])
+    s.touch = ("*:*",)
+    s.happens("the crater floor is cut open like a slice of cake: far below the surface a chamber of glowing molten rock full of gas specks, a narrow pipe leading up from it, and beside it a giant soda bottle being shaken", [g["chamber"]], 0.0, 1.0)
+    return s.done()
+
+
+def shot4():
+    """FEELING: wonder. Close on the pipe: bubbles swell as they climb; the top of the slice as the vent blasts into a
+    fountain beside Data; the bottle's foam jets out of its neck."""
+    s = D.Shot(globals(), "narrow_pipe_bubbles_blast_out")
+    s.sky("evening", sun_az=-150, strength=0.34)
+    s.hero(u=0.3, height=0.3, yaw=8)
+    g = section(s, seed=4, bubbles=44, grow=True, fountain_keys=[(0.0, 0.0), (0.36, 0.0), (0.46, 1.0), (1.0, 1.0)])
+    cz = g["cz"]; bt = g["bottle"]
+    s.subject(g["pipe"], 3.0)
+    top = Vector((VX - 7.5, Y0 - 3.0, -0.4))
+    caused(s, FX.steam(base=tuple(top), w=1.1, h=9.0, keys=[(0.0, 0.0), (0.66, 0.0), (0.74, 1.0), (1.0, 1.0)], dens=9.0, seed=2.0, name="soda foam"))
+    s.cuts([(0.0, (VX + 2.2, Y0 - 8.0, -6.5), (VX, Y0, -5.5), dict(lens=35, to=(VX + 1.6, Y0 - 7.0, -3.0), look_to=(VX, Y0, -2.2))),
+            (0.38, (VX - 5.0, Y0 - 15.0, 1.6), (VX - 1.5, Y0, 3.6), dict(lens=28, to=(VX - 4.0, Y0 - 13.0, 1.4), look_to=(VX - 1.0, Y0, 4.6))),
+            (0.68, (VX - 4.5, Y0 - 16.0, -2.5), (VX - 6.8, Y0 - 3.0, 1.0), dict(lens=32, to=(VX - 4.0, Y0 - 14.5, -2.0), look_to=(VX - 6.8, Y0 - 3.0, 2.5)))])
+    s.act([(0.0, "face", "determined"), (0.44, "face", "alarmed", 2.0)])
+    s.touch = ("*:*",)
+    s.happens("bubbles of gas swell as they climb the narrow glowing pipe through the rock, and at the top the vent blasts a fountain of lava into the air beside Data; the giant soda bottle beside the slice jets foam out of its neck the same way", g["bubbles"], 0.0, 1.0)
+    return s.done()
+
+
+def shot5():
+    """FEELING: unease. The fountain sinks to nothing; from straight above the pond shrinks back into the vent like
+    water down a drain; Data small on the rim, the crater dark."""
+    s = D.Shot(globals(), "fountain_dies_lava_drains_down_vent")
+    s.sky("evening", sun_az=-150, strength=0.34)
+    s.hero(u=0.35, height=0.16, yaw=15)
+    rt, fh, yc = basis(s)
+    vent = fh * FAR
+    s.ground(kind="lava_field", area=(-110, 110, -80, 150), relief=0.3, seed=7, tint="#2A2826")
+    FX.far_land(centre=(vent.x, vent.y), r0=56.0, r1=170.0, h=(22.0, 46.0), seed=7, kind="lava_field", tint="#2E2B28", name="far land crater wall")
+    pl = FX.lava_pool(centre=(vent.x, vent.y), r=7.0, z=0.03, seed=7, heat=1.0, name="vent pond", rim=False)
+    a0 = math.atan2(-fh.y, -fh.x)
+    for k, (da, ln, wd) in enumerate(((-0.5, 30, 1.0), (0.4, 38, 1.1), (1.3, 22, 0.9), (-1.5, 24, 0.9), (2.6, 20, 0.8), (-2.6, 18, 0.8), (0.0, 44, 1.2))):
+        caused(s, FX.lava_flow(tongue(vent, a0 + da, ln, wd, 7 + k), z=0.02, thick=0.3, fresh=0.18, heat=1.3, seed=7 + k, name=f"lava river {k}"))
+    hub = bpy.data.objects.new("pond drain", None); bpy.context.collection.objects.link(hub); hub.location = (vent.x, vent.y, 0.0)
+    bpy.context.view_layer.update()
+    for o in pl["objects"]:
+        if o.parent is None:
+            mw = o.matrix_world.copy(); o.parent = hub; o.matrix_world = mw
+    _keyscale(s, hub, [(0.0, (1, 1, 1)), (0.3, (1, 1, 1)), (0.85, (0.16, 0.16, 1)), (1.0, (0.12, 0.12, 1))])
+    K.cyl("vent hole", (vent.x, vent.y, 0.0), 1.0, 0.05, _mat("vent dark", "#050404", rough=0.9), v=24)
+    caused(s, pl, hub)
+    fountain(s, vent, keys=[(0.0, 0.8), (0.08, 0.5), (0.25, 0.0), (1.0, 0.0)], seed=6, off=0.02)
+    caused(s, FX.steam(base=(vent.x, vent.y, 0.5), w=6.0, h=40.0, keys=[(0.0, 0.0), (0.68, 0.0), (0.78, 1.0), (1.0, 1.0)], lean=(-0.3, 0.1), dens=3.0, seed=4.0, name="vent gas after"))
+    fumes(s, vent, fh, rt, seed=7)
+    s.subject(Vector(P(vent, 1.0)), 3.0)
+    C0 = s.C.copy()
+    s.cuts([(0.0, P(vent - fh * 20 + rt * 8, 13.0), P(vent, H * 0.2), dict(lens=30, to=P(vent - fh * 17 + rt * 9, 11.0), look_to=P(vent, 0.0))),
+            (0.36, P(vent + rt * 4.0 - fh * 2.5, 13.0), P(vent, 0.0), dict(lens=32, to=P(vent + rt * 3.0 - fh * 2.0, 10.0))),
+            (0.72, (C0.x * 0.5, C0.y * 0.5, 0.8), (0.0, 0.0, 0.42), dict(lens=40, fstop=22, to=(C0.x * 0.45, C0.y * 0.45, 0.8)))])
+    s.act([(0.0, "face", "alarmed", 1.0)])
+    s.touch = ("*:*",)
+    s.happens("the fountain of lava sinks to nothing and the glowing pond around the vent shrinks back into the hole like water down a drain, leaving the crater dark", [hub], 0.1, 0.9, moves=[hub])
+    return s.done()
+
+
+def shot6():
+    """FEELING: suspense. The chamber in the slice swells and brightens as it fills; the glow climbs the pipe; Data at
+    the lip, close, leans to look down as the vent beside him starts to glow."""
+    s = D.Shot(globals(), "chamber_refills_glow_returns")
+    s.sky("evening", sun_az=-150, strength=0.34)
+    s.hero(u=0.3, height=0.42, yaw=8)
+    g = section(s, seed=6, fill=[(0.0, 0.0), (0.6, 1.0), (1.0, 1.0)], pipe=[(0.0, 0.0), (0.45, 0.0), (0.85, 1.0), (1.0, 1.0)], bubbles=6, bottle=False)
+    cz = g["cz"]
+    s.subject(g["chamber"], 3.0)
+    caused(s, FX.steam(base=(VX, Y0 + 1.2, 0.0), w=3.0, h=26.0, keys=[(0.0, 0.5), (1.0, 1.0)], lean=(-0.2, 0.05), dens=3.0, seed=6.0, name="vent gas quiet"))
+    s.glow(Vector((VX, Y0 + 1.2, 0.4)), power=600.0, col=(1.0, 0.45, 0.12), r=0.6, keys=[(0.0, 0.0), (0.7, 0.0), (1.0, 1.0)], name="vent glow returns")
+    C0 = s.C.copy()
+    s.cuts([(0.0, (VX + 0.5, Y0 - 10.0, cz + 0.6), (VX, Y0, cz), dict(lens=35, to=(VX, Y0 - 8.5, cz + 0.4))),
+            (0.42, (VX - 1.0, Y0 - 14.0, -8.0), (VX - 0.3, Y0, -7.5), dict(lens=32, to=(VX - 1.0, Y0 - 14.0, -6.0), look_to=(VX - 0.3, Y0, -5.5))),
+            (0.76, tuple(C0), (0.0, 0.0, 0.5), dict(lens=50, fstop=22, to=tuple(C0 + Vector((s.rt.x, s.rt.y, 0)) * 0.2)))])
+    s.act([(0.0, "face", "determined"), (0.8, "face", "alarmed", 1.5)])
+    s.touch = ("*:*",)
+    s.happens("the chamber of molten rock under the crater swells and brightens as it fills back up, the glow climbs the narrow pipe again, and Data at the lip looks down as the vent beside him begins to glow", [g["chamber"], g["pipe"]], 0.0, 0.9, moves=[g["chamber"]])
+    return s.done()
+
+
+SHOTS = {1: shot1, 2: shot2, 3: shot3, 4: shot4, 5: shot5, 6: shot6}

@@ -1751,7 +1751,7 @@ def _arcs(name, vent, n, speed, cone, t0, t1, period, size, seed, m, ground_z=No
     The `splats` biggest leave a GLOWING SPLAT where they land, with a lamp, that cools until they land again.
     Returns (clots, splat objects, splat lights)."""
     rnd = random.Random(seed); V0 = Vector(vent); gz = V0.z if ground_z is None else ground_z
-    f0, f1 = max(1, F(t0)), min(_nf(), F(t1)) if t1 is not None else _nf()
+    f0, f1 = max(1, F(t0)), _nf()          # t1: nothing is THROWN after it; what is already in the air still lands
     cy_, sy_ = math.cos(yaw), math.sin(yaw)
     spec = []
     for k in range(n):
@@ -1781,6 +1781,7 @@ def _arcs(name, vent, n, speed, cone, t0, t1, period, size, seed, m, ground_z=No
             o.hide_render = True; o.keyframe_insert("hide_render", frame=1); o.keyframe_insert("hide_render", frame=f0 - 1)
         for f in range(f0, f1 + 1):
             t = (f - 1) / FPS - t0 + ph; s = t % P; flying = s <= s_land
+            if t1 is not None and (f - 1) / FPS - s > t1: flying = False; s = s_land + 1e-3 if s <= s_land else s
             if splat is not None:
                 if not landed and (t >= s_land):
                     splat.hide_render = True; splat.keyframe_insert("hide_render", frame=max(1, f - 1)); landed = True
@@ -1959,13 +1960,14 @@ def _rampart(name, base, w, length, yaw, seed, m_rock, m_hot):
                  "where the big ones land, a black spatter rampart with glowing cracks round the vent, a broad gas "
                  "plume above lit orange from below, and strong orange lamps on the ground, the walls and the smoke", emits=True)
 def lava_fountain(base=(0, 0, 0), h=12.0, w=1.6, length=0.0, yaw=0.0, clots=900, plume=None, lean=(-0.25, 0.1), seed=0, power=None,
-                  t0=0.0, keys=None, splats=8, t_end=None, name="fountain", clot_size=1.0):
+                  t0=0.0, keys=None, splats=8, t_end=None, name="fountain", clot_size=1.0, until=None):
     """h: how high the spray stands (default 12 m: about four houses; a fountain a house high reads as a bonfire).
     w: the vent's width. length: 0 is one jet; more is a fissure that long (along x, turned by yaw) and the spray a
     curtain. plume: metres of gas above it (default 1.4 h). keys [(t, 0..1)]: it surges and dies; without them the
     fingers of the spray still pulse, so stills a second apart differ. power: watts of all its lamps together
     (default 1,500 a metre of height). clot_size: the thrown clots' size, times this (1 for a fountain 10-25 m
-    off; 2.5-3 for one seen from 30-60 m, where a real-size clot is under a pixel). Returns dict(jet, clots, splats, rampart, pool, plume, light)."""
+    off; 2.5-3 for one seen from 30-60 m, where a real-size clot is under a pixel). until (seconds): the fountain
+    cuts out then: no clot is thrown after it, the ones in the air land. Returns dict(jet, clots, splats, rampart, pool, plume, light)."""
     B_ = Vector(base); objs = []; plume = plume if plume is not None else 1.4 * h
     cy_, sy_ = math.cos(yaw), math.sin(yaw)
     along = lambda u, v=0.0, z=0.0: Vector((B_.x + u * cy_ - v * sy_, B_.y + u * sy_ + v * cy_, B_.z + z))
@@ -1985,7 +1987,7 @@ def lava_fountain(base=(0, 0, 0), h=12.0, w=1.6, length=0.0, yaw=0.0, clots=900,
     objs += [wall] + blocks
     v0 = math.sqrt(19.6 * h) * 0.95
     m = _heat_mat("fx lava clot")
-    cl, sp, sl = _arcs(name + " clot", tuple(along(0, 0, 0.5 * w)), clots, v0, 0.24, t0, None, 2 * v0 / 9.8 * 0.85, ((0.0015 * h + 0.006) * clot_size, (0.003 * h + 0.012) * clot_size), seed, m,
+    cl, sp, sl = _arcs(name + " clot", tuple(along(0, 0, 0.5 * w)), clots, v0, 0.24, t0, until, 2 * v0 / 9.8 * 0.85, ((0.0015 * h + 0.006) * clot_size, (0.003 * h + 0.012) * clot_size), seed, m,
                        ground_z=B_.z, wind=(lean[0] * 1.5, lean[1] * 1.5), spread=(length + 0.5 * w, 0.4 * w), yaw=yaw, splats=splats, splat_power=6.0 * h)
     objs += cl + sp
     e = power if power is not None else 1500.0 * h
