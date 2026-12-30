@@ -13433,5 +13433,501 @@
       "music_vibe": "light suspense",
       "_authored_by": "chatgpt-takeover"
     }
+  },
+  "20260930": {
+    "01_graph-dollar-general-vs-mcdonalds.json": {
+      "format": "graph_race",
+      "slug": "graph-dollar-general-vs-mcdonalds",
+      "title": "Dollar General Quietly Passed McDonald's",
+      "hook": "One tripled. One barely moved.",
+      "y_label": "US store count",
+      "duration": 13,
+      "source": "Dollar General store counts from company 10-K annual reports (fiscal year-end). McDonald's US restaurant counts from company annual reports / franchise disclosure documents. Figures approximate as publicly reported, rounded to the nearest hundred.",
+      "years": [
+        2005,
+        2008,
+        2011,
+        2014,
+        2017,
+        2020,
+        2023
+      ],
+      "series": [
+        {
+          "name": "Dollar General",
+          "color": "#ffcc00",
+          "icon": "Dollar General",
+          "values": [
+            7929,
+            8362,
+            9937,
+            11789,
+            14534,
+            16368,
+            19988
+          ]
+        },
+        {
+          "name": "McDonald's",
+          "color": "#da291c",
+          "icon": "McDonald's",
+          "values": [
+            13700,
+            13918,
+            14098,
+            14259,
+            14027,
+            13846,
+            13589
+          ]
+        }
+      ],
+      "hashtags": [
+        "dollargeneral",
+        "mcdonalds",
+        "retail",
+        "discountstores",
+        "fastfood",
+        "business",
+        "economy",
+        "data",
+        "stores",
+        "consumer",
+        "brands",
+        "usa"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "02_graph-butter-vs-margarine.json": {
+      "format": "graph_race",
+      "slug": "graph-butter-vs-margarine",
+      "title": "Butter Beat Margarine. Nobody Announced It.",
+      "hook": "Margarine used to win. Not now.",
+      "y_label": "US per-capita consumption (grams/year)",
+      "duration": 13,
+      "source": "USDA Economic Research Service food availability data on US per-capita butter and margarine consumption (originally reported in pounds/year, converted to grams here). Figures approximate as publicly reported.",
+      "years": [
+        2000,
+        2004,
+        2008,
+        2012,
+        2016,
+        2020,
+        2023
+      ],
+      "series": [
+        {
+          "name": "Margarine",
+          "color": "#f1c40f",
+          "icon": null,
+          "values": [
+            3629,
+            3175,
+            2722,
+            2404,
+            2177,
+            1950,
+            1814
+          ]
+        },
+        {
+          "name": "Butter",
+          "color": "#fff4c1",
+          "icon": null,
+          "values": [
+            2041,
+            2177,
+            2268,
+            2540,
+            2631,
+            2812,
+            2858
+          ]
+        }
+      ],
+      "hashtags": [
+        "butter",
+        "margarine",
+        "food",
+        "nutrition",
+        "usda",
+        "data",
+        "grocery",
+        "kitchen",
+        "health",
+        "foodtrends",
+        "cooking",
+        "facts"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "03_graph-podcast-vs-radio-ads.json": {
+      "format": "graph_race",
+      "slug": "graph-podcast-vs-radio-ads",
+      "title": "Podcast Ads Grew 7x In One Decade",
+      "hook": "It crept up on a 100-year lead.",
+      "y_label": "Annual US ad revenue (billions USD)",
+      "duration": 13,
+      "source": "US podcast advertising revenue from IAB/PwC podcast advertising studies; US terrestrial radio advertising revenue from Radio Advertising Bureau / Insider Intelligence estimates. Figures approximate as publicly reported.",
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Podcast ads",
+          "color": "#9b59b6",
+          "icon": null,
+          "values": [
+            0.31,
+            0.48,
+            0.71,
+            0.85,
+            1.4,
+            1.8,
+            2.0,
+            2.3
+          ]
+        },
+        {
+          "name": "Radio ads",
+          "color": "#bdc3c7",
+          "icon": null,
+          "values": [
+            14.0,
+            14.1,
+            14.2,
+            10.6,
+            12.75,
+            13.0,
+            12.5,
+            12.2
+          ]
+        }
+      ],
+      "hashtags": [
+        "podcasts",
+        "radio",
+        "advertising",
+        "media",
+        "marketing",
+        "data",
+        "business",
+        "streaming",
+        "audio",
+        "adspend",
+        "trends",
+        "economy"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "04_graph-student-vs-auto-loans.json": {
+      "format": "graph_race",
+      "slug": "graph-student-vs-auto-loans",
+      "title": "Student Debt Passed Auto Loans In 2010",
+      "hook": "They kept swapping the lead.",
+      "y_label": "Total outstanding US household debt (trillions USD)",
+      "duration": 13,
+      "source": "Federal Reserve Bank of New York, Center for Microeconomic Data, Household Debt and Credit Report \u2014 student loan and auto loan balances. Figures approximate as publicly reported, rounded to the nearest $10 billion.",
+      "years": [
+        2004,
+        2007,
+        2010,
+        2013,
+        2016,
+        2019,
+        2022,
+        2023
+      ],
+      "series": [
+        {
+          "name": "Student loans",
+          "color": "#3498db",
+          "icon": null,
+          "values": [
+            0.31,
+            0.55,
+            0.85,
+            1.08,
+            1.31,
+            1.51,
+            1.6,
+            1.6
+          ]
+        },
+        {
+          "name": "Auto loans",
+          "color": "#e67e22",
+          "icon": null,
+          "values": [
+            0.73,
+            0.81,
+            0.7,
+            0.86,
+            1.14,
+            1.33,
+            1.53,
+            1.6
+          ]
+        }
+      ],
+      "hashtags": [
+        "studentloans",
+        "autoloans",
+        "debt",
+        "personalfinance",
+        "economy",
+        "data",
+        "money",
+        "loans",
+        "finance",
+        "usa",
+        "consumercredit",
+        "creditreport"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "05_return-policy-backfire.json": {
+      "subreddit": "MaliciousCompliance",
+      "slug": "return-policy-backfire",
+      "title": "He Fired Me For Being Nice To Customers",
+      "script": "My manager fired a cashier for approving one lenient return, then posted a memo: every return exactly per written policy, no exceptions, no discretion, ever. Fine by me. I laminated the policy and followed it to the letter. Torn tag but missing receipt? Denied, per section four. Opened box, no receipt, forty seconds past register close? Denied. A regular with six years of loyalty got the same cold no as a stranger. Complaints piled up, corporate started calling, and the manager got summoned upstairs twice in one week. Three weeks later, he tried returning his own broken espresso machine without a receipt. I smiled, pulled out the laminated sheet, and read section four out loud. He stood speechless while the whole line behind him started clapping. His exceptions returned before his refund did.",
+      "hashtags": [
+        "maliciouscompliance",
+        "retail",
+        "workplace",
+        "revenge",
+        "manager",
+        "customerservice",
+        "workstories",
+        "karma",
+        "reddit",
+        "trueoffmychest",
+        "job",
+        "boss"
+      ],
+      "shots": [
+        {
+          "phrase": "fired a cashier",
+          "query": "retail store fired",
+          "image_url": "https://drive.google.com/uc?export=download&id=1iQGpN_5cT7RsO9sL6ywHxPY3ow-bLY0G",
+          "media_origin": "chatgpt",
+          "media_file_id": "1iQGpN_5cT7RsO9sL6ywHxPY3ow-bLY0G",
+          "media_sha256": "219b3e38121d37a4575be3b561233ee36efd9c09bc65193290373cc80fc6a18c",
+          "media_bytes": 1928105
+        },
+        {
+          "phrase": "posted a memo",
+          "query": "office memo bulletin board",
+          "image_url": "https://drive.google.com/uc?export=download&id=1IV9GIPOayYRfYCRuOywjwlslZw19FWNI",
+          "media_origin": "chatgpt",
+          "media_file_id": "1IV9GIPOayYRfYCRuOywjwlslZw19FWNI",
+          "media_sha256": "e44a7654b70f6ac687f1dbb6f8dbd75884870906de02cf292326827bbd5f3b1f",
+          "media_bytes": 2094949
+        },
+        {
+          "phrase": "laminated the policy",
+          "query": "laminated paper sign",
+          "image_url": "https://drive.google.com/uc?export=download&id=1oLm1p9h0CzG2EQwdXE1K49aDZcUubUhA",
+          "media_origin": "chatgpt",
+          "media_file_id": "1oLm1p9h0CzG2EQwdXE1K49aDZcUubUhA",
+          "media_sha256": "7aaa536c6184630d1e9d3023d6b75fc98d9dc1da3673fecd489f06569898c943",
+          "media_bytes": 1817393
+        },
+        {
+          "phrase": "Torn tag but missing receipt",
+          "query": "torn clothing tag",
+          "image_url": "https://drive.google.com/uc?export=download&id=1_7yXzV89LUHWdQdxs3sOCUHOpB6aCTD0",
+          "media_origin": "chatgpt",
+          "media_file_id": "1_7yXzV89LUHWdQdxs3sOCUHOpB6aCTD0",
+          "media_sha256": "253ba183114069af6fbadb1be1096d8960d8fc3da9c2ee5f3dc902d0f1d948ee",
+          "media_bytes": 2333588
+        },
+        {
+          "phrase": "Complaints piled up",
+          "query": "stack of papers desk",
+          "image_url": "https://drive.google.com/uc?export=download&id=1e7WSxjYIgAXbp2z-QNi3KVEsCFhkQFhG",
+          "media_origin": "chatgpt",
+          "media_file_id": "1e7WSxjYIgAXbp2z-QNi3KVEsCFhkQFhG",
+          "media_sha256": "034c6eea3921112ecc711cf46c9017ae8cd0c567f35389601e3a7a2340510fdc",
+          "media_bytes": 1857147
+        },
+        {
+          "phrase": "broken espresso machine",
+          "query": "broken espresso machine",
+          "pin_query": "espresso machine",
+          "pin_context": "kitchen appliance retail product broken return",
+          "news_query": "espresso machine",
+          "news_angle": "The manager attempts to return his own broken espresso machine without a receipt, and the narrator enforces the strict return policy.",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Rocket_silver_metal_espresso_machine_on_table.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+          "media_evidence": {
+            "content_type": "image/jpeg",
+            "height": 0,
+            "provider": "wikimedia",
+            "query": "kitchen appliance retail product broken return",
+            "resolved_by": "entity_media",
+            "source_class": "open_or_licensed",
+            "title": "espresso machine",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Rocket_silver_metal_espresso_machine_on_table.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+            "verified_at": "2026-09-30T09:54:34Z",
+            "width": 0
+          }
+        },
+        {
+          "phrase": "started clapping",
+          "query": "crowd clapping applause",
+          "image_url": "https://drive.google.com/uc?export=download&id=1iSop7EBLQrvNVLPCTuDQVohlcjqmVKPM",
+          "media_origin": "chatgpt",
+          "media_file_id": "1iSop7EBLQrvNVLPCTuDQVohlcjqmVKPM",
+          "media_sha256": "7706cb9f46243445041630f122f6e397390be166c682bd681b91f5d69304a763",
+          "media_bytes": 2085708
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "no exceptions, no discretion, ever",
+          "text": "NO EXCEPTIONS",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "Denied, per section four",
+          "text": "DENIED",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "corporate started calling",
+          "text": "CORPORATE CALLED",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "started clapping",
+          "text": "BUSTED",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "hiphop",
+      "bottom_theme": "auto",
+      "punched_up": true
+    },
+    "06_kids-eat-free-fine-print.json": {
+      "subreddit": "entitledparents",
+      "slug": "kids-eat-free-fine-print",
+      "title": "She Tried To Get 5 \"Kids\" Free Meals",
+      "script": "A mom at my restaurant tried to use our kids eat free promo for her seventeen-year-old and four random neighbor kids she called basically family. I explained the promo covers one child per paying adult, ages twelve and under. She demanded whoever's actually in charge and announced she would never come back. I pointed at the fine print taped right on the menu, which she had been reading upside down while yelling. Turned out she was recording the whole thing for a complaint video, with the camera pointed the wrong way. It captured only the ceiling and her own rant. She posted it anyway. The comments read the menu for her within minutes. By morning, three hundred people were tagging our page just to say thank you. The camera missed us. The fine print did not.",
+      "hashtags": [
+        "entitledparents",
+        "restaurant",
+        "customerservice",
+        "karma",
+        "workstories",
+        "reddit",
+        "pettyrevenge",
+        "waitress",
+        "foodservice",
+        "job",
+        "truestory",
+        "receipts"
+      ],
+      "shots": [
+        {
+          "phrase": "kids eat free",
+          "query": "restaurant menu board",
+          "image_url": "https://drive.google.com/uc?export=download&id=1ZMOhSpL8rgJqXaJCnsvz2E_3byKubpb3",
+          "media_origin": "chatgpt",
+          "media_file_id": "1ZMOhSpL8rgJqXaJCnsvz2E_3byKubpb3",
+          "media_sha256": "ae97c5604be9c3e389b5333995de98b26bfffc923a1be0302e7ecd8c285c75ba",
+          "media_bytes": 2902835
+        },
+        {
+          "phrase": "seventeen-year-old",
+          "query": "teenager restaurant booth",
+          "image_url": "https://drive.google.com/uc?export=download&id=185qNpVMl1b06dJuMe3X-5dOvZwdH9Sko",
+          "media_origin": "chatgpt",
+          "media_file_id": "185qNpVMl1b06dJuMe3X-5dOvZwdH9Sko",
+          "media_sha256": "b6929bcc93b4610cd64cba0409bf4cec6674d9a7cc1925b550f8268727989573",
+          "media_bytes": 2272444
+        },
+        {
+          "phrase": "whoever's actually in charge",
+          "query": "restaurant manager office",
+          "image_url": "https://drive.google.com/uc?export=download&id=1dcmdH72pycj85ghDiUJM2ow9UAVd-Lzk",
+          "media_origin": "chatgpt",
+          "media_file_id": "1dcmdH72pycj85ghDiUJM2ow9UAVd-Lzk",
+          "media_sha256": "90db20918a7b877e74b8994a10fb12836fd04bfe9f12a5e4d619bacc9beda6ed",
+          "media_bytes": 1702267
+        },
+        {
+          "phrase": "fine print taped right on the menu",
+          "query": "restaurant menu sign",
+          "image_url": "https://drive.google.com/uc?export=download&id=1FO3tUV_G23tY1a7OKip6Q7q_XQldcvAd",
+          "media_origin": "chatgpt",
+          "media_file_id": "1FO3tUV_G23tY1a7OKip6Q7q_XQldcvAd",
+          "media_sha256": "871499212b8c7ed07c98dcff8c36422a59820e536368207add866ebf9f44ef2a",
+          "media_bytes": 2257865
+        },
+        {
+          "phrase": "recording the whole thing",
+          "query": "phone recording video",
+          "image_url": "https://drive.google.com/uc?export=download&id=1TNemXHV2luqPBc9cItVfDJs8vwnSCf3c",
+          "media_origin": "chatgpt",
+          "media_file_id": "1TNemXHV2luqPBc9cItVfDJs8vwnSCf3c",
+          "media_sha256": "323a85a0b37f71f7dd7315f5cb08e46cf5eddfe9dca714de3f30626daaada831",
+          "media_bytes": 1549210
+        },
+        {
+          "phrase": "posted it anyway",
+          "query": "phone social media post",
+          "image_url": "https://drive.google.com/uc?export=download&id=1Sup7BnCKeeAaXUv-vLjqZQF86AtTL1o1",
+          "media_origin": "chatgpt",
+          "media_file_id": "1Sup7BnCKeeAaXUv-vLjqZQF86AtTL1o1",
+          "media_sha256": "d1eccec294153d732cea7d26ccf143a9273b646f63f45c36ccf61c157a262825",
+          "media_bytes": 1857025
+        },
+        {
+          "phrase": "tagging our page",
+          "query": "restaurant social media comments",
+          "image_url": "https://drive.google.com/uc?export=download&id=1q86xesQ14-CCzHV7uupRIepsSQIBE_Wf",
+          "media_origin": "chatgpt",
+          "media_file_id": "1q86xesQ14-CCzHV7uupRIepsSQIBE_Wf",
+          "media_sha256": "86badff25c307b5a69f72d6d0e2daa0a01235c83e67555fffedc1d0306c153aa",
+          "media_bytes": 1935130
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "never come back",
+          "text": "NEVER COMING BACK",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "camera pointed the wrong way",
+          "text": "WRONG WAY",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "three hundred people",
+          "text": "300 PEOPLE",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "thank you",
+          "text": "THANK YOU",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "hiphop",
+      "bottom_theme": "auto",
+      "punched_up": true
+    }
   }
 }
