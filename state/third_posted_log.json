@@ -31557,13 +31557,59 @@
       "ts": "2026-12-30T01:35:08.632187+00:00"
     },
     "clip-20261230-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/cinna/clip/InterestingBigEchidnaGrammarKing-TulBgIZHsKgiNf7B",
-      "story_key": null,
-      "streamer": "cinna",
+      "url": "https://youtube.com/shorts/xeRCIcVSz9I",
       "title": "Cinna's Diabetic Family Joke: 'I'm Trying To Kill Them All' \ud83d\udc80",
       "kind": "twitch_clip",
-      "ts": "2026-12-30T01:40:40.041114+00:00",
+      "ts": "2026-12-30T01:40:51.988126+00:00",
+      "uploaded_at": "2026-12-30T01:40:51.988141+00:00",
+      "publish_at": "2026-12-30T20:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261230-cinna-s-diabetic-family-joke-i-m-trying-to-kill--b1719f24",
+        "tiktok": "queued for 2026-12-30T20:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/cinna/clip/InterestingBigEchidnaGrammarKing-TulBgIZHsKgiNf7B",
+      "streamer": "cinna",
+      "series": "chaos",
+      "hook": "Everybody in this family is diabetic \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "simple_fallback",
+      "actual_structure": "simple_fallback",
+      "self_healed": true,
+      "source_views": 3593,
+      "banger": 0.5,
+      "cut": {
+        "start": 11.0,
+        "end": 20.67
+      },
+      "director_cut": true
+    },
+    "rejected-scarysplendidmonkeykeepo-ywkuxw_a8tgfqvqp": {
+      "source_url": "https://www.twitch.tv/joe_bartolozzi/clip/ScarySplendidMonkeyKeepo-YWKuxW_A8tgFQVqP",
+      "streamer": "joe_bartolozzi",
+      "title": "Bros a multiversal threat",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.24 < 0.35 (Just talking about unexplained ban)",
+      "ts": "2026-12-30T01:42:27.052535+00:00"
+    },
+    "rejected-fantasticcharmingsquirreljkanstyle-lszmtcqe7vx27hi3": {
+      "source_url": "https://www.twitch.tv/kaicenat/clip/FantasticCharmingSquirrelJKanStyle-lSzmtcQe7vx27hi3",
+      "streamer": "kaicenat",
+      "title": "Kai Cenat Throws The Biggest Christmas Party Ever On Day 6 \ud83c\udf85",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Picture is a thin full-width 16:9 strip filling only about a third of the 9:16 canvas, far short of three quarters. Peop; vision: Our word captions are drawn over the source's own burned-in captions, giving garbled text at 11.6s ('YEAH') and 14.3s ('; vision: Caption styles switch between la",
+      "ts": "2026-12-30T01:47:30.295389+00:00"
+    },
+    "clip-20261230-5": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/lacy/clip/BombasticPlausibleSardineSSSsss-eCH521RQZX3qm5vZ",
+      "story_key": null,
+      "streamer": "lacy",
+      "title": "Lacy Rage Quits While Making Gingerbread \ud83d\ude2d",
+      "kind": "twitch_clip",
+      "ts": "2026-12-30T01:51:04.969669+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
