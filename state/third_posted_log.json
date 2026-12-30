@@ -31603,13 +31603,41 @@
       "ts": "2026-12-30T01:47:30.295389+00:00"
     },
     "clip-20261230-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/lacy/clip/BombasticPlausibleSardineSSSsss-eCH521RQZX3qm5vZ",
-      "story_key": null,
-      "streamer": "lacy",
+      "url": "https://youtube.com/shorts/77xFbcStGqk",
       "title": "Lacy Rage Quits While Making Gingerbread \ud83d\ude2d",
       "kind": "twitch_clip",
-      "ts": "2026-12-30T01:51:04.969669+00:00",
+      "ts": "2026-12-30T01:51:28.709105+00:00",
+      "uploaded_at": "2026-12-30T01:51:28.709119+00:00",
+      "publish_at": "2026-12-30T23:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261230-lacy-rage-quits-while-making-gingerbread-c688ff96",
+        "tiktok": "queued for 2026-12-30T23:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/lacy/clip/BombasticPlausibleSardineSSSsss-eCH521RQZX3qm5vZ",
+      "streamer": "lacy",
+      "series": "rage",
+      "hook": "Lacy is struggling with this gingerbread \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2591,
+      "banger": 0.5,
+      "cut": {
+        "start": 2.3,
+        "end": 30.0
+      },
+      "director_cut": true
+    },
+    "clip-20261230-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/krysttl/clip/DepressedMiniatureWatercressSoonerLater--0sLasBU1axe6MM6",
+      "story_key": null,
+      "streamer": "krysttl",
+      "title": "Krysttl Clip: He Had It Coming \ud83d\udc80",
+      "kind": "twitch_clip",
+      "ts": "2026-12-30T01:54:19.976283+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
