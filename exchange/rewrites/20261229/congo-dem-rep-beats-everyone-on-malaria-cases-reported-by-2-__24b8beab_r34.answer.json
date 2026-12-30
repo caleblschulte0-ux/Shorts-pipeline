@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r34",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "by": "chatgpt",
+  "written_at": "2026-12-30T12:12:38.492Z",
+  "title": "Malaria cases, tuberculosis treatment and life expectancy do not measure the same recovery",
+  "hook": "Congo’s malaria tally dwarfed Mozambique’s, but it doesn’t count who recovered.",
+  "closing": "Check whether a health chart counts getting sick, getting better, or living longer.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "malaria cases",
+      "say": "Congo, Dem. Rep. reported 29.4 million malaria cases. The tally says how much illness was reported, not who recovered."
+    },
+    {
+      "topic": "tuberculosis treatment",
+      "say": "Tuberculosis treatment success reached 88 percent. That figure answers a recovery question, but for a different disease."
+    },
+    {
+      "topic": "life expectancy",
+      "say": "Life expectancy reached 73.5 years. Living longer overall doesn’t tell us whether malaria cases fell or whether tuberculosis treatment was why."
+    }
+  ]
+}
