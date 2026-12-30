@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "frog-fungus-mass-extinction__a0af0679_r3",
+  "slug": "frog-fungus-mass-extinction",
+  "by": "chatgpt",
+  "written_at": "2026-12-30T12:16:17.456Z",
+  "title": "Chytrid fungus drove amphibian species extinct, and surviving species weren’t necessarily recovering",
+  "hook": "After chytrid hit, for some amphibian species there was no next generation.",
+  "closing": "Surviving and recovering are different things. Conservation needs to track both.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "chytrid species toll",
+      "say": "Chytrid affected 501 amphibian species. Some disappeared entirely, leaving no population to recover."
+    },
+    {
+      "topic": "chytrid species declines",
+      "say": "Among affected species, 39 percent were still declining. Seeing survivors wasn’t enough to know a species was bouncing back."
+    },
+    {
+      "topic": "affected frog species",
+      "say": "Chytrid hit 40 Australian frog species. Even within a single country, recovery is a question to answer species by species."
+    }
+  ]
+}
