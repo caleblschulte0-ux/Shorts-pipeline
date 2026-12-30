@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r51",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-30T12:16:27.165Z",
+  "title": "From primary pupils to preprimary enrollment, school expanded at both ends as youth literacy rose",
+  "hook": "The preschool and college enrollment bars both grew to roughly quadruple their height.",
+  "closing": "Count who gets a seat, then check what skills pupils leave with.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "primary pupils",
+      "say": "Primary school reached about 781 million pupils. This was already the broad base of the school system."
+    },
+    {
+      "topic": "secondary pupils",
+      "say": "India counted about 133 million secondary pupils. The demand for desks didn’t stop at the end of primary school."
+    },
+    {
+      "topic": "tertiary enrollment",
+      "say": "Gross tertiary enrollment reached 43.6 percent. The growth extended beyond secondary school into further study."
+    },
+    {
+      "topic": "youth literacy",
+      "say": "Youth literacy reached 93.1 percent. Enrollment counts desks; this measures whether young people actually learned to read and write."
+    },
+    {
+      "topic": "preprimary enrollment",
+      "say": "Gross preprimary enrollment reached 60.9 percent. The expansion moved earlier too, before children even got to a primary desk."
+    }
+  ]
+}
