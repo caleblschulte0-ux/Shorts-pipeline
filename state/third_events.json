@@ -8655,6 +8655,30 @@
       ],
       "published_versions": [],
       "last_updated": "2026-12-30"
+    },
+    "jynxzi-about-call-2026w50": {
+      "event_id": "jynxzi-about-call-2026w50",
+      "people": [
+        "jynxzi"
+      ],
+      "actions": [
+        "about",
+        "call",
+        "casino",
+        "pardon"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-30",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2951696083/1603-1843",
+        "https://www.twitch.tv/jynxzi/clip/FragileJazzyApeTheTarFu-LooMK45idLIC-1CD",
+        "vodmine://2951696083/1861-2101"
+      ],
+      "published_versions": [
+        "story-3d84dadada948b1c"
+      ],
+      "last_updated": "2026-12-30"
     }
   }
 }
