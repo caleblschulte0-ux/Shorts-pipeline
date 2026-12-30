@@ -1,16 +1,16 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-29T12:20:45Z",
+ "updated": "2026-12-30T12:15:24Z",
  "open": [
   {
-   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r50",
+   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r51",
    "slug": "school-is-not-as-evenly-spread-as-you-think",
-   "filed": "2026-12-29T12:20:45Z",
+   "filed": "2026-12-30T12:15:24Z",
    "why": [
     "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
    ],
-   "request": "exchange/rewrites/20261229/school-is-not-as-evenly-spread-as-you-think__785e1c40_r50.request.json",
-   "answer_path": "exchange/rewrites/20261229/school-is-not-as-evenly-spread-as-you-think__785e1c40_r50.answer.json"
+   "request": "exchange/rewrites/20261230/school-is-not-as-evenly-spread-as-you-think__785e1c40_r51.request.json",
+   "answer_path": "exchange/rewrites/20261230/school-is-not-as-evenly-spread-as-you-think__785e1c40_r51.answer.json"
   },
   {
    "id": "secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r11",
@@ -88,6 +88,26 @@
    ],
    "request": "exchange/rewrites/20261229/united-states-beats-everyone-on-military-expenditure-by-5-0x__81714379_r1.request.json",
    "answer_path": "exchange/rewrites/20261229/united-states-beats-everyone-on-military-expenditure-by-5-0x__81714379_r1.answer.json"
+  },
+  {
+   "id": "frog-fungus-mass-extinction__a0af0679_r3",
+   "slug": "frog-fungus-mass-extinction",
+   "filed": "2026-12-29T12:17:47Z",
+   "why": [
+    "premise: brain: The pitch is vague and lacks a concrete, surprising hook that gives viewers a clear stake or unexpected twist."
+   ],
+   "request": "exchange/rewrites/20261229/frog-fungus-mass-extinction__a0af0679_r3.request.json",
+   "answer_path": "exchange/rewrites/20261229/frog-fungus-mass-extinction__a0af0679_r3.answer.json"
+  },
+  {
+   "id": "feet-are-getting-bigger__2eff01d1_r8",
+   "slug": "feet-are-getting-bigger",
+   "filed": "2026-12-29T12:17:46Z",
+   "why": [
+    "premise: brain: The pitch is vague and lacks a concrete, surprising hook or clear stakes for the viewer beyond generic trends."
+   ],
+   "request": "exchange/rewrites/20261229/feet-are-getting-bigger__2eff01d1_r8.request.json",
+   "answer_path": "exchange/rewrites/20261229/feet-are-getting-bigger__2eff01d1_r8.answer.json"
   },
   {
    "id": "girls-are-still-missing-from-the-world-s-high-schools__b1adfd2f",
