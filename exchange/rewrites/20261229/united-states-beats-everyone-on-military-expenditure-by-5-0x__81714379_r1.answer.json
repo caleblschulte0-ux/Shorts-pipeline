@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "united-states-beats-everyone-on-military-expenditure-by-5-0x__81714379_r1",
+  "slug": "united-states-beats-everyone-on-military-expenditure-by-5-0x",
+  "by": "chatgpt",
+  "written_at": "2026-12-30T12:12:41.423Z",
+  "title": "Pupil-teacher ratios, military expenditure, fertility and old age dependency measure different pressures",
+  "hook": "A packed classroom and a giant defense budget don’t measure the same burden.",
+  "closing": "Before calling a country stretched, check whether the number counts people, money, or a ratio.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "pupil-teacher ratios",
+      "say": "Papua New Guinea recorded 83.3 upper secondary pupils per teacher. A tall bar here means fewer teachers relative to pupils."
+    },
+    {
+      "topic": "military expenditure",
+      "say": "The United States recorded about 954.4 billion dollars in military expenditure. A tall bar there measures dollars rather than people."
+    },
+    {
+      "topic": "total fertility",
+      "say": "The fertility rate fell to 2.19 births per woman. This measure shows how births changed, not how much anyone spent."
+    },
+    {
+      "topic": "old age dependency",
+      "say": "Old age dependency rose to 16 percent. A larger older population relative to working-age people is another pressure a budget alone cannot show."
+    }
+  ]
+}
