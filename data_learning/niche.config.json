@@ -41083,9 +41083,9 @@
   },
   {
    "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
-   "title": "China Beats Everyone On Vocational pupils secondary education — By 4.2x",
-   "hook": "You'd guess Mexico leads on vocational pupils secondary education. It's China — 15.9 million to 3.8 million.",
-   "closing": "The numbers were public the whole time.",
+   "title": "School access, arms imports and tuberculosis detection flip what a bigger number means",
+   "hook": "One school chart counts empty desks; the next counts classrooms full of students.",
+   "closing": "Check whether a big number means more people served or more people left out.",
    "hashtags": [
     "data",
     "facts",
@@ -41103,8 +41103,8 @@
      },
      "insight_type": "rank",
      "role": "1 · PRIMARY CHILDREN O",
-     "topic": "Primary children out of school",
-     "say": "Nigeria leads at 9.1 million; Ethiopia is 4.2 million."
+     "topic": "primary school access",
+     "say": "Nigeria counted 9.1 million primary-age children out of school. On this chart, bigger means more children missing class."
     },
     {
      "source": "offline",
@@ -41114,8 +41114,8 @@
      },
      "insight_type": "rank",
      "role": "2 · VOCATIONAL PUPILS ",
-     "topic": "Vocational pupils secondary education",
-     "say": "China leads at 15.9 million; India is 2.3 million."
+     "topic": "vocational school enrollment",
+     "say": "China counted 15.9 million vocational pupils. The meaning flips here: a bigger number represents more students enrolled."
     },
     {
      "source": "offline",
@@ -41125,8 +41125,8 @@
      },
      "insight_type": "trend",
      "role": "3 · ARMS IMPORTS",
-     "topic": "Arms imports",
-     "say": "1972: 28720.0 million. 2025: 33327.0 million — 1.2 times higher."
+     "topic": "arms imports",
+     "say": "Arms imports reached 33.327 billion in trend indicator values. This figure measures transfers, not people served or excluded."
     },
     {
      "source": "offline",
@@ -41136,11 +41136,31 @@
      },
      "insight_type": "trend",
      "role": "4 · TUBERCULOSIS CASE ",
-     "topic": "Tuberculosis case detection rate",
-     "say": "2000: 32 %, all forms. 2024: 78 %, all forms — 2.4 times higher."
+     "topic": "tuberculosis detection",
+     "say": "Tuberculosis detection reached 78 percent. This is the share of cases found, not a headcount or level of transfers."
     }
    ],
-   "words_by": "deterministic"
+   "words_by": "chatgpt-rewrite",
+   "editorial": {
+    "fp": "83f3fe35a4c8",
+    "judged": "editorial/v1",
+    "ok": true,
+    "reasons": [],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-12-30T12:17:54Z"
+   },
+   "rewritten_at": "2026-12-30T12:17:54Z"
   },
   {
    "slug": "pakistan-has-more-teachers-than-america",

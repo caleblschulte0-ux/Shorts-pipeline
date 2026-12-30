@@ -1,11 +1,31 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-30T12:15:24Z",
+ "updated": "2026-12-30T12:17:59Z",
  "open": [
+  {
+   "id": "united-states-beats-everyone-on-military-expenditure-by-5-0x__81714379_r2",
+   "slug": "united-states-beats-everyone-on-military-expenditure-by-5-0x",
+   "filed": "2026-12-30T12:17:59Z",
+   "why": [
+    "premise: brain: The pitch lacks a clear, concrete narrative linking the hook to the beats, making the surprise about US military spending feel disjointed and weak."
+   ],
+   "request": "exchange/rewrites/20261230/united-states-beats-everyone-on-military-expenditure-by-5-0x__81714379_r2.request.json",
+   "answer_path": "exchange/rewrites/20261230/united-states-beats-everyone-on-military-expenditure-by-5-0x__81714379_r2.answer.json"
+  },
+  {
+   "id": "secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r12",
+   "slug": "secondary-school-enrollment-is-2-0x-higher-than-in-1972",
+   "filed": "2026-12-30T12:17:58Z",
+   "why": [
+    "premise: brain: The pitch is vague and lacks a concrete, surprising hook that frames a specific, picture‑able conflict or scale for the viewer."
+   ],
+   "request": "exchange/rewrites/20261230/secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r12.request.json",
+   "answer_path": "exchange/rewrites/20261230/secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r12.answer.json"
+  },
   {
    "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r51",
    "slug": "school-is-not-as-evenly-spread-as-you-think",
-   "filed": "2026-12-30T12:15:24Z",
+   "filed": "2026-12-30T12:17:57Z",
    "why": [
     "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
    ],
@@ -13,81 +33,72 @@
    "answer_path": "exchange/rewrites/20261230/school-is-not-as-evenly-spread-as-you-think__785e1c40_r51.answer.json"
   },
   {
-   "id": "secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r11",
-   "slug": "secondary-school-enrollment-is-2-0x-higher-than-in-1972",
-   "filed": "2026-12-29T12:20:32Z",
-   "why": [
-    "premise: brain: The pitch is vague and lacks a concrete, surprising hook that frames a specific, picture‑able conflict or scale for the viewer."
-   ],
-   "request": "exchange/rewrites/20261229/secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r11.request.json",
-   "answer_path": "exchange/rewrites/20261229/secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r11.answer.json"
-  },
-  {
-   "id": "pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r11",
-   "slug": "pol3-immunization-is-4-6x-higher-than-in-1980",
-   "filed": "2026-12-29T12:20:25Z",
-   "why": [
-    "narration: beat 1 reads off 5 numbers: say one, and what it means",
-    "narration: beat 2 reads off 3 numbers: say one, and what it means",
-    "narration: beat 3 reads off 3 numbers: say one, and what it means"
-   ],
-   "request": "exchange/rewrites/20261229/pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r11.request.json",
-   "answer_path": "exchange/rewrites/20261229/pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r11.answer.json"
-  },
-  {
-   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r45",
+   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r46",
    "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
-   "filed": "2026-12-29T12:20:18Z",
+   "filed": "2026-12-30T12:17:56Z",
    "why": [
     "narration: beat 1 reads off 3 numbers: say one, and what it means",
     "narration: beat 2 reads off 2 numbers: say one, and what it means",
     "narration: beat 3 reads off 3 numbers: say one, and what it means"
    ],
-   "request": "exchange/rewrites/20261229/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r45.request.json",
-   "answer_path": "exchange/rewrites/20261229/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r45.answer.json"
+   "request": "exchange/rewrites/20261230/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r46.request.json",
+   "answer_path": "exchange/rewrites/20261230/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r46.answer.json"
   },
   {
-   "id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r22",
-   "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
-   "filed": "2026-12-29T12:20:14Z",
+   "id": "pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r12",
+   "slug": "pol3-immunization-is-4-6x-higher-than-in-1980",
+   "filed": "2026-12-30T12:17:56Z",
    "why": [
-    "narration: beat 1 reads off 2 numbers: say one, and what it means",
-    "narration: beat 2 reads off 2 numbers: say one, and what it means",
+    "narration: beat 1 reads off 5 numbers: say one, and what it means",
+    "narration: beat 2 reads off 3 numbers: say one, and what it means",
     "narration: beat 3 reads off 3 numbers: say one, and what it means"
    ],
-   "request": "exchange/rewrites/20261229/china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r22.request.json",
-   "answer_path": "exchange/rewrites/20261229/china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r22.answer.json"
+   "request": "exchange/rewrites/20261230/pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r12.request.json",
+   "answer_path": "exchange/rewrites/20261230/pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r12.answer.json"
   },
   {
-   "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r34",
+   "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r35",
    "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
-   "filed": "2026-12-29T12:20:14Z",
+   "filed": "2026-12-30T12:17:55Z",
    "why": [
     "thesis: seg1 ('Tuberculosis cases cured') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Discusses tuberculosis cures, which does not support or explain the headline about Congo's malaria case numbers.",
     "thesis: seg2 ('Life expectancy despite malaria') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Focuses on life expectancy improvements, not directly proving the malaria case claim."
    ],
-   "request": "exchange/rewrites/20261229/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r34.request.json",
-   "answer_path": "exchange/rewrites/20261229/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r34.answer.json"
+   "request": "exchange/rewrites/20261230/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r35.request.json",
+   "answer_path": "exchange/rewrites/20261230/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r35.answer.json"
   },
   {
-   "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r34",
+   "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r35",
    "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
-   "filed": "2026-12-29T12:20:13Z",
+   "filed": "2026-12-30T12:17:53Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stake for viewers."
    ],
-   "request": "exchange/rewrites/20261229/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r34.request.json",
-   "answer_path": "exchange/rewrites/20261229/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r34.answer.json"
+   "request": "exchange/rewrites/20261230/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r35.request.json",
+   "answer_path": "exchange/rewrites/20261230/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r35.answer.json"
   },
   {
-   "id": "united-states-beats-everyone-on-military-expenditure-by-5-0x__81714379_r1",
-   "slug": "united-states-beats-everyone-on-military-expenditure-by-5-0x",
-   "filed": "2026-12-29T12:20:12Z",
+   "id": "urban-people-practicing-open-defecation-fell-87-since-2000__ffc8d5f7_r3",
+   "slug": "urban-people-practicing-open-defecation-fell-87-since-2000",
+   "filed": "2026-12-30T12:17:53Z",
    "why": [
-    "premise: brain: The pitch lacks a clear, concrete narrative linking the hook to the beats, making the surprise about US military spending feel disjointed and weak."
+    "narration: beat 1 reads off 3 numbers: say one, and what it means",
+    "narration: beat 2 reads off 2 numbers: say one, and what it means",
+    "narration: beat 3 reads off 3 numbers: say one, and what it means"
    ],
-   "request": "exchange/rewrites/20261229/united-states-beats-everyone-on-military-expenditure-by-5-0x__81714379_r1.request.json",
-   "answer_path": "exchange/rewrites/20261229/united-states-beats-everyone-on-military-expenditure-by-5-0x__81714379_r1.answer.json"
+   "request": "exchange/rewrites/20261230/urban-people-practicing-open-defecation-fell-87-since-2000__ffc8d5f7_r3.request.json",
+   "answer_path": "exchange/rewrites/20261230/urban-people-practicing-open-defecation-fell-87-since-2000__ffc8d5f7_r3.answer.json"
+  },
+  {
+   "id": "girls-are-still-missing-from-the-world-s-high-schools__b1adfd2f_r1",
+   "slug": "girls-are-still-missing-from-the-world-s-high-schools",
+   "filed": "2026-12-30T12:17:52Z",
+   "why": [
+    "thesis: seg1 ('Adult male literacy rate') does not continue the story of the headline (\"Girls Are Still Missing From The World's High Schools\") — brain: Adult male literacy rate does not directly support the claim about girls' high‑school enrollment and is not a logical co",
+    "thesis: seg2 ('Primary school enrollment') does not continue the story of the headline (\"Girls Are Still Missing From The World's High Schools\") — brain: Primary school enrollment, while related to education, does not follow logically from the male literacy discussion in be"
+   ],
+   "request": "exchange/rewrites/20261230/girls-are-still-missing-from-the-world-s-high-schools__b1adfd2f_r1.request.json",
+   "answer_path": "exchange/rewrites/20261230/girls-are-still-missing-from-the-world-s-high-schools__b1adfd2f_r1.answer.json"
   },
   {
    "id": "frog-fungus-mass-extinction__a0af0679_r3",
@@ -108,29 +119,6 @@
    ],
    "request": "exchange/rewrites/20261229/feet-are-getting-bigger__2eff01d1_r8.request.json",
    "answer_path": "exchange/rewrites/20261229/feet-are-getting-bigger__2eff01d1_r8.answer.json"
-  },
-  {
-   "id": "girls-are-still-missing-from-the-world-s-high-schools__b1adfd2f",
-   "slug": "girls-are-still-missing-from-the-world-s-high-schools",
-   "filed": "2026-11-28T13:53:27Z",
-   "why": [
-    "thesis: seg1 ('Adult male literacy rate') does not continue the story of the headline (\"Girls Are Still Missing From The World's High Schools\") — brain: Adult male literacy rate does not directly support the claim about girls' high‑school enrollment and is not a logical co",
-    "thesis: seg2 ('Primary school enrollment') does not continue the story of the headline (\"Girls Are Still Missing From The World's High Schools\") — brain: Primary school enrollment, while related to education, does not follow logically from the male literacy discussion in be"
-   ],
-   "request": "exchange/rewrites/20261128/girls-are-still-missing-from-the-world-s-high-schools__b1adfd2f.request.json",
-   "answer_path": "exchange/rewrites/20261128/girls-are-still-missing-from-the-world-s-high-schools__b1adfd2f.answer.json"
-  },
-  {
-   "id": "urban-people-practicing-open-defecation-fell-87-since-2000__ffc8d5f7_r2",
-   "slug": "urban-people-practicing-open-defecation-fell-87-since-2000",
-   "filed": "2026-11-28T13:03:01Z",
-   "why": [
-    "narration: beat 1 reads off 3 numbers: say one, and what it means",
-    "narration: beat 2 reads off 2 numbers: say one, and what it means",
-    "narration: beat 3 reads off 3 numbers: say one, and what it means"
-   ],
-   "request": "exchange/rewrites/20261128/urban-people-practicing-open-defecation-fell-87-since-2000__ffc8d5f7_r2.request.json",
-   "answer_path": "exchange/rewrites/20261128/urban-people-practicing-open-defecation-fell-87-since-2000__ffc8d5f7_r2.answer.json"
   },
   {
    "id": "blood-type-rarity__a0ce30e1_r1",
