@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r11",
+  "slug": "secondary-school-enrollment-is-2-0x-higher-than-in-1972",
+  "by": "chatgpt",
+  "written_at": "2026-12-30T12:12:33.479Z",
+  "title": "Secondary enrollment nearly doubled while staff, literacy and primary teacher ratios shifted",
+  "hook": "More students reached secondary school, yet primary teachers had fewer pupils each.",
+  "closing": "Count who can learn and who teaches, not just who enrolls.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "secondary enrollment",
+      "say": "Gross secondary enrollment reached 77.3 percent. Secondary schooling reached many more pupils relative to the school-age population."
+    },
+    {
+      "topic": "tertiary staff",
+      "say": "Women made up 43.9 percent of tertiary academic staff. An enrollment chart doesn’t show who stands at the front."
+    },
+    {
+      "topic": "female literacy",
+      "say": "Adult female literacy reached 84.6 percent. This measures what people can do after the school roll stops counting them."
+    },
+    {
+      "topic": "primary teacher ratios",
+      "say": "Primary schools recorded 23.4 pupils per teacher. Expansion at one level didn’t mean more pupils per teacher at another."
+    }
+  ]
+}
