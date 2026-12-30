@@ -31659,13 +31659,50 @@
       "director_cut": true
     },
     "clip-20261230-1": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-3d84dadada948b1c",
-      "streamer": "jynxzi",
+      "url": "https://youtube.com/shorts/Xwzficbr17c",
       "title": "Jynxzi Tried The Martingale And The Casino Said No",
       "kind": "story",
-      "ts": "2026-12-30T19:55:06.006990+00:00",
+      "ts": "2026-12-30T19:55:27.680218+00:00",
+      "uploaded_at": "2026-12-30T19:55:27.680233+00:00",
+      "publish_at": "2026-12-31T02:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261230-jynxzi-tried-the-martingale-and-the-casino-said--d522f943",
+        "tiktok": "queued for 2026-12-31T02:00:00Z"
+      },
+      "story_key": "story-3d84dadada948b1c",
+      "member_keys": [
+        "vodmine://2951696083/1603-1843",
+        "vodmine://2951696083/1603-1843",
+        "vodmine://2951696083/1603-1843",
+        "https://www.twitch.tv/jynxzi/clip/FragileJazzyApeTheTarFu-LooMK45idLIC-1CD"
+      ],
+      "streamer": "jynxzi",
+      "who": [
+        "jynxzi"
+      ],
+      "series": "extended",
+      "experiment_arm": "extended",
+      "structure": "extended",
+      "actual_structure": "extended",
+      "n_beats": 4,
+      "story_structure": "chronological",
+      "duration_s": 58.9,
+      "narrative_score": 0,
+      "narrative_summary": "Jynxzi, down big with friends at a casino, plans to win it back by doubling every losing bet, but the casino caps him, and he acts out how that felt.",
+      "revision_count": 0,
+      "used_vod_expansion": true,
+      "used_narration": false,
+      "context_overlay_count": 1,
+      "replay_count": 0
+    },
+    "clip-20261230-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/BombasticRelatedPangolinCurseLit-RquQOnYqq-Kcb_Hb",
+      "story_key": null,
+      "streamer": "stableronaldo",
+      "title": "Stable Ronaldo Tells The Ghosts To Just Take Him \ud83d\ude2d",
+      "kind": "twitch_clip",
+      "ts": "2026-12-30T19:58:07.775259+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
