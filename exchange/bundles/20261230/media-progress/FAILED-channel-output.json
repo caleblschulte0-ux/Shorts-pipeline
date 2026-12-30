@@ -1,0 +1,182 @@
+{
+  "schema": "chatgpt-production-blocker/v1",
+  "date": "20261230",
+  "recorded_at": "2026-12-30T12:16:49.914Z",
+  "bundle": {
+    "identity": "440cf14eaa9703a42af071ad2089193a15709df99569c661bc4c4bec143afeca",
+    "source_commit": "66f8d4e14bec2d0bd8ae7e40ee0f7a4604c9058a",
+    "registry_sha256": "722972c1717d60a90d612052f9d3c523cb420a4b214d8545c09cd7f6e019bacd"
+  },
+  "status": "blocked",
+  "failed_step": "Verify accepted upload URLs for the remaining December 30 Third and Trending slots.",
+  "attempts": [
+    "Read the Third, Trending and Explainer posted logs on main; three accepted current-slate Third uploads were scheduled and three earlier-slate URLs were excluded.",
+    "Read December 30 sports_report.json: want=3, pool=0, slots=[]. No accepted Trending output was logged.",
+    "Read Phase B report: seven Explainer edits applied, zero rejected, no Drive requests. This is not proof of uploads.",
+    "Read all three direct mailbox indexes in both rounds, committed and read back ten first-round and three follow-up answers, and inspected the claim run and newly filed holds."
+  ],
+  "channels": {
+    "explainer": {
+      "required": 0,
+      "verified_posted": 0,
+      "pending": 0,
+      "editorial_applied": 7
+    },
+    "third": {
+      "required": 6,
+      "verified_posted": 3,
+      "pending": 3,
+      "accepted_uploads": [
+        {
+          "id": "clip-20261230-3",
+          "url": "https://youtube.com/shorts/xeRCIcVSz9I",
+          "kind": "twitch_clip",
+          "publish_at": "2026-12-30T20:00:00Z"
+        },
+        {
+          "id": "clip-20261230-5",
+          "url": "https://youtube.com/shorts/77xFbcStGqk",
+          "kind": "twitch_clip",
+          "publish_at": "2026-12-30T23:00:00Z"
+        },
+        {
+          "id": "clip-20261230-6",
+          "url": "https://youtube.com/shorts/Sp9UtEMecUw",
+          "kind": "twitch_clip",
+          "publish_at": "2026-12-31T00:30:00Z"
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "id": "rejected-interestingunsightlygaragetoospicy-v7cnm64fgudsdx0w",
+          "rejected": true,
+          "stage": "qa",
+          "why": "vision: Framing failed: the sharp picture is a thin strip filling only about a third of the 9:16 canvas, not the roughly three q; vision: The whole desktop is shown uncropped, so the streamer's webcam is tiny in the top-right corner and his reactions barely ; vision: The chat messages and popup behi"
+        },
+        {
+          "id": "rejected-impartialwealthybutterflyheygirl-vimw1sbkz2yzxznu",
+          "rejected": true,
+          "stage": "content gate",
+          "why": "0.25 < 0.35 (near-nude avatar risks age restriction)"
+        },
+        {
+          "id": "rejected-tentativeagreeableguanacokappaross-gfhiwqy81qpy0hzx",
+          "rejected": true,
+          "stage": "content gate",
+          "why": "0.15 < 0.35 (just sitting, reading chat)"
+        },
+        {
+          "id": "rejected-superdaintycatthething-osxqc5sr5nmpb_ub",
+          "rejected": true,
+          "stage": "content gate",
+          "why": "0.28 < 0.35 (seated talk, nothing visibly happens)"
+        },
+        {
+          "id": "rejected-gentlebillowingapedaesuppy-8mmd56zfnmxluw0p",
+          "rejected": true,
+          "stage": "qa",
+          "why": "vision: Framing failed: the sharp picture is a thin 16:9 strip filling about one third of the canvas, not the roughly three quar; vision: People are small and hard to read on a phone, especially faces and reactions; blurred padding dominates every frame; vision: No crop toward the action: the full w"
+        },
+        {
+          "id": "rejected-scarysplendidmonkeykeepo-ywkuxw_a8tgfqvqp",
+          "rejected": true,
+          "stage": "content gate",
+          "why": "0.24 < 0.35 (Just talking about unexplained ban)"
+        },
+        {
+          "id": "rejected-fantasticcharmingsquirreljkanstyle-lszmtcqe7vx27hi3",
+          "rejected": true,
+          "stage": "qa",
+          "why": "vision: Picture is a thin full-width 16:9 strip filling only about a third of the 9:16 canvas, far short of three quarters. Peop; vision: Our word captions are drawn over the source's own burned-in captions, giving garbled text at 11.6s ('YEAH') and 14.3s ('; vision: Caption styles switch between la"
+        }
+      ]
+    },
+    "trending": {
+      "required": 3,
+      "verified_posted": 0,
+      "pending": 3,
+      "sports_report": {
+        "date": "2026-12-30",
+        "pool": 0,
+        "want": 3,
+        "slots": []
+      }
+    }
+  },
+  "mailboxes": {
+    "round_1": {
+      "reviews": {
+        "open": 0,
+        "answered": 0,
+        "skipped": 0
+      },
+      "asks": {
+        "open": 56,
+        "answered": 0,
+        "reused": 20,
+        "skipped": 36,
+        "reason": "per-round cap"
+      },
+      "rewrites": {
+        "open": 74,
+        "answered": 10,
+        "reused": 0,
+        "skipped": 64,
+        "reason": "per-round cap"
+      }
+    },
+    "round_2": {
+      "reviews": {
+        "open": 0,
+        "answered": 0,
+        "skipped": 0
+      },
+      "asks": {
+        "open": 56,
+        "answered": 0,
+        "reused": 20,
+        "skipped": 36,
+        "reason": "per-round cap"
+      },
+      "rewrites": {
+        "open": 76,
+        "answered": 3,
+        "reused": 7,
+        "skipped": 66,
+        "reason": "per-round cap"
+      }
+    },
+    "latest_open": {
+      "reviews": 0,
+      "ask_keys": 56,
+      "rewrites": 76
+    },
+    "answer_commits": [
+      "7a5656b4471b9c1b7770618aad7f824445de0dea",
+      "6dd1937a1d7d79f028ddcf1ed20ca54d4cddcf13",
+      "660cbadba533263305920a27cd9d6483e08181b1",
+      "09a42a41fa7dac49da81704715978b10186bbe46",
+      "0989b199ed6725f824ef4a38f01081a3c99b356a",
+      "148b8aa30df449777331710149b0663161517949",
+      "c7845add42de98409babbaeaa94e1aa29c9bfcfe",
+      "94429bada3ee9a598d61ac2d0ddfcc47610f3897",
+      "5e79439283515c02e322aeca18735f6a6c01ef52",
+      "9ccaaac09d02ea5581d0ad26f3fb0df926de5cfd",
+      "87e509ae9a1b07e0ae6dc1a9d40198b03236b959",
+      "5c268b12f0f33071135bdf075ee7df410692ad37",
+      "4556ca7ce023b5f9247ccc500b3c3a7b1f42466b"
+    ]
+  },
+  "phase_b_run": 52747558095,
+  "claim_runs": [
+    52747486591,
+    52748086738
+  ],
+  "remaining_shortfall": {
+    "third": 3,
+    "trending": 3,
+    "total": 6
+  },
+  "workers_disabled_by_this_run": false,
+  "day_closed": false
+}
