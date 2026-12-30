@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r50",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-30T12:12:32.269Z",
+  "title": "School pupils filled more seats from preschool through college, but literacy measures what they learned",
+  "hook": "Before first grade and after high school, the enrollment bars roughly quadrupled.",
+  "closing": "Counting seats tells us who gets in; literacy tells us what young people can take with them.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "primary school pupils",
+      "say": "Primary schools reached about 781 million pupils. This was already the broadest part of the school ladder."
+    },
+    {
+      "topic": "secondary school pupils",
+      "say": "India counted about 133 million secondary pupils. Even beyond primary school, a single country can need an enormous number of seats."
+    },
+    {
+      "topic": "tertiary school enrollment",
+      "say": "Gross tertiary enrollment reached 43.6 percent. Opening seats did not stop at the end of secondary school."
+    },
+    {
+      "topic": "youth literacy",
+      "say": "Youth literacy reached 93.1 percent. Enrollment counts seats; literacy measures a skill young people can use outside the classroom."
+    },
+    {
+      "topic": "preprimary school enrollment",
+      "say": "Gross preprimary enrollment reached 60.9 percent. The other end of the ladder expanded too, before children even entered primary school."
+    }
+  ]
+}
