@@ -31696,13 +31696,50 @@
       "replay_count": 0
     },
     "clip-20261230-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/stableronaldo/clip/BombasticRelatedPangolinCurseLit-RquQOnYqq-Kcb_Hb",
-      "story_key": null,
-      "streamer": "stableronaldo",
+      "url": "https://youtube.com/shorts/Yd0VEErnrZg",
       "title": "Stable Ronaldo Tells The Ghosts To Just Take Him \ud83d\ude2d",
       "kind": "twitch_clip",
-      "ts": "2026-12-30T19:58:07.775259+00:00",
+      "ts": "2026-12-30T19:58:14.786730+00:00",
+      "uploaded_at": "2026-12-30T19:58:14.786741+00:00",
+      "publish_at": "2026-12-31T03:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261230-stable-ronaldo-tells-the-ghosts-to-just-take-him-25b94527",
+        "tiktok": "queued for 2026-12-31T03:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/BombasticRelatedPangolinCurseLit-RquQOnYqq-Kcb_Hb",
+      "streamer": "stableronaldo",
+      "series": "chaos",
+      "hook": "Stable Ronaldo surrendered to the ghosts \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 5826,
+      "banger": 0.5,
+      "cut": {
+        "start": 2.0,
+        "end": 11.5
+      },
+      "director_cut": true
+    },
+    "rejected-cloudyclearcougarwholewheat--e_m_x6as3suzovv": {
+      "source_url": "https://www.twitch.tv/caseoh_/clip/CloudyClearCougarWholeWheat--E_m_x6AS3sUZOvV",
+      "streamer": "caseoh_",
+      "title": "YAYYY",
+      "qa_rejected": true,
+      "rejected_by": "preflight",
+      "rejected_why": "source too dark (avg luma 18/255) \u2014 unwatchable IRL/night footage; source barely moves (avg frame delta 0.56) \u2014 static image/paused screen, not a clip",
+      "ts": "2026-12-30T19:58:53.973871+00:00"
+    },
+    "clip-20261230-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/DepressedStupidStrawberryVoteYea-Z7V_2oE2Tm9xD_xz",
+      "story_key": null,
+      "streamer": "stableronaldo",
+      "title": "Stable Ronaldo 72hr Stream: A Murderer Is Coming To The Room \ud83d\ude2d",
+      "kind": "twitch_clip",
+      "ts": "2026-12-30T20:00:49.032489+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
