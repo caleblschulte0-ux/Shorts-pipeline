@@ -3,297 +3,6 @@
     {
       "date": "20261224",
       "dry_run": false,
-      "ts": "2026-12-24T21:33:37+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 13,
-        "opening_steer": true,
-        "retention_scope": true,
-        "videos": 172,
-        "with_retention": 106,
-        "with_curve": 8,
-        "fetched_at": "2026-12-24T20:34:29.419817+00:00"
-      },
-      "brain": {
-        "ok": 14,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:nmplol": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "kick:adinross": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261224-1",
-          "ok": true,
-          "render_level": "full",
-          "layout": "action",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.62,
-              "why": "first live concert, fan search",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "AI idols, real packed crowd",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Vedal's Neuro And Evil Play Their First Live Concert At The Vermont Hollywood"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.8,
-              "problems": [
-                "The red-outfit performer is half cut off at the left edge around 12.5s, 32.5s and 47.5s",
-                "22.5s shows only the flower backdrop screen over black, with no performer visible",
-                "Performers are very small in some wide crowd shots (7.5s, 42.5s, 52.5s), though these read as intentional establishing s"
-              ]
-            }
-          },
-          "took_s": 213.0
-        },
-        {
-          "slug": "clip-20261224-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261224-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261224-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261224-5",
-          "ok": false,
-          "render_level": "full",
-          "self_healed": true,
-          "error": "RuntimeError: qa_rejected: vision: Word captions are printed on top of the footage's own captions, leaving unreadable jumbles ('Really RETIRE. retired' at ; vision: Sharp picture fills only about a third of the canvas, not the ",
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 153,
-                "refused_shown": 13,
-                "scouted": [
-                  {
-                    "premise": "Tminnzy's GTA 6 run goes from grumbling about doing chores, to taking a stolen Lambo back, to swearing ride or die with ",
-                    "shape": "multi_stream",
-                    "n": 4
-                  },
-                  {
-                    "premise": "CaseOh keeps trying to get somewhere urgent in GTA 6 and every drive turns into a mess: a wreck and a shortcut escape, a",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Nobody can survive the roads in GTA 6: YourRage hits a car, Joe Bartolozzi gets run over, McPieOff nearly goes under the",
-                    "shape": "multi_streamer",
-                    "n": 4
-                  },
-                  {
-                    "premise": "IShowSpeed fights his game: it does things he says he never pressed, his slow character gets him killed, and then an all",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Hachubby goes from dancing with a father and daughter who are cancer patients to giving viewers an update on her own can",
-                    "shape": "multi_stream",
-                    "n": 2
-                  }
-                ],
-                "vod_arcs": 305,
-                "moments": 40,
-                "candidates": 503,
-                "pool": 2846,
-                "pool_with_vod": 1985,
-                "arc_sizes": [
-                  4,
-                  3,
-                  2,
-                  2,
-                  3,
-                  2,
-                  2,
-                  5,
-                  2,
-                  2
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "scout:ohnepixel",
-                  "outcome": "already_refused",
-                  "why": "2026-12-22: the approved edit, rendered: rendered 21s, outside the 25-90s story band"
-                },
-                {
-                  "cluster": "scout:tminnzy/tminnzy-credit-their-2026w51",
-                  "outcome": "narrative_failed",
-                  "why": "scores [46, 32, 48] after 2 revision(s) \u2014 @5s confusing: The middle beat is full-screen cutscene with no webcam, so a stranger cannot tell which lines are Tminnzy and which are game characters. 'They're dead, Jay' and 'me and you Lucia for life' read as gam; @5s misleading: The caption promises Tmin"
-                },
-                {
-                  "cluster": "2xrakai@momenthomelyartistictirepjsugar-fhoxfgn1kf13nav5",
-                  "outcome": "already_refused",
-                  "why": "2026-12-24: director judged: not a story \u2014 Neither the stream before nor after the clip shows what caused its moment or what came of it. The clip is a run of shouted \"no\" a"
-                },
-                {
-                  "cluster": "sypherpk@vod2940627025",
-                  "outcome": "already_refused",
-                  "why": "2026-12-24: rendered; critic scored 54 after 2 revision(s) \u2014 @26s confusing: The cut stops mid-sentence on \"It's\" after jumping to an unrelated driving shot. End the last b"
-                },
-                {
-                  "cluster": "scout:caseoh/caseoh-caseoh-charact-2026w49",
-                  "outcome": "render_failed",
-                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 freeze: 3.1s of frozen frames (>= 2s) \u2014 stalled render or dead source"
-                },
-                {
-                  "cluster": "@momentattractiveprettycrocodilethisissparta-djokfi5csz-66gn",
-                  "outcome": "already_refused",
-                  "why": "2026-12-23: director judged: not a story \u2014 Neither the stream before nor the stream after gives the clip a cause or a consequence. The clip shows an orange helicopter near "
-                },
-                {
-                  "cluster": "xqc@vod2943687503/xqc-about-brows-2026w48",
-                  "outcome": "narrative_failed",
-                  "why": "scores [61, 48, 46] after 2 revision(s) \u2014 @0s confusing: The main caption is cut off mid-sentence: 'xQc on GTA: 300 dead soldiers is'. Write a complete short line, for example 'xQc: 300 dead soldiers is fine, but one woman?'; @0s other: The two clips share only the word GTA. The NoPixel co-owner dra"
-                },
-                {
-                  "cluster": "scout:joebartolozzi+jynxzi+mcpieoff+yourragegaming/joebartol",
-                  "outcome": "plan_rejected",
-                  "why": "take 0: a context overlay on every beat = decoration; take 1: a context overlay on every beat = decoration; take 2: a context overlay on every beat = decoration"
-                },
-                {
-                  "cluster": "tastyteacups@momentchillywonderfulshallotwutface-7xx-umiug6f",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 There is only one gag here, the 'mustache you a question' (must ask you) pun, and the 10.5s clip already holds all of it. The stretch before is a slow, mostly silent approach with scattered 'Hello's, "
-                },
-                {
-                  "cluster": "@vod2961978549/area-helicopt-2026w51",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 The two clips share an orange helicopter and one VCR roleplay broadcast, but they don't make a watchable edit, even at the lower run-of-clips bar. The first has one visual moment (sparks and a figure "
-                }
-              ]
-            },
-            "banger": {
-              "score": 0.58,
-              "why": "searched name, but routine shopping",
-              "blind": false
-            },
-            "content": {
-              "score": 0.45,
-              "why": "Walmart chatter, fans appear, no payoff",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Kai Cenat Walmart Shopping With Agent: \"It Was An Accident\" \ud83d\ude02"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.65,
-              "problems": [
-                "Word captions are printed on top of the footage's own captions, leaving unreadable jumbles ('Really RETIRE. retired' at ",
-                "Sharp picture fills only about a third of the canvas, not the intended three quarters; faces are still readable, but it "
-              ]
-            },
-            "first_render": {
-              "reframe": "cameras",
-              "layout": "cameras",
-              "problems": [
-                "vision: Burned-in captions are sliced by the left edge, leaving fragments like 'tired', 'ge', 'im?', 'et', 'ou' and 'ew' through",
-                "vision: Kai is half cut off at the right edge in the opening frames (about 1-5s), and the 5.1s frame shows mostly empty store ai",
-                "vision: Cropped stream chat and a viewer counter reduced to a stray '1' sit along the right edge"
-              ]
-            }
-          },
-          "took_s": 306.4
-        },
-        {
-          "slug": "clip-20261224-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
-      "date": "20261224",
-      "dry_run": false,
       "ts": "2026-12-25T00:31:06+00:00",
       "feedback": {
         "snapshot": true,
@@ -5986,6 +5695,488 @@
           "slug": "clip-20261229-6",
           "ok": true,
           "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261230",
+      "dry_run": false,
+      "ts": "2026-12-30T01:54:26+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 11,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 169,
+        "with_retention": 110,
+        "with_curve": 10,
+        "fetched_at": "2026-12-29T22:24:50.500234+00:00"
+      },
+      "brain": {
+        "ok": 42,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:tpain": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:atrioc": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:alinity": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261230-1",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.25 < 0.35 (near-nude avatar risks age restriction)",
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 140,
+                "refused_shown": 12,
+                "scouted": [],
+                "vod_arcs": 307,
+                "moments": 40,
+                "candidates": 40,
+                "pool": 2799,
+                "pool_with_vod": 1950,
+                "arc_sizes": [
+                  2,
+                  6,
+                  3,
+                  2,
+                  2,
+                  2,
+                  4,
+                  6,
+                  2,
+                  4
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "tastyteacups@momentchillywonderfulshallotwutface-7xx-umiug6f",
+                  "outcome": "already_refused",
+                  "why": "2026-12-24: director judged: not a story \u2014 There is only one gag here, the 'mustache you a question' (must ask you) pun, and the 10.5s clip already holds all of it. The str"
+                },
+                {
+                  "cluster": "@momenttemperedfamousswanunclenox-722lr0__x6qe9p0m",
+                  "outcome": "already_refused",
+                  "why": "2026-12-26: director judged: not a story \u2014 The only change is a costume swap: the streamer shows a Christmas tree outfit after viewers asked for cosplay, then switches to a"
+                },
+                {
+                  "cluster": "lota@momentcrepuscularmilddonutmvgame-binehrtbbwxfkwjr",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 Neither the stream before nor the stream after holds a setup or payoff for the clip. The clip shows a woman stepping out of a doo"
+                },
+                {
+                  "cluster": "crvanilla@momentpricklyfamousbeartrihard-awoolkenollyamab",
+                  "outcome": "already_refused",
+                  "why": "2026-12-25: its VOD is unavailable: vod_before:unavailable; vod_after:unavailable"
+                },
+                {
+                  "cluster": "kaicenat@momentrefinedobliquepresidentampenergy-ezfgfdooirpp",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 There's no change or payoff a stranger could follow. The clip is mostly a Fortnite event cutscene with scattered, unattributed li"
+                },
+                {
+                  "cluster": "buster@momentsarcastictoughpepperonikippa-xlgrghnjvbhrmdjl",
+                  "outcome": "already_refused",
+                  "why": "2026-12-26: director judged: not a story \u2014 This should not be cut into an entertainment clip. Buster appears to be in real distress on camera: the transcript mentions ongoi"
+                },
+                {
+                  "cluster": "buster@momentendearingrounddragonpoooound-_rajj2selv3dmpug",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 The clip shows the woman moving in close with her arms around the man, then him holding his mouth and nose while someone says \"yo"
+                },
+                {
+                  "cluster": "buster@momentsilkyspeedyarmadillonerfredblaster-ve4ugr6agjxr",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 There is no setup, turn and payoff that can be stated from these sources. The core clip is only fragments about a Sony camera, on"
+                },
+                {
+                  "cluster": "sasatikk@momentdullcorrectthymecoolstorybro-k4u5sfp5fjrn9c06",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 Neither the stream before nor after the clip gives the crash a cause or a consequence that a stranger could follow. Before it, th"
+                },
+                {
+                  "cluster": "@momentheartlessfurtivejackalsquadgoals-6ltcxhva7l62wjhb",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 The sources show a GTA character swimming alongside dock walls and then walking through an industrial yard, with fragmented and u"
+                },
+                {
+                  "cluster": "fpsshaka@momentspoopyhonestbaboonthisissparta-mj6tzsts6hwgnq",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 Neither the before nor the after gives the clip a clear cause or consequence, and nothing in them would make a stranger laugh, ga"
+                },
+                {
+                  "cluster": "pokimane@momentdrabfairpuppystrawbeary-dwpyegfkwkdxwd4p",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 Nothing here is entertaining enough to cut. The popular clip is Pokimane holding a cable, saying \"chicken\" and walking out of fra"
+                },
+                {
+                  "cluster": "unomeclown@momentpopulartacithorseradishpjsalt-sgznx_pu6gipb",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The clip at the core of this has no event or payoff. She walks into an empty frame, checks her phone, and says she didn't set the stream title, in fragmentary and possibly mistranslated speech. The fo"
+                },
+                {
+                  "cluster": "robcdee@momentabstemiousdaintyvulturebuddhabar-jaklafvzbaymy",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 The setup is there: robcdee spots the 'New World' sign, likes the lights and heads for it. The clip then has repeated 'wait, I'm "
+                },
+                {
+                  "cluster": "ba1raa@momentzanyexuberantclampraiseit-lwcnzb5ydougp_4w/ba1r",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 There is no payoff or meaningful change. The clip builds to the streamer saying he will leave the hotel right now to face whoever is messaging him, but neither it nor the stream after it shows him lea"
+                },
+                {
+                  "cluster": "jynxzi@momentspicybrainyredpandacharliebitme-hcvbkhp7zgk2rhi",
+                  "outcome": "structure_ok",
+                  "why": "kept"
+                },
+                {
+                  "cluster": "jynxzi@momentspicybrainyredpandacharliebitme-hcvbkhp7zgk2rhi",
+                  "outcome": "qa_failed",
+                  "why": "vision: No one in a hoodie appears in any of the 12 sampled frames, so the title and hook ('Los showed up in a hoodie') never vi; vision: Th"
+                },
+                {
+                  "cluster": "middleeetv@momentaggressiveblitheturnipasianglow-c3hgnzvjlol",
+                  "outcome": "starved",
+                  "why": "<2 analyzable sources (1) \u2014 vod_before:unavailable; vod_after:unavailable"
+                },
+                {
+                  "cluster": "lildedjanet@momentroundhardgiraffemikehogu-ls7ua19uxql341w2/",
+                  "outcome": "structure_ok",
+                  "why": "kept"
+                },
+                {
+                  "cluster": "lildedjanet@momentroundhardgiraffemikehogu-ls7ua19uxql341w2/",
+                  "outcome": "qa_failed",
+                  "why": "vision: From 8.6s to 22.4s her face is cut off at the frame edge; at 12.1s and 22.4s she is almost entirely out of shot, leaving; vision: Fr"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.55,
+              "why": "Hints at visible mishap",
+              "blind": false
+            },
+            "content": {
+              "score": 0.25,
+              "why": "near-nude avatar risks age restriction",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 39.9
+        },
+        {
+          "slug": "clip-20261230-2",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: Framing failed: the sharp picture is a thin 16:9 strip filling about one third of the canvas, not the roughly three quar; vision: People are small and hard to read on a phone, especially faces",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, moment unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.55,
+              "why": "Gift unboxing, mild reaction; slur",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Agent00 W Moment: \"Who Won?\" Gets Agent00 As The Answer"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.8,
+              "problems": [
+                "Framing failed: the sharp picture is a thin 16:9 strip filling about one third of the canvas, not the roughly three quar",
+                "People are small and hard to read on a phone, especially faces and reactions; blurred padding dominates every frame",
+                "No crop toward the action: the full wide group shot with stream chat is kept, even when the Santa-hat person opening the"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: Framing fails in 9 of 12 frames (1.1-11.7s and 20.3-24.6s): the sharp picture is a thin strip filling only about a third",
+                "vision: In those wide shots the people are tiny and hard to read on a phone, especially during the whole first 12 seconds, so it",
+                "vision: 13.9s: the close-up crops the subject's head and face out of frame, leaving mostly jacket and lap",
+                "vision: 13.9s: stream chat text is sliced off at the right edge",
+                "vision: Framing jumps from a small wide strip to near full-screen close-ups and back, which looks inconsistent"
+              ]
+            }
+          },
+          "took_s": 347.5
+        },
+        {
+          "slug": "clip-20261230-3",
+          "ok": true,
+          "render_level": "full",
+          "self_healed": true,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, no context, unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.4,
+              "why": "Bag unpacking, late unexplained laugh",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Cinna's Diabetic Family Joke: 'I'm Trying To Kill Them All' \ud83d\udc80"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.65,
+              "problems": [
+                "Sharp picture fills only about a third of the canvas, well short of the three-quarters target; the two women are still r",
+                "Uncropped stream chat and sub counter remain in the picture",
+                "First caption is a stray single letter 'A'",
+                "At 9.3s the woman on the left is almost entirely cut off at the edge"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: At 7.7s the speaker is gone: the punchline 'EXCEPT FOR ME.' plays over a curtain and paper bag, with only a sliver of so",
+                "vision: The clip ends at 9.3s on plants and wall plates with no person in view, under a stray '-FREE.' caption fragment",
+                "vision: A cut-off '/7000' overlay from the source sits at the bottom-left edge"
+              ]
+            }
+          },
+          "took_s": 230.3
+        },
+        {
+          "slug": "clip-20261230-4",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: Picture is a thin full-width 16:9 strip filling only about a third of the 9:16 canvas, far short of three quarters. Peop; vision: Our word captions are drawn over the source's own burned-in ca",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "Big name, vague stream title",
+              "blind": false
+            },
+            "content": {
+              "score": 0.4,
+              "why": "festive greetings, no clear payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Kai Cenat Throws The Biggest Christmas Party Ever On Day 6 \ud83c\udf85"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.72,
+              "problems": [
+                "Picture is a thin full-width 16:9 strip filling only about a third of the 9:16 canvas, far short of three quarters. Peop",
+                "Our word captions are drawn over the source's own burned-in captions, giving garbled text at 11.6s ('YEAH') and 14.3s ('",
+                "Caption styles switch between large overlays and tiny source subtitles, so the text looks inconsistent."
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: Spoken-word captions are cut off at the frame edges in many frames ('hristmas I wanna', 'ish you a', 'stmas I', 'na wish",
+                "vision: At 10.2s the word caption 'of my heart' collides with the hook text, making both hard to read",
+                "vision: At 8.9s a chopped chat panel and a partial viewer count ('17,34') show in the top-right corner"
+              ]
+            }
+          },
+          "took_s": 303.2
+        },
+        {
+          "slug": "clip-20261230-5",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, possible rage reaction",
+              "blind": false
+            },
+            "content": {
+              "score": 0.82,
+              "why": "Gingerbread collapses, friend rage-quits",
+              "floor": 0.7,
+              "aspirational": 0.7,
+              "attempt": 1,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Lacy Rage Quits While Making Gingerbread \ud83d\ude2d"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.88,
+              "problems": [
+                "Minor: the hook line sits over the top of the gingerbread house for the whole video, partly hiding the main object",
+                "Minor: a lone 'I' word caption at 5.8s looks like a stray glyph"
+              ]
+            }
+          },
+          "took_s": 238.4
+        },
+        {
+          "slug": "clip-20261230-6",
+          "ok": true,
+          "render_level": "full",
+          "layout": "face_content",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "clusters": [
+                {
+                  "cluster": "clip-20261230-6",
+                  "outcome": "story_budget",
+                  "why": "run past story_budget_min"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, unknown streamer",
+              "blind": false
+            },
+            "content": {
+              "score": 0.66,
+              "why": "runs someone over, drives off smiling",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Krysttl Clip: He Had It Coming \ud83d\udc80"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.82,
+              "problems": [
+                "Gameplay half is very dark and may be hard to read on a phone, especially from 1s to 11s and at 22.5s"
+              ]
+            }
+          },
+          "took_s": 142.9
         }
       ]
     }
