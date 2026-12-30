@@ -7,6 +7,12 @@
     "ok": false,
     "alarms": [
       {
+        "code": "chatgpt_task_failed_doctor",
+        "severity": "critical",
+        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261229 (the doctor is a daily read).",
+        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261229.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
+      },
+      {
         "code": "short_slate_third",
         "severity": "warning",
         "detail": "third: 4/6 posted for 20261229.",
@@ -4399,8 +4405,8 @@
     }
   },
   "recent_commits": [
-    "fce86f9 2026-12-30 claim: mailbox verdicts 2026-12-30T04:48Z [skip ci]",
-    "2f59c0b 2026-12-30 claim: mailbox verdicts 2026-12-30T03:48Z [skip ci]"
+    "2730531b 2026-12-30 watchdog: chatgpt task verdicts 20261230 [skip ci]",
+    "805efd44 2026-12-30 claim: mailbox verdicts 2026-12-30T12:20Z [skip ci]"
   ],
   "channel_performance": {
     "trending": {
@@ -4495,32 +4501,32 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 167,
+      "videos": 170,
       "top_by_vph": [
         {
+          "title": "Lacy Stream Blame Game: \"I Didn't Touch It\" After It Cracks \ud83d\ude2d",
+          "vph": 1.58,
+          "views": 8
+        },
+        {
           "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-          "vph": 1.26,
+          "vph": 1.2,
           "views": 244
         },
         {
+          "title": "Vedal's Neuro And Evil Play Their First Live Concert At The Vermont Ho",
+          "vph": 1.02,
+          "views": 130
+        },
+        {
           "title": "ExtraEmily Got Banned For SpongeBob Autoplaying While She Slept",
-          "vph": 1.21,
-          "views": 29
+          "vph": 0.95,
+          "views": 32
         },
         {
           "title": "IShowSpeed Plays The GTA 6 Ending As The Cops Close In",
-          "vph": 1.09,
+          "vph": 0.93,
           "views": 62
-        },
-        {
-          "title": "Vedal's Neuro And Evil Play Their First Live Concert At The Vermont Ho",
-          "vph": 1.08,
-          "views": 128
-        },
-        {
-          "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.28,
-          "views": 176
         }
       ],
       "full_data": "state/analytics_third/latest.json"
