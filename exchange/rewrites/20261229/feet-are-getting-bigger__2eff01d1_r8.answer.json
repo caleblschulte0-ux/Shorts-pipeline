@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "feet-are-getting-bigger__2eff01d1_r8",
+  "slug": "feet-are-getting-bigger",
+  "by": "chatgpt",
+  "written_at": "2026-12-30T12:16:18.834Z",
+  "title": "A longer shoe size doesn’t fix wider feet, and adult weight doesn’t tell us why",
+  "hook": "A shoe can fit at the toe and still pinch at the sides.",
+  "closing": "If your toes have room but the sides pinch, check width before buying a longer shoe.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "men’s shoe size",
+      "say": "The average UK men’s shoe size reached 10. A bigger size addresses length, but length is only part of fit."
+    },
+    {
+      "topic": "wider feet",
+      "say": "Among women surveyed, 67 percent reported wider feet in adulthood. That’s a separate fit problem a longer shoe won’t necessarily solve."
+    },
+    {
+      "topic": "adult weight",
+      "say": "In England, 66 percent of adults were overweight or obese. This separate statistic doesn’t show what made anyone’s feet widen."
+    }
+  ]
+}
