@@ -7071,7 +7071,7 @@
       "published_versions": [
         "story-fc9ae294389bedcb"
       ],
-      "last_updated": "2026-12-29"
+      "last_updated": "2026-12-30"
     },
     "kaicenat-cenat-fortnite-2026w49": {
       "event_id": "kaicenat-cenat-fortnite-2026w49",
@@ -8567,6 +8567,94 @@
       ],
       "published_versions": [],
       "last_updated": "2026-12-29"
+    },
+    "unomeclown-camera-frame-2026w52": {
+      "event_id": "unomeclown-camera-frame-2026w52",
+      "people": [
+        "unomeclown"
+      ],
+      "actions": [
+        "camera",
+        "frame",
+        "phone",
+        "sits"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-30",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2968480672/0-158",
+        "https://www.twitch.tv/unomeclown/clip/PopularTacitHorseradishPJSalt-SGZNX_PU6GIPBZuf",
+        "vodmine://2968480672/180-420"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-30"
+    },
+    "ba1raa-face-hotel-2026w52": {
+      "event_id": "ba1raa-face-hotel-2026w52",
+      "people": [
+        "ba1raa"
+      ],
+      "actions": [
+        "face",
+        "hotel",
+        "mark",
+        "shirtles"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-30",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2968692694/0-132",
+        "https://www.twitch.tv/ba1raa/clip/ZanyExuberantClamPraiseIt-lwCNzB5ydougP_4W",
+        "vodmine://2968692694/184-424"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-30"
+    },
+    "jynxzi-about-aura-2026w49": {
+      "event_id": "jynxzi-about-aura-2026w49",
+      "people": [
+        "jynxzi"
+      ],
+      "actions": [
+        "about",
+        "aura",
+        "bubbl",
+        "hoodie"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-30",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2950537378/21440-21680",
+        "https://www.twitch.tv/jynxzi/clip/SpicyBrainyRedpandaCharlieBitMe-hCvBKHP7Zgk2rHIV",
+        "vodmine://2950537378/21710-21950"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-30"
+    },
+    "lildedjanet-about-asks-2026w52": {
+      "event_id": "lildedjanet-about-asks-2026w52",
+      "people": [
+        "lildedjanet"
+      ],
+      "actions": [
+        "about",
+        "asks",
+        "broken",
+        "says"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-30",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2966495440/1335-1575",
+        "https://www.twitch.tv/lildedjanet/clip/RoundHardGiraffeMikeHogu-LS7uA19uXql341W2",
+        "vodmine://2966495440/1611-1851"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-30"
     }
   }
 }

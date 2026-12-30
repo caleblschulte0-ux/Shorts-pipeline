@@ -31510,6 +31510,61 @@
         "end": 25.09
       },
       "director_cut": true
+    },
+    "rejected-interestingunsightlygaragetoospicy-v7cnm64fgudsdx0w": {
+      "source_url": "https://www.twitch.tv/lacy/clip/InterestingUnsightlyGarageTooSpicy-V7CNm64fgUDsDX0W",
+      "streamer": "lacy",
+      "title": "Lacy Finds Out Keegan Came To The House And Is Now At Best Buy",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Framing failed: the sharp picture is a thin strip filling only about a third of the 9:16 canvas, not the roughly three q; vision: The whole desktop is shown uncropped, so the streamer's webcam is tiny in the top-right corner and his reactions barely ; vision: The chat messages and popup behi",
+      "ts": "2026-12-30T01:27:09.604138+00:00"
+    },
+    "rejected-impartialwealthybutterflyheygirl-vimw1sbkz2yzxznu": {
+      "source_url": "https://www.twitch.tv/catsen/clip/ImpartialWealthyButterflyHeyGirl-VIMW1SBKZ2YZXzNU",
+      "streamer": "catsen",
+      "title": "Ouch",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.25 < 0.35 (near-nude avatar risks age restriction)",
+      "ts": "2026-12-30T01:27:49.478938+00:00"
+    },
+    "rejected-tentativeagreeableguanacokappaross-gfhiwqy81qpy0hzx": {
+      "source_url": "https://www.twitch.tv/lospollostv/clip/TentativeAgreeableGuanacoKappaRoss-gfhIwqY81qPY0Hzx",
+      "streamer": "lospollostv",
+      "title": "yes",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.15 < 0.35 (just sitting, reading chat)",
+      "ts": "2026-12-30T01:28:26.582030+00:00"
+    },
+    "rejected-superdaintycatthething-osxqc5sr5nmpb_ub": {
+      "source_url": "https://www.twitch.tv/lacy/clip/SuperDaintyCatTheThing-OsxQc5sR5nmPb_uB",
+      "streamer": "lacy",
+      "title": "a",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.28 < 0.35 (seated talk, nothing visibly happens)",
+      "ts": "2026-12-30T01:29:21.118457+00:00"
+    },
+    "rejected-gentlebillowingapedaesuppy-8mmd56zfnmxluw0p": {
+      "source_url": "https://www.twitch.tv/agent00/clip/GentleBillowingApeDAESuppy-8mMD56ZFNmxluw0p",
+      "streamer": "agent00",
+      "title": "Agent00 W Moment: \"Who Won?\" Gets Agent00 As The Answer",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Framing failed: the sharp picture is a thin 16:9 strip filling about one third of the canvas, not the roughly three quar; vision: People are small and hard to read on a phone, especially faces and reactions; blurred padding dominates every frame; vision: No crop toward the action: the full w",
+      "ts": "2026-12-30T01:35:08.632187+00:00"
+    },
+    "clip-20261230-3": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/cinna/clip/InterestingBigEchidnaGrammarKing-TulBgIZHsKgiNf7B",
+      "story_key": null,
+      "streamer": "cinna",
+      "title": "Cinna's Diabetic Family Joke: 'I'm Trying To Kill Them All' \ud83d\udc80",
+      "kind": "twitch_clip",
+      "ts": "2026-12-30T01:40:40.041114+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
