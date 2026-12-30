@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "girls-are-still-missing-from-the-world-s-high-schools__b1adfd2f",
+  "slug": "girls-are-still-missing-from-the-world-s-high-schools",
+  "by": "chatgpt",
+  "written_at": "2026-12-30T12:12:42.849Z",
+  "title": "Why girls’ secondary school enrollment, adult literacy and primary enrollment aren’t interchangeable",
+  "hook": "Near parity in secondary school doesn’t mean every girl makes it there.",
+  "closing": "Ask who each education number counts before treating attendance as equal access or learning.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "girls’ secondary enrollment",
+      "say": "Girls reached 48.6 percent of general secondary pupils. That’s close to half the seats, not the share of girls enrolled."
+    },
+    {
+      "topic": "adult male literacy",
+      "say": "Adult male literacy reached 90.9 percent. This counts adults who can read, not girls who made it to secondary school."
+    },
+    {
+      "topic": "primary school enrollment",
+      "say": "Gross primary enrollment reached 102.2 percent. It counts enrolled pupils of all ages against the official age group, not universal attendance."
+    }
+  ]
+}
