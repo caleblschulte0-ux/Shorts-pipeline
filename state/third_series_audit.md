@@ -6,8 +6,8 @@
 | fail | 29 | 0.01 |
 | extended | 12 | 0.0 |
 | rage | 9 | 0.02 |
-| wholesome | 8 | 0.0 |
-| drama | 5 | 0.0 |
+| wholesome | 9 | 0.0 |
+| drama | 4 | 0.0 |
 | argument | 4 | 0.035 |
 | jumpscare | 4 | 0.0 |
 | win | 3 | 0.02 |
