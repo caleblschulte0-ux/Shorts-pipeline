@@ -1,0 +1,12 @@
+{
+  "schema": "chatgpt-media-started/v1",
+  "date": "20261231",
+  "task": "daily_producer",
+  "started_at": "2026-12-31T12:14:04Z",
+  "bundle": {
+    "identity": "260e5ae47536a753096a88ea3f729d74a8796f9e207b9d7f4f82a8e0ae2abe47",
+    "path": "exchange/bundles/20261231/bundle.json",
+    "source_commit": "992ed2dcdeb061ccf6d12a0f23a93c6b82075e5d",
+    "registry_sha256": "722972c1717d60a90d612052f9d3c523cb420a4b214d8545c09cd7f6e019bacd"
+  }
+}
