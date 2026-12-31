@@ -31954,14 +31954,50 @@
       "director_cut": true
     },
     "clip-20261231-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/stableronaldo/clip/MildBoldWaterTwitchRaid-lIsc2eSKMNvbdWU_",
-      "story_key": null,
-      "streamer": "stableronaldo",
+      "url": "https://youtube.com/shorts/rimx3QdYqGI",
       "title": "Stable Ronaldo Screams For Help In This Room And Nobody Answers \ud83d\ude2d",
       "kind": "twitch_clip",
-      "ts": "2026-12-31T20:12:01.962861+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-31T20:12:10.783608+00:00",
+      "uploaded_at": "2026-12-31T20:12:10.783626+00:00",
+      "publish_at": "2027-01-01T03:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261231-stable-ronaldo-screams-for-help-in-this-room-and-e5fda90f",
+        "tiktok": "queued for 2027-01-01T03:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/MildBoldWaterTwitchRaid-lIsc2eSKMNvbdWU_",
+      "streamer": "stableronaldo",
+      "series": "chaos",
+      "hook": "Stable Ronaldo needs out of this room \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "simple_fallback",
+      "actual_structure": "simple_fallback",
+      "self_healed": true,
+      "source_views": 9294,
+      "banger": 0.55,
+      "cut": {
+        "start": 44.4,
+        "end": 60.0
+      },
+      "director_cut": true
+    },
+    "rejected-zanysuaveboarrlytho-jokvi2xt3fx7ieoq": {
+      "source_url": "https://www.twitch.tv/lacy/clip/ZanySuaveBoarRlyTho-JOKvi2XT3Fx7IEOq",
+      "streamer": "lacy",
+      "title": "lacy want ti be pro",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.18 < 0.35 (seated tournament talk, nothing happens)",
+      "ts": "2026-12-31T20:12:46.633182+00:00"
+    },
+    "rejected-nurturingvivaciouslettucepetezaroll-9ilvlyjrmy-ufsku": {
+      "source_url": "https://www.twitch.tv/tminnzy/clip/NurturingVivaciousLettucePeteZaroll-9iLVlYJrMy-UfsKu",
+      "streamer": "tminnzy",
+      "title": "STOP LOOKING AT MY LUCIA LIKE THAT \ud83e\udd28\ud83e\udef5",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (GTA 6 wardrobe menu, little happens)",
+      "ts": "2026-12-31T20:14:09.708333+00:00"
     }
   }
 }
