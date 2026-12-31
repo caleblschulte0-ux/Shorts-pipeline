@@ -31788,13 +31788,77 @@
       "ts": "2026-12-31T00:38:33.333018+00:00"
     },
     "clip-20261231-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/vinesauce/clip/WimpyVastHippoPrimeMe-H4itXwVX3CM8rEyW",
-      "story_key": null,
-      "streamer": "vinesauce",
+      "url": "https://youtube.com/shorts/Eikif4q_V4o",
       "title": "Vinesauce Gets Hit With Karma Mid-Stream",
       "kind": "twitch_clip",
-      "ts": "2026-12-31T00:40:31.249673+00:00",
+      "ts": "2026-12-31T00:40:50.240183+00:00",
+      "uploaded_at": "2026-12-31T00:40:50.240200+00:00",
+      "publish_at": "2026-12-31T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261231-vinesauce-gets-hit-with-karma-mid-stream-52f9b07f",
+        "tiktok": "queued for 2026-12-31T18:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/vinesauce/clip/WimpyVastHippoPrimeMe-H4itXwVX3CM8rEyW",
+      "streamer": "vinesauce",
+      "series": "fail",
+      "hook": "Karma found Vinesauce \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 920,
+      "banger": 0.5,
+      "cut": {
+        "start": 2.0,
+        "end": 11.97
+      },
+      "director_cut": true
+    },
+    "rejected-ironiccreativepandalitfam-9hh4-lq1qjdwlbdh": {
+      "source_url": "https://www.twitch.tv/nymn/clip/IronicCreativePandaLitFam-9Hh4-lQ1qJdWlBdH",
+      "streamer": "nymn",
+      "title": "it's forsen",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (insider award show, gameplay replay)",
+      "ts": "2026-12-31T01:11:40.324372+00:00"
+    },
+    "rejected-amusedcarefulfennelkevinturtle-ndezz-dt1wxsk_nb": {
+      "source_url": "https://www.twitch.tv/nymn/clip/AmusedCarefulFennelKevinTurtle-NDEzz-dt1Wxsk_NB",
+      "streamer": "nymn",
+      "title": "NymN: First Impression Of Erobb Gets An Instant Eww",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Sharp picture fills only about a third of the 9:16 canvas (about 40% at most at 7.5s), far short of three quarters, leav; vision: In the Erobb reaction section (16-24s), the faces are small inside a full browser window with tabs, chat and taskbar, an; vision: Black frame at 13.9s with only t",
+      "ts": "2026-12-31T01:14:17.951149+00:00"
+    },
+    "rejected-proudsmoggyhedgehoghotpokket-gbcxyu9kj2x3l1x7": {
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/ProudSmoggyHedgehogHotPokket-gBcxYu9KJ2x3L1X7",
+      "streamer": "ohnepixel",
+      "title": "jumpscare",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.15 < 0.35 (game nudity, age-restriction risk)",
+      "ts": "2026-12-31T01:15:18.368505+00:00"
+    },
+    "rejected-jollylazycurryallenhuhu-wtfxxn7yj11x5k__": {
+      "source_url": "https://www.twitch.tv/marlon/clip/JollyLazyCurryAllenHuhu-WTFxxn7Yj11X5k__",
+      "streamer": "marlon",
+      "title": "Marlon Finds Out He Is Basically Stalking Mandy In GTA 6 \ud83d\ude2d",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Framing failed: the sharp picture is a thin 16:9 strip filling only about a third of the canvas, not about three quarter; vision: A near-nude female game character in a thong and sheer top is prominent in the first ~11s and stays visible later, which; vision: Our word captions compete with t",
+      "ts": "2026-12-31T01:18:21.254399+00:00"
+    },
+    "clip-20261231-5": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/InventiveImpartialFriseePJSugar-PtOYrM4bNTF8Jlej",
+      "story_key": null,
+      "streamer": "ishowspeed",
+      "title": "IShowSpeed Gets Told A GTA 6 Character Looks Like Him \ud83d\ude2d",
+      "kind": "twitch_clip",
+      "ts": "2026-12-31T01:35:54.361835+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }

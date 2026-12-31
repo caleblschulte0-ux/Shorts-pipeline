@@ -7071,7 +7071,7 @@
       "published_versions": [
         "story-fc9ae294389bedcb"
       ],
-      "last_updated": "2026-12-30"
+      "last_updated": "2026-12-31"
     },
     "kaicenat-cenat-fortnite-2026w49": {
       "event_id": "kaicenat-cenat-fortnite-2026w49",
@@ -8679,6 +8679,116 @@
         "story-3d84dadada948b1c"
       ],
       "last_updated": "2026-12-30"
+    },
+    "jynxzi-about-casino-2026w50": {
+      "event_id": "jynxzi-about-casino-2026w50",
+      "people": [
+        "jynxzi"
+      ],
+      "actions": [
+        "about",
+        "casino",
+        "pardon",
+        "saying"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-31",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2951696083/1603-1843",
+        "https://www.twitch.tv/jynxzi/clip/FragileJazzyApeTheTarFu-LooMK45idLIC-1CD",
+        "vodmine://2951696083/1861-2101"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-31"
+    },
+    "honeypuu-about-dark-2026w52": {
+      "event_id": "honeypuu-about-dark-2026w52",
+      "people": [
+        "honeypuu"
+      ],
+      "actions": [
+        "about",
+        "dark",
+        "outfit",
+        "white"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-31",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2968421091/1-241",
+        "https://www.twitch.tv/honeypuu/clip/PluckyAffluentBottleWOOP-Mjv-tJjmG18i2FA1",
+        "vodmine://2968421091/274-514"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-31"
+    },
+    "deansocool-appear-asked-2026w52": {
+      "event_id": "deansocool-appear-asked-2026w52",
+      "people": [
+        "deansocool"
+      ],
+      "actions": [
+        "appear",
+        "asked",
+        "oops",
+        "right"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-31",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2967669855/452-692",
+        "https://www.twitch.tv/deansocool/clip/SpookyHeadstrongWerewolfTinyFace-PaOvZ4zm4zEPOx9d",
+        "vodmine://2967669855/715-955"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-31"
+    },
+    "k4sen-card-pack-2026w52": {
+      "event_id": "k4sen-card-pack-2026w52",
+      "people": [
+        "k4sen"
+      ],
+      "actions": [
+        "card",
+        "pack",
+        "shop",
+        "through"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-31",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2967590054/6548-6788",
+        "https://www.twitch.tv/k4sen/clip/SarcasticNiceCasetteDendiFace-Np4RPsrDLHiMZRwQ",
+        "vodmine://2967590054/6818-7058"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-31"
+    },
+    "leva2k-anatomical-film-2026w52": {
+      "event_id": "leva2k-anatomical-film-2026w52",
+      "people": [
+        "leva2k"
+      ],
+      "actions": [
+        "anatomical",
+        "film",
+        "post",
+        "room"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-31",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2967594764/16073-16313",
+        "https://www.twitch.tv/leva2k/clip/TastyFamousEggnogVoHiYo-IEkUqAuwR2LjTsZw",
+        "vodmine://2967594764/16372-16612"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-31"
     }
   }
 }
