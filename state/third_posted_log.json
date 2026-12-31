@@ -31915,6 +31915,25 @@
         "end": 30.0
       },
       "director_cut": true
+    },
+    "rejected-smokysarcastictildekreygasm-56tddlu81y5zmu7_": {
+      "source_url": "https://www.twitch.tv/tminnzy/clip/SmokySarcasticTildeKreygasm-56tdDlu81Y5Zmu7_",
+      "streamer": "tminnzy",
+      "title": "Tminnzy Tells Chat To Go Find Their Own Lucia In GTA 6 \ud83d\udc98",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas (target about thre; vision: Tminnzy, the subject of the title and hook, is a tiny facecam at the right edge and unreadable on a phone; the hugging c; vision: Streamer appears to be gone from",
+      "ts": "2026-12-31T19:38:10.520621+00:00"
+    },
+    "clip-20261231-1": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/KawaiiPrettiestKiwiWholeWheat-oiySyWwfAr3kiUie",
+      "story_key": null,
+      "streamer": "stableronaldo",
+      "title": "Stable Ronaldo Is Making A Portal \ud83d\ude2d",
+      "kind": "twitch_clip",
+      "ts": "2026-12-31T19:40:30.929112+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
