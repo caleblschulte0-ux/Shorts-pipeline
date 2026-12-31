@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r53",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-31T12:17:39Z",
+  "title": "India’s secondary school seats show why enrollment and literacy are different measures",
+  "hook": "India has more than five times as many secondary pupils as the United States.",
+  "closing": "A crowded classroom is evidence of enrollment, not proof that young people can read.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "primary school pupils",
+      "say": "Primary schools counted about 781 million pupils. Even before secondary school, the number of seats needed is enormous."
+    },
+    {
+      "topic": "secondary school pupils",
+      "say": "India counted about 133 million secondary pupils. At the next stage, even one country can account for a huge number of seats."
+    },
+    {
+      "topic": "tertiary school enrollment",
+      "say": "Gross tertiary enrollment reached 43.6 percent. The demand for seats does not stop when secondary school ends."
+    },
+    {
+      "topic": "youth literacy",
+      "say": "Youth literacy reached 93.1 percent. Counting seats cannot show what young people actually learn to do."
+    },
+    {
+      "topic": "preprimary school enrollment",
+      "say": "Gross preprimary enrollment reached 60.9 percent. Seats are opening earlier too, but this still measures attendance, not reading."
+    }
+  ]
+}
