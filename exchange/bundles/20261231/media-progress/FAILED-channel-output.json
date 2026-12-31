@@ -1,0 +1,185 @@
+{
+  "schema": "chatgpt-production-blocker/v1",
+  "date": "20261231",
+  "recorded_at": "2026-12-31T12:18:03Z",
+  "bundle": {
+    "identity": "260e5ae47536a753096a88ea3f729d74a8796f9e207b9d7f4f82a8e0ae2abe47",
+    "source_commit": "992ed2dcdeb061ccf6d12a0f23a93c6b82075e5d",
+    "registry_sha256": "722972c1717d60a90d612052f9d3c523cb420a4b214d8545c09cd7f6e019bacd"
+  },
+  "status": "blocked",
+  "failed_step": "Verify accepted upload URLs for the remaining December 31 Third and Trending slots.",
+  "attempts": [
+    "Read Third, Trending and Explainer posted logs on main; three current-slate Third uploads were accepted and scheduled, while four December 30 slate entries with December 31 UTC publish times were excluded.",
+    "Read December 31 sports_report.json: want=3, pool=0, slots=[]. No accepted Trending output was logged.",
+    "Read Phase B report: six Explainer edits applied, zero rejected; no Drive media was requested.",
+    "Read all three direct mailbox indexes before and after handoff, wrote and read back ten first-round and one follow-up rewrite answers, and inspected claim workflow and new premise hold."
+  ],
+  "channels": {
+    "explainer": {
+      "required": 0,
+      "verified_posted": 0,
+      "pending": 0,
+      "editorial_applied": 6
+    },
+    "third": {
+      "required": 6,
+      "verified_posted": 3,
+      "pending": 3,
+      "accepted_uploads": [
+        {
+          "id": "clip-20261231-2",
+          "url": "https://youtube.com/shorts/Eikif4q_V4o",
+          "kind": "twitch_clip",
+          "publish_at": "2026-12-31T18:30:00Z"
+        },
+        {
+          "id": "clip-20261231-5",
+          "url": "https://youtube.com/shorts/QERTm4aDd04",
+          "kind": "twitch_clip",
+          "publish_at": "2026-12-31T23:00:00Z"
+        },
+        {
+          "id": "clip-20261231-6",
+          "url": "https://youtube.com/shorts/gBhw75PlfCw",
+          "kind": "twitch_clip",
+          "publish_at": "2027-01-01T00:30:00Z"
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "id": "rejected-carefulinspiringechidnadududu-rkyfitfpsqlacip_",
+          "rejected": true,
+          "stage": "content gate",
+          "why": "0.25 < 0.35 (desk chatter, unclear open-mouth reactio)"
+        },
+        {
+          "id": "rejected-courageousracymomkeepo-ibxj5my_7thvfzxz",
+          "rejected": true,
+          "stage": "qa",
+          "why": "vision: Sharp picture is a thin 16:9 strip, about a third of the canvas height instead of about three quarters, so the clip look; vision: No person is visible in 5 of 12 frames (0.9s-6.6s and 10.4s). The opening is a near-blank white room, which weakens the ; vision: At 10.4s the added caption 'ME,'"
+        },
+        {
+          "id": "rejected-yawningproductivewallabycopythis-jmhgid1e0b2jqvou",
+          "rejected": true,
+          "stage": "qa",
+          "why": "vision: Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not the roughly t; vision: CaseOh's facecam is tiny in the top-left corner, so the panic and reaction in the title can't be read on a phone; vision: The woman and the elevator action are sm"
+        },
+        {
+          "id": "rejected-ironiccreativepandalitfam-9hh4-lq1qjdwlbdh",
+          "rejected": true,
+          "stage": "content gate",
+          "why": "0.30 < 0.35 (insider award show, gameplay replay)"
+        },
+        {
+          "id": "rejected-amusedcarefulfennelkevinturtle-ndezz-dt1wxsk_nb",
+          "rejected": true,
+          "stage": "qa",
+          "why": "vision: Sharp picture fills only about a third of the 9:16 canvas (about 40% at most at 7.5s), far short of three quarters, leav; vision: In the Erobb reaction section (16-24s), the faces are small inside a full browser window with tabs, chat and taskbar, an; vision: Black frame at 13.9s with only t"
+        },
+        {
+          "id": "rejected-proudsmoggyhedgehoghotpokket-gbcxyu9kj2x3l1x7",
+          "rejected": true,
+          "stage": "content gate",
+          "why": "0.15 < 0.35 (game nudity, age-restriction risk)"
+        },
+        {
+          "id": "rejected-jollylazycurryallenhuhu-wtfxxn7yj11x5k__",
+          "rejected": true,
+          "stage": "qa",
+          "why": "vision: Framing failed: the sharp picture is a thin 16:9 strip filling only about a third of the canvas, not about three quarter; vision: A near-nude female game character in a thong and sheer top is prominent in the first ~11s and stays visible later, which; vision: Our word captions compete with t"
+        },
+        {
+          "id": "rejected-vibrantbetternikudonshazbotstix-_vyvug-ha0_m3cb0",
+          "rejected": true,
+          "stage": "content gate",
+          "why": "0.25 < 0.35 (strip club, crude, age-restriction risk)"
+        }
+      ]
+    },
+    "trending": {
+      "required": 3,
+      "verified_posted": 0,
+      "pending": 3,
+      "sports_report": {
+        "date": "2026-12-31",
+        "pool": 0,
+        "want": 3,
+        "slots": []
+      }
+    }
+  },
+  "mailboxes": {
+    "round_1": {
+      "reviews": {
+        "open": 0,
+        "answered": 0,
+        "skipped": 0
+      },
+      "asks": {
+        "open": 56,
+        "answered": 0,
+        "reused": 20,
+        "skipped": 36,
+        "reason": "per-round cap"
+      },
+      "rewrites": {
+        "open": 74,
+        "answered": 10,
+        "reused": 0,
+        "skipped": 64,
+        "reason": "per-round cap"
+      }
+    },
+    "round_2": {
+      "reviews": {
+        "open": 0,
+        "answered": 0,
+        "skipped": 0
+      },
+      "asks": {
+        "open": 56,
+        "answered": 0,
+        "reused": 20,
+        "skipped": 36,
+        "reason": "per-round cap"
+      },
+      "rewrites": {
+        "open": 74,
+        "answered": 1,
+        "reused": 9,
+        "skipped": 64,
+        "reason": "per-round cap"
+      }
+    },
+    "latest_open": {
+      "reviews": 0,
+      "ask_keys": 56,
+      "rewrites": 74
+    },
+    "answer_commits": [
+      "e856956a521dd106cd134f49c9e6823ef3ba7196",
+      "9357d2c210f18fe8c8d75d91e8007e5519392fa9",
+      "56709f4a3a804678765bc12cb334e3dbb94f4c00",
+      "c57f664a0773054d72e87b1f46ac77c449d8a0ee",
+      "5e8fd5cab5d40c6d08d6eeb41f84b3c396a63dc3",
+      "921069a00e010dc58f0a65dc2e371416f86f41ec",
+      "c33bf051eb7bf236cca41d425edb9132f749d2fe",
+      "9c351c8e371865aec46739ada7800ff53c4aea03",
+      "32b278ac49062ff8d54988dae986c7f39a1481b2",
+      "fa1cd5123f916ccb5ccd170f700ca68c5e4b64f5",
+      "ce7638c09bd8161567b1e6bcaae2174a61517ab3"
+    ]
+  },
+  "phase_b_run": 52962853635,
+  "claim_runs": [
+    52962797467
+  ],
+  "remaining_shortfall": {
+    "third": 3,
+    "trending": 3,
+    "total": 6
+  },
+  "workers_disabled_by_this_run": false,
+  "day_closed": false
+}
