@@ -1,0 +1,430 @@
+{
+  "20261001": {
+    "01_world-urban-rural-population-crossover.json": {
+      "format": "graph_race",
+      "slug": "world-urban-rural-population-crossover",
+      "title": "World's Urban Population Just Passed Rural For Good",
+      "hook": "One line never looked back.",
+      "y_label": "World population (billions)",
+      "duration": 13,
+      "source": "UN DESA World Urbanization Prospects -- global urban and rural population estimates by year. Figures approximate as publicly reported.",
+      "years": [
+        1950,
+        1970,
+        1990,
+        2007,
+        2010,
+        2020,
+        2023
+      ],
+      "series": [
+        {
+          "name": "Urban population",
+          "color": "#4a90e2",
+          "icon": null,
+          "values": [
+            0.75,
+            1.33,
+            2.29,
+            3.35,
+            3.57,
+            4.38,
+            4.66
+          ]
+        },
+        {
+          "name": "Rural population",
+          "color": "#bdc3c7",
+          "icon": null,
+          "values": [
+            1.79,
+            2.35,
+            3.04,
+            3.33,
+            3.42,
+            3.42,
+            3.42
+          ]
+        }
+      ],
+      "hashtags": [
+        "urbanization",
+        "population",
+        "demographics",
+        "cities",
+        "worldpopulation",
+        "data",
+        "unitednations",
+        "humanity",
+        "megacities",
+        "facts",
+        "world",
+        "statistics"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "02_smartphones-buried-feature-phones.json": {
+      "format": "graph_race",
+      "slug": "smartphones-buried-feature-phones",
+      "title": "One Billion Smartphones Shipped. Feature Phones Never Recovered.",
+      "hook": "2013 ended one era fast.",
+      "y_label": "Global phone shipments (millions/year)",
+      "duration": 13,
+      "source": "Global smartphone and feature phone shipment estimates from IDC / Gartner, as compiled by Statista and industry press. Figures approximate as publicly reported.",
+      "years": [
+        2009,
+        2011,
+        2012,
+        2013,
+        2015,
+        2017
+      ],
+      "series": [
+        {
+          "name": "Smartphones",
+          "color": "#2ecc71",
+          "icon": null,
+          "values": [
+            172,
+            494,
+            725,
+            1004,
+            1244,
+            1470
+          ]
+        },
+        {
+          "name": "Feature phones",
+          "color": "#7f8c8d",
+          "icon": null,
+          "values": [
+            1150,
+            1100,
+            1020,
+            818,
+            550,
+            390
+          ]
+        }
+      ],
+      "hashtags": [
+        "smartphones",
+        "featurephones",
+        "tech",
+        "mobile",
+        "history",
+        "iphone",
+        "android",
+        "techhistory",
+        "gadgets",
+        "data",
+        "technology",
+        "facts"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "03_remote-work-briefly-beat-office.json": {
+      "format": "graph_race",
+      "slug": "remote-work-briefly-beat-office",
+      "title": "Remote Work Briefly Beat The Office. Then It Reversed.",
+      "hook": "2020 flipped it for a minute.",
+      "y_label": "Share of US paid workdays (%)",
+      "duration": 13,
+      "source": "WFH Research (Survey of Working Arrangements and Attitudes, Bloom/Barrero/Davis) share of US paid workdays done from home vs. in-office. Figures approximate as publicly reported.",
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "series": [
+        {
+          "name": "Work from home",
+          "color": "#e67e22",
+          "icon": null,
+          "values": [
+            6,
+            58,
+            35,
+            30,
+            27,
+            26,
+            25
+          ]
+        },
+        {
+          "name": "In-office",
+          "color": "#34495e",
+          "icon": null,
+          "values": [
+            94,
+            42,
+            65,
+            70,
+            73,
+            74,
+            75
+          ]
+        }
+      ],
+      "hashtags": [
+        "remotework",
+        "wfh",
+        "futureofwork",
+        "office",
+        "pandemic",
+        "workplace",
+        "data",
+        "labormarket",
+        "careers",
+        "covid",
+        "facts",
+        "worklife"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "04_sports-betting-passed-box-office.json": {
+      "format": "graph_race",
+      "slug": "sports-betting-passed-box-office",
+      "title": "Sports Betting Just Passed The Box Office",
+      "hook": "One grew 30x. One never recovered.",
+      "y_label": "Annual US revenue (billions USD)",
+      "duration": 13,
+      "source": "US legal sports betting revenue from the American Gaming Association; US domestic movie theater box office revenue from Box Office Mojo / Comscore. Figures approximate as publicly reported.",
+      "years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Sports betting revenue",
+          "color": "#27ae60",
+          "icon": null,
+          "values": [
+            0.43,
+            0.908,
+            1.5,
+            4.3,
+            7.5,
+            11.0,
+            13.7
+          ]
+        },
+        {
+          "name": "Movie box office",
+          "color": "#c0392b",
+          "icon": null,
+          "values": [
+            11.89,
+            11.36,
+            2.11,
+            4.48,
+            7.37,
+            8.91,
+            8.57
+          ]
+        }
+      ],
+      "hashtags": [
+        "sportsbetting",
+        "boxoffice",
+        "movies",
+        "gambling",
+        "entertainment",
+        "data",
+        "sportsbook",
+        "hollywood",
+        "economy",
+        "facts",
+        "sports",
+        "business"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "05_the-kiosk-ate-everyones-points.json": {
+      "subreddit": "TalesFromTheCustomer",
+      "slug": "the-kiosk-ate-everyones-points",
+      "title": "The Kiosk Ate My Points. I Built A Folder.",
+      "script": "Our neighborhood pizza chain made us redeem rewards only through a kiosk that glitched constantly, and support always blamed user error whenever it ate someone's points. Mine vanished the week I hit a free pizza. Instead of arguing at the counter, I started screenshotting every glitch, mine and four strangers' who hit the same error that same week. I built a shared folder, found the chain's own consumer complaints email buried in their privacy policy, and sent corporate a timeline with timestamps. Three weeks later the chain announced a loyalty audit, quietly restored six months of missing points to every account that had filed a ticket, and fired the vendor running the kiosks. I got my free pizza. It arrived a little cold, which felt about right. Forty-two strangers got theirs too, and none of them ever knew who started the folder.",
+      "hashtags": [
+        "talesfromthecustomer",
+        "customerservice",
+        "pettyrevenge",
+        "corporate",
+        "consumerrights",
+        "reddit",
+        "truestory",
+        "loyaltyprogram",
+        "revenge",
+        "retail",
+        "karma",
+        "workstories"
+      ],
+      "shots": [
+        {
+          "phrase": "redeem rewards only through a kiosk",
+          "query": "restaurant kiosk screen",
+          "pin_query": "kiosk",
+          "pin_context": "self-service touchscreen restaurant ordering",
+          "news_query": "kiosk",
+          "news_angle": "The kiosk repeatedly ate customers' loyalty points, prompting the narrator to document the glitches.",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Quiosco_modernista_Gran_Canaria.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+          "media_evidence": {
+            "content_type": "image/jpeg",
+            "height": 0,
+            "provider": "wikimedia",
+            "query": "self-service touchscreen restaurant ordering",
+            "resolved_by": "entity_media",
+            "source_class": "open_or_licensed",
+            "title": "kiosk",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Quiosco_modernista_Gran_Canaria.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+            "verified_at": "2026-10-01T16:41:32Z",
+            "width": 0
+          }
+        },
+        {
+          "phrase": "blamed user error",
+          "query": "frustrated customer service call"
+        },
+        {
+          "phrase": "Mine vanished the week I hit a free pizza",
+          "query": "pizza box counter"
+        },
+        {
+          "phrase": "started screenshotting every glitch",
+          "query": "phone screenshot glitch error"
+        },
+        {
+          "phrase": "I built a shared folder",
+          "query": "shared folder documents desk"
+        },
+        {
+          "phrase": "sent corporate a timeline with timestamps",
+          "query": "email inbox laptop"
+        },
+        {
+          "phrase": "the chain announced a loyalty audit",
+          "query": "corporate office meeting"
+        },
+        {
+          "phrase": "fired the vendor running the kiosks",
+          "query": "technician removing kiosk"
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "blamed user error",
+          "text": "USER ERROR?",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "I built a shared folder",
+          "text": "RECEIPTS",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "restored six months of missing points",
+          "text": "AUDITED",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "fired the vendor running the kiosks",
+          "text": "VENDOR FIRED",
+          "color": "#ff3030"
+        }
+      ],
+      "music_vibe": "hiphop",
+      "bottom_theme": "auto"
+    },
+    "06_she-wrote-the-forfeit-rule-herself.json": {
+      "subreddit": "entitledparents",
+      "slug": "she-wrote-the-forfeit-rule-herself",
+      "title": "She Wrote The Forfeit Rule. It Disqualified Her Own Kid.",
+      "script": "A team mom on our rec soccer league decided her son's team should never have to forfeit for a scheduling conflict, only the other teams should. She cornered me, the volunteer scheduler, at pickup and insisted I add a clause to the league bylaws letting any coach formally challenge a forfeit within 48 hours for irregular scheduling influence, then copied the league president to make sure I complied. Fine. I added her clause exactly as dictated. Her son's team hit a bye-week conflict two rounds later. The opposing coach, who had been copied on her own email the whole time, filed the exact challenge she had demanded I write into the rules. The league upheld it. Nobody even had to raise their voice. Her son's team was disqualified from the tournament on the rule she wrote herself, and she spent the banquet explaining to twelve nine year olds why mom's rule beat them.",
+      "hashtags": [
+        "entitledparents",
+        "maliciouscompliance",
+        "youthsports",
+        "soccer",
+        "karma",
+        "reddit",
+        "truestory",
+        "parenting",
+        "revenge",
+        "volunteer",
+        "sportsparents",
+        "pettyrevenge"
+      ],
+      "shots": [
+        {
+          "phrase": "team mom on our rec soccer league",
+          "query": "youth soccer field parents"
+        },
+        {
+          "phrase": "cornered me, the volunteer scheduler, at pickup",
+          "query": "parent confronting volunteer"
+        },
+        {
+          "phrase": "add a clause to the league bylaws",
+          "query": "paperwork clipboard rules"
+        },
+        {
+          "phrase": "copied the league president",
+          "query": "email cc inbox"
+        },
+        {
+          "phrase": "I added her clause exactly as dictated",
+          "query": "typing laptop email"
+        },
+        {
+          "phrase": "Her son's team hit a bye-week conflict",
+          "query": "soccer schedule calendar"
+        },
+        {
+          "phrase": "filed the exact challenge",
+          "query": "official filing paperwork"
+        },
+        {
+          "phrase": "disqualified from the tournament",
+          "query": "youth soccer trophy tournament"
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "formally challenge a forfeit",
+          "text": "HER OWN RULE",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "filed the exact challenge",
+          "text": "CHALLENGE FILED",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "The league upheld it",
+          "text": "UPHELD",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "disqualified from the tournament",
+          "text": "DISQUALIFIED",
+          "color": "#ff3030"
+        }
+      ],
+      "music_vibe": "hiphop",
+      "bottom_theme": "auto"
+    }
+  }
+}
