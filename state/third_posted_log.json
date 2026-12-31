@@ -31759,6 +31759,43 @@
         "end": 12.17
       },
       "director_cut": true
+    },
+    "rejected-carefulinspiringechidnadududu-rkyfitfpsqlacip_": {
+      "source_url": "https://www.twitch.tv/joe_bartolozzi/clip/CarefulInspiringEchidnaDuDudu-rKyFiTfpSQlACIP_",
+      "streamer": "joe_bartolozzi",
+      "title": "eeeeeee",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.25 < 0.35 (desk chatter, unclear open-mouth reactio)",
+      "ts": "2026-12-31T00:30:25.482190+00:00"
+    },
+    "rejected-courageousracymomkeepo-ibxj5my_7thvfzxz": {
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/CourageousRacyMomKeepo-iBXj5my_7tHvFZxz",
+      "streamer": "stableronaldo",
+      "title": "Stable Ronaldo Rages At Outlaw When The Camera Won't Show Him",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Sharp picture is a thin 16:9 strip, about a third of the canvas height instead of about three quarters, so the clip look; vision: No person is visible in 5 of 12 frames (0.9s-6.6s and 10.4s). The opening is a near-blank white room, which weakens the ; vision: At 10.4s the added caption 'ME,'",
+      "ts": "2026-12-31T00:33:19.755116+00:00"
+    },
+    "rejected-yawningproductivewallabycopythis-jmhgid1e0b2jqvou": {
+      "source_url": "https://www.twitch.tv/caseoh_/clip/YawningProductiveWallabyCopyThis-jmhGID1E0B2JQvOu",
+      "streamer": "caseoh_",
+      "title": "CaseOh Panics After The Woman Doesn't Step On The Elevator \ud83d\ude2d",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not the roughly t; vision: CaseOh's facecam is tiny in the top-left corner, so the panic and reaction in the title can't be read on a phone; vision: The woman and the elevator action are sm",
+      "ts": "2026-12-31T00:38:33.333018+00:00"
+    },
+    "clip-20261231-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/vinesauce/clip/WimpyVastHippoPrimeMe-H4itXwVX3CM8rEyW",
+      "story_key": null,
+      "streamer": "vinesauce",
+      "title": "Vinesauce Gets Hit With Karma Mid-Stream",
+      "kind": "twitch_clip",
+      "ts": "2026-12-31T00:40:31.249673+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
