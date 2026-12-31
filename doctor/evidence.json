@@ -7,6 +7,12 @@
     "ok": false,
     "alarms": [
       {
+        "code": "chatgpt_task_failed_doctor",
+        "severity": "critical",
+        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261230 (the doctor is a daily read).",
+        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261230.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
+      },
+      {
         "code": "short_slate_third",
         "severity": "warning",
         "detail": "third: 5/6 posted for 20261230.",
@@ -4399,8 +4405,8 @@
     }
   },
   "recent_commits": [
-    "f0a62a8f 2026-12-31 claim: mailbox verdicts 2026-12-31T04:48Z [skip ci]",
-    "076a0d31 2026-12-31 claim: mailbox verdicts 2026-12-31T03:48Z [skip ci]"
+    "309d5e20 2026-12-31 claim: mailbox verdicts 2026-12-31T12:48Z [skip ci]",
+    "4af5e3c6 2026-12-31 deadman: repaired 2026-12-31 [skip ci]"
   ],
   "channel_performance": {
     "trending": {
@@ -4493,31 +4499,31 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 171,
+      "videos": 170,
       "top_by_vph": [
         {
           "title": "Lacy Stream Blame Game: \"I Didn't Touch It\" After It Cracks \ud83d\ude2d",
-          "vph": 1.83,
-          "views": 35
+          "vph": 2.02,
+          "views": 61
         },
         {
           "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-          "vph": 1.13,
+          "vph": 1.07,
           "views": 245
         },
         {
           "title": "Vedal's Neuro And Evil Play Their First Live Concert At The Vermont Ho",
-          "vph": 0.93,
-          "views": 132
+          "vph": 0.89,
+          "views": 137
         },
         {
           "title": "IShowSpeed Plays The GTA 6 Ending As The Cops Close In",
-          "vph": 0.81,
+          "vph": 0.71,
           "views": 65
         },
         {
           "title": "ExtraEmily Got Banned For SpongeBob Autoplaying While She Slept",
-          "vph": 0.78,
+          "vph": 0.63,
           "views": 37
         }
       ],
