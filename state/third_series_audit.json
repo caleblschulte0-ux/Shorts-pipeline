@@ -10,7 +10,7 @@
       "median_vph": 0.01
     },
     "extended": {
-      "n": 12,
+      "n": 13,
       "median_vph": 0.0
     },
     "rage": {
@@ -39,12 +39,12 @@
     },
     "clutch": {
       "n": 2,
-      "median_vph": 0.09
+      "median_vph": 0.095
     }
   },
   "excluded": {
     "story": {
-      "n": 5,
+      "n": 6,
       "median_vph": 0.0
     },
     "unknown": {
