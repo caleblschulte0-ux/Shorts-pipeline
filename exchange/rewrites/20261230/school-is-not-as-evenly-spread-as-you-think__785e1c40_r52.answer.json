@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r52",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-31T12:14:53Z",
+  "title": "School enrollment changed from preschool to college, but youth literacy tells us what seats cannot",
+  "hook": "A school desk counts enrollment. It doesn’t prove the child can read.",
+  "closing": "Count seats for access, then check literacy to see what young people can do.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "primary school pupils",
+      "say": "Primary school reached about 781 million pupils. That puts the scale of getting children into classrooms in view."
+    },
+    {
+      "topic": "secondary school pupils",
+      "say": "India counted about 133 million secondary pupils. The need for school seats doesn’t stop at the end of primary."
+    },
+    {
+      "topic": "tertiary school enrollment",
+      "say": "Gross tertiary enrollment reached 43.6 percent. Even after secondary school, more students were continuing into further study."
+    },
+    {
+      "topic": "youth literacy",
+      "say": "Youth literacy reached 93.1 percent. Unlike an enrollment count, this measures whether young people can actually read and write."
+    },
+    {
+      "topic": "preprimary school enrollment",
+      "say": "Gross preprimary enrollment reached 60.9 percent. That is another access measure, this time before children even reach primary school."
+    }
+  ]
+}
