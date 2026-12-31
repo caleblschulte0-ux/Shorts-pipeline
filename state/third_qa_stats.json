@@ -3,253 +3,6 @@
     {
       "date": "20261226",
       "dry_run": false,
-      "ts": "2026-12-26T19:48:54+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 15,
-        "opening_steer": true,
-        "retention_scope": true,
-        "videos": 173,
-        "with_retention": 105,
-        "with_curve": 8,
-        "fetched_at": "2026-12-26T16:51:57.918739+00:00"
-      },
-      "brain": {
-        "ok": 24,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:tpain": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "kick:adinross": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261226-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261226-2",
-          "ok": false,
-          "render_level": "full",
-          "self_healed": true,
-          "error": "RuntimeError: qa_rejected: vision: Framing failed: the sharp picture is an uncropped landscape strip filling only about a third of the canvas, not about th; vision: Much of the strip is dead dark Discord/desktop space on both s",
-          "judges": {
-            "banger": {
-              "score": 0.55,
-              "why": "searched name, vague title",
-              "blind": false
-            },
-            "content": {
-              "score": 0.5,
-              "why": "Weird AI gift, lengthy rant",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Jynxzi Tells Doom His AI Slop Of Him Will Only Get A Server Ban \ud83d\udc80"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.7,
-              "problems": [
-                "Framing failed: the sharp picture is an uncropped landscape strip filling only about a third of the canvas, not about th",
-                "Much of the strip is dead dark Discord/desktop space on both sides of the central image",
-                "Streamer's reaction, the main action, is confined to a small corner webcam that is hard to read on a phone",
-                "A tighter crop or a stacked layout (facecam plus the AI image) would fix it; captions, hook line and faces are otherwise"
-              ]
-            },
-            "first_render": {
-              "reframe": "cameras",
-              "layout": "cameras",
-              "problems": [
-                "frozen video at 1.6s",
-                "render_qa: freeze: 7.1s of frozen frames (>= 2s) \u2014 stalled render or dead source",
-                "vision: Windows taskbar (search bar and app icons) is visible along the bottom in 11 of 12 frames, so it reads as a raw screen c",
-                "vision: The picture looks like one still image for the whole 27s: no visible motion, streamer or reaction until a slight zoom at",
-                "vision: The footage is very dim and murky, especially the face and box, which will be weak on a phone"
-              ]
-            }
-          },
-          "took_s": 162.1
-        },
-        {
-          "slug": "clip-20261226-3",
-          "ok": false,
-          "render_level": "full",
-          "self_healed": true,
-          "error": "RuntimeError: qa_rejected: vision: Sharp picture is a thin strip, about a third of the canvas instead of about three quarters; streamer and action are tiny; vision: Captions collide or double up with other on-screen text and be",
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.35,
-              "why": "vague bait, no clear event",
-              "blind": false
-            },
-            "content": {
-              "score": 0.52,
-              "why": "GTA 6 hook, long pause-menu lull",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Aryssa614 Can't Get Over The Jiggle Physics On Her Screen \ud83d\ude33"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.82,
-              "problems": [
-                "Sharp picture is a thin strip, about a third of the canvas instead of about three quarters; streamer and action are tiny",
-                "Captions collide or double up with other on-screen text and become garbled (3.2s, 7.0s; small stray text at 14.7s)",
-                "For roughly the first 11s the game view is a dim, smeared pause/photo screen, so the 'jiggle physics' she is reacting to"
-              ]
-            },
-            "first_render": {
-              "reframe": "cameras",
-              "layout": "cameras",
-              "problems": [
-                "vision: From about 12s to the end (12.1s, 13.4s, 14.7s), the sharp picture shrinks to a thin strip filling under a third of the ",
-                "vision: In that stretch the streamer is a tiny inset and the on-screen action is too small to read on a phone, so the payoff abo",
-                "vision: The source's small burned-in captions in the final segment are unreadable at phone size",
-                "vision: The hook and framing centre on her cleavage next to 'jiggle physics', which risks age-restriction or limited reach"
-              ]
-            }
-          },
-          "took_s": 145.3
-        },
-        {
-          "slug": "clip-20261226-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261226-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261226-6",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "vague Portuguese title, content unknown",
-              "blind": false
-            },
-            "content": {
-              "score": 0.52,
-              "why": "GTA 6 tank standoff, weak payoff",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "TvgNobrega Says This Is Gonna Be Bad: E Caos Que Vc Quer"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.8,
-              "problems": [
-                "hook line and captions sit over the middle of the gameplay view, partly covering the doorway action",
-                "some word captions read awkwardly ('WE'LL START GET', 'THIS GONNA BE')",
-                "gameplay half is dark in later frames"
-              ]
-            }
-          },
-          "took_s": 169.2
-        }
-      ]
-    },
-    {
-      "date": "20261226",
-      "dry_run": false,
       "ts": "2026-12-26T22:56:55+00:00",
       "feedback": {
         "snapshot": true,
@@ -5397,6 +5150,58 @@
         "with_retention": 108,
         "with_curve": 8,
         "fetched_at": "2026-12-31T11:33:41.366978+00:00"
+      },
+      "brain": {
+        "ok": 0,
+        "fail": 0
+      },
+      "dead_sources": {},
+      "clips": [
+        {
+          "slug": "clip-20261231-1",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261231-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261231-3",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261231-4",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261231-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261231-6",
+          "ok": true,
+          "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261231",
+      "dry_run": false,
+      "ts": "2026-12-31T18:38:42+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 15,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 170,
+        "with_retention": 108,
+        "with_curve": 8,
+        "fetched_at": "2026-12-31T16:39:29.745210+00:00"
       },
       "brain": {
         "ok": 0,
