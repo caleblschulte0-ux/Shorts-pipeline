@@ -6,20 +6,20 @@
       "median_vph": 0.01
     },
     "fail": {
-      "n": 29,
+      "n": 27,
       "median_vph": 0.01
     },
     "extended": {
       "n": 13,
       "median_vph": 0.0
     },
-    "rage": {
-      "n": 9,
-      "median_vph": 0.02
-    },
     "wholesome": {
       "n": 9,
-      "median_vph": 0.0
+      "median_vph": 0.01
+    },
+    "rage": {
+      "n": 8,
+      "median_vph": 0.02
     },
     "drama": {
       "n": 4,
@@ -27,11 +27,11 @@
     },
     "argument": {
       "n": 4,
-      "median_vph": 0.035
+      "median_vph": 0.03
     },
     "jumpscare": {
       "n": 4,
-      "median_vph": 0.0
+      "median_vph": 0.005
     },
     "win": {
       "n": 3,
@@ -39,7 +39,7 @@
     },
     "clutch": {
       "n": 2,
-      "median_vph": 0.095
+      "median_vph": 0.09
     }
   },
   "excluded": {
