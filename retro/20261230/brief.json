@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261230",
-  "generated_at": "2026-12-30T23:31:17Z",
+  "generated_at": "2026-12-31T00:31:05Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -36,7 +36,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 97.76,
+          "days": 97.8,
           "samples": 6,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -1572,10 +1572,14 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "54b9dd37",
-    "commits_since": "2026-12-29",
+    "head": "43fdde51",
+    "commits_since": "2026-12-30",
     "commit_count": 50,
     "commits": [
+      "43fdde51 sports: 2026-12-31 posted log + verdicts [skip ci]",
+      "3250bc6b claim: mailbox verdicts 2026-12-30T23:54Z [skip ci]",
+      "d0bf4003 claim: mailbox verdicts 2026-12-30T23:48Z [skip ci]",
+      "76e6c06c retro: brief + triage for 20261230 [skip ci]",
       "54b9dd37 claim: mailbox verdicts 2026-12-30T22:50Z [skip ci]",
       "a8364648 claim: mailbox verdicts 2026-12-30T21:48Z [skip ci]",
       "a076296a watchdog: chatgpt task verdicts 20261230 [skip ci]",
@@ -1611,11 +1615,7 @@
       "68ca82b7 third: analytics snapshot [skip ci]",
       "21d33450 claim: mailbox verdicts 2026-12-30T15:48Z [skip ci]",
       "12bfa733 watchdog: chatgpt task verdicts 20261230 [skip ci]",
-      "ba97a429 claim: mailbox verdicts 2026-12-30T15:06Z [skip ci]",
-      "0cc1b0c3 watchdog: chatgpt task verdicts 20261230 [skip ci]",
-      "b5c73798 claim: mailbox verdicts 2026-12-30T13:48Z [skip ci]",
-      "70ac047f deadman: repaired 2026-12-30 [skip ci]",
-      "35d91df6 watchdog: chatgpt task verdicts 20261230 [skip ci]"
+      "ba97a429 claim: mailbox verdicts 2026-12-30T15:06Z [skip ci]"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",

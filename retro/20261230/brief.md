@@ -1,6 +1,6 @@
 # Retro — 20261230
 
-generated 2026-12-30T23:31:17Z · 4 video(s) posted today
+generated 2026-12-31T00:31:05Z · 4 video(s) posted today
 
 ## trending
 
@@ -46,7 +46,7 @@ _nothing published today_
 ## Running experiments
 
 - `20260924-third-story-arm-slot-beats-mature-clip-baseline-on` — Third story-arm slot beats mature clip baseline on views-per-hour
-    - 97.76d, 6 samples, needs 28d / 25 samples · 6/25 samples — not enough videos have run under this change
+    - 97.8d, 6 samples, needs 28d / 25 samples · 6/25 samples — not enough videos have run under this change
 
 ## Bespoke pictures vs performance
 
@@ -72,6 +72,6 @@ _views-per-hour percentile vs same-age explainer videos, by style arm, videos >=
 
 ## Repo
 
-- HEAD 54b9dd37, 50 commit(s) since 2026-12-29
+- HEAD 43fdde51, 50 commit(s) since 2026-12-30
 
 Write proposals per `retro/README.md`. Nothing you write is applied automatically.
