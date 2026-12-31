@@ -31852,13 +31852,50 @@
       "ts": "2026-12-31T01:18:21.254399+00:00"
     },
     "clip-20261231-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/ishowspeed/clip/InventiveImpartialFriseePJSugar-PtOYrM4bNTF8Jlej",
-      "story_key": null,
-      "streamer": "ishowspeed",
+      "url": "https://youtube.com/shorts/QERTm4aDd04",
       "title": "IShowSpeed Gets Told A GTA 6 Character Looks Like Him \ud83d\ude2d",
       "kind": "twitch_clip",
-      "ts": "2026-12-31T01:35:54.361835+00:00",
+      "ts": "2026-12-31T01:36:05.423547+00:00",
+      "uploaded_at": "2026-12-31T01:36:05.423562+00:00",
+      "publish_at": "2026-12-31T23:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261231-ishowspeed-gets-told-a-gta-6-character-looks-lik-bb979c45",
+        "tiktok": "queued for 2026-12-31T23:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/InventiveImpartialFriseePJSugar-PtOYrM4bNTF8Jlej",
+      "streamer": "ishowspeed",
+      "series": "chaos",
+      "hook": "Chat found IShowSpeed's GTA 6 twin \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1818,
+      "banger": 0.82,
+      "cut": {
+        "start": 7.2,
+        "end": 22.1
+      },
+      "director_cut": true
+    },
+    "rejected-vibrantbetternikudonshazbotstix-_vyvug-ha0_m3cb0": {
+      "source_url": "https://www.twitch.tv/extraemily/clip/VibrantBetterNikudonShazBotstix-_vyvUG-HA0_M3cB0",
+      "streamer": "extraemily",
+      "title": "Emily meets Vicky at the club",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.25 < 0.35 (strip club, crude, age-restriction risk)",
+      "ts": "2026-12-31T01:36:58.070579+00:00"
+    },
+    "clip-20261231-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/vinesauce/clip/BelovedNiceWaterStoneLightning-JCCW04C7MLwd6obB",
+      "story_key": null,
+      "streamer": "vinesauce",
+      "title": "Vinesauce Attempts The Perfect Escape",
+      "kind": "twitch_clip",
+      "ts": "2026-12-31T01:39:20.575789+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
