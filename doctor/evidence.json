@@ -7,6 +7,12 @@
     "ok": false,
     "alarms": [
       {
+        "code": "chatgpt_task_failed_doctor",
+        "severity": "critical",
+        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261231 (the doctor is a daily read).",
+        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261231.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
+      },
+      {
         "code": "no_posts_trending",
         "severity": "critical",
         "detail": "trending: ZERO videos posted for 20261231 (registry wants 3).",
@@ -4394,8 +4400,8 @@
     }
   },
   "recent_commits": [
-    "35cdb0dc 2027-01-01 claim: mailbox verdicts 2027-01-01T04:47Z [skip ci]",
-    "f77d20d5 2027-01-01 sports: 2027-01-01 posted log + verdicts [skip ci]"
+    "b24118cd 2027-01-01 watchdog: chatgpt task verdicts 20270101 [skip ci]",
+    "465f0756 2027-01-01 claim: mailbox verdicts 2027-01-01T12:47Z [skip ci]"
   ],
   "channel_performance": {
     "trending": {
@@ -4486,32 +4492,32 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 170,
+      "videos": 169,
       "top_by_vph": [
         {
           "title": "Lacy Stream Blame Game: \"I Didn't Touch It\" After It Cracks \ud83d\ude2d",
-          "vph": 1.99,
-          "views": 86
+          "vph": 1.88,
+          "views": 102
         },
         {
           "title": "IShowSpeed Gets Told A GTA 6 Character Looks Like Him \ud83d\ude2d",
-          "vph": 1.51,
-          "views": 4
+          "vph": 1.75,
+          "views": 24
         },
         {
           "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-          "vph": 1.02,
+          "vph": 0.97,
           "views": 245
         },
         {
           "title": "Vedal's Neuro And Evil Play Their First Live Concert At The Vermont Ho",
-          "vph": 0.83,
-          "views": 138
+          "vph": 0.78,
+          "views": 139
         },
         {
           "title": "Vinesauce Gets Hit With Karma Mid-Stream",
-          "vph": 0.7,
-          "views": 5
+          "vph": 0.72,
+          "views": 13
         }
       ],
       "full_data": "state/analytics_third/latest.json"
