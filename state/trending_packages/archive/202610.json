@@ -426,5 +426,483 @@
       "music_vibe": "hiphop",
       "bottom_theme": "auto"
     }
+  },
+  "20261002": {
+    "01_solar-jobs-passed-coal-mining-jobs.json": {
+      "format": "graph_race",
+      "slug": "solar-jobs-passed-coal-mining-jobs",
+      "title": "Solar Jobs Passed Coal Mining Jobs. By A Lot.",
+      "hook": "One of these jobs barely existed in 2005.",
+      "y_label": "US energy jobs (thousands)",
+      "duration": 13,
+      "source": "US DOE U.S. Energy and Employment Report; Bureau of Labor Statistics -- solar workforce vs coal mining employment. Figures approximate as publicly reported.",
+      "years": [
+        2005,
+        2008,
+        2010,
+        2012,
+        2014,
+        2016,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Solar jobs",
+          "color": "#f5c242",
+          "icon": null,
+          "values": [
+            15,
+            40,
+            93,
+            119,
+            174,
+            374,
+            270
+          ]
+        },
+        {
+          "name": "Coal mining jobs",
+          "color": "#5a5a5a",
+          "icon": null,
+          "values": [
+            110,
+            86,
+            87,
+            90,
+            76,
+            53,
+            42
+          ]
+        }
+      ],
+      "hashtags": [
+        "solarenergy",
+        "coal",
+        "energyjobs",
+        "renewableenergy",
+        "jobs",
+        "energy",
+        "data",
+        "cleanenergy",
+        "economy",
+        "climate",
+        "facts",
+        "us"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "02_remittances-passed-foreign-aid.json": {
+      "format": "graph_race",
+      "slug": "remittances-passed-foreign-aid",
+      "title": "Money Sent Home Just Buried Foreign Aid",
+      "hook": "Immigrants quietly out-fund every government combined.",
+      "y_label": "Flows to developing countries ($ billions/year)",
+      "duration": 13,
+      "source": "World Bank / KNOMAD Migration and Development Briefs -- remittances vs official development assistance (ODA) to low- and middle-income countries. Figures approximate as publicly reported.",
+      "years": [
+        1990,
+        1995,
+        2000,
+        2005,
+        2010,
+        2015,
+        2023
+      ],
+      "series": [
+        {
+          "name": "Remittances",
+          "color": "#50c878",
+          "icon": null,
+          "values": [
+            31,
+            58,
+            85,
+            192,
+            325,
+            432,
+            656
+          ]
+        },
+        {
+          "name": "Foreign aid (ODA)",
+          "color": "#888888",
+          "icon": null,
+          "values": [
+            55,
+            59,
+            50,
+            108,
+            128,
+            135,
+            224
+          ]
+        }
+      ],
+      "hashtags": [
+        "remittances",
+        "foreignaid",
+        "worldbank",
+        "globaleconomy",
+        "migration",
+        "economics",
+        "data",
+        "development",
+        "money",
+        "finance",
+        "facts",
+        "world"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "03_jet-engines-fly-longer-between-overhauls.json": {
+      "format": "graph_race",
+      "slug": "jet-engines-fly-longer-between-overhauls",
+      "title": "Jet Engines Now Fly 20x Longer Between Overhauls",
+      "hook": "1960s jets needed a rebuild almost every year.",
+      "y_label": "Hours",
+      "duration": 13,
+      "source": "Aircraft engine manufacturer technology histories (GE Aviation, Rolls-Royce, Pratt & Whitney public data) -- time between overhauls and typical annual aircraft utilization. Figures approximate as publicly reported.",
+      "years": [
+        1960,
+        1970,
+        1980,
+        1990,
+        2000,
+        2010,
+        2023
+      ],
+      "series": [
+        {
+          "name": "Time between overhauls",
+          "color": "#4a90e2",
+          "icon": null,
+          "values": [
+            1200,
+            3000,
+            6000,
+            10000,
+            15000,
+            20000,
+            25000
+          ]
+        },
+        {
+          "name": "Aircraft flight hours per year",
+          "color": "#bdc3c7",
+          "icon": null,
+          "values": [
+            2200,
+            2600,
+            2900,
+            3200,
+            3400,
+            3600,
+            3800
+          ]
+        }
+      ],
+      "hashtags": [
+        "aviation",
+        "jetengine",
+        "aircraft",
+        "engineering",
+        "flying",
+        "aerospace",
+        "data",
+        "facts",
+        "technology",
+        "planes",
+        "didyouknow",
+        "science"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "04_ebikes-passed-electric-cars.json": {
+      "format": "graph_race",
+      "slug": "ebikes-passed-electric-cars",
+      "title": "America Bought More E-Bikes Than Electric Cars",
+      "hook": "For two years running, the bike won.",
+      "y_label": "US annual sales (thousand units)",
+      "duration": 13,
+      "source": "NPD Group retail data; US Dept. of Energy Transportation Fact of the Week; BloombergNEF -- e-bike volume vs electric + plug-in hybrid car sales. Figures approximate as publicly reported.",
+      "years": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "series": [
+        {
+          "name": "E-bikes",
+          "color": "#50c878",
+          "icon": null,
+          "values": [
+            170,
+            240,
+            290,
+            400,
+            463,
+            790,
+            1100
+          ]
+        },
+        {
+          "name": "Electric cars",
+          "color": "#4a90e2",
+          "icon": null,
+          "values": [
+            160,
+            200,
+            361,
+            330,
+            295,
+            652,
+            990
+          ]
+        }
+      ],
+      "hashtags": [
+        "ebike",
+        "electricvehicles",
+        "micromobility",
+        "ev",
+        "bikes",
+        "sustainability",
+        "data",
+        "transportation",
+        "facts",
+        "cars",
+        "didyouknow",
+        "us"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "05_reddit-laundry-room-spreadsheet.json": {
+      "subreddit": "pettyrevenge",
+      "slug": "reddit-laundry-room-spreadsheet",
+      "title": "She Hogged The Washers. I Built A Spreadsheet.",
+      "script": "Our apartment building had exactly two washers for forty units, and one neighbor kept leaving her clothes inside for hours. Management ignored every complaint. So I started logging timestamps instead: load time, cycle finish, and how long the wet clothes sat. After three weeks, the spreadsheet was airtight. I posted it anonymously in the building group chat and let the other thirty-nine tenants connect the dots. Within a week, management installed a sign-up sheet with strict thirty-minute pickup windows and a small fine. She was the first person fined, three days later, then called the rule unfair to the one person it was obviously written for. I still do laundry at midnight most weeks, but now I always get a machine. The spin cycle needed receipts.",
+      "hashtags": [
+        "pettyrevenge",
+        "apartmentliving",
+        "laundryroom",
+        "reddit",
+        "roommates",
+        "neighbors",
+        "truestory",
+        "revenge",
+        "karma",
+        "apartment",
+        "landlord",
+        "hoa"
+      ],
+      "shots": [
+        {
+          "phrase": "exactly two washers for forty units",
+          "query": "apartment laundry room",
+          "image_url": "https://drive.google.com/uc?export=download&id=1GXQPmbsD5ur3gMasMBV86yu4rhdsoUPD",
+          "media_origin": "chatgpt",
+          "media_file_id": "1GXQPmbsD5ur3gMasMBV86yu4rhdsoUPD",
+          "media_sha256": "92a503d42d1ad09d37bb315f924e1efb24f29551b57cef39ba63bcc09b2cdba8",
+          "media_bytes": 2161776
+        },
+        {
+          "phrase": "leaving her clothes inside for hours",
+          "query": "washing machine clothes pile",
+          "image_url": "https://drive.google.com/uc?export=download&id=1FLvtr42eL4AyoKPFv40UHoqiRnOefi2W",
+          "media_origin": "chatgpt",
+          "media_file_id": "1FLvtr42eL4AyoKPFv40UHoqiRnOefi2W",
+          "media_sha256": "2a253bc2a4b9962d21c5f522b2cbd628e3e3c06c17aa7234b1fcfd340c222394",
+          "media_bytes": 2359063
+        },
+        {
+          "phrase": "Management ignored every complaint",
+          "query": "apartment office front desk",
+          "image_url": "https://drive.google.com/uc?export=download&id=10qUNxjISUh0kDaCza1Ra6DRTAZeAF5xt",
+          "media_origin": "chatgpt",
+          "media_file_id": "10qUNxjISUh0kDaCza1Ra6DRTAZeAF5xt",
+          "media_sha256": "4ea862366d70ed83844aaf1a4c6d4899812b2b9528f826a16bf8732943bdf1ab",
+          "media_bytes": 1701526
+        },
+        {
+          "phrase": "I started logging timestamps instead",
+          "query": "notebook spreadsheet laptop",
+          "image_url": "https://drive.google.com/uc?export=download&id=13B9VhxenRJxmY-Gamx26f0GUWAW1kKIN",
+          "media_origin": "chatgpt",
+          "media_file_id": "13B9VhxenRJxmY-Gamx26f0GUWAW1kKIN",
+          "media_sha256": "3668d704c4bc10fab0c1e6f79438d4efb6ea8a2b2f364e082ba6d9dcb04bee42",
+          "media_bytes": 1353542
+        },
+        {
+          "phrase": "posted it anonymously in the building group chat",
+          "query": "phone group chat messages",
+          "image_url": "https://drive.google.com/uc?export=download&id=1x5HxkupgC7WbwHE8u5Cmy2vTTL4OXurq",
+          "media_origin": "chatgpt",
+          "media_file_id": "1x5HxkupgC7WbwHE8u5Cmy2vTTL4OXurq",
+          "media_sha256": "e9630253f4a7c3eb6aaf675ae6c667c5b97ad0d05382f6187cbd9df8f02b50ce",
+          "media_bytes": 1603869
+        },
+        {
+          "phrase": "installed a sign-up sheet with strict thirty-minute pickup windows",
+          "query": "clipboard sign-up sheet wall",
+          "image_url": "https://drive.google.com/uc?export=download&id=1D1_LomJvnRwUUPPEUcNIGK4G0V7SSV4W",
+          "media_origin": "chatgpt",
+          "media_file_id": "1D1_LomJvnRwUUPPEUcNIGK4G0V7SSV4W",
+          "media_sha256": "00e8b266547c910006294099e1785c7dd769c140be1e440ad203f6b3aa06733a",
+          "media_bytes": 2275358
+        },
+        {
+          "phrase": "She was the first person fined",
+          "query": "past due notice envelope",
+          "image_url": "https://drive.google.com/uc?export=download&id=1-WF2YOz4-s4sLQf7dQgj1NWBW7qzcOw2",
+          "media_origin": "chatgpt",
+          "media_file_id": "1-WF2YOz4-s4sLQf7dQgj1NWBW7qzcOw2",
+          "media_sha256": "bf11760397283ddb2549a5bb39de2392288e3f0212f91c4900e057ffb90f6a4f",
+          "media_bytes": 2256720
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "Management ignored every complaint",
+          "text": "IGNORED",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "I started logging timestamps instead",
+          "text": "RECEIPTS",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "a sign-up sheet with strict thirty-minute pickup windows",
+          "text": "NEW RULES",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "She was the first person fined",
+          "text": "FINED FIRST",
+          "color": "#ff3030"
+        }
+      ],
+      "music_vibe": "hiphop",
+      "bottom_theme": "auto",
+      "punched_up": true
+    },
+    "06_reddit-freelance-license-revoked.json": {
+      "subreddit": "ProRevenge",
+      "slug": "reddit-freelance-license-revoked",
+      "title": "He Ghosted My Invoice. The License Didn't Care.",
+      "script": "I designed a full brand package for a startup founder who ghosted on the final invoice, then used my logo for two months while calling the work incomplete. My contract had one clause he missed: unpaid work reverts to a revocable license, and nonpayment past thirty days triggers automatic revocation. I sent one email confirming the lapse, then filed infringement reports directly with his web host and payment processor, attaching timestamped proof. His site went dark within a week, while he was running paid ads for a product launch teased for a month. He paid the full invoice plus a reinstatement fee for my written release\u2014more than double what he owed. No apology, just a wire transfer and a new logo order from someone with better sense. The contract did excellent follow-up.",
+      "hashtags": [
+        "prorevenge",
+        "freelance",
+        "contractwork",
+        "reddit",
+        "smallbusiness",
+        "design",
+        "truestory",
+        "revenge",
+        "karma",
+        "invoice",
+        "clientsfromhell",
+        "branding"
+      ],
+      "shots": [
+        {
+          "phrase": "designed a full brand package for a startup founder",
+          "query": "graphic designer laptop logo",
+          "image_url": "https://drive.google.com/uc?export=download&id=1qDHQnUDL92Ybl_wQsOsbzmRHKu9rH5mx",
+          "media_origin": "chatgpt",
+          "media_file_id": "1qDHQnUDL92Ybl_wQsOsbzmRHKu9rH5mx",
+          "media_sha256": "fa53ed2dbd2dccbcc05266e4b4dccbe8e2a5fdf658a1837cbd12ad44720fa787",
+          "media_bytes": 1805991
+        },
+        {
+          "phrase": "ghosted on the final invoice",
+          "query": "unpaid invoice phone",
+          "image_url": "https://drive.google.com/uc?export=download&id=1wByCPOaktitXkfpplXHRY-5LHr6H834x",
+          "media_origin": "chatgpt",
+          "media_file_id": "1wByCPOaktitXkfpplXHRY-5LHr6H834x",
+          "media_sha256": "fe49fa5f3068586ba21e61ef35f18649fc169e83416106416c505a7bbff9b324",
+          "media_bytes": 1766168
+        },
+        {
+          "phrase": "unpaid work reverts to a revocable license",
+          "query": "contract signature pen",
+          "image_url": "https://drive.google.com/uc?export=download&id=1UmTJXAxdggh-7pIzsVhsUD3TT0nQRP_O",
+          "media_origin": "chatgpt",
+          "media_file_id": "1UmTJXAxdggh-7pIzsVhsUD3TT0nQRP_O",
+          "media_sha256": "af35c01db24f7affece6ea5143ce1fff3371cb148548e3d8c10a2bf7be4fe2bd",
+          "media_bytes": 1994217
+        },
+        {
+          "phrase": "filed infringement reports directly with his web host",
+          "query": "email inbox laptop desk",
+          "image_url": "https://drive.google.com/uc?export=download&id=1O7SMyqhbW1y8t-UdaqKU7nI0Mv4f6Kvi",
+          "media_origin": "chatgpt",
+          "media_file_id": "1O7SMyqhbW1y8t-UdaqKU7nI0Mv4f6Kvi",
+          "media_sha256": "d90396adc1d9372b75b9872d5f11e8244b0d641cbfdd2d69d0b71d96d4146e00",
+          "media_bytes": 1820446
+        },
+        {
+          "phrase": "His site went dark within a week",
+          "query": "website error page screen",
+          "image_url": "https://drive.google.com/uc?export=download&id=1irL0cKNsJZx-xMtQ0PKtq31dxloJFcC0",
+          "media_origin": "chatgpt",
+          "media_file_id": "1irL0cKNsJZx-xMtQ0PKtq31dxloJFcC0",
+          "media_sha256": "c9cdd1a9ead07cbfa0e438d123d7b3e764dbc2e8736130934c0d8ff129dd4a26",
+          "media_bytes": 1469562
+        },
+        {
+          "phrase": "running paid ads for a product launch",
+          "query": "startup office launch screen",
+          "image_url": "https://drive.google.com/uc?export=download&id=177gCEsXQdET5sLLXkSZDBDR35C0kmwyr",
+          "media_origin": "chatgpt",
+          "media_file_id": "177gCEsXQdET5sLLXkSZDBDR35C0kmwyr",
+          "media_sha256": "095f2e0521ba766acf8a9171ea86a1e46e111fb684d59b307fac3d6bcca989fe",
+          "media_bytes": 1651913
+        },
+        {
+          "phrase": "He paid the full invoice plus a reinstatement fee",
+          "query": "bank transfer confirmation phone",
+          "image_url": "https://drive.google.com/uc?export=download&id=17FiHJzGBcTdg1pCY2yHzj1cjdSHuw-Pq",
+          "media_origin": "chatgpt",
+          "media_file_id": "17FiHJzGBcTdg1pCY2yHzj1cjdSHuw-Pq",
+          "media_sha256": "dba461f98a8244cbe8cedb89c4be7c617a07fe4f4a4d3d2c755c30d2482f9a98",
+          "media_bytes": 1866912
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "ghosted on the final invoice",
+          "text": "GHOSTED",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "unpaid work reverts to a revocable license",
+          "text": "LICENSE VOID",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "His site went dark within a week",
+          "text": "SITE DOWN",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "He paid the full invoice plus a reinstatement fee",
+          "text": "PAID DOUBLE",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "hiphop",
+      "bottom_theme": "auto",
+      "punched_up": true
+    }
   }
 }
