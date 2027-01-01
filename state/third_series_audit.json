@@ -6,7 +6,7 @@
       "median_vph": 0.01
     },
     "fail": {
-      "n": 26,
+      "n": 25,
       "median_vph": 0.01
     },
     "extended": {
@@ -39,7 +39,7 @@
     },
     "clutch": {
       "n": 2,
-      "median_vph": 0.085
+      "median_vph": 0.08
     }
   },
   "excluded": {

@@ -3,7 +3,7 @@
 | series | n | median VPH |
 |---|---|---|
 | chaos | 72 | 0.01 |
-| fail | 26 | 0.01 |
+| fail | 25 | 0.01 |
 | extended | 13 | 0.0 |
 | wholesome | 10 | 0.01 |
 | rage | 8 | 0.015 |
@@ -11,7 +11,7 @@
 | jumpscare | 4 | 0.0 |
 | win | 3 | 0.02 |
 | argument | 3 | 0.03 |
-| clutch | 2 | 0.085 |
+| clutch | 2 | 0.08 |
 
 Excluded from the content-mix comparison (unclassified / non-series structure):
 
