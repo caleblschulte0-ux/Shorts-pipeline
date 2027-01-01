@@ -1,0 +1,18 @@
+{
+ "bundle_id": "50af14472a8cd21595531412a8c5ee0bc217507066265bfa18e4507839af6a3b",
+ "bundle_path": "exchange/bundles/20270101/bundle.json",
+ "bundle_present": true,
+ "checked_at": "2027-01-01T10:15:58+00:00",
+ "date": "20270101",
+ "deadline_central": 5,
+ "deadline_passed": false,
+ "done_present": false,
+ "has_contract": false,
+ "headline": "bundle present for 20270101 (0 media request(s))",
+ "n_requests": 0,
+ "ok": true,
+ "schema": "phase-a-readiness/v1",
+ "status": "ready",
+ "takeover_claimed_at": "",
+ "takeover_present": false
+}
