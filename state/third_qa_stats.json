@@ -3,260 +3,6 @@
     {
       "date": "20261227",
       "dry_run": false,
-      "ts": "2026-12-27T20:04:03+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 15,
-        "opening_steer": true,
-        "retention_scope": true,
-        "videos": 172,
-        "with_retention": 107,
-        "with_curve": 8,
-        "fetched_at": "2026-12-27T17:22:50.332369+00:00"
-      },
-      "brain": {
-        "ok": 16,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:tpain": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:disguisedtoast": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "kick:adinross": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:alinity": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261227-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261227-2",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.55,
-              "why": "visible game glitch, unknown streamer",
-              "blind": false
-            },
-            "content": {
-              "score": 0.55,
-              "why": "GTA 6 truck flips, unknown streamer",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "TvgNobrega's Car Turns Into a Ball \ud83d\ude02"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.7,
-              "problems": [
-                "Hook line sits over the top of the tipped mixer truck at about 17-21s, partly covering the payoff, though the truck stay",
-                "Hook says 'car turned into a ball', but the sampled frames only show a cement mixer truck tipping over, so the claim may",
-                "Facecam looks much the same in most sampled frames, with little visible reaction to the crash"
-              ]
-            }
-          },
-          "took_s": 251.6
-        },
-        {
-          "slug": "clip-20261227-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261227-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261227-5",
-          "ok": true,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 141,
-                "refused_shown": 14,
-                "scouted": [
-                  {
-                    "premise": "Kai Cenat calls out Reggie's account of a late-night call, demands proof for what he is accused of, then threatens to su",
-                    "shape": "one_stream",
-                    "n": 6
-                  },
-                  {
-                    "premise": "IShowSpeed reaches the GTA 6 ending with the cops closing in, and then tminnzy's ending leaves them in disbelief too.",
-                    "shape": "multi_streamer",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Fuslie reaches 16K, and weeks later reacts as Ludwig gets there too.",
-                    "shape": "multi_streamer",
-                    "n": 3
-                  },
-                  {
-                    "premise": "CaseOh gets the fastest car in the game for a timed drive to find out what is happening with the wife in the story, and ",
-                    "shape": "one_stream",
-                    "n": 2
-                  },
-                  {
-                    "premise": "In a GTA roleplay, a huge bill pushed by the orange-suited gang leaves Vanilla more and more baffled until Vanilla scold",
-                    "shape": "one_stream",
-                    "n": 3
-                  }
-                ],
-                "vod_arcs": 305,
-                "moments": 40,
-                "candidates": 498,
-                "pool": 2792,
-                "pool_with_vod": 1947,
-                "arc_sizes": [
-                  2,
-                  6,
-                  3,
-                  3,
-                  2,
-                  2,
-                  4,
-                  2,
-                  2,
-                  5
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "scout:ohnepixel",
-                  "outcome": "already_refused",
-                  "why": "2026-12-22: the approved edit, rendered: rendered 21s, outside the 25-90s story band"
-                }
-              ]
-            }
-          },
-          "took_s": 1090.3
-        },
-        {
-          "slug": "clip-20261227-6",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.55,
-              "why": "flirty hook, known name, vague",
-              "blind": false
-            },
-            "content": {
-              "score": 0.52,
-              "why": "GTA 6 towel joke, little happens",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Fuslie Gets Asked For A Drop The Towel Button \ud83d\ude33"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.86,
-              "problems": [
-                "Minor: around 20.7s the game character is mostly out of frame, with only the head at the lower left",
-                "Minor: the hook line sits over in-game button prompts around 6.9-10.9s"
-              ]
-            }
-          },
-          "took_s": 236.5
-        }
-      ]
-    },
-    {
-      "date": "20261227",
-      "dry_run": false,
       "ts": "2026-12-27T20:07:33+00:00",
       "feedback": {
         "snapshot": true,
@@ -5460,6 +5206,285 @@
           "slug": "clip-20270101-6",
           "ok": false,
           "skipped": "next wave"
+        }
+      ]
+    },
+    {
+      "date": "20270101",
+      "dry_run": false,
+      "ts": "2027-01-01T19:56:50+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 14,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 168,
+        "with_retention": 108,
+        "with_curve": 7,
+        "fetched_at": "2027-01-01T18:51:21.430879+00:00"
+      },
+      "brain": {
+        "ok": 23,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:moistcr1tikal": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:tpain": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:deshaefrost": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:brucedropemoff": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:qtcinderella": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:dougdoug": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:forsen": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:shylily": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:kyedae": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:tenz": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:valkyrae": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:disguisedtoast": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:alinity": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20270101-1",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: audio dead for 3.9s at 7.9s",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "Vague title, unknown moment",
+              "blind": false
+            },
+            "content": {
+              "score": 0.35,
+              "why": "White room pacing, no clear payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Stable Ronaldo Starts Tweaking Out \ud83d\ude2d"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": [
+                "audio dead for 3.9s at 7.9s"
+              ]
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.6,
+              "problems": [
+                "Sharp picture is a full-width strip filling only about a third of the canvas, well short of the ~three-quarters target, ",
+                "Source chat and timer text are unreadably small on a phone"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "audio dead for 3.9s at 7.9s",
+                "vision: The person is missing or cut off at the edge in most frames: about 0.9s, 2.8s, 8.4s and 14.0s-21.4s show mostly blank wh",
+                "vision: The crop does not follow the action; he is clearly framed only around 10.2s, and partly at 4.7s, 6.5s and 12.1s",
+                "vision: The promised 'tweaking' can't be seen, so the hook has no visible payoff",
+                "vision: Stream chat is cut off at the right edge, and a partial '450' graphic is clipped in the bottom-right corner"
+              ]
+            }
+          },
+          "took_s": 199.4
+        },
+        {
+          "slug": "clip-20270101-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20270101-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20270101-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20270101-5",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (Posing at camera, nothing happens)",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, content unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.3,
+              "why": "Posing at camera, nothing happens",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 31.1
+        },
+        {
+          "slug": "clip-20270101-6",
+          "ok": true,
+          "render_level": "full",
+          "layout": "wide",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, content unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.36,
+              "why": "routine pickup call, little payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Lacy Prank Calls A Restaurant"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.85,
+              "problems": [
+                "Word captions and the hook line sit over the hand and phone, though not over the face",
+                "Caption at 21.9s renders very small, possibly mid pop-in animation",
+                "Face is slightly clipped at the right edge around 6.4s and 14.1s"
+              ]
+            }
+          },
+          "took_s": 194.3
         }
       ]
     }

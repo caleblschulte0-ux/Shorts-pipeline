@@ -32191,14 +32191,32 @@
       "ts": "2027-01-01T19:53:35.965594+00:00"
     },
     "clip-20270101-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/lacy/clip/TrappedAmusedGullShadyLulu-RSJ8ebr1Sp_ku4y3",
-      "story_key": null,
-      "streamer": "lacy",
+      "url": "https://youtube.com/shorts/MWi9K_oLzQk",
       "title": "Lacy Prank Calls A Restaurant",
       "kind": "twitch_clip",
-      "ts": "2027-01-01T19:56:36.912026+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2027-01-01T19:56:50.297103+00:00",
+      "uploaded_at": "2027-01-01T19:56:50.297119+00:00",
+      "publish_at": "2027-01-02T02:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20270101-lacy-prank-calls-a-restaurant-758840be",
+        "tiktok": "queued for 2027-01-02T02:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/lacy/clip/TrappedAmusedGullShadyLulu-RSJ8ebr1Sp_ku4y3",
+      "streamer": "lacy",
+      "series": "chaos",
+      "hook": "Lacy goes on a prank call",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2061,
+      "banger": 0.5,
+      "cut": {
+        "start": 6.2,
+        "end": 36.5
+      },
+      "director_cut": true
     }
   }
 }
