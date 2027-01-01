@@ -1,0 +1,133 @@
+{
+  "schema": "chatgpt-production-blocker/v1",
+  "date": "20270101",
+  "checked_at": "2027-01-01T12:19:40Z",
+  "bundle": {
+    "identity": "50af14472a8cd21595531412a8c5ee0bc217507066265bfa18e4507839af6a3b",
+    "registry_revision": 11,
+    "source_commit": "64df22e7f8b4767e97372e9bec012f9f1c5974c2"
+  },
+  "status": "blocked",
+  "failed_step": "Verify accepted uploads against the frozen channel slate",
+  "day_closed": false,
+  "channels": {
+    "explainer": {
+      "required": 0,
+      "accepted": 0,
+      "remaining_uploads": 0,
+      "edits_applied": 6
+    },
+    "third": {
+      "format": "clip",
+      "required": 6,
+      "accepted": 3,
+      "public_verified": 0,
+      "remaining_uploads": 3,
+      "accepted_scheduled": [
+        {
+          "slot": "clip-20270101-2",
+          "url": "https://youtube.com/shorts/WcIrf--WbwY",
+          "publish_at": "2027-01-01T18:30:00Z"
+        },
+        {
+          "slot": "clip-20270101-3",
+          "url": "https://youtube.com/shorts/Mp03et8ssG4",
+          "publish_at": "2027-01-01T20:00:00Z"
+        },
+        {
+          "slot": "clip-20270101-4",
+          "url": "https://youtube.com/shorts/Yark3Gbj3X4",
+          "publish_at": "2027-01-01T21:30:00Z"
+        }
+      ],
+      "rejected_attempts_by_stage": {
+        "preflight": 3,
+        "content gate": 2,
+        "qa": 1
+      }
+    },
+    "trending": {
+      "format": "sports_moment",
+      "required": 3,
+      "accepted": 0,
+      "public_verified": 0,
+      "remaining_uploads": 3,
+      "observed": "sports_report.json: dry_run=false, pool=0, slots=[], already_posted=0; no matching upload URL in state/posted_log.json"
+    }
+  },
+  "media": {
+    "requested": 0,
+    "pending": 0
+  },
+  "mailbox": {
+    "open_index_counts": {
+      "reviews": 0,
+      "ask_keys": 56,
+      "rewrites": 73
+    },
+    "round_1": {
+      "reviews": 0,
+      "new_ask_answers": 0,
+      "existing_ask_answers_reused": 20,
+      "ask_over_cap": 36,
+      "new_rewrite_answers": 10,
+      "rewrite_over_cap": 63
+    },
+    "round_2": {
+      "reviews": 0,
+      "new_ask_answers": 0,
+      "existing_ask_answers_reused": 20,
+      "ask_over_cap": 36,
+      "new_rewrite_answers": 1,
+      "existing_rewrite_answers_reused": 9,
+      "rewrite_over_cap": 63
+    },
+    "claim_runs": [
+      {
+        "id": 53137183936,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53137203437,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 53137492982,
+        "status": "pending",
+        "conclusion": null
+      }
+    ],
+    "observed_rejection": "2027-01-01T12:19:07.0070743Z [rewrites] REJECT school-is-not-as-evenly-spread-as-you-think: still held by the gate: thesis: seg4 ('preprimary school enrollment') does not continue the story of the headline ('School enrollment fills desks from preschool to college, but literacy counts what lasts') — brain: It jumps back to pre‑primary after discussing youth literacy and does not logically follow the previous beat.",
+    "claim_note": "Refiling was answered through its new answer path; pending claim runs are not validation."
+  },
+  "commits": {
+    "started": "cd3a126de60385e3e0d15414804e8cc316c19bb7",
+    "answers": [
+      "d26cbd3380524a8e5ce2fff03faf37e90d4a990b",
+      "d56a7d209217edb95822b6d34923d6c78b8d23a0",
+      "9842da0403aa68c1e3ffe2ebef3a3c193410c8d0",
+      "562d44526d4b12652b09cefe7ae607835ba19646",
+      "226f7254e2fba290bb417d8316c5274b785cbbfa",
+      "8f2ae0976835bc91368e18387402e13b8010a3ad",
+      "9a53ddc5cf9686dbcc4454b66e912bca7fc54b58",
+      "62c0cc7cc7f67c0b4bb63421dd36a45f3ac358b6",
+      "bc3daa9f30f53789d63140126a07e758e3f8f48e",
+      "405debfb3d2b6cafda7a46f9eb7e2d33a96fde3d",
+      "762f97449fc842e17c8833389166a8065dcfc17e"
+    ],
+    "response": "cc023763f4ba07ea909a0295a736bdcd04e1ae32",
+    "done": "c38d669180187a046c6fe7baf67e902a3c748e5d"
+  },
+  "attempts": [
+    "Read and validated the frozen bundle and read back response before separate DONE.",
+    "Phase B succeeded; it applied six Explainer edits, but this does not verify uploads.",
+    "Read all three mailbox indexes in order in both rounds, inspected claim workflow logs, and answered the new rewrite request.",
+    "Checked channel posted logs and the sports report for matching accepted URLs."
+  ],
+  "notes": [
+    "No workflow, gate, configuration or state was modified. No failed worker was rerun unchanged.",
+    "Three accepted Third uploads are scheduled after the check time and do not establish public publication."
+  ]
+}
