@@ -1,38 +1,27 @@
 {
   "schema": "shorts-doctor-evidence/v1",
-  "date": "20261231",
-  "judged_date": "20261230",
+  "date": "20270101",
+  "judged_date": "20261231",
   "alarm": {
-    "date": "20261230",
+    "date": "20261231",
     "ok": false,
     "alarms": [
       {
-        "code": "chatgpt_task_failed_doctor",
-        "severity": "critical",
-        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261230 (the doctor is a daily read).",
-        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261230.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
-      },
-      {
-        "code": "short_slate_third",
-        "severity": "warning",
-        "detail": "third: 5/6 posted for 20261230.",
-        "fix": "Some slots failed or were skipped. The per-video reason is in that day's run log."
-      },
-      {
         "code": "no_posts_trending",
         "severity": "critical",
-        "detail": "trending: ZERO videos posted for 20261230 (registry wants 3).",
-        "fix": "Check the trending workflow run for 20261230. A day that ships nothing has never once turned a check red \u2014 that is why this alarm exists."
+        "detail": "trending: ZERO videos posted for 20261231 (registry wants 3).",
+        "fix": "Check the trending workflow run for 20261231. A day that ships nothing has never once turned a check red \u2014 that is why this alarm exists."
       },
       {
         "code": "doctor_reviewer_silent",
         "severity": "critical",
-        "detail": "No doctor findings filed since 20260908 (113 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
+        "detail": "No doctor findings filed since 20260908 (114 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
         "fix": "An empty backlog looks identical whether every finding was ruled or nobody filed one. Check the doctor scheduled task in the ChatGPT app; it writes doctor/reports/<date>.json. The repo side is waiting and needs no changes."
       }
     ],
     "notes": [
-      "chatgpt finalizer: artifact present"
+      "chatgpt finalizer: artifact present",
+      "third: 6/6 posted"
     ],
     "deferred": false
   },
@@ -4405,13 +4394,12 @@
     }
   },
   "recent_commits": [
-    "309d5e20 2026-12-31 claim: mailbox verdicts 2026-12-31T12:48Z [skip ci]",
-    "4af5e3c6 2026-12-31 deadman: repaired 2026-12-31 [skip ci]"
+    "35cdb0dc 2027-01-01 claim: mailbox verdicts 2027-01-01T04:47Z [skip ci]",
+    "f77d20d5 2027-01-01 sports: 2027-01-01 posted log + verdicts [skip ci]"
   ],
   "channel_performance": {
     "trending": {
       "posted_by_day_14d": {
-        "2026-12-17": 3,
         "2026-12-18": 3,
         "2026-12-19": 3,
         "2026-12-20": 3,
@@ -4435,7 +4423,6 @@
     },
     "third": {
       "posted_by_day_14d": {
-        "2026-12-17": 5,
         "2026-12-18": 3,
         "2026-12-19": 5,
         "2026-12-20": 9,
@@ -4450,11 +4437,11 @@
         "2026-12-29": 4,
         "2026-12-30": 5,
         "2026-12-31": 6,
-        "2027-01-01": 1
+        "2027-01-01": 6
       },
-      "total_posted": 808,
-      "attempted": 2158,
-      "rejected_or_pending": 1350
+      "total_posted": 813,
+      "attempted": 2172,
+      "rejected_or_pending": 1359
     },
     "analytics_curiosity": {
       "videos": 1,
@@ -4503,36 +4490,36 @@
       "top_by_vph": [
         {
           "title": "Lacy Stream Blame Game: \"I Didn't Touch It\" After It Cracks \ud83d\ude2d",
-          "vph": 2.02,
-          "views": 61
+          "vph": 1.99,
+          "views": 86
+        },
+        {
+          "title": "IShowSpeed Gets Told A GTA 6 Character Looks Like Him \ud83d\ude2d",
+          "vph": 1.51,
+          "views": 4
         },
         {
           "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-          "vph": 1.07,
+          "vph": 1.02,
           "views": 245
         },
         {
           "title": "Vedal's Neuro And Evil Play Their First Live Concert At The Vermont Ho",
-          "vph": 0.89,
-          "views": 137
+          "vph": 0.83,
+          "views": 138
         },
         {
-          "title": "IShowSpeed Plays The GTA 6 Ending As The Cops Close In",
-          "vph": 0.71,
-          "views": 65
-        },
-        {
-          "title": "ExtraEmily Got Banned For SpongeBob Autoplaying While She Slept",
-          "vph": 0.63,
-          "views": 37
+          "title": "Vinesauce Gets Hit With Karma Mid-Stream",
+          "vph": 0.7,
+          "views": 5
         }
       ],
       "full_data": "state/analytics_third/latest.json"
     },
     "retro_briefs": [
-      "retro/20261228/brief.json",
       "retro/20261229/brief.json",
-      "retro/20261230/brief.json"
+      "retro/20261230/brief.json",
+      "retro/20261231/brief.json"
     ],
     "format_scoreboard": "python scripts/format_scoreboard.py",
     "longform": {
