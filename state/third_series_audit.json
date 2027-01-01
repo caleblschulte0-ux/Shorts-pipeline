@@ -6,7 +6,7 @@
       "median_vph": 0.01
     },
     "fail": {
-      "n": 27,
+      "n": 26,
       "median_vph": 0.01
     },
     "extended": {
@@ -25,17 +25,17 @@
       "n": 4,
       "median_vph": 0.0
     },
-    "argument": {
-      "n": 4,
-      "median_vph": 0.03
-    },
     "jumpscare": {
       "n": 4,
-      "median_vph": 0.005
+      "median_vph": 0.0
     },
     "win": {
       "n": 3,
       "median_vph": 0.02
+    },
+    "argument": {
+      "n": 3,
+      "median_vph": 0.03
     },
     "clutch": {
       "n": 2,
