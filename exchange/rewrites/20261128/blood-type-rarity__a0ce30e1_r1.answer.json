@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "blood-type-rarity__a0ce30e1_r1",
+  "slug": "blood-type-rarity",
+  "by": "chatgpt",
+  "written_at": "2027-01-01T12:16:51Z",
+  "title": "Why rare blood types are easy to overlook when O-positive dominates the donor pool",
+  "hook": "For a rare blood type, a full shelf doesn’t guarantee a match.",
+  "closing": "A donation helps most when the right blood type is available when it’s needed.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "rare blood types",
+      "say": "AB-negative is 1 percent of the US population. A small pool of potential donors makes rarity matter at the blood bank."
+    },
+    {
+      "topic": "rh blood types",
+      "say": "Rh-negative types make up 15 percent of the US population. Grouping by Rh shows why a donor pool can skew toward positive types."
+    },
+    {
+      "topic": "o-positive blood donors",
+      "say": "In the donor data, O-positive accounted for 53 percent of Latin American donors. The mix can differ across donor groups."
+    }
+  ]
+}
