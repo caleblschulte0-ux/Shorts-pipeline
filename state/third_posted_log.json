@@ -32135,6 +32135,70 @@
         "end": 44.3
       },
       "director_cut": true
+    },
+    "rejected-bovinesecretivewoodpeckerresidentsleeper-wonu-9xccsvozpyx": {
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/BovineSecretiveWoodpeckerResidentSleeper-wONu-9xccsvozPyX",
+      "streamer": "stableronaldo",
+      "title": "Stable Ronaldo Finishes 72 Hour White Room Challenge Into 2027",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Framing failed: the sharp picture is a thin 16:9 strip filling only about a third of the canvas, not about three quarter; vision: From about 2s to 19s Ronaldo is mostly out of view at the bottom-left edge (only the top of his head shows) in a mostly ; vision: The door and exit shots from abo",
+      "ts": "2027-01-01T19:46:39.324907+00:00"
+    },
+    "rejected-bumblingaliveflyblargnaut-qqsirfcivsvgg1v-": {
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/BumblingAliveFlyBlargNaut-QqSiRfciVSvGg1v-",
+      "streamer": "stableronaldo",
+      "title": "Stable Ronaldo Starts Tweaking Out \ud83d\ude2d",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "audio dead for 3.9s at 7.9s",
+      "ts": "2027-01-01T19:50:49.154587+00:00"
+    },
+    "rejected-entertainingbenevolentkleesobayed-7jhnmsqfcn4s-doz": {
+      "source_url": "https://www.twitch.tv/erobb221/clip/EntertainingBenevolentKleeSoBayed-7JHNmSqFcn4s-DOZ",
+      "streamer": "erobb221",
+      "title": "SHOTS SHOTS SHOTS",
+      "qa_rejected": true,
+      "rejected_by": "preflight",
+      "rejected_why": "source has 21.4s of black frames \u2014 dropped feed / hard fade",
+      "ts": "2027-01-01T19:51:45.596701+00:00"
+    },
+    "rejected-crackygoodtofudududu-hdjymknteex_b03k": {
+      "source_url": "https://www.twitch.tv/dojacattington/clip/CrackyGoodTofuDuDudu-HdJymKNtEeX_b03k",
+      "streamer": "dojacattington",
+      "title": "dojaaaaa",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Posing at camera, nothing happens)",
+      "ts": "2027-01-01T19:52:16.688328+00:00"
+    },
+    "rejected-exquisitecleanspindleelegiggle-h42mxklw19l9to4v": {
+      "source_url": "https://www.twitch.tv/xqc/clip/ExquisiteCleanSpindleEleGiggle-H42MXklW19L9To4v",
+      "streamer": "xqc",
+      "title": "driving on stream",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.18 < 0.35 (just watching someone else talk)",
+      "ts": "2027-01-01T19:53:04.050456+00:00"
+    },
+    "rejected-expensivetalentedcasettethething-wrt9o1ptg7vlxs9_": {
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/ExpensiveTalentedCasetteTheThing-wrT9O1PtG7VlxS9_",
+      "streamer": "stableronaldo",
+      "title": "WHAT DOES HE WANT???!?!?!",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Explicit line, lying in bed)",
+      "ts": "2027-01-01T19:53:35.965594+00:00"
+    },
+    "clip-20270101-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/lacy/clip/TrappedAmusedGullShadyLulu-RSJ8ebr1Sp_ku4y3",
+      "story_key": null,
+      "streamer": "lacy",
+      "title": "Lacy Prank Calls A Restaurant",
+      "kind": "twitch_clip",
+      "ts": "2027-01-01T19:56:36.912026+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
