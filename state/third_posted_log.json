@@ -32064,13 +32064,59 @@
       "ts": "2027-01-01T01:27:41.361926+00:00"
     },
     "clip-20270101-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/ishowspeed/clip/FaithfulBoxyOcelotWTRuck-WueuxmF8Vzmh2TLK",
-      "story_key": null,
-      "streamer": "ishowspeed",
+      "url": "https://youtube.com/shorts/Mp03et8ssG4",
       "title": "IShowSpeed Gets The Worst GTA 6 Ending: \"Let's Swim For It\" \ud83d\ude2d",
       "kind": "twitch_clip",
-      "ts": "2027-01-01T01:31:02.939938+00:00",
+      "ts": "2027-01-01T01:31:10.431476+00:00",
+      "uploaded_at": "2027-01-01T01:31:10.431485+00:00",
+      "publish_at": "2027-01-01T20:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20270101-ishowspeed-gets-the-worst-gta-6-ending-let-s-swi-e963946d",
+        "tiktok": "queued for 2027-01-01T20:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/FaithfulBoxyOcelotWTRuck-WueuxmF8Vzmh2TLK",
+      "streamer": "ishowspeed",
+      "series": "fail",
+      "hook": "Speed got the worst GTA 6 ending \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2498,
+      "banger": 0.78,
+      "cut": {
+        "start": 0.4,
+        "end": 34.0
+      },
+      "director_cut": true
+    },
+    "rejected-beautifulassiduousdinosaurgingerpower-38y1guljvykwfms4": {
+      "source_url": "https://www.twitch.tv/lacy/clip/BeautifulAssiduousDinosaurGingerPower-38Y1GulJVyKwFMS4",
+      "streamer": "lacy",
+      "title": "a",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.18 < 0.35 (just talking, nothing happens)",
+      "ts": "2027-01-01T01:31:34.727574+00:00"
+    },
+    "rejected-expensivethoughtfulsalamanderjebaited-cwa3pm0zq9cil6vq": {
+      "source_url": "https://www.twitch.tv/kaicenat/clip/ExpensiveThoughtfulSalamanderJebaited-cWA3Pm0Zq9cil6vQ",
+      "streamer": "kaicenat",
+      "title": "Kai Cenat Teacher Calls Him Out, Then Lacy Catches Strays \ud83d\ude2d",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture fills only about a third of the canvas (uncropped 16:9 strip), not the roughly three quarters required; vision: Our caption 'YEAH,' at 15.1s sits on top of the source's own subtitle, leaving garbled overlapping text.; vision: The footage already has its own subtitles, and o",
+      "ts": "2027-01-01T01:34:35.205749+00:00"
+    },
+    "clip-20270101-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/catsen/clip/AgitatedRudeCarrotMau5-IBoyD4isYPLf-sBH",
+      "story_key": null,
+      "streamer": "catsen",
+      "title": "Catsen's Gaydar Was Right About The Undercover Rat \ud83d\ude2d",
+      "kind": "twitch_clip",
+      "ts": "2027-01-01T01:38:37.239200+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
