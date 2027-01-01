@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r54",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2027-01-01T12:16:40Z",
+  "title": "School enrollment fills desks from preschool to college, but literacy counts what lasts",
+  "hook": "India’s secondary classrooms hold more pupils than the United States and China combined.",
+  "closing": "Seats track access. Literacy tracks what young people can do after they leave them.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "primary school pupils",
+      "say": "Primary school reached about 781 million pupils. That gives the scale of filling desks before students even reach secondary school."
+    },
+    {
+      "topic": "secondary school pupils",
+      "say": "India counted about 133 million secondary pupils. At the next stage, a single country still needs an enormous number of seats."
+    },
+    {
+      "topic": "tertiary school enrollment",
+      "say": "Gross tertiary enrollment reached 43.6 percent. The expansion in access continued past secondary school into further study."
+    },
+    {
+      "topic": "youth literacy",
+      "say": "Youth literacy reached 93.1 percent. Unlike enrollment, this counts young people who can actually read and write."
+    },
+    {
+      "topic": "preprimary school enrollment",
+      "say": "Gross preprimary enrollment reached 60.9 percent. Earlier access adds seats before primary school too, but it isn’t itself a reading measure."
+    }
+  ]
+}
