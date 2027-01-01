@@ -32110,14 +32110,31 @@
       "ts": "2027-01-01T01:34:35.205749+00:00"
     },
     "clip-20270101-4": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/catsen/clip/AgitatedRudeCarrotMau5-IBoyD4isYPLf-sBH",
-      "story_key": null,
-      "streamer": "catsen",
+      "url": "https://youtube.com/shorts/Yark3Gbj3X4",
       "title": "Catsen's Gaydar Was Right About The Undercover Rat \ud83d\ude2d",
       "kind": "twitch_clip",
-      "ts": "2027-01-01T01:38:37.239200+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2027-01-01T01:38:46.825792+00:00",
+      "uploaded_at": "2027-01-01T01:38:46.825804+00:00",
+      "publish_at": "2027-01-01T21:30:00Z",
+      "crossposts": {
+        "tiktok": "https://www.tiktok.com/@me/video/v_pub_file~v2-1.7725647519027628062"
+      },
+      "source_url": "https://www.twitch.tv/catsen/clip/AgitatedRudeCarrotMau5-IBoyD4isYPLf-sBH",
+      "streamer": "catsen",
+      "series": "win",
+      "hook": "Catsen thought the gaydar was wrong",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2439,
+      "banger": 0.5,
+      "cut": {
+        "start": 3.4,
+        "end": 44.3
+      },
+      "director_cut": true
     }
   }
 }

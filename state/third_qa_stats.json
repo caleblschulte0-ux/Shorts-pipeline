@@ -3,329 +3,6 @@
     {
       "date": "20261227",
       "dry_run": false,
-      "ts": "2026-12-27T12:26:57+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 15,
-        "opening_steer": true,
-        "retention_scope": true,
-        "videos": 171,
-        "with_retention": 107,
-        "with_curve": 8,
-        "fetched_at": "2026-12-27T09:54:37.345593+00:00"
-      },
-      "brain": {
-        "ok": 22,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:nmplol": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:tpain": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:disguisedtoast": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:alinity": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "kick:adinross": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261227-1",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.68,
-              "why": "Speed plus GTA 6 ending",
-              "blind": false
-            },
-            "content": {
-              "score": 0.66,
-              "why": "GTA 6 police raid, Speed reacts",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "IShowSpeed Plays The GTA 6 Ending As The Cops Close In"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.8,
-              "problems": [
-                "Minor: the game's own subtitles are clipped at the left edge in the later gameplay frames (about 12.6s onward)",
-                "Minor: a word caption overlaps the game's subtitle around 10.7s"
-              ]
-            }
-          },
-          "took_s": 257.4
-        },
-        {
-          "slug": "clip-20261227-2",
-          "ok": false,
-          "render_level": "full",
-          "layout": "wide",
-          "self_healed": false,
-          "error": "RuntimeError: qa_rejected: vision: Framing failed: the sharp picture is a thin widescreen strip filling only about a third of the 9:16 canvas, not about th; vision: The full desktop is left in (browser bar, sidebar, move list, ",
-          "judges": {
-            "banger": {
-              "score": 0.56,
-              "why": "Famous names, chess blunder, vague",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "confident plan ends in stalemate",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Jynxzi Chess: Opponent Hangs A Bishop, Hikaru Blundermura \ud83d\udc80"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.85,
-              "problems": [
-                "Framing failed: the sharp picture is a thin widescreen strip filling only about a third of the 9:16 canvas, not about th",
-                "The full desktop is left in (browser bar, sidebar, move list, taskbar) instead of cropping to the board and facecam, so ",
-                "The clip ends on a Draw/stalemate popup, but the on-screen line still says only that the bishop gets hung, so the ending"
-              ]
-            },
-            "self_heal": {
-              "verdict": "skipped",
-              "why": "the first render was already the blur fill; the simple render is the same picture"
-            }
-          },
-          "took_s": 134.2
-        },
-        {
-          "slug": "clip-20261227-3",
-          "ok": true,
-          "render_level": "full",
-          "layout": "wide",
-          "self_healed": false,
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.48 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.42,
-              "why": "Likely scenery, little happens",
-              "blind": false
-            },
-            "content": {
-              "score": 0.48,
-              "why": "stunning summit view, no event",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Jinnytty Sees A Sea Of Clouds From The Mountain Top \u2601\ufe0f"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.62,
-              "problems": [
-                "Sharp picture fills only about a third of the canvas, well short of the three-quarters target; a tighter crop would read",
-                "Small, unreadable stream chat box sits in the lower left of the picture",
-                "Streamer is never visibly on screen in the sampled frames; the clip is carried by the scenery"
-              ]
-            }
-          },
-          "took_s": 246.7
-        },
-        {
-          "slug": "clip-20261227-4",
-          "ok": true,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 143,
-                "refused_shown": 15,
-                "scouted": [],
-                "vod_arcs": 299,
-                "moments": 40,
-                "candidates": 40,
-                "pool": 2787,
-                "pool_with_vod": 1943,
-                "arc_sizes": [
-                  2,
-                  6,
-                  3,
-                  3,
-                  2,
-                  2,
-                  3,
-                  5,
-                  2,
-                  3
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "tastyteacups@momentchillywonderfulshallotwutface-7xx-umiug6f",
-                  "outcome": "already_refused",
-                  "why": "2026-12-24: director judged: not a story \u2014 There is only one gag here, the 'mustache you a question' (must ask you) pun, and the 10.5s clip already holds all of it. The str"
-                },
-                {
-                  "cluster": "morphilina@momentshortopenpancakethisissparta-2cd65b0igsec0r",
-                  "outcome": "already_refused",
-                  "why": "2026-12-25: director judged: not a story \u2014 There is no story in this footage. The only setup is the line just before the clip, about deciding to show something: \"Are you re"
-                },
-                {
-                  "cluster": "@momenttemperedfamousswanunclenox-722lr0__x6qe9p0m",
-                  "outcome": "already_refused",
-                  "why": "2026-12-26: director judged: not a story \u2014 The only change is a costume swap: the streamer shows a Christmas tree outfit after viewers asked for cosplay, then switches to a"
-                },
-                {
-                  "cluster": "e11ysa@momentuninterestedsullenfriestwitchraid-yt0qqgdomfena",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 The clip has no payoff the sources can show. e11ysa jokes about needing a bra, counts down, decides they probably need one, then says \"boss is here. Oh no. Hey\". The before source is makeup, tiredness"
-                },
-                {
-                  "cluster": "crvanilla@momentpricklyfamousbeartrihard-awoolkenollyamab",
-                  "outcome": "already_refused",
-                  "why": "2026-12-25: its VOD is unavailable: vod_before:unavailable; vod_after:unavailable"
-                },
-                {
-                  "cluster": "xqc@momentagiletallmacaroniallenhuhu-227f0guhb825vpe6/xqc-co",
-                  "outcome": "render_failed",
-                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 freeze: 3.3s of frozen frames (>= 2s) \u2014 stalled render or dead source"
-                },
-                {
-                  "cluster": "buster@momentobliquewisekeyboardm4xheh-vq1swsqmjr2nwv5a",
-                  "outcome": "already_refused",
-                  "why": "2026-12-26: director judged: not a story \u2014 The premise and payoff can't be stated plainly from these sources. In the core clip, the streamer says a 'first question' has an "
-                },
-                {
-                  "cluster": "buster@momentinspiringsullenstarjkanstyle-voon9ebvqwubveao/b",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 The sources never show what the moment is about, so the premise and payoff can't be stated plainly. In the clip the woman reaches toward the man's neck or face, he keeps covering his mouth and someone"
-                },
-                {
-                  "cluster": "tastyteacups@momentdeafpoisedpassionfruitprimeme-cyvviuqgufc",
-                  "outcome": "already_refused",
-                  "why": "2026-12-25: director judged: not a story \u2014 Nothing changes across the three sources. The streamer asks if they look handsome enough, gets a new follower, , goes back to the"
-                },
-                {
-                  "cluster": "buster@momentsarcastictoughpepperonikippa-xlgrghnjvbhrmdjl",
-                  "outcome": "already_refused",
-                  "why": "2026-12-26: director judged: not a story \u2014 This should not be cut into an entertainment clip. Buster appears to be in real distress on camera: the transcript mentions ongoi"
-                },
-                {
-                  "cluster": "wardrobewinter@momentpoliteplayfuleaglemau5-wyumquslmgwresdc",
-                  "outcome": "structure_ok",
-                  "why": "kept"
-                }
-              ]
-            }
-          },
-          "took_s": 2286.1
-        },
-        {
-          "slug": "clip-20261227-5",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261227-6",
-          "ok": false,
-          "skipped": "next wave"
-        }
-      ]
-    },
-    {
-      "date": "20261227",
-      "dry_run": false,
       "ts": "2026-12-27T12:29:54+00:00",
       "feedback": {
         "snapshot": true,
@@ -5361,6 +5038,428 @@
           "slug": "clip-20261231-6",
           "ok": true,
           "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20270101",
+      "dry_run": false,
+      "ts": "2027-01-01T01:38:46+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 15,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 169,
+        "with_retention": 112,
+        "with_curve": 7,
+        "fetched_at": "2026-12-31T20:14:16.157611+00:00"
+      },
+      "brain": {
+        "ok": 23,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:tpain": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:qtcinderella": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20270101-1",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (dough toss, then idle pause menu)",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, moment unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.3,
+              "why": "dough toss, then idle pause menu",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 22.8
+        },
+        {
+          "slug": "clip-20270101-2",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 136,
+                "refused_shown": 6,
+                "scouted": [],
+                "vod_arcs": 326,
+                "moments": 40,
+                "candidates": 40,
+                "pool": 2776,
+                "pool_with_vod": 1967,
+                "arc_sizes": [
+                  2,
+                  6,
+                  2,
+                  3,
+                  3,
+                  3,
+                  5,
+                  3,
+                  6,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "@momenttemperedfamousswanunclenox-722lr0__x6qe9p0m",
+                  "outcome": "already_refused",
+                  "why": "2026-12-26: director judged: not a story \u2014 The only change is a costume swap: the streamer shows a Christmas tree outfit after viewers asked for cosplay, then switches to a"
+                },
+                {
+                  "cluster": "kaicenat@momentrefinedobliquepresidentampenergy-ezfgfdooirpp",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 There's no change or payoff a stranger could follow. The clip is mostly a Fortnite event cutscene with scattered, unattributed li"
+                },
+                {
+                  "cluster": "fpsshaka@momentspoopyhonestbaboonthisissparta-mj6tzsts6hwgnq",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 Neither the before nor the after gives the clip a clear cause or consequence, and nothing in them would make a stranger laugh, ga"
+                },
+                {
+                  "cluster": "ba1raa@momentzanyexuberantclampraiseit-lwcnzb5ydougp_4w",
+                  "outcome": "already_refused",
+                  "why": "2026-12-30: director judged: not a story \u2014 There is no payoff or meaningful change. The clip builds to the streamer saying he will leave the hotel right now to face whoever"
+                },
+                {
+                  "cluster": "honeypuu@momentpluckyaffluentbottlewoop-mjv-tjjmg18i2fa1",
+                  "outcome": "already_refused",
+                  "why": "2026-12-31: director judged: not a story \u2014 Neither the stream before the clip nor the stream after it gives this moment a cause or a consequence. The clip is honeypuu showi"
+                },
+                {
+                  "cluster": "unomeclown@momentpopulartacithorseradishpjsalt-sgznx_pu6gipb",
+                  "outcome": "already_refused",
+                  "why": "2026-12-30: director judged: not a story \u2014 The clip at the core of this has no event or payoff. She walks into an empty frame, checks her phone, and says she didn't set the"
+                },
+                {
+                  "cluster": "morphilina@momentrepleterefinedjamrickroll-uwzdcxpcq25a8kks",
+                  "outcome": "already_refused",
+                  "why": "2026-12-31: director judged: not a story \u2014 Neither the stream before the clip nor the stream after it gives the clip a clear cause or consequence. In the clip, someone rema"
+                },
+                {
+                  "cluster": "@momentheartlessfurtivejackalsquadgoals-6ltcxhva7l62wjhb",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 The sources show a GTA character swimming alongside dock walls and then walking through an industrial yard, with fragmented and u"
+                },
+                {
+                  "cluster": "lildedjanet@momentthankfulcreativefoxmrdestructoid-mjk7navra",
+                  "outcome": "already_refused",
+                  "why": "2026-12-31: director judged: not a story \u2014 The premise and payoff can't be stated plainly from these sources. She cries \"I killed him! No!\" and later says \"He left me... He"
+                },
+                {
+                  "cluster": "pokimane@momenttiredfraildeerredcoat-dikcwvf3dqz56n_e",
+                  "outcome": "already_refused",
+                  "why": "2026-12-31: director judged: not a story \u2014 Neither the stream before nor after the clip gives the calendar complaint a cause or a result. Pokimane never says what people as"
+                },
+                {
+                  "cluster": "middleeetv@momentaggressiveblitheturnipasianglow-c3hgnzvjlol",
+                  "outcome": "already_refused",
+                  "why": "2026-12-30: its VOD is unavailable: vod_before:unavailable; vod_after:unavailable"
+                },
+                {
+                  "cluster": "pokimane@momentdrabfairpuppystrawbeary-dwpyegfkwkdxwd4p",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 Nothing here is entertaining enough to cut. The popular clip is Pokimane holding a cable, saying \"chicken\" and walking out of fra"
+                },
+                {
+                  "cluster": "unomeclown@momentcreativeviscouspiecclamchamp-azra4lakg8zipt",
+                  "outcome": "already_refused",
+                  "why": "2026-12-31: director judged: not a story \u2014 The footage does hold a loose chain: she bought a huge tree, cheers when the last piece goes on, then finds her ornaments aren't "
+                },
+                {
+                  "cluster": "fpsshaka@momentugliestartisticcobblercoolstorybro-e1ng97az97",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 No stakes, change or payoff can be stated from these sources. The clip at the core shows a police-uniformed character standing with others and then walking to a building's glass doors, with only two u"
+                },
+                {
+                  "cluster": "tastyteacups@momentproductivecutebaconwtruck-klrqwaywcmaymjd",
+                  "outcome": "starved",
+                  "why": "<2 analyzable sources (0) \u2014 preflight:source too dark (avg luma 22/255) \u2014 unwatchable IRL/night fo"
+                },
+                {
+                  "cluster": "kindalegoat@momentoddfancymallardyouwhy-vz8nzdhh3xymbt0f/kin",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The core clip has no speech. It shows people crowding, gesturing and laughing close to the camera at a Christmas-decorated party, with no visible trigger and no outcome. The stretch before it is fragm"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.52,
+              "why": "vague, possible panic moment",
+              "blind": false
+            },
+            "content": {
+              "score": 0.55,
+              "why": "white room plea, little happens",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Stable Ronaldo Screams For Help: \"Can Anyone Hear Me?\""
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.65,
+              "problems": [
+                "Opening 0-2s is a thin horizontal strip (about a third of the frame) with large blurred bands, then jumps to a full-fram",
+                "Word caption 'CAN ANYONE HEAR' covers his head around 3.5s",
+                "Stream chat overlay is cut off at the right edge in the full-frame shots"
+              ]
+            }
+          },
+          "took_s": 110.8
+        },
+        {
+          "slug": "clip-20270101-3",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 141,
+                "refused_shown": 6,
+                "scouted": [
+                  {
+                    "premise": "Kai Cenat announces a live Marvel event on his stream, can't believe Kevin Feige sits down, works the Avengers cast, and",
+                    "shape": "one_stream",
+                    "n": 4
+                  },
+                  {
+                    "premise": "Deep into a 72-hour stream, Stable Ronaldo goes from hearing a murderer is coming to his room, to offering himself to th",
+                    "shape": "one_stream",
+                    "n": 4
+                  },
+                  {
+                    "premise": "On the Vegas trip, Jynxzi and friends get stream sniped, then someone tries to get into Jynxzi's hotel room, and Jynxzi ",
+                    "shape": "multi_streamer",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Jynxzi celebrates a chess opponent's blunder, then gloats about the next opponent getting wrecked until something makes ",
+                    "shape": "multi_stream",
+                    "n": 2
+                  }
+                ],
+                "vod_arcs": 326,
+                "moments": 40,
+                "candidates": 527,
+                "pool": 2776,
+                "pool_with_vod": 1967,
+                "arc_sizes": [
+                  2,
+                  6,
+                  2,
+                  3,
+                  3,
+                  3,
+                  5,
+                  3,
+                  6,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel",
+                  "outcome": "already_refused",
+                  "why": "2026-12-22: the approved edit, rendered: rendered 21s, outside the 25-90s story band"
+                },
+                {
+                  "cluster": "scout:kaicenat/kaicenat-cenat-kaicenat-2026w51",
+                  "outcome": "narrative_failed",
+                  "why": "scores [72, 70, 70] after 2 revision(s) \u2014 @30s missing_context: Name the man in red glasses on screen when he first appears (about 22s), but only once a second source confirms it's Robert Downey Jr. He is the biggest draw and drives the last clip, yet nothing says; @3s confusing: The line says Kevin"
+                },
+                {
+                  "cluster": "@momenttemperedfamousswanunclenox-722lr0__x6qe9p0m",
+                  "outcome": "already_refused",
+                  "why": "2026-12-26: director judged: not a story \u2014 The only change is a costume swap: the streamer shows a Christmas tree outfit after viewers asked for cosplay, then switches to a"
+                },
+                {
+                  "cluster": "alinity@vod2892098335",
+                  "outcome": "already_refused",
+                  "why": "2026-12-31: sources fail preflight: preflight:source only 5.8s \u2014 too short to edit"
+                },
+                {
+                  "cluster": "scout:stableronaldo/stableronaldo-down-help-2027w53",
+                  "outcome": "qa_failed",
+                  "why": "audio dead for 3.2s at 8.6s"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.78,
+              "why": "Speed, GTA 6, bad-ending reaction",
+              "blind": false
+            },
+            "content": {
+              "score": 0.74,
+              "why": "Speed, GTA 6 ending standoff",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "IShowSpeed Gets The Worst GTA 6 Ending: \"Let's Swim For It\" \ud83d\ude2d"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.72,
+              "problems": [
+                "Minor: word captions overlap the game's own subtitles around 21s and 23.8s, leaving the subtitle text muddled",
+                "Minor: the small game subtitles and the 'Swim for it' prompt are hard to read on a phone"
+              ]
+            }
+          },
+          "took_s": 209.1
+        },
+        {
+          "slug": "clip-20270101-4",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "Vague title; reaction target unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.5,
+              "why": "GTA 6 twist, mostly paused menu",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Catsen's Gaydar Was Right About The Undercover Rat \ud83d\ude2d"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.72,
+              "problems": [
+                "Opening frame (1.7s) is a small, dark strip with black above and below, and the streamer is tiny. It is a weak first imp",
+                "Stream chat overlaps the in-game 'Chapter 3' title at the top. This appears to be part of the source overlay and is mino",
+                "The game area is a static retry menu or very dark for much of the clip, though the facecam carries it."
+              ]
+            }
+          },
+          "took_s": 251.6
+        },
+        {
+          "slug": "clip-20270101-5",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20270101-6",
+          "ok": false,
+          "skipped": "next wave"
         }
       ]
     }
