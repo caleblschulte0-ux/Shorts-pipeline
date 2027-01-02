@@ -1,0 +1,183 @@
+{
+  "schema": "chatgpt-production-blocker/v1",
+  "date": "20270102",
+  "checked_at": "2027-01-02T12:18:34Z",
+  "status": "blocked",
+  "day_closed": false,
+  "bundle": {
+    "identity": "cb717669a8631d9bc21356238bf1bf62096e0890cb06f35191aa4153b57f6136",
+    "registry_revision": 11,
+    "source_commit": "9509ac7ea305d3f7f9298070b1b6002b316f8204"
+  },
+  "failed_step": "Verify accepted uploads against frozen channel targets; Phase B also refused five Explainer edits",
+  "channels": {
+    "third": {
+      "format": "clip",
+      "required": 6,
+      "accepted": 3,
+      "public_verified": 0,
+      "missing_accepted": 3,
+      "accepted_scheduled": [
+        {
+          "slot": "clip-20270102-3",
+          "url": "https://youtube.com/shorts/wGmrBmy_U0o",
+          "publish_at": "2027-01-02T20:00:00Z"
+        },
+        {
+          "slot": "clip-20270102-1",
+          "url": "https://youtube.com/shorts/RIshRik6-1U",
+          "publish_at": "2027-01-02T21:30:00Z"
+        },
+        {
+          "slot": "clip-20270102-2",
+          "url": "https://youtube.com/shorts/GJJt-VRUkE4",
+          "publish_at": "2027-01-02T23:00:00Z"
+        }
+      ],
+      "rejected_candidates_by_stage": {
+        "qa": 5,
+        "content gate": 9
+      }
+    },
+    "trending": {
+      "format": "sports_moment",
+      "required": 3,
+      "accepted": 0,
+      "public_verified": 0,
+      "missing_accepted": 3,
+      "sports_report": {
+        "date": "2027-01-02",
+        "format": "sports_moment",
+        "want": 3,
+        "dry_run": false,
+        "slots": [],
+        "already_today": 0,
+        "pool": 0,
+        "already_posted": 0,
+        "refused_before": 0
+      }
+    },
+    "explainer": {
+      "required": 0,
+      "accepted": 0,
+      "missing_accepted": 0,
+      "editorial_requested": 6,
+      "editorial_applied": 1,
+      "editorial_rejected": 5
+    }
+  },
+  "editorial_rejections": [
+    "REJECT combustible-renewables-and-waste-is-3-0x-higher-than-in-1990: segment 0: dropped numeric claim(s): 10.2%, 30.1%",
+    "REJECT population-growth-fell-54-since-1972: segment 0: dropped numeric claim(s): 42.2%, 63.1%",
+    "REJECT pol3-immunization-is-4-6x-higher-than-in-1980: segment 0: INVENTED named entity(ies): deaths",
+    "REJECT passengers-carried-air-transport-is-10-6x-higher-than-in-197: segment 0: INVENTED named entity(ies): air",
+    "REJECT urban-people-practicing-open-defecation-fell-87-since-2000: segment 0: length changed too much (10 -> 20 words) — looks like a rewrite, not a punch-up"
+  ],
+  "media": {
+    "requested": 0,
+    "pending": 0
+  },
+  "mailbox": {
+    "open_index_counts": {
+      "reviews": 0,
+      "ask_keys": 56,
+      "rewrites": 73
+    },
+    "round_1": {
+      "new_reviews": 0,
+      "new_asks": 0,
+      "reused_asks": 20,
+      "asks_over_cap": 36,
+      "new_rewrites": 10,
+      "rewrites_over_cap": 63
+    },
+    "round_2": {
+      "new_reviews": 0,
+      "new_asks": 0,
+      "reused_asks": 20,
+      "asks_over_cap": 36,
+      "new_rewrites": 1,
+      "reused_rewrites": 9,
+      "rewrites_over_cap": 63
+    },
+    "claim_runs": [
+      {
+        "id": 53295995526,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53296025241,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 53296315936,
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "id": 53296140603,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "observed_rejection": "segment 4: new named entity not in the data: Preschool; the refiled r57 request was answered, claim pending at last check"
+  },
+  "attempts": [
+    "Committed and read back 11 authorized rewrite answers across two rounds, including one new revision after the first claim.",
+    "Committed and read back response.json before separate DONE; existing Phase B reported 1 applied and 5 refused and dispatched daily.yml with HTTP 204.",
+    "Checked same-slate posted logs and sports report for accepted URLs; future Third slots do not prove public publication."
+  ],
+  "commits": {
+    "started": "6feda5923ba5500145f69ea06605b8d33e03d9a3",
+    "response": "4cb00c86b7e15c6ba91ea9b697bac24bacbc8d6c",
+    "done": "a6954d2e13b6f8f42a5e814684aa7f2431797e69",
+    "answers": [
+      {
+        "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r56",
+        "sha": "5d285d758c66bdf446a8519f8647519656c22e11"
+      },
+      {
+        "id": "urban-people-practicing-open-defecation-fell-87-since-2000__ffc8d5f7_r5",
+        "sha": "fe22fd4518e87bcf07d545e57ca976f19015fa1a"
+      },
+      {
+        "id": "united-states-beats-everyone-on-military-expenditure-by-5-0x__81714379_r4",
+        "sha": "0429f05e71a16b3a45a780a71ffe7b64bf1355a1"
+      },
+      {
+        "id": "secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r14",
+        "sha": "27b0a79a9ceeee0202ff4f1059630cc1cfded499"
+      },
+      {
+        "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r48",
+        "sha": "c5c513a4467443f6c9f0b7970665620f2c5803ec"
+      },
+      {
+        "id": "pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r14",
+        "sha": "31478a058a7e27312e0a2e28257d635c32400c8c"
+      },
+      {
+        "id": "girls-are-still-missing-from-the-world-s-high-schools__b1adfd2f_r3",
+        "sha": "b691923122f50eee2f03cfd40f72a43330ae8eb5"
+      },
+      {
+        "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r37",
+        "sha": "6c54b240d83030c1f3c927cfc1d7dd81d4896c05"
+      },
+      {
+        "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r37",
+        "sha": "7d6e8cb6311eb9e44139f7e6e705054d2499402a"
+      },
+      {
+        "id": "blood-type-rarity__a0ce30e1_r2",
+        "sha": "5a80819b3872167b8e43c2fcbb83e79a4db4cb79"
+      },
+      {
+        "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r57",
+        "sha": "05031978ea80571007d66271a3770abc73bd0548"
+      }
+    ]
+  }
+}
