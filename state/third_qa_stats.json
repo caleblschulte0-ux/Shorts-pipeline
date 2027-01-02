@@ -3,58 +3,6 @@
     {
       "date": "20261227",
       "dry_run": false,
-      "ts": "2026-12-27T20:07:33+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 15,
-        "opening_steer": true,
-        "retention_scope": true,
-        "videos": 172,
-        "with_retention": 107,
-        "with_curve": 8,
-        "fetched_at": "2026-12-27T17:22:50.332369+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261227-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261227-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261227-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261227-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261227-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261227-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
-      "date": "20261227",
-      "dry_run": false,
       "ts": "2026-12-27T22:53:26+00:00",
       "feedback": {
         "snapshot": true,
@@ -5485,6 +5433,433 @@
             }
           },
           "took_s": 194.3
+        }
+      ]
+    },
+    {
+      "date": "20270102",
+      "dry_run": false,
+      "ts": "2027-01-02T02:10:45+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 14,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 168,
+        "with_retention": 108,
+        "with_curve": 7,
+        "fetched_at": "2027-01-01T19:56:58.170197+00:00"
+      },
+      "brain": {
+        "ok": 50,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:tpain": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:deshaefrost": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:qtcinderella": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20270102-1",
+          "ok": false,
+          "render_level": "full",
+          "layout": "wide",
+          "self_healed": false,
+          "error": "RuntimeError: qa_rejected: vision: Sharp picture is a thin strip, about a third of the canvas instead of about three quarters; the rest is blurred padding; vision: It is a full desktop screen capture, so the facecam and the per",
+          "judges": {
+            "banger": {
+              "score": 0.52,
+              "why": "reaction, unknown trigger",
+              "blind": false
+            },
+            "content": {
+              "score": 0.6,
+              "why": "Ron face-down, Lacy reacts live",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Lacy Needs The Bulls To Clutch Up"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.85,
+              "problems": [
+                "Sharp picture is a thin strip, about a third of the canvas instead of about three quarters; the rest is blurred padding",
+                "It is a full desktop screen capture, so the facecam and the person on the watched stream are tiny and hard to read on a ",
+                "Hook 'Lacy needs the Bulls to clutch' matches nothing visible: the frames show a Fortnite lobby, then a stream of someon",
+                "From about 7s to the end the picture is almost static and dominated by browser UI and chat, so it looks like an uncroppe"
+              ]
+            },
+            "self_heal": {
+              "verdict": "skipped",
+              "why": "the first render was already the blur fill; the simple render is the same picture"
+            }
+          },
+          "took_s": 125.5
+        },
+        {
+          "slug": "clip-20270102-2",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (Typing crude game answers, no payoff)",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "blank title, unknown content",
+              "blind": false
+            },
+            "content": {
+              "score": 0.3,
+              "why": "Typing crude game answers, no payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 21.6
+        },
+        {
+          "slug": "clip-20270102-3",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 131,
+                "refused_shown": 6,
+                "scouted": [
+                  {
+                    "premise": "On his 72-hour stream, Stable Ronaldo goes from hearing that a murderer is coming to the room, to telling the ghosts to ",
+                    "shape": "one_stream",
+                    "n": 4
+                  },
+                  {
+                    "premise": "Streamers hit the GTA 6 ending: Speed senses the bad part as the cops close in, Tminnzy can't believe the bridge scene, ",
+                    "shape": "multi_streamer",
+                    "n": 3
+                  },
+                  {
+                    "premise": "A kid tries to get into Jynxzi's hotel room while they are away, and Jynxzi turns it into a warning about meeting your h",
+                    "shape": "one_stream",
+                    "n": 2
+                  }
+                ],
+                "vod_arcs": 313,
+                "moments": 40,
+                "candidates": 505,
+                "pool": 2768,
+                "pool_with_vod": 1953,
+                "arc_sizes": [
+                  2,
+                  3,
+                  4,
+                  2,
+                  3,
+                  6,
+                  2,
+                  3,
+                  6,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
+                  "outcome": "duration",
+                  "why": "21s outside 25-90s"
+                },
+                {
+                  "cluster": "scout:stableronaldo/stableronaldo-help-ronaldo-2027w53",
+                  "outcome": "qa_failed",
+                  "why": "vision: Second caption layer (purple highlight, bottom-left) collides with the hook line from about 21s to the end ('Help me! I'; vision: Th"
+                },
+                {
+                  "cluster": "lildedjanet@momentthankfulcreativefoxmrdestructoid-mjk7navra",
+                  "outcome": "already_refused",
+                  "why": "2026-12-31: director judged: not a story \u2014 The premise and payoff can't be stated plainly from these sources. She cries \"I killed him! No!\" and later says \"He left me... He"
+                },
+                {
+                  "cluster": "alinity@vod2892098335",
+                  "outcome": "already_refused",
+                  "why": "2026-12-31: sources fail preflight: preflight:source only 5.8s \u2014 too short to edit"
+                },
+                {
+                  "cluster": "scout:ishowspeed+tminnzy/ishowspeed-tminnzy-charact-ending-2",
+                  "outcome": "plan_rejected",
+                  "why": "take 0: a context overlay on every beat = decoration; take 1: a context overlay on every beat = decoration; take 2: a context overlay on every beat = decoration"
+                },
+                {
+                  "cluster": "kaicenat@momentrefinedobliquepresidentampenergy-ezfgfdooirpp",
+                  "outcome": "already_refused",
+                  "why": "2026-12-29: director judged: not a story \u2014 There's no change or payoff a stranger could follow. The clip is mostly a Fortnite event cutscene with scattered, unattributed li"
+                },
+                {
+                  "cluster": "stableronaldo@vod2971823171/stableronaldo-about-person-2026w",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 All three clips come from the same 72-hour white room stream, but they don't make a watchable set even under the lower bar. The first is a quiet shot of someone kneeling over a white bundle, with only"
+                },
+                {
+                  "cluster": "scout:jynxzi/jynxzi-ears-expect-2026w50",
+                  "outcome": "narrative_failed",
+                  "why": "scores [79, 77, 78] after 2 revision(s) \u2014 @12s missing_context: 'That's what he told the hotel reception' is the first sign this really happened, and 'he' is never identified. At about 11s, add a short line such as 'A stranger actually did this at his hotel', word; @0s confusing: The first 10s sound"
+                },
+                {
+                  "cluster": "yololaryy@momentmoistfaintgoatbatchest-a_cz1lec-vfyh6ds/yolo",
+                  "outcome": "narrative_failed",
+                  "why": "scores [64, 64, 66] after 2 revision(s) \u2014 @5s weak_payoff: The gum is never visible, so the viewer has to take her word for it. Punch in on the frame where the gum shows on the shorts or on what she holds up at 'Look at this'. If no frame shows it, the visual; @14s pacing: The stretch from 13.5s to "
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.55,
+              "why": "possibly wholesome gathering, searched n",
+              "blind": false
+            },
+            "content": {
+              "score": 0.66,
+              "why": "Emiru's parents walk into stream",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Emiru Introduces Mom And Dad To Chat And It Gets Awkward"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.78,
+              "problems": [
+                "1.8s: the top zoom panel shows mostly hair and shoulder with no face, a weak opening frame",
+                "31.4s: the top panel shows backs and a turned head, with no clear subject",
+                "35.1s-42.5s: the top zoom of the doorway is soft and dim"
+              ]
+            }
+          },
+          "took_s": 348.5
+        },
+        {
+          "slug": "clip-20270102-4",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.25 < 0.35 (Paused menu, crude chat banter)",
+          "judges": {
+            "story_director": {
+              "clusters": [
+                {
+                  "cluster": "clip-20270102-4",
+                  "outcome": "story_budget",
+                  "why": "run past story_budget_min"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, content unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.25,
+              "why": "Paused menu, crude chat banter",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 23.4
+        },
+        {
+          "slug": "clip-20270102-5",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not about three q; vision: Both people's faces are small on a phone, with large blurred a",
+          "judges": {
+            "banger": {
+              "score": 0.52,
+              "why": "Funny gap, but mostly talk",
+              "blind": false
+            },
+            "content": {
+              "score": 0.67,
+              "why": "trivia fail, big visible laugh",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "JasonTheWeen Thor Real Name Question Gets \"Girl I Don't Know\" \ud83d\ude2d"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.75,
+              "problems": [
+                "Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not about three q",
+                "Both people's faces are small on a phone, with large blurred areas above and below; a crop toward the two of them was po",
+                "Captions look doubled: a small second caption style (\"uh\", \"real name? Girl\", \"know\") appears in the same spot as the la"
+              ]
+            },
+            "first_render": {
+              "reframe": "split",
+              "layout": "split",
+              "problems": [
+                "vision: Word captions appear twice in most frames: once at the bottom of the top panel and again, dimmed, at the very bottom of ",
+                "vision: Thor picture card (about 3.8s to 5.4s) completely covers the woman's face and upper body, hiding a main subject for a la",
+                "vision: Card shows the female Mighty Thor (Jane Foster), which may confuse a question about Thor's real name"
+              ]
+            }
+          },
+          "took_s": 199.3
+        },
+        {
+          "slug": "clip-20270102-6",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not roughly three; vision: Tarik's facecam, the subject of the hook, and the gameplay tar",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, event unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "clutch ace, visible hyped reaction",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "tarik Can't Believe They're Begging For Him To Win \ud83d\ude2d"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.7,
+              "problems": [
+                "Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not roughly three",
+                "Tarik's facecam, the subject of the hook, and the gameplay targets are tiny and hard to read on a phone",
+                "Word captions sit over the game's bottom HUD, and the 'him to win' caption at 7.8s is too small to read"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: Sharp picture is a thin 16:9 strip filling only about a third of the canvas, with blur over the other two thirds; it loo",
+                "vision: Tarik's facecam and the enemies are tiny and hard to read on a phone, so his reaction to the begging is lost",
+                "vision: Word captions ('him to win', 'What is this') are very small and sit on the game HUD, barely legible"
+              ]
+            }
+          },
+          "took_s": 319.0
         }
       ]
     }
