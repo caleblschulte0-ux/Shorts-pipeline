@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r57",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2027-01-02T12:18:26Z",
+  "title": "School Enrollment Expanded at Both Ends as Youth Literacy Rose",
+  "hook": "School used to start later for most kids. That flipped.",
+  "closing": "For families, the school path now opens earlier and reaches further than it once did.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "Primary School",
+      "say": "Primary school now serves about 780 million pupils, nearly double the early seventies count. That’s a much wider front door."
+    },
+    {
+      "topic": "Secondary School",
+      "say": "India alone has about 133 million secondary pupils, more than any other country listed. The next rung has enormous classrooms to fill."
+    },
+    {
+      "topic": "Tertiary Enrollment",
+      "say": "Tertiary enrollment reached 43.6 percent, about four times its early seventies level. The school path reaches further than secondary."
+    },
+    {
+      "topic": "Youth Literacy",
+      "say": "Youth literacy climbed to 93.1 percent from roughly three quarters. Reading and writing measure a skill, not just seats filled."
+    },
+    {
+      "topic": "Preprimary Enrollment",
+      "say": "At the starting end, preprimary enrollment hit 60.9 percent, up from under one in six. More children now enter school before primary."
+    }
+  ]
+}
