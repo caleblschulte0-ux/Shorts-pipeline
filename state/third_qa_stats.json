@@ -3,164 +3,6 @@
     {
       "date": "20261228",
       "dry_run": false,
-      "ts": "2026-12-28T13:12:10+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 15,
-        "opening_steer": true,
-        "retention_scope": true,
-        "videos": 171,
-        "with_retention": 107,
-        "with_curve": 8,
-        "fetched_at": "2026-12-28T08:46:27.819552+00:00"
-      },
-      "brain": {
-        "ok": 9,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:tpain": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:disguisedtoast": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:alinity": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "kick:adinross": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261228-1",
-          "ok": true,
-          "render_level": "full",
-          "layout": "action",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.6,
-              "why": "Lacy named, weight talk",
-              "blind": false
-            },
-            "content": {
-              "score": 0.63,
-              "why": "weigh-in with visible number reveal",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Clix And The Lacy Weigh-In: Guesses Fly Before The Scale Says 195"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.82,
-              "problems": [
-                "30.4s: the speaker in the navy hoodie is cut off at the left edge with no face visible, so the final frame is mostly emp",
-                "9.2s and 17.2s: a second person is only partly visible at the right edge (minor)"
-              ]
-            }
-          },
-          "took_s": 238.8
-        },
-        {
-          "slug": "clip-20261228-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261228-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261228-4",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261228-5",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261228-6",
-          "ok": false,
-          "skipped": "next wave"
-        }
-      ]
-    },
-    {
-      "date": "20261228",
-      "dry_run": false,
       "ts": "2026-12-28T19:52:56+00:00",
       "feedback": {
         "snapshot": true,
@@ -5599,6 +5441,58 @@
         "with_retention": 113,
         "with_curve": 8,
         "fetched_at": "2027-01-02T08:46:14.494957+00:00"
+      },
+      "brain": {
+        "ok": 0,
+        "fail": 0
+      },
+      "dead_sources": {},
+      "clips": [
+        {
+          "slug": "clip-20270102-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20270102-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20270102-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20270102-4",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20270102-5",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20270102-6",
+          "ok": false,
+          "skipped": "next wave"
+        }
+      ]
+    },
+    {
+      "date": "20270102",
+      "dry_run": false,
+      "ts": "2027-01-02T13:00:45+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 13,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 168,
+        "with_retention": 113,
+        "with_curve": 8,
+        "fetched_at": "2027-01-02T11:54:12.295669+00:00"
       },
       "brain": {
         "ok": 0,
