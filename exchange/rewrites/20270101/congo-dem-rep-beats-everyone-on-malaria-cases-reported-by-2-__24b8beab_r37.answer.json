@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r37",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "by": "chatgpt",
+  "written_at": "2027-01-02T12:15:44Z",
+  "title": "Congo Reported 29 Million Malaria Cases Even as Health Improved Elsewhere",
+  "hook": "Congo reported over twenty-nine million malaria cases. Other health measures improved.",
+  "closing": "A gain against one disease doesn’t make a family safe from the others.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "Reported Malaria Cases",
+      "say": "The Democratic Republic of the Congo reported 29.4 million malaria cases, the most listed. That’s nearly triple Angola’s count."
+    },
+    {
+      "topic": "Tuberculosis Treatment Success",
+      "say": "Treatment succeeded for 88 percent of new tuberculosis cases at the last reading. That’s progress against a different disease, not fewer malaria cases."
+    },
+    {
+      "topic": "Life Expectancy Gains",
+      "say": "Life expectancy rose to 73.5 years in this series. Longer lives overall can coexist with a stubborn threat like malaria."
+    }
+  ]
+}
