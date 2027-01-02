@@ -1,11 +1,21 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2027-01-02T12:20:13Z",
+ "updated": "2027-01-02T12:22:25Z",
  "open": [
+  {
+   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r58",
+   "slug": "school-is-not-as-evenly-spread-as-you-think",
+   "filed": "2027-01-02T12:22:25Z",
+   "why": [
+    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
+   ],
+   "request": "exchange/rewrites/20270102/school-is-not-as-evenly-spread-as-you-think__785e1c40_r58.request.json",
+   "answer_path": "exchange/rewrites/20270102/school-is-not-as-evenly-spread-as-you-think__785e1c40_r58.answer.json"
+  },
   {
    "id": "secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r15",
    "slug": "secondary-school-enrollment-is-2-0x-higher-than-in-1972",
-   "filed": "2027-01-02T12:20:13Z",
+   "filed": "2027-01-02T12:22:24Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, surprising hook that frames a specific, picture‑able conflict or scale for the viewer."
    ],
@@ -15,7 +25,7 @@
   {
    "id": "united-states-beats-everyone-on-military-expenditure-by-5-0x__81714379_r5",
    "slug": "united-states-beats-everyone-on-military-expenditure-by-5-0x",
-   "filed": "2027-01-02T12:20:13Z",
+   "filed": "2027-01-02T12:22:24Z",
    "why": [
     "premise: brain: The pitch lacks a clear, concrete narrative linking the hook to the beats, making the surprise about US military spending feel disjointed and weak."
    ],
@@ -25,7 +35,7 @@
   {
    "id": "urban-people-practicing-open-defecation-fell-87-since-2000__ffc8d5f7_r6",
    "slug": "urban-people-practicing-open-defecation-fell-87-since-2000",
-   "filed": "2027-01-02T12:20:13Z",
+   "filed": "2027-01-02T12:22:24Z",
    "why": [
     "narration: beat 1 reads off 3 numbers: say one, and what it means",
     "narration: beat 2 reads off 2 numbers: say one, and what it means",
@@ -35,30 +45,9 @@
    "answer_path": "exchange/rewrites/20270102/urban-people-practicing-open-defecation-fell-87-since-2000__ffc8d5f7_r6.answer.json"
   },
   {
-   "id": "blood-type-rarity__a0ce30e1_r3",
-   "slug": "blood-type-rarity",
-   "filed": "2027-01-02T12:20:12Z",
-   "why": [
-    "premise: brain: The pitch is generic about blood type rarity and donor demographics without a vivid, specific surprise or stakes for the viewer"
-   ],
-   "request": "exchange/rewrites/20270102/blood-type-rarity__a0ce30e1_r3.request.json",
-   "answer_path": "exchange/rewrites/20270102/blood-type-rarity__a0ce30e1_r3.answer.json"
-  },
-  {
-   "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r38",
-   "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
-   "filed": "2027-01-02T12:20:12Z",
-   "why": [
-    "thesis: seg1 ('Tuberculosis cases cured') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Discusses tuberculosis cures, which does not support or explain the headline about Congo's malaria case numbers.",
-    "thesis: seg2 ('Life expectancy despite malaria') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Focuses on life expectancy improvements, not directly proving the malaria case claim."
-   ],
-   "request": "exchange/rewrites/20270102/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r38.request.json",
-   "answer_path": "exchange/rewrites/20270102/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r38.answer.json"
-  },
-  {
    "id": "girls-are-still-missing-from-the-world-s-high-schools__b1adfd2f_r4",
    "slug": "girls-are-still-missing-from-the-world-s-high-schools",
-   "filed": "2027-01-02T12:20:12Z",
+   "filed": "2027-01-02T12:22:23Z",
    "why": [
     "thesis: seg1 ('Adult male literacy rate') does not continue the story of the headline (\"Girls Are Still Missing From The World's High Schools\") — brain: Adult male literacy rate does not directly support the claim about girls' high‑school enrollment and is not a logical co",
     "thesis: seg2 ('Primary school enrollment') does not continue the story of the headline (\"Girls Are Still Missing From The World's High Schools\") — brain: Primary school enrollment, while related to education, does not follow logically from the male literacy discussion in be"
@@ -69,7 +58,7 @@
   {
    "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r49",
    "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
-   "filed": "2027-01-02T12:20:12Z",
+   "filed": "2027-01-02T12:22:23Z",
    "why": [
     "narration: beat 1 reads off 3 numbers: say one, and what it means",
     "narration: beat 2 reads off 2 numbers: say one, and what it means",
@@ -81,7 +70,7 @@
   {
    "id": "pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r15",
    "slug": "pol3-immunization-is-4-6x-higher-than-in-1980",
-   "filed": "2027-01-02T12:20:12Z",
+   "filed": "2027-01-02T12:22:23Z",
    "why": [
     "narration: beat 1 reads off 5 numbers: say one, and what it means",
     "narration: beat 2 reads off 3 numbers: say one, and what it means",
@@ -91,19 +80,30 @@
    "answer_path": "exchange/rewrites/20270102/pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c_r15.answer.json"
   },
   {
-   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r57",
-   "slug": "school-is-not-as-evenly-spread-as-you-think",
-   "filed": "2027-01-02T12:20:12Z",
+   "id": "blood-type-rarity__a0ce30e1_r3",
+   "slug": "blood-type-rarity",
+   "filed": "2027-01-02T12:22:22Z",
    "why": [
-    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
+    "premise: brain: The pitch is generic about blood type rarity and donor demographics without a vivid, specific surprise or stakes for the viewer"
    ],
-   "request": "exchange/rewrites/20270102/school-is-not-as-evenly-spread-as-you-think__785e1c40_r57.request.json",
-   "answer_path": "exchange/rewrites/20270102/school-is-not-as-evenly-spread-as-you-think__785e1c40_r57.answer.json"
+   "request": "exchange/rewrites/20270102/blood-type-rarity__a0ce30e1_r3.request.json",
+   "answer_path": "exchange/rewrites/20270102/blood-type-rarity__a0ce30e1_r3.answer.json"
+  },
+  {
+   "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r38",
+   "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+   "filed": "2027-01-02T12:22:22Z",
+   "why": [
+    "thesis: seg1 ('Tuberculosis cases cured') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Discusses tuberculosis cures, which does not support or explain the headline about Congo's malaria case numbers.",
+    "thesis: seg2 ('Life expectancy despite malaria') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Focuses on life expectancy improvements, not directly proving the malaria case claim."
+   ],
+   "request": "exchange/rewrites/20270102/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r38.request.json",
+   "answer_path": "exchange/rewrites/20270102/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r38.answer.json"
   },
   {
    "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r38",
    "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
-   "filed": "2027-01-02T12:20:10Z",
+   "filed": "2027-01-02T12:22:21Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stake for viewers."
    ],
