@@ -1,27 +1,21 @@
 {
   "schema": "shorts-doctor-evidence/v1",
-  "date": "20270101",
-  "judged_date": "20261231",
+  "date": "20270102",
+  "judged_date": "20270101",
   "alarm": {
-    "date": "20261231",
+    "date": "20270101",
     "ok": false,
     "alarms": [
       {
-        "code": "chatgpt_task_failed_doctor",
-        "severity": "critical",
-        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261231 (the doctor is a daily read).",
-        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261231.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
-      },
-      {
         "code": "no_posts_trending",
         "severity": "critical",
-        "detail": "trending: ZERO videos posted for 20261231 (registry wants 3).",
-        "fix": "Check the trending workflow run for 20261231. A day that ships nothing has never once turned a check red \u2014 that is why this alarm exists."
+        "detail": "trending: ZERO videos posted for 20270101 (registry wants 3).",
+        "fix": "Check the trending workflow run for 20270101. A day that ships nothing has never once turned a check red \u2014 that is why this alarm exists."
       },
       {
         "code": "doctor_reviewer_silent",
         "severity": "critical",
-        "detail": "No doctor findings filed since 20260908 (114 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
+        "detail": "No doctor findings filed since 20260908 (115 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
         "fix": "An empty backlog looks identical whether every finding was ruled or nobody filed one. Check the doctor scheduled task in the ChatGPT app; it writes doctor/reports/<date>.json. The repo side is waiting and needs no changes."
       }
     ],
@@ -4400,13 +4394,12 @@
     }
   },
   "recent_commits": [
-    "b24118cd 2027-01-01 watchdog: chatgpt task verdicts 20270101 [skip ci]",
-    "465f0756 2027-01-01 claim: mailbox verdicts 2027-01-01T12:47Z [skip ci]"
+    "2ac45e77 2027-01-02 claim: mailbox verdicts 2027-01-02T04:48Z [skip ci]",
+    "bc44ce37 2027-01-02 claim: mailbox verdicts 2027-01-02T03:48Z [skip ci]"
   ],
   "channel_performance": {
     "trending": {
       "posted_by_day_14d": {
-        "2026-12-18": 3,
         "2026-12-19": 3,
         "2026-12-20": 3,
         "2026-12-21": 3,
@@ -4419,7 +4412,6 @@
     },
     "explainer": {
       "posted_by_day_14d": {
-        "2026-12-18": 1,
         "2026-12-21": 1,
         "2026-12-27": 1
       },
@@ -4429,7 +4421,6 @@
     },
     "third": {
       "posted_by_day_14d": {
-        "2026-12-18": 3,
         "2026-12-19": 5,
         "2026-12-20": 9,
         "2026-12-21": 5,
@@ -4443,11 +4434,12 @@
         "2026-12-29": 4,
         "2026-12-30": 5,
         "2026-12-31": 6,
-        "2027-01-01": 6
+        "2027-01-01": 6,
+        "2027-01-02": 2
       },
-      "total_posted": 813,
-      "attempted": 2172,
-      "rejected_or_pending": 1359
+      "total_posted": 815,
+      "attempted": 2193,
+      "rejected_or_pending": 1378
     },
     "analytics_curiosity": {
       "videos": 1,
@@ -4492,40 +4484,40 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 169,
+      "videos": 168,
       "top_by_vph": [
         {
+          "title": "Lacy Prank Calls A Restaurant",
+          "vph": 5.52,
+          "views": 1
+        },
+        {
           "title": "Lacy Stream Blame Game: \"I Didn't Touch It\" After It Cracks \ud83d\ude2d",
-          "vph": 1.88,
-          "views": 102
+          "vph": 1.55,
+          "views": 105
+        },
+        {
+          "title": "IShowSpeed Gets The Worst GTA 6 Ending: \"Let's Swim For It\" \ud83d\ude2d",
+          "vph": 1.46,
+          "views": 9
         },
         {
           "title": "IShowSpeed Gets Told A GTA 6 Character Looks Like Him \ud83d\ude2d",
-          "vph": 1.75,
-          "views": 24
+          "vph": 1.4,
+          "views": 38
         },
         {
           "title": "IShowSpeed Rages At How Slow It Is, Then Yells 'Get Off Me' \ud83d\ude2d",
-          "vph": 0.97,
+          "vph": 0.92,
           "views": 245
-        },
-        {
-          "title": "Vedal's Neuro And Evil Play Their First Live Concert At The Vermont Ho",
-          "vph": 0.78,
-          "views": 139
-        },
-        {
-          "title": "Vinesauce Gets Hit With Karma Mid-Stream",
-          "vph": 0.72,
-          "views": 13
         }
       ],
       "full_data": "state/analytics_third/latest.json"
     },
     "retro_briefs": [
-      "retro/20261229/brief.json",
       "retro/20261230/brief.json",
-      "retro/20261231/brief.json"
+      "retro/20261231/brief.json",
+      "retro/20270101/brief.json"
     ],
     "format_scoreboard": "python scripts/format_scoreboard.py",
     "longform": {
