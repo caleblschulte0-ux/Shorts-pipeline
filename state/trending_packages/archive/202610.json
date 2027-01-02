@@ -904,5 +904,492 @@
       "bottom_theme": "auto",
       "punched_up": true
     }
+  },
+  "20261003": {
+    "01_mobile-gaming-passed-console-pc-combined.json": {
+      "format": "graph_race",
+      "slug": "mobile-gaming-passed-console-pc-combined",
+      "title": "Mobile Gaming Passed Console And PC Combined",
+      "hook": "Your phone quietly won.",
+      "y_label": "Global games revenue ($ billions)",
+      "duration": 13,
+      "source": "Newzoo Global Games Market Report -- mobile games revenue vs console and PC revenue combined, worldwide. Figures approximate as publicly reported.",
+      "years": [
+        2012,
+        2015,
+        2017,
+        2019,
+        2021,
+        2023
+      ],
+      "series": [
+        {
+          "name": "Mobile games",
+          "color": "#4a90e2",
+          "icon": null,
+          "values": [
+            9.0,
+            29.6,
+            46.1,
+            68.5,
+            90.7,
+            92.6
+          ]
+        },
+        {
+          "name": "Console + PC combined",
+          "color": "#888888",
+          "icon": null,
+          "values": [
+            45.5,
+            58.2,
+            63.2,
+            77.2,
+            86.3,
+            90.2
+          ]
+        }
+      ],
+      "hashtags": [
+        "mobilegaming",
+        "gaming",
+        "videogames",
+        "consolegaming",
+        "pcgaming",
+        "esports",
+        "newzoo",
+        "data",
+        "tech",
+        "didyouknow",
+        "facts",
+        "gamer"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "02_pickleball-buried-racquetball.json": {
+      "format": "graph_race",
+      "slug": "pickleball-buried-racquetball",
+      "title": "Pickleball Quietly Buried Racquetball",
+      "hook": "Nobody saw this coming.",
+      "y_label": "US participants (millions)",
+      "duration": 13,
+      "source": "Sports & Fitness Industry Association (SFIA) Topline Participation Reports -- pickleball vs racquetball participants, United States. Figures approximate as publicly reported.",
+      "years": [
+        2013,
+        2016,
+        2019,
+        2021,
+        2023,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Pickleball",
+          "color": "#f5c242",
+          "icon": null,
+          "values": [
+            2.5,
+            2.8,
+            3.1,
+            4.8,
+            13.6,
+            19.8
+          ]
+        },
+        {
+          "name": "Racquetball",
+          "color": "#888888",
+          "icon": null,
+          "values": [
+            3.9,
+            3.6,
+            3.4,
+            3.3,
+            3.2,
+            3.1
+          ]
+        }
+      ],
+      "hashtags": [
+        "pickleball",
+        "racquetball",
+        "sports",
+        "fitness",
+        "recreation",
+        "sfia",
+        "data",
+        "didyouknow",
+        "facts",
+        "activelifestyle",
+        "courtsports",
+        "trending"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "03_budget-airlines-passed-legacy-carriers-europe.json": {
+      "format": "graph_race",
+      "slug": "budget-airlines-passed-legacy-carriers-europe",
+      "title": "Budget Airlines Passed Legacy Carriers In Europe",
+      "hook": "The cheap seats won.",
+      "y_label": "Share of European airline seats (%)",
+      "duration": 13,
+      "source": "EUROCONTROL / CEPS research report citing European Commission data -- low-cost carrier vs legacy full-service carrier share of European airline seat capacity. Figures approximate as publicly reported.",
+      "years": [
+        2000,
+        2005,
+        2008,
+        2010,
+        2012,
+        2015,
+        2019
+      ],
+      "series": [
+        {
+          "name": "Budget airlines",
+          "color": "#f5c242",
+          "icon": null,
+          "values": [
+            6,
+            20,
+            30,
+            39,
+            44.8,
+            48,
+            53
+          ]
+        },
+        {
+          "name": "Legacy carriers",
+          "color": "#888888",
+          "icon": null,
+          "values": [
+            80,
+            65,
+            55,
+            48,
+            42.4,
+            40,
+            36
+          ]
+        }
+      ],
+      "hashtags": [
+        "aviation",
+        "budgetairlines",
+        "ryanair",
+        "easyjet",
+        "airlines",
+        "europe",
+        "traveldata",
+        "flying",
+        "data",
+        "didyouknow",
+        "facts",
+        "travel"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "04_wikipedia-passed-britannica.json": {
+      "format": "graph_race",
+      "slug": "wikipedia-passed-britannica",
+      "title": "Wikipedia Passed Britannica. By A Lot.",
+      "hook": "One of these stopped counting.",
+      "y_label": "Encyclopedia articles (thousands)",
+      "duration": 13,
+      "source": "Wikipedia article-count statistics (Wikimedia Foundation) vs Encyclopaedia Britannica's own published article counts (print and online editions). Figures approximate as publicly reported.",
+      "years": [
+        2001,
+        2004,
+        2007,
+        2010,
+        2015,
+        2023
+      ],
+      "series": [
+        {
+          "name": "Wikipedia (English)",
+          "color": "#4a90e2",
+          "icon": null,
+          "values": [
+            20,
+            300,
+            1800,
+            3500,
+            5000,
+            6700
+          ]
+        },
+        {
+          "name": "Britannica",
+          "color": "#888888",
+          "icon": null,
+          "values": [
+            65,
+            65,
+            65,
+            65,
+            120,
+            120
+          ]
+        }
+      ],
+      "hashtags": [
+        "wikipedia",
+        "britannica",
+        "encyclopedia",
+        "internet",
+        "knowledge",
+        "data",
+        "didyouknow",
+        "facts",
+        "history",
+        "tech",
+        "1990s",
+        "trivia"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "05_he-presented-my-idea-as-his-own.json": {
+      "subreddit": "ProRevenge",
+      "slug": "he-presented-my-idea-as-his-own",
+      "title": "He Presented My Idea As His Own. He Couldn't Answer One Question.",
+      "script": "I spent three weeks building a pitch deck for a client renewal, color-coded, backed by data, the works. That morning, my coworker grabbed my files off the shared drive and opened the deck under his own name before I arrived. He presented it line by line, confident, smiling, while I sat behind him. Then the client asked a follow-up about the churn model on slide nine. He froze. The dataset was mine, and he had never opened the methodology tab. After thirty seconds, I raised my hand and answered it in under a minute, citing the exact spreadsheet. The client thanked me by name. My manager pulled him aside, and within the week the account was reassigned to me, full credit, full commission. He stole the deck; the questions returned it.",
+      "hashtags": [
+        "prorevenge",
+        "workplace",
+        "officepolitics",
+        "credittheft",
+        "corporate",
+        "revenge",
+        "karma",
+        "truestory",
+        "reddit",
+        "coworkers",
+        "career",
+        "meetings"
+      ],
+      "shots": [
+        {
+          "phrase": "building a pitch deck for a client renewal",
+          "query": "laptop presentation slides",
+          "image_url": "https://drive.google.com/uc?export=download&id=12zWkdVIsZSMNeqgd1JguYN5TJEUYGbLa",
+          "media_origin": "chatgpt",
+          "media_file_id": "12zWkdVIsZSMNeqgd1JguYN5TJEUYGbLa",
+          "media_sha256": "a0fb8cfa7b885cf582008ee12e7a41f8dab4727e65e20449dc0031999ff9131d",
+          "media_bytes": 1626548
+        },
+        {
+          "phrase": "grabbed my files off the shared drive",
+          "query": "office desk computer",
+          "image_url": "https://drive.google.com/uc?export=download&id=1Ifz_MV-ayXmPnfF8dfIaveiLiJQIaffG",
+          "media_origin": "chatgpt",
+          "media_file_id": "1Ifz_MV-ayXmPnfF8dfIaveiLiJQIaffG",
+          "media_sha256": "b93d16d3fad1ed80610baf4048f65a995c422523db2af6fa596bc5351fe5e40a",
+          "media_bytes": 1648776
+        },
+        {
+          "phrase": "opened the deck under his own name",
+          "query": "powerpoint presentation screen",
+          "image_url": "https://drive.google.com/uc?export=download&id=1gQKaAueCBRvuVTIU8QvtqKoLixtjqGw-",
+          "media_origin": "chatgpt",
+          "media_file_id": "1gQKaAueCBRvuVTIU8QvtqKoLixtjqGw-",
+          "media_sha256": "bc5cc655d116485f205015959e693474de5935f563afde47273d8be993197ae3",
+          "media_bytes": 1674072
+        },
+        {
+          "phrase": "He presented it line by line, confident, smiling",
+          "query": "businessman presenting conference room",
+          "image_url": "https://drive.google.com/uc?export=download&id=1z-89IdUkNK1raz4rZDDNBaTii6LFUjCs",
+          "media_origin": "chatgpt",
+          "media_file_id": "1z-89IdUkNK1raz4rZDDNBaTii6LFUjCs",
+          "media_sha256": "fabd41a12ee0aeced4e44ec99ae80f1abf54fd6b535a4a5923223bb497917ae7",
+          "media_bytes": 1591639
+        },
+        {
+          "phrase": "asked a follow-up about the churn model on slide nine",
+          "query": "data chart spreadsheet screen",
+          "image_url": "https://drive.google.com/uc?export=download&id=1fYmlUaD5AFvSL9yAaMHi5gFjYu2ysB-u",
+          "media_origin": "chatgpt",
+          "media_file_id": "1fYmlUaD5AFvSL9yAaMHi5gFjYu2ysB-u",
+          "media_sha256": "956e0e7d44f0042747e895c13e868a82b3e54413f67d22dcdc5c713f57cfb104",
+          "media_bytes": 1581218
+        },
+        {
+          "phrase": "He froze",
+          "query": "nervous man silence",
+          "image_url": "https://drive.google.com/uc?export=download&id=1ZQUrfd94yNVZudLES4vB7dCpRXcG7ljW",
+          "media_origin": "chatgpt",
+          "media_file_id": "1ZQUrfd94yNVZudLES4vB7dCpRXcG7ljW",
+          "media_sha256": "af18151f85d929d336b756d84ce430c9dc835fd92939db45c80b7afcb27fe9a3",
+          "media_bytes": 1917092
+        },
+        {
+          "phrase": "I raised my hand and answered it in under a minute",
+          "query": "hand raised meeting",
+          "image_url": "https://drive.google.com/uc?export=download&id=1Yp9ieL6atr-kXrg8CA95LdWX5t1nzeV7",
+          "media_origin": "chatgpt",
+          "media_file_id": "1Yp9ieL6atr-kXrg8CA95LdWX5t1nzeV7",
+          "media_sha256": "9f7bd4ededecf6b94f9c85ccfcc855def59e375f5425e4a0c39e5d69baf3a4e3",
+          "media_bytes": 1857150
+        },
+        {
+          "phrase": "the account was reassigned to me, full credit, full commission",
+          "query": "handshake office deal",
+          "image_url": "https://drive.google.com/uc?export=download&id=1meM523CmGug642dK3LT2AEiG2JYcUR3a",
+          "media_origin": "chatgpt",
+          "media_file_id": "1meM523CmGug642dK3LT2AEiG2JYcUR3a",
+          "media_sha256": "367fb54fe864eb7012408e00c4ec924e37ffef17a4652f8f9193a07ca6891c57",
+          "media_bytes": 1869844
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "grabbed my files off the shared drive",
+          "text": "STOLEN",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "He froze",
+          "text": "FROZE",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "answered it in under a minute",
+          "text": "NAILED IT",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "the account was reassigned to me",
+          "text": "REASSIGNED",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "hiphop",
+      "bottom_theme": "auto",
+      "punched_up": true
+    },
+    "06_she-threatened-a-1-star-review.json": {
+      "subreddit": "TalesFromTheCustomer",
+      "slug": "she-threatened-a-1-star-review",
+      "title": "She Threatened A 1-Star Review. The Footage Told A Different Story.",
+      "script": "A woman stormed up to my register holding a half-eaten sandwich and demanded a full refund plus a free meal, claiming she found a hair before two bites. I offered a standard refund. She refused, raised her phone, and threatened to post a one-star review with photos unless I comped her next five visits. I said policy required me to check the kitchen cameras first for any goodwill comp over ten dollars. She agreed, smirking. The footage showed her pulling a hair from her own ponytail, then tucking it under the lettuce thirty seconds before calling me over. I printed a single frame, slid it across the counter, and asked whether she still wanted to post. She left without the refund, the free meal, or the review. Turns out the camera had the strongest review.",
+      "hashtags": [
+        "talesfromthecustomer",
+        "customerservice",
+        "retail",
+        "entitled",
+        "karma",
+        "truestory",
+        "reddit",
+        "foodservice",
+        "workplace",
+        "revenge",
+        "pettyrevenge",
+        "restaurant"
+      ],
+      "shots": [
+        {
+          "phrase": "stormed up to my register holding a half-eaten sandwich",
+          "query": "fast food counter sandwich",
+          "image_url": "https://drive.google.com/uc?export=download&id=1Gu2cGjSPwyNz4SOZbMeQEuJJcfb9aXdH",
+          "media_origin": "chatgpt",
+          "media_file_id": "1Gu2cGjSPwyNz4SOZbMeQEuJJcfb9aXdH",
+          "media_sha256": "d785ba4238b049a173a91fb4b35969e773b27c37107cd7662b3847e679099630",
+          "media_bytes": 1937795
+        },
+        {
+          "phrase": "demanded a full refund plus a free meal",
+          "query": "cash register receipt",
+          "image_url": "https://drive.google.com/uc?export=download&id=1rdjHZueQHeFHd8DJCDtQjZKyPXbe44OQ",
+          "media_origin": "chatgpt",
+          "media_file_id": "1rdjHZueQHeFHd8DJCDtQjZKyPXbe44OQ",
+          "media_sha256": "f9cebed734d3dff5cd8d3017e18fc2cf74dc1bc362b6eaa2603b0381d4d1b239",
+          "media_bytes": 2105528
+        },
+        {
+          "phrase": "post a one-star review with photos",
+          "query": "phone camera reviewing",
+          "image_url": "https://drive.google.com/uc?export=download&id=1jROHQ3JU3LWYiTyd3dyp2JQxwYa7FR8b",
+          "media_origin": "chatgpt",
+          "media_file_id": "1jROHQ3JU3LWYiTyd3dyp2JQxwYa7FR8b",
+          "media_sha256": "5bc0cd37e5642298b450365aa6939343554d3103786c2447e6306c9c7d8dc5ae",
+          "media_bytes": 1839730
+        },
+        {
+          "phrase": "check the kitchen cameras first",
+          "query": "security camera ceiling",
+          "image_url": "https://drive.google.com/uc?export=download&id=1L3xPj20ALDHzAtyRC9uhgYHLAqV3y37f",
+          "media_origin": "chatgpt",
+          "media_file_id": "1L3xPj20ALDHzAtyRC9uhgYHLAqV3y37f",
+          "media_sha256": "4fa17bcf0c1cf4d4b6a353c00c2a9eb947c5c55b159dcda4d1b05a780ae14607",
+          "media_bytes": 1555640
+        },
+        {
+          "phrase": "pulling a hair from her own ponytail",
+          "query": "woman ponytail hair",
+          "image_url": "https://drive.google.com/uc?export=download&id=1kn-p1a8z4mRaYJZHeVFKR8l-Ht8iQuMM",
+          "media_origin": "chatgpt",
+          "media_file_id": "1kn-p1a8z4mRaYJZHeVFKR8l-Ht8iQuMM",
+          "media_sha256": "29590fffaaa520f2341c9b1197bb70a2f56e966da021593bec855506887990ae",
+          "media_bytes": 2217402
+        },
+        {
+          "phrase": "tucking it under the lettuce",
+          "query": "sandwich lettuce closeup",
+          "image_url": "https://drive.google.com/uc?export=download&id=1Vl9jHbFkFDvVQVluCnDAkDgCm06W-BEq",
+          "media_origin": "chatgpt",
+          "media_file_id": "1Vl9jHbFkFDvVQVluCnDAkDgCm06W-BEq",
+          "media_sha256": "cc84846e2184ab268eb3b95d5acd40af90cf50100178f809db772ac5672853ea",
+          "media_bytes": 2204419
+        },
+        {
+          "phrase": "I printed a single frame",
+          "query": "receipt printer counter",
+          "image_url": "https://drive.google.com/uc?export=download&id=1rx8yqoc4eKmGA5QrGNu_OAA_5UZC0qnj",
+          "media_origin": "chatgpt",
+          "media_file_id": "1rx8yqoc4eKmGA5QrGNu_OAA_5UZC0qnj",
+          "media_sha256": "1d7d5204ce477b4f824e4f2536dda52a572def3468115d29fb433ae711d91877",
+          "media_bytes": 1871980
+        },
+        {
+          "phrase": "left without the refund, the free meal, or the review",
+          "query": "customer walking out door",
+          "image_url": "https://drive.google.com/uc?export=download&id=1VhRL9TcjZGdnBEYM7wRkjqFN8jQGZ2_m",
+          "media_origin": "chatgpt",
+          "media_file_id": "1VhRL9TcjZGdnBEYM7wRkjqFN8jQGZ2_m",
+          "media_sha256": "853188cf63d9252e82acf18c57134fdef2b9542aa812c9b0c514d9a8502fd43d",
+          "media_bytes": 1745491
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "demanded a full refund plus a free meal",
+          "text": "DEMANDED",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "post a one-star review with photos",
+          "text": "THREATENED",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "pulling a hair from her own ponytail",
+          "text": "CAUGHT ON CAMERA",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "left without the refund, the free meal, or the review",
+          "text": "NOTHING",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "hiphop",
+      "bottom_theme": "auto",
+      "punched_up": true
+    }
   }
 }
