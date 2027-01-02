@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85_r14",
+  "slug": "secondary-school-enrollment-is-2-0x-higher-than-in-1972",
+  "by": "chatgpt",
+  "written_at": "2027-01-02T12:15:37Z",
+  "title": "Secondary Enrollment Nearly Doubled. Who Stands at the Front of Class?",
+  "hook": "Far more students reach secondary school, but who gets to teach them?",
+  "closing": "More seats matter most when students leave with skills they can use beyond the classroom.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "Secondary School Enrollment",
+      "say": "Secondary enrollment reached 77.3 percent, nearly double its starting level. Far more teenagers now have a path past primary school."
+    },
+    {
+      "topic": "University Teaching Staff",
+      "say": "Women make up 43.9 percent of university teaching staff, up from about a third. Who stands at the front changed too."
+    },
+    {
+      "topic": "School and Literacy",
+      "say": "Adult female literacy reached 84.6 percent, up from barely over half. More women can read a contract without relying on someone else."
+    },
+    {
+      "topic": "Primary School Classrooms",
+      "say": "Primary schools averaged 23.4 pupils per teacher, down from their starting level. The path begins in classrooms with fewer pupils per teacher."
+    }
+  ]
+}
