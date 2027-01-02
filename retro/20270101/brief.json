@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20270101",
-  "generated_at": "2027-01-01T23:31:17Z",
+  "generated_at": "2027-01-02T00:30:58Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -36,7 +36,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 99.76,
+          "days": 99.8,
           "samples": 6,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -1548,10 +1548,12 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "82cf376a",
-    "commits_since": "2026-12-31",
+    "head": "8f1a72e6",
+    "commits_since": "2027-01-01",
     "commit_count": 50,
     "commits": [
+      "8f1a72e6 claim: mailbox verdicts 2027-01-01T23:47Z [skip ci]",
+      "237be90b retro: brief + triage for 20270101 [skip ci]",
       "82cf376a claim: mailbox verdicts 2027-01-01T22:48Z [skip ci]",
       "90fd88da claim: mailbox verdicts 2027-01-01T21:47Z [skip ci]",
       "fe56d41a watchdog: chatgpt task verdicts 20270101 [skip ci]",
@@ -1589,9 +1591,7 @@
       "272826f1 daily: 2027-01-01 report + state [skip ci]",
       "92fe2fbc watchdog: chatgpt task verdicts 20270101 [skip ci]",
       "a5eee3d9 claim: mailbox verdicts 2027-01-01T12:24Z [skip ci]",
-      "9e80754b claim: mailbox verdicts 2027-01-01T12:21Z [skip ci]",
-      "a9f50ade exchange: record 20270101 channel upload shortfall",
-      "762f9744 exchange: answer rewrite school-is-not-as-evenly-spread-as-you-think__785e1c40_r55"
+      "9e80754b claim: mailbox verdicts 2027-01-01T12:21Z [skip ci]"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
