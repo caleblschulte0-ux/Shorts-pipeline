@@ -1,0 +1,95 @@
+{
+  "schema": "chatgpt-exchange-response/v1",
+  "date": "20270102",
+  "status": "fulfilled",
+  "contract": {
+    "registry_revision": 11,
+    "registry_sha256": "722972c1717d60a90d612052f9d3c523cb420a4b214d8545c09cd7f6e019bacd",
+    "source_commit": "9509ac7ea305d3f7f9298070b1b6002b316f8204",
+    "production_date": "20270102",
+    "bundle_sha256": "cb717669a8631d9bc21356238bf1bf62096e0890cb06f35191aa4153b57f6136"
+  },
+  "media": [],
+  "packages": [],
+  "authored": [],
+  "authored_explainer": [
+    {
+      "slug": "cereal-production-is-1-5x-higher-than-in-1972",
+      "title": "Grain Output Rose by More Than Half",
+      "hook": "The grain harvest shown here grew by more than half.",
+      "closing": "School, grain, and land measure different things. A bigger harvest isn’t the same as everyone eating enough.",
+      "question": "",
+      "says": [
+        "Secondary school progression rose from 77.8 percent in 1985 to 91.3 in 2017, or 1.2 times the starting level.",
+        "The cereal harvest climbed from 1083.7 million metric tons in 1972 to 1644.1 million in 2024, or 1.5 times as much.",
+        "Farmland spans 5.2 million square kilometers in China, 4.2 in the United States, 3.6 in Australia, 2.4 in Brazil, and 2.2 in Russia."
+      ]
+    },
+    {
+      "slug": "combustible-renewables-and-waste-is-3-0x-higher-than-in-1990",
+      "title": "Combustible Renewables and Waste Tripled Their Share of Energy",
+      "hook": "A bigger share came from fuel we burn, including waste.",
+      "closing": "Getting more homes connected and cutting waste methane are different jobs. Progress on one doesn’t guarantee the other.",
+      "question": "",
+      "says": [
+        "Combustible renewables and waste supplied 10.2 percent of total energy in 1990, then 30.1 percent in 2024, or 3.0 times as much.",
+        "Electricity reached 73.2 percent of people in 1998 and 91.9 percent in 2024, or 1.3 times the earlier share.",
+        "Waste released 903.8 Mt CO2e of methane (ch4) in 1972 and 1,652 Mt CO2e in 2024, or 1.8 times as much."
+      ]
+    },
+    {
+      "slug": "population-growth-fell-54-since-1972",
+      "title": "Population Kept Growing as Its Growth Rate Fell by Half",
+      "hook": "The population kept growing. The speed of growth didn’t.",
+      "closing": "More people living in cities doesn’t tell you how fast the population is growing.",
+      "question": "",
+      "says": [
+        "Rural residents made up 63.1 percent in 1972 and 42.2 percent in 2025. That’s 67 percent of the original share.",
+        "The largest city had 18.2 percent of urban residents in 1972 and 16.2 percent in 2025. That share moved less.",
+        "Population growth slowed from 2 percent annually in 1972 to 0.91 percent in 2025, about 46 percent of its old pace."
+      ]
+    },
+    {
+      "slug": "pol3-immunization-is-4-6x-higher-than-in-1980",
+      "title": "Polio Vaccination Went From a Minority to a Majority",
+      "hook": "Polio shots went from reaching few children to reaching most.",
+      "closing": "A vaccine can close one gap without solving every health risk families face.",
+      "question": "",
+      "says": [
+        "Deaths fell from 11.7 per 1,000 people in 1972 to 7.55 per 1,000 in 2024, or 65 percent of the starting rate.",
+        "Childhood anemia fell from 48.9 percent in 2000 to 40.5 percent in 2019. That’s 83 percent of the starting level.",
+        "Polio vaccine coverage rose from 18.3 percent in 1980 to 84.2 percent in 2024, or 4.6 times the starting level.",
+        "Maternal deaths dropped from 625,000 in 1985 to 260,000 in 2023, or 42 percent of the original count."
+      ]
+    },
+    {
+      "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+      "title": "Flights Carried Ten Times as Many Passengers, but Tourism Lost Export Share",
+      "hook": "Planes carried far more passengers. Tourism’s share of exports still slipped.",
+      "closing": "More passenger trips don’t automatically make international tourism a bigger share of export earnings.",
+      "question": "",
+      "says": [
+        "Air travel carried 401.6 million passengers in 1973 and 4269.0 million in 2023. That’s 10.6 times the earlier count.",
+        "China leads rail travel at 946,499 million passenger-km, with Korea, Rep. at 100,381 million passenger-km.",
+        "Ports handled 547.1 million container units in 2010 and 913.3 million in 2024, or 1.7 times as many.",
+        "Tourism brought in 8.54 percent of total exports in 1995 and 7.39 percent in 2019. That’s 87 percent of its earlier share."
+      ]
+    },
+    {
+      "slug": "urban-people-practicing-open-defecation-fell-87-since-2000",
+      "title": "City Sanitation Improved as Forced Displacement Rose",
+      "hook": "Fewer city residents had to go outside. More people were forced from home.",
+      "closing": "Sanitation gains matter where people live. Moving can put those gains out of reach.",
+      "question": "",
+      "says": [
+        "The working-age population rose from 2191.8 million in 1972 to 5355.5 million in 2025, or 2.4 times as many people.",
+        "Russian Federation leads in area at 17.1 million sq. km; Brazil covers 8.5 million sq. km. Land area isn’t a head count.",
+        "Urban open defecation fell from 5.14 percent in 2000 to 0.69 percent in 2024, or 13 percent of the earlier share.",
+        "Forced displacement climbed from 41.1 million in 2010 to 117.3 million in 2025, or 2.9 times as many people."
+      ]
+    }
+  ],
+  "notes": [
+    "Six fresh Explainer text edits from today's frozen segments. No media requests or package edits. Channel upload verification is separate."
+  ]
+}
