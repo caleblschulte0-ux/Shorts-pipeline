@@ -1,58 +1,6 @@
 {
   "runs": [
     {
-      "date": "20261227",
-      "dry_run": false,
-      "ts": "2026-12-27T22:53:26+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 15,
-        "opening_steer": true,
-        "retention_scope": true,
-        "videos": 171,
-        "with_retention": 109,
-        "with_curve": 8,
-        "fetched_at": "2026-12-27T20:07:43.409953+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261227-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261227-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261227-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261227-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261227-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261227-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
       "date": "20261228",
       "dry_run": false,
       "ts": "2026-12-28T12:59:17+00:00",
@@ -5860,6 +5808,205 @@
             }
           },
           "took_s": 319.0
+        }
+      ]
+    },
+    {
+      "date": "20270102",
+      "dry_run": false,
+      "ts": "2027-01-02T11:50:43+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 13,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 168,
+        "with_retention": 113,
+        "with_curve": 8,
+        "fetched_at": "2027-01-02T08:46:14.494957+00:00"
+      },
+      "brain": {
+        "ok": 11,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:deshaefrost": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:tpain": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:qtcinderella": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "kick:adinross": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20270102-1",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.72,
+              "why": "GTA6, Speed's weird song",
+              "blind": false
+            },
+            "content": {
+              "score": 0.5,
+              "why": "Speed, GTA6; mostly pause menu",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "IShowSpeed Sings A Weird Song After Taking Out A Guard In GTA 6 \ud83d\ude2d"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.72,
+              "problems": [
+                "Minor: from about 3.7s to 9.5s the game panel is a blurry menu screen, likely the game's own pause or photo overlay, so ",
+                "Minor: the word captions near the bottom are small and sit next to the game's HUD text"
+              ]
+            }
+          },
+          "took_s": 165.9
+        },
+        {
+          "slug": "clip-20270102-2",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.55,
+              "why": "Big name, vague title, unclear",
+              "blind": false
+            },
+            "content": {
+              "score": 0.85,
+              "why": "Spider-Man Speed drops confronting man",
+              "floor": 0.7,
+              "aspirational": 0.7,
+              "attempt": 1,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "IShowSpeed Kills Jamal: \"I Don't Know Who You Are\" \ud83d\udc80"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.66,
+              "problems": [
+                "Minor: from about 1s to 11s the sharp picture fills only about a third of the canvas, well under the three-quarters targ",
+                "Minor: at 10.8s the man is small in a wide street shot.",
+                "Minor: framing jumps from a narrow band to full frame at about 13s, though it reads as a change of shot."
+              ]
+            }
+          },
+          "took_s": 346.9
+        },
+        {
+          "slug": "clip-20270102-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20270102-4",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20270102-5",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20270102-6",
+          "ok": false,
+          "skipped": "next wave"
         }
       ]
     }

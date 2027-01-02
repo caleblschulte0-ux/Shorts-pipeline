@@ -32401,14 +32401,32 @@
       "director_cut": true
     },
     "clip-20270102-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/ishowspeed/clip/ChillyFurryStapleAMPEnergyCherry-q3q9ZUsHALl-_PDC",
-      "story_key": null,
-      "streamer": "ishowspeed",
+      "url": "https://youtube.com/shorts/GJJt-VRUkE4",
       "title": "IShowSpeed Kills Jamal: \"I Don't Know Who You Are\" \ud83d\udc80",
       "kind": "twitch_clip",
-      "ts": "2027-01-02T11:50:31.220211+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2027-01-02T11:50:43.834883+00:00",
+      "uploaded_at": "2027-01-02T11:50:43.834899+00:00",
+      "publish_at": "2027-01-02T23:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20270102-ishowspeed-kills-jamal-i-don-t-know-who-you-are-6bf6fca7",
+        "tiktok": "queued for 2027-01-02T23:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/ChillyFurryStapleAMPEnergyCherry-q3q9ZUsHALl-_PDC",
+      "streamer": "ishowspeed",
+      "series": "argument",
+      "hook": "Speed and Jamal did not get along \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 6098,
+      "banger": 0.55,
+      "cut": {
+        "start": 7.2,
+        "end": 35.9
+      },
+      "director_cut": true
     }
   }
 }
