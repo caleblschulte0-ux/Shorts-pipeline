@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r37",
+  "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
+  "by": "chatgpt",
+  "written_at": "2027-01-02T12:15:46Z",
+  "title": "Infant Deaths Fell by More Than Half. What About Mothers?",
+  "hook": "More babies survive. That doesn’t tell you how safe childbirth is.",
+  "closing": "A baby’s survival and a mother’s safety are separate wins, and families need both.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "Tuberculosis Health Risk",
+      "say": "Tuberculosis incidence fell to 131 per hundred thousand people. That’s one improvement in health, but it doesn’t measure risks around birth."
+    },
+    {
+      "topic": "Infant Health Risk",
+      "say": "Infant deaths fell to 27.7 per thousand births, under half the earlier rate. That’s better odds of a baby surviving."
+    },
+    {
+      "topic": "Maternal Health Risk",
+      "say": "In Belarus, lifetime maternal death risk was about one in 96,213, the lowest shown. That’s a different measure from infant survival."
+    },
+    {
+      "topic": "Tobacco Health Risk",
+      "say": "Adult tobacco use fell to 20.3 percent. Less smoking is another health gain, but it doesn’t tell us whether childbirth is safer."
+    }
+  ]
+}
