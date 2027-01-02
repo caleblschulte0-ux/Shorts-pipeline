@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "blood-type-rarity__a0ce30e1_r2",
+  "slug": "blood-type-rarity",
+  "by": "chatgpt",
+  "written_at": "2027-01-02T12:15:48Z",
+  "title": "Only One in a Hundred Has AB-Negative Blood",
+  "hook": "Pick a hundred people. Roughly one has AB-negative blood.",
+  "closing": "The mix of people who donate shapes what’s available when a hospital calls.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "AB-Negative Blood",
+      "say": "AB-negative is about 1 percent of the US distribution. A blood bank sees that type much less often than common ones."
+    },
+    {
+      "topic": "Rh-Negative Blood",
+      "say": "About 15 percent of people are Rh-negative. AB-negative belongs to a minority even before you narrow it to a single type."
+    },
+    {
+      "topic": "Blood Donor Mix",
+      "say": "O-positive makes up 53 percent of Latin American donors in the US data. The mix on the shelf depends on who gives."
+    }
+  ]
+}
