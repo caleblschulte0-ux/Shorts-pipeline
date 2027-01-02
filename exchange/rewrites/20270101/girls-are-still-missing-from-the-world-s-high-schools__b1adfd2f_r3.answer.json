@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "girls-are-still-missing-from-the-world-s-high-schools__b1adfd2f_r3",
+  "slug": "girls-are-still-missing-from-the-world-s-high-schools",
+  "by": "chatgpt",
+  "written_at": "2027-01-02T12:15:42Z",
+  "title": "Girls Nearly Fill Half of High School Seats. The Denominator Matters.",
+  "hook": "Girls nearly fill half the seats. That isn’t the same as access.",
+  "closing": "Counting the students in a classroom can miss the children who never got a seat.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "High School Seats",
+      "say": "Girls made up 48.6 percent of general secondary students. That’s near half the class, but it doesn’t count girls outside school."
+    },
+    {
+      "topic": "Literacy After School",
+      "say": "Adult male literacy reached 90.9 percent. That measures a skill among adults, not girls’ share of seats in school."
+    },
+    {
+      "topic": "Primary School Enrollment",
+      "say": "Gross primary enrollment reached 102.2 percent. It can exceed a full class on paper because students outside the official age still count."
+    }
+  ]
+}
