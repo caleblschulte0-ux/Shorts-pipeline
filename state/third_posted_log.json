@@ -32362,6 +32362,25 @@
       "rejected_by": "qa",
       "rejected_why": "vision: Framing failed: the sharp picture is an uncropped 16:9 strip filling only about a third of the canvas, not roughly three; vision: Tarik's facecam, the subject of the hook, and the gameplay targets are tiny and hard to read on a phone; vision: Word captions sit over the game's bottom HUD, and",
       "ts": "2027-01-02T02:10:45.211833+00:00"
+    },
+    "rejected-softdeadcaterpillarcmonbruh-o-tls-grtuy0mekm": {
+      "source_url": "https://www.twitch.tv/kaicenat/clip/SoftDeadCaterpillarCmonBruh-o-tLs-GRtUY0mekM",
+      "streamer": "kaicenat",
+      "title": "Kai Cenat's Marvel Shield Card Exposes His Height",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "audio dead for 3.4s at 18.4s",
+      "ts": "2027-01-02T11:42:11.040853+00:00"
+    },
+    "clip-20270102-1": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/AverageMuddyMonkeyDancingBanana-mHjj5bNlKigkfkKc",
+      "story_key": null,
+      "streamer": "ishowspeed",
+      "title": "IShowSpeed Sings A Weird Song After Taking Out A Guard In GTA 6 \ud83d\ude2d",
+      "kind": "twitch_clip",
+      "ts": "2027-01-02T11:44:46.375908+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
